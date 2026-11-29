@@ -214,17 +214,56 @@ PAIR_SCRIPT = """() => {
 
 
 COLOR_BRIEF = """COLOUR THEORY (applied to every site; build the palette before any layout):
+- Palette source, in order: (1) the company's own brand colours and photos, (2) a measured reference site or design
+  study, (3) only if both give nothing: a MOOD WORD from the business's real scene (alpine, maritime, candlelit,
+  botanical, mineral, industrial, bookish, signage, gallery...). Name the physical object each colour comes from
+  (sauna = charred pine, löyly steam, ember; salon = plaster, rose clay, brass). A colour with no object is invented.
+- Choose the mood from the trade AND the company's tone; skip your first instinct, which repeats the same few answers.
+  Never reuse another client's palette: a new site's accent must differ in hue (or the ground must change).
+- Proven ground x accent pairs (families, pick your own hex): mineral bone x oxidised copper; maritime fog grey x deep
+  navy; rusted graphite x rust; industrial concrete x safety orange; bookish plaster x ink; chapel slate x amethyst;
+  candlelit warm amber x oxblood; botanical bone x moss; tropical palm shadow x hibiscus; alpine snow x evergreen;
+  nocturnal wet asphalt x hot pink; terminal CRT black x phosphor green; dashboard instrument black x amber LED;
+  signage ink x chrome yellow; gallery white x cadmium red; editorial white x cobalt; highlighter white x fluorescent
+  yellow; brutalist white x black only.
+- Avoid: warm off-white x terracotta/red/orange (current cliche); warm off-white x neon; navy/charcoal x electric
+  purple/lime/teal (2019-2024 SaaS); pure white x muted earth tone (earth tones want a tinted ground from the same
+  scene); tinted warm ground x high-chroma accent (the tint mutes it: use pure white or pure black).
+- Neutrals: pure white is the normal ground when the accent is high-chroma or the page is typographic. Cream, ivory,
+  bone are a specific mood (sun-bleached, candlelit, pastoral, bookish), not a default. Greys come from the scene
+  (slate, fog, graphite) or stay truly neutral; tinted grey without a scene reason reads as indecision. Pure black
+  suits a high-chroma accent or an inky/nocturnal mood; otherwise tint dark toward the mood.
 - Value before hue: decide light/dark structure first; colour only works when the lightness steps are clear.
-- 60-30-10: one dominant ground, one secondary, and ONE accent (two at most). The brand colour is the accent or a
-  whole field, never sprinkled as small bits on grey.
+- One primary colour anchors the brand. One intense colour moment beats five. 60-30-10: ground, secondary, accent.
+  Secondaries only for real jobs (categories, states, playful brands) and from the same scene; then spend less on
+  other decoration.
 - Work in OKLCH: change lightness to deepen or lighten the brand colour and keep its hue; never pick a new hue.
 - A vivid colour used as a large field behind body text is deepened (chroma at most .22) until white text reaches 7.5:1; bright, mid-light
   blues, reds and purples behind light text vibrate (simultaneous contrast) even when they pass 4.5:1.
-- Neutrals are tinted with the brand hue (ink about L .16, paper about L .97); never flat grey, never pure #000/#fff
-  as the main ground. Secondary text is a tint of the ground's hue, not a grey at low opacity.
+- Text contrast is non-negotiable: readable at a glance; extra contrast below 16 px; avoid text 12 px or smaller;
+  muted/opacity text sparingly. Text on a light ground uses the ink colour, never white.
 - Accent text/links: lighten the brand colour on dark grounds and darken it on light grounds until 4.5:1.
 - Never saturated text on a saturated complementary ground (red on green, blue on orange): edges flicker.
-- Warm vs cool: a warm subject (wood, food, sauna) on a cool field gains depth; keep photographs and fields from
-  fighting by sampling the field hue from the brand or the photo, not inventing a third.
-- Text over photos sits on a gradient or a measured dark/light zone of the photo, never on mid-tones.
+- Photos and fields must not fight: sample field hues from the brand or the photo, not a third invented hue.
+- Text over photos sits on a gradient scrim or a measured dark/light zone of the photo, never on mid-tones.
 - utils.color_system.brand_palette(brand_hex) gives these roles; use them as CSS custom properties."""
+
+
+def site_accent(css_text):
+    # shortcut: picks the most chromatic hex, so a vivid error red can win; read CSS roles if that misfires.
+    """The most chromatic opaque colour declared in a site's CSS (its brand accent), as OKLCH, or None."""
+    import re
+    best = None
+    for value in re.findall(r"#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b", css_text or ""):
+        L, C, H = rgb_to_oklch(hex_to_rgb(value))
+        if C >= 0.08 and (best is None or C > best[1]):
+            best = (L, C, H)
+    return best
+
+
+def same_palette(a, b, *, hue_gap=24.0):
+    """True when two accents read as the same brand colour (close hue and chroma)."""
+    if not a or not b:
+        return False
+    gap = abs(a[2] - b[2]) % 360
+    return min(gap, 360 - gap) < hue_gap and abs(a[1] - b[1]) < 0.06 and abs(a[0] - b[0]) < 0.12
