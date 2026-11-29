@@ -28,6 +28,11 @@ def _styles(html: str) -> set[str]:
             if "stylesheet" in link.get("rel", [])
             and not str(link["href"]).startswith(("http:", "https:"))}
 
+def _css(html: str) -> str:
+    soup = BeautifulSoup(html, "html.parser")
+    return "\n".join(tag.get_text() for tag in soup.find_all("style")) + "\n".join(
+        str(tag.get("style", "")) for tag in soup.find_all(style=True))
+
 def compare_site_designs(first: str, second: str) -> dict[str, object]:
     """Flags layout clones, including those with superficial color changes.
 
@@ -91,6 +96,14 @@ def assert_unique_against_output(html: str, slug: str,
                 f"layout similarity {result['layout_similarity']}. "
                 "Create an original information architecture, composition "
                 "and visual hierarchy; changing only colors is not enough."
+            )
+        from utils.color_system import same_palette, site_accent
+        mine, theirs = site_accent(_css(html)), site_accent(_css(other.read_text(encoding="utf-8")))
+        if same_palette(mine, theirs):
+            raise RuntimeError(
+                f"Repeated brand palette from unrelated customer {other.parent.name}: "
+                "choose this company's colours from its own brand, photos and trade mood "
+                "(see COLOUR THEORY); a different hue, not the same accent again."
             )
         voice = repeated_company_copy(html, other.read_text(encoding="utf-8"))
         if voice["too_similar"]:
