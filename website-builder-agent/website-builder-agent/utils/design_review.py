@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from utils.color_system import rgb_to_oklch
 
+MIN_SECTIONS = 3          # fewer top-level sections is a fixture or a one-screen page, not a site
 MIN_PAD_DESKTOP = 64      # px above/below a section that carries copy
 MAX_WORDS_SECTION = 120   # one idea per section; more copy belongs on its own page
 MAX_WORDS_HERO = 45

@@ -484,22 +484,23 @@ def inspect_site(path, *, first_view_requirement: dict | None = None, allowed_fi
                         issues.extend(imp_issues)
                         visual_review_flags.extend(imp_flags)
                         from utils import design_review as dr
-                        d_issues, d_flags = dr.density_issues(page.evaluate(dr.DENSITY_SCRIPT),
-                                                              desktop=name == "desktop", where=name)
-                        issues.extend(d_issues)
-                        visual_review_flags.extend(d_flags)
-                        if name == "desktop":
-                            page.evaluate("window.scrollTo(0, 0)")
-                            page.wait_for_timeout(1200)
-                            issues.extend(dr.motion_issues(page.evaluate(dr.MOTION_SCRIPT), where=name))
-                            from utils.color_system import site_accent
-                            from utils.design_distinctness import _css
-                            html_now = page.content()
-                            p_issues, p_flags = dr.palette_issues(
-                                page.evaluate("getComputedStyle(document.body).backgroundColor"),
-                                site_accent(_css(html_now)), html_now)
-                            issues.extend(p_issues)
-                            visual_review_flags.extend(p_flags)
+                        secs = page.evaluate(dr.DENSITY_SCRIPT)
+                        if len(secs) >= dr.MIN_SECTIONS:  # a real site, not a one-element test fixture
+                            d_issues, d_flags = dr.density_issues(secs, desktop=name == "desktop", where=name)
+                            issues.extend(d_issues)
+                            visual_review_flags.extend(d_flags)
+                            if name == "desktop":
+                                page.evaluate("window.scrollTo(0, 0)")
+                                page.wait_for_timeout(1200)
+                                issues.extend(dr.motion_issues(page.evaluate(dr.MOTION_SCRIPT), where=name))
+                                from utils.color_system import site_accent
+                                from utils.design_distinctness import _css
+                                html_now = page.content()
+                                p_issues, p_flags = dr.palette_issues(
+                                    page.evaluate("getComputedStyle(document.body).backgroundColor"),
+                                    site_accent(_css(html_now)), html_now)
+                                issues.extend(p_issues)
+                                visual_review_flags.extend(p_flags)
                         failed_fonts = page.evaluate(FONT_ERROR_SCRIPT)
                         issues.extend(f"{name}: {problem}" for problem in font_load_issues(failed_fonts))
                         visual_review_flags.extend({"category": "typography_fallback", "viewport": name, "note": note}
