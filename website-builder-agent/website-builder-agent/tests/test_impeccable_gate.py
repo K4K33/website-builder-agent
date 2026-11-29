@@ -44,6 +44,28 @@ class ImpeccableGateTests(unittest.TestCase):
             browser.close(); pw.stop()
         self.assertTrue(any("skipped-heading" in i for i in issues), issues)
 
+    def test_scroll_revealed_text_is_not_flagged_as_low_contrast(self):
+        try:
+            from playwright.sync_api import sync_playwright
+            pw = sync_playwright().start()
+            browser = pw.chromium.launch(headless=True)
+        except Exception:
+            self.skipTest("Playwright/Chromium not available")
+        html = ("<!doctype html><title>t</title><body style='background:#0b0b0d;color:#fff;margin:0'>"
+                "<h1>Hei</h1><div style='height:3000px'></div><h2 id=r style='opacity:.1;transition:none'>Paljastuu</h2>"
+                "<script>new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.style.opacity=1}))"
+                ".observe(document.getElementById('r'))</script></body>")
+        try:
+            with tempfile.TemporaryDirectory() as root:
+                page_file = Path(root, "p.html")
+                page_file.write_text(html, encoding="utf-8")
+                page = browser.new_page(viewport={"width": 1000, "height": 700})
+                page.goto(page_file.as_uri())
+                issues, _ = split_findings(run_scan(page))
+        finally:
+            browser.close(); pw.stop()
+        self.assertFalse(any("low-contrast" in i for i in issues), issues)
+
 
 if __name__ == "__main__":
     unittest.main()

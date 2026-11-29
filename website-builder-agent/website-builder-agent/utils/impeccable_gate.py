@@ -35,9 +35,16 @@ def split_findings(scan, where=""):
     return issues, flags
 
 
+REVEAL_SCRIPT = """async () => { const h = document.documentElement.scrollHeight;
+for (let y = 0; y < h; y += 300) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 120)); }
+await new Promise(r => setTimeout(r, 600)); window.scrollTo(0, 0); }"""
+
+
 def run_scan(page):
     """Inject the vendored detector into a loaded Playwright page; [] if it cannot run (never fails a build)."""
     try:
+        # Reveal scroll-triggered text first; unrevealed text reads as false low contrast.
+        page.evaluate(REVEAL_SCRIPT)
         page.add_script_tag(path=str(BUNDLE))
         page.wait_for_timeout(800)
         return page.evaluate(SCAN_SCRIPT)
