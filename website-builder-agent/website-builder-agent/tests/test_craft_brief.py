@@ -11,7 +11,8 @@ SKILLS = ROOT.parents[1] / ".claude" / "skills"
 class CraftBriefTests(unittest.TestCase):
     def test_brief_carries_the_key_rules(self):
         for rule in ("cubic-bezier(.23,1,.32,1)", "never ease-in", "scale(.97) on :active", "(hover:hover) and (pointer:fine)",
-                     "eyebrow/kicker label above headings (always refuse)", "PERSUADE"):
+                     "eyebrow/kicker label above headings (always refuse)", "PERSUADE",
+                     "a card inside a card", "zero-offset coloured glow", "one authored motion moment"):
             self.assertIn(rule, CRAFT_BRIEF)
         self.assertIn("CRAFT_BRIEF", (ROOT / "agents/builder.py").read_text(encoding="utf-8"))
 
