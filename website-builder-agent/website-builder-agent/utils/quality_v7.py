@@ -43,7 +43,8 @@ Review the first view and next section on desktop and phone after rendering.
 
 VISUAL_PLAYBOOK = "\n\n".join(
     (ROOT / "docs" / name).read_text(encoding="utf-8")
-    for name in ("KAURIVO_VISUAL_PLAYBOOK.md", "KAURIVO_COLOUR_GUIDE.md")
+    for name in ("KAURIVO_VISUAL_PLAYBOOK.md", "KAURIVO_COLOUR_GUIDE.md",
+                 "KAURIVO_PURIST_COLOUR_RULES.md")
 )
 V7_SHA256 = sha256((V7_POLICY + "\n" + VISUAL_PLAYBOOK).encode("utf-8")).hexdigest()
 
