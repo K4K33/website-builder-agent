@@ -479,6 +479,10 @@ def inspect_site(path, *, first_view_requirement: dict | None = None, allowed_fi
                         from utils.brand_consistency import OVERLAP_SCRIPT, overlap_issues
                         issues.extend(f"{name}: {problem}" for problem in
                                       overlap_issues(page.evaluate(OVERLAP_SCRIPT), where="on load"))
+                        from utils.impeccable_gate import run_scan, split_findings
+                        imp_issues, imp_flags = split_findings(run_scan(page), where=name)
+                        issues.extend(imp_issues)
+                        visual_review_flags.extend(imp_flags)
                         failed_fonts = page.evaluate(FONT_ERROR_SCRIPT)
                         issues.extend(f"{name}: {problem}" for problem in font_load_issues(failed_fonts))
                         visual_review_flags.extend({"category": "typography_fallback", "viewport": name, "note": note}
