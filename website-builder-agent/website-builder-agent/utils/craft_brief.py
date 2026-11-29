@@ -44,4 +44,12 @@ Refuse unless the brief explicitly asks: same-size icon+heading+text cards as pa
 template; an eyebrow/kicker label above headings (always refuse); 01/02/03 numbering (even for a real sequence, prefer words; a plain numbered how-to list is the only exception);
 gradient text; decorative glassmorphism; a coloured bar down one side of a box; hard zero-blur offset shadows;
 emoji or unicode as icons; a circle or polygon mask faking a photo cut-out; light or dark chosen by category
-instead of by where and how the site is used."""
+instead of by where and how the site is used;
+a card inside a card (always wrong); a zero-offset coloured glow as depth (shadows carry an offset and a soft blur);
+sparklines, progress rings or soft-shadowed rounded boxes standing in for real content; monospace as a "technical"
+costume rather than for code or data; a modal for a task that needs neither interruption nor protected focus;
+the same fade-and-slide entrance on every section (one authored motion moment per page instead); icons that are
+not from one real library or authored set in one stroke weight; emblems tied to militarism, supremacy or hate
+movements as decoration. Copy: a control names its action ("Pyydä demo", not "Lähetä"); an error names the problem
+and the recovery. Contrast: body and placeholder text 4.5:1, large text 3:1; secondary text on a coloured surface
+is tinted from that hue, never grey."""
