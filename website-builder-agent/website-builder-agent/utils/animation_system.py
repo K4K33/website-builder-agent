@@ -239,7 +239,7 @@ def design_animation(profile: dict) -> list[dict]:
 
 
 # ---------------------------------------------------------------- gate
-_SLOW = re.compile(r"(?:transition|animation)[^;{}]*\b(width|height|top|left|right|bottom|margin|padding)\b")
+_SLOW = re.compile(r"(?:transition|animation)(?:-property)?\s*:[^;{}<>\x22]*\b(width|height|top|left|right|bottom|margin|padding)\b")
 
 
 def check_animation(html: str) -> list[str]:
@@ -252,7 +252,8 @@ def check_animation(html: str) -> list[str]:
         problems.append("scenes have no prefers-reduced-motion layout")
     if "setinterval" in low:
         problems.append("setInterval drives motion; use scroll progress instead")
-    if re.search(r"addEventListener\('scroll'(?![^)]*passive)", html):
+    if any("passive" not in html[m.end():m.end() + 400].split(";")[0] and "passive" not in html[m.end():m.end() + 400]
+           for m in re.finditer(r"addEventListener\('scroll'", html)):
         problems.append("scroll listener is not passive")
     if "var(--p)" not in html:
         problems.append("scenes are not driven by scroll progress (--p)")
