@@ -122,8 +122,19 @@ def frame_story(p: dict) -> str:
         raise ValueError("frame_story needs at least 2 beats")
     spans = "".join(f'<span class="sc-beat" style="--a:{_n(b.get("at"))};--b:{_n(b.get("to", 1))}">{_t(b["text"], 40)}</span>'
                     for b in beats[:8])
-    video = (f'<video class="sc-scrub" data-scrub src="{_u(p.get("video"))}" poster="{_u(p.get("poster"))}" '
-             f'muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>')
+    if p.get("frames"):  # image sequence: no seeking, smooth on every device
+        pattern = str(p["frames"])
+        if "{n}" not in pattern:
+            raise ValueError("frames needs {n} in the pattern")
+        w, h, cnt = int(p.get("width", 960)), int(p.get("height", 540)), int(p.get("count", 0))
+        if cnt < 2:
+            raise ValueError("frames needs count >= 2")
+        _u(pattern.replace("{n}", "001"))  # validates the url shape
+        video = (f'<canvas class="sc-scrub" data-frames="{escape(pattern, quote=True)}" data-count="{cnt}" '
+                 f'width="{w}" height="{h}" role="img" aria-label="{_t(p.get("label", "Työn vaiheet"), 120)}"></canvas>')
+    else:
+        video = (f'<video class="sc-scrub" data-scrub src="{_u(p.get("video"))}" poster="{_u(p.get("poster"))}" '
+                 f'muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>')
     return _scene("frame_story", video + f'<div class="sc-beats" aria-live="off">{spans}</div>',
                   vh=360, label=p.get("label", "Työn vaiheet"))
 
@@ -175,7 +186,7 @@ def animation_css() -> str:
 .sc-sub{position:absolute;bottom:12vh;margin:0;opacity:clamp(0,calc((var(--p) - .6)*4),1)}
 .sc-obj{width:min(46vw,520px);height:auto;transform:translate3d(calc(var(--x0)*(1 - var(--p)) + var(--x1)*var(--p)),0,0) rotate(calc(var(--r0)*(1 - var(--p)) + var(--r1)*var(--p))) scale(calc(var(--s0)*(1 - var(--p)) + var(--s1)*var(--p)))}
 .sc-cap{position:absolute;left:6vw;bottom:10vh;margin:0;font:600 clamp(20px,3vw,44px)/1.1 Georgia,serif;opacity:clamp(0,calc((var(--p) - .35)*3),1)}
-.sc-scrub{width:min(96vw,1280px);max-height:88vh;object-fit:cover;border-radius:12px}
+.sc-scrub{width:min(96vw,1280px);max-height:88vh;height:auto;object-fit:cover;border-radius:12px;background:#000}
 .sc-beats{position:absolute;inset:0;pointer-events:none}
 .sc-beat{position:absolute;left:6vw;bottom:9vh;font:italic 600 clamp(32px,6vw,96px)/1 Georgia,serif;color:#fff;text-shadow:0 2px 24px #000a;
  opacity:clamp(0,min(calc((var(--p) - var(--a))*12),calc((var(--b) - var(--p))*12)),1);transform:translate3d(0,calc((var(--a) - var(--p))*40vh),0)}
@@ -193,11 +204,13 @@ def animation_css() -> str:
 def animation_js() -> str:
     return """(()=>{const S=[...document.querySelectorAll('[data-scene]')];if(!S.length)return;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;if(RM){S.forEach(s=>s.style.setProperty('--p','1'));return}
-const st=S.map(el=>({el,p:0,t:0,v:el.querySelector('video[data-scrub]'),busy:false}));let run=false;
+const st=S.map(el=>({el,p:0,t:0,v:el.querySelector('video[data-scrub]'),busy:false,cv:el.querySelector('canvas[data-frames]'),last:-1}));let run=false;
+const paint=o=>{let i=Math.round(o.p*(o.n-1));while(i>=0&&!(o.im[i].complete&&o.im[i].naturalWidth))i--;if(i>=0&&i!==o.last){o.cx.drawImage(o.im[i],0,0,o.cv.width,o.cv.height);o.last=i}};
+st.forEach(o=>{if(!o.cv)return;o.n=+o.cv.dataset.count;o.cx=o.cv.getContext('2d');o.im=[];for(let i=0;i<o.n;i++){const m=new Image();m.decoding='async';m.src=o.cv.dataset.frames.replace('{n}',String(i+1).padStart(3,'0'));m.onload=()=>paint(o);o.im.push(m)}});
 const clamp=x=>Math.min(1,Math.max(0,x));
 function target(o){const r=o.el.getBoundingClientRect();o.t=clamp(-r.top/Math.max(1,r.height-innerHeight))}
 function frame(){let moving=false;for(const o of st){const r=o.el.getBoundingClientRect();if(r.bottom<-innerHeight||r.top>2*innerHeight)continue;
- target(o);const d=o.t-o.p;if(Math.abs(d)>.0004){o.p+=d*.12;moving=true}else o.p=o.t;o.el.style.setProperty('--p',o.p.toFixed(4));
+ target(o);const d=o.t-o.p;if(Math.abs(d)>.0004){o.p+=d*.12;moving=true}else o.p=o.t;o.el.style.setProperty('--p',o.p.toFixed(4));if(o.cv)paint(o);
  if(o.v&&o.v.duration&&!o.busy){o.busy=true;o.v.currentTime=o.p*o.v.duration;o.v.addEventListener('seeked',()=>{o.busy=false},{once:true})}}
  run=moving;if(moving)requestAnimationFrame(frame)}
 const kick=()=>{if(!run){run=true;requestAnimationFrame(frame)}};

@@ -25,6 +25,15 @@ class AnimationTests(unittest.TestCase):
                 self.assertIn(f'data-scene="{r}"', html)
                 self.assertEqual(A.check_animation(PAGE(html)), [])
 
+    def test_frame_sequence_mode(self):
+        html = A.build_scene("frame_story", {"frames": "img/f/{n}.webp", "count": 40,
+                                             "beats": [{"at": 0, "text": "A"}, {"at": .5, "text": "B"}]})
+        self.assertIn('<canvas', html)
+        self.assertIn('data-frames="img/f/{n}.webp"', html)
+        self.assertEqual(A.check_animation(PAGE(html)), [])
+        with self.assertRaises(ValueError):
+            A.build_scene("frame_story", {"frames": "img/f.webp", "count": 40, "beats": [{"at": 0, "text": "A"}, {"at": .5, "text": "B"}]})
+
     def test_escapes_and_rejects_bad_urls(self):
         html = A.build_scene("word_cascade", {"text": "<script>x</script> hei"})
         self.assertNotIn("<script>x", html)
