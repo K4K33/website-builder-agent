@@ -29,6 +29,11 @@ class DesignReviewTests(unittest.TestCase):
         self.assertTrue(dr.motion_issues({"animations": 0, "videos": 0, "canvases": 0}))
         self.assertEqual(dr.motion_issues({"animations": 2, "videos": 0, "canvases": 0}), [])
 
+    def test_mostly_static_sections_are_flagged(self):
+        self.assertTrue(dr.motion_flags([3, 0, 0, 0]))
+        self.assertEqual(dr.motion_flags([3, 1, 0, 2]), [])
+        self.assertEqual(dr.motion_flags([0, 0]), [])
+
     def test_palette_needs_reasoning_and_flags_cream(self):
         self.assertTrue(dr.palette_issues("rgb(11, 31, 42)", (0.7, 0.15, 70), "<html></html>")[0])
         issues, flags = dr.palette_issues("rgb(245, 237, 231)", (0.6, 0.15, 10), META)

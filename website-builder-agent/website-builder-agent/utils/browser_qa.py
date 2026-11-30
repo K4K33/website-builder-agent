@@ -493,6 +493,7 @@ def inspect_site(path, *, first_view_requirement: dict | None = None, allowed_fi
                                 page.evaluate("window.scrollTo(0, 0)")
                                 page.wait_for_timeout(1200)
                                 issues.extend(dr.motion_issues(page.evaluate(dr.MOTION_SCRIPT), where=name))
+                                visual_review_flags.extend(dr.motion_flags(page.evaluate(dr.SECTION_MOTION_SCRIPT), where=name))
                                 from utils.color_system import site_accent
                                 from utils.design_distinctness import _css
                                 html_now = page.content()

@@ -50,6 +50,14 @@ Craft floor checks on the rendered page:
   linear), headline revealed line by line with clip-path, slats or a wipe opening onto the photo, looping footage,
   or a restrained canvas/3D scene of the real product or process. It settles into a calm state, is gentler under
   prefers-reduced-motion and never uses a pointer-following glow over a photograph.
+- Living layout (owner, from a reference recording): navigation has two states - a full bar on the first screen,
+  then a compact floating pill that names the current section, shows its 3-5 tabs (active one filled, scroll-spy)
+  and keeps one CTA. The opening is a huge short statement over a collage of the business's own real images drifting
+  at three speeds; further down at least half of the sections carry a moving layer (pinned scene, drifting strip,
+  clip-path reveal, marquee of real work). One dominant motion per viewport, nothing moves under body text,
+  transform/opacity only. Services as a bento of unequal cards (real preview top, one title and one line below).
+  FAQ as an accordion. Closing centred CTA, then a huge footer tagline with calm link columns. Mega menus only for
+  12+ destinations, six links per column and a preview panel. Body text 16 px or more.
 - Browser surfaces carry the design too: text selection colour, focus rings, caret, underline offset, numerals.
 - States: hover, focus, disabled, loading, error and empty all designed.
 Refuse unless the brief explicitly asks: same-size icon+heading+text cards as page structure; the big-number hero
