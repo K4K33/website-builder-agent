@@ -11,6 +11,7 @@ PARAMS = {
     "object_pose": {"img": "img/a.webp", "caption": "Kohde"},
     "frame_story": {"video": "img/a.mp4", "poster": "img/a.jpg", "beats": [{"at": 0.1, "to": 0.4, "text": "Perusta"}, {"at": 0.5, "text": "Valmis"}]},
     "light_shift": {"text": "Valo muuttuu", "colors": ["#101010", "#c8a46a"]},
+    "shatter_swap": {"before": "img/b.webp", "after": "img/a.webp", "beats": [{"at": .1, "to": .4, "text": "Purku"}]},
     "wipe_compare": {"before": "img/b.webp", "after": "img/a.webp"},
 }
 PAGE = lambda body: f"<style>{A.animation_css()}</style>{body}<script>{A.animation_js()}</script>"

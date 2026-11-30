@@ -16,7 +16,7 @@ from __future__ import annotations
 import re
 from html import escape
 
-RECIPES = ("card_stack", "carousel_3d", "frame_story", "wordmark", "object_pose",
+RECIPES = ("shatter_swap", "card_stack", "carousel_3d", "frame_story", "wordmark", "object_pose",
            "light_shift", "word_cascade", "wipe_compare")
 
 ANIMATION_BRIEF = """ANIMATION DESIGN (utils.animation_system; principles from the owner's reference videos):
@@ -158,7 +158,37 @@ def wipe_compare(p: dict) -> str:
     return _scene("wipe_compare", f'<div class="sc-wipe">{imgs}</div>', vh=240, label=p.get("label", "Ennen ja jälkeen"))
 
 
-BUILDERS = {"card_stack": card_stack, "carousel_3d": carousel_3d, "frame_story": frame_story,
+def _rnd(i: int, salt: int) -> float:
+    return ((i * 2654435761 + salt * 40503) % 1000) / 1000  # deterministic: same page, same fall
+
+
+def shatter_swap(p: dict) -> str:
+    """The old image breaks into tiles that fall away over bare concrete; the new image (same camera) is then
+    laid tile by tile, floor first. Both images must share one camera angle and room."""
+    cols, rows = int(p.get("cols", 8)), int(p.get("rows", 5))
+    if not (3 <= cols <= 12 and 3 <= rows <= 8):
+        raise ValueError("cols 3-12 and rows 3-8")
+    before, after = _u(p.get("before")), _u(p.get("after"))
+    tiles = []
+    for r in range(rows):
+        for c in range(cols):
+            i = r * cols + c
+            d = round((r / (rows - 1)) * .7 + _rnd(i, 1) * .3, 3)          # top falls first
+            e = round((1 - r / (rows - 1)) * .8 + _rnd(i, 2) * .2, 3)      # floor is laid first
+            dx, dy, rot = round((_rnd(i, 3) - .5) * 30), round(_rnd(i, 4) * 10 - 5), round((_rnd(i, 5) - .5) * 70)
+            pos = f"--c:{c};--r:{r}"
+            tiles.append(f'<i class="sc-t n" style="{pos};--e:{e}"></i>')
+            tiles.append(f'<i class="sc-t o" style="{pos};--d:{d};--dx:{dx};--dy:{dy};--rot:{rot}"></i>')
+    beats = p.get("beats") or []
+    spans = "".join(f'<span class="sc-beat" style="--a:{_n(b.get("at"))};--b:{_n(b.get("to", 1))}">{_t(b["text"], 40)}</span>'
+                    for b in beats[:8])
+    inner = (f'<div class="sc-sh" style="--cols:{cols};--rows:{rows};--imo:url({before});--imn:url({after})" role="img" '
+             f'aria-label="{_t(p.get("alt") or "Vanha tila puretaan ja uusi rakennetaan samasta kulmasta", 160)}">'
+             f'{"".join(tiles)}</div><div class="sc-beats">{spans}</div>')
+    return _scene("shatter_swap", inner, vh=420, label=p.get("label", "Purku ja uudelleenrakennus"))
+
+
+BUILDERS = {"shatter_swap": shatter_swap, "card_stack": card_stack, "carousel_3d": carousel_3d, "frame_story": frame_story,
             "wordmark": wordmark, "object_pose": object_pose, "light_shift": light_shift,
             "word_cascade": word_cascade, "wipe_compare": wipe_compare}
 
@@ -198,7 +228,15 @@ def animation_css() -> str:
 .sc-line{margin:0;max-width:16ch;font:600 clamp(36px,7vw,110px)/1.02 Georgia,serif;color:#fff;mix-blend-mode:difference;transform:translate3d(0,calc((.5 - var(--p))*12vh),0)}
 .sc-wipe{position:relative;width:min(92vw,1100px);aspect-ratio:16/10}.sc-wipe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px}
 .sc-after{clip-path:inset(0 calc((1 - var(--p))*100%) 0 0)}
-@media (prefers-reduced-motion:reduce){.sc{height:auto}.sc-stage{position:relative;height:auto;padding:8vh 0;overflow:visible}
+.sc-sh{position:relative;width:min(94vw,calc(84vh*1.5));aspect-ratio:3/2;overflow:hidden;border-radius:12px;
+ background:#8d8a84 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .3 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sc-t{position:absolute;left:calc(var(--c)*100%/var(--cols));top:calc(var(--r)*100%/var(--rows));width:calc(100%/var(--cols) + .6px);height:calc(100%/var(--rows) + .6px);
+ background-size:calc(var(--cols)*100%) calc(var(--rows)*100%);background-position:calc(var(--c)*100%/(var(--cols) - 1)) calc(var(--r)*100%/(var(--rows) - 1));will-change:transform,opacity}
+.sc-t.o{background-image:var(--imo);--t:clamp(0,calc((var(--p) - .04)*3.8 - var(--d)*.8),1);
+ transform:translate3d(calc(var(--dx)*var(--t)*1vw),calc(var(--dy)*var(--t)*1vh + var(--t)*var(--t)*80vh),0) rotate(calc(var(--rot)*var(--t)*1deg));opacity:calc(1 - clamp(0,calc((var(--t) - .75)*4),1))}
+.sc-t.n{background-image:var(--imn);--u:clamp(0,calc((var(--p) - .36)*4.2 - var(--e)*.9),1);
+ transform:translate3d(0,calc((1 - var(--u))*34vh),0) scale(calc(.9 + .1*var(--u)));opacity:clamp(0,calc(var(--u)*2.5),1)}
+@media (prefers-reduced-motion:reduce){.sc-t.o{display:none}.sc-t.n{transform:none;opacity:1}.sc-sh{aspect-ratio:3/2}.sc{height:auto}.sc-stage{position:relative;height:auto;padding:8vh 0;overflow:visible}
 .sc-stack,.sc-ring{display:grid;gap:16px;width:min(92vw,900px);aspect-ratio:auto}.sc-card,.sc-ring .sc-card{position:relative;transform:none;aspect-ratio:16/10}
 .sc-card::after{display:none}.sc-words span,.sc-mark,.sc-obj,.sc-beat,.sc-sub,.sc-cap{opacity:1;transform:none;letter-spacing:normal}
 .sc-beats{position:static;display:flex;gap:1ch;flex-wrap:wrap}.sc-beat{position:static}.sc-after{clip-path:none}.sc-wipe{display:grid;gap:12px;aspect-ratio:auto}.sc-wipe img{position:static}}
