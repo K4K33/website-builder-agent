@@ -32,6 +32,14 @@ DENSITY_SCRIPT = """() => {
       media: !!e.querySelector('img,video,svg,canvas,picture,iframe') || /url\\(/.test(getComputedStyle(e).backgroundImage)}; });
 }"""
 
+SECTION_MOTION_SCRIPT = """() => {
+  const root = document.querySelector('main') || document.body;
+  const secs = [...root.children].filter(e => /^(SECTION|ARTICLE|DIV)$/.test(e.tagName) && e.getBoundingClientRect().height > 80);
+  const anims = document.getAnimations();
+  return secs.map(e => anims.filter(a => a.effect && a.effect.target && e.contains(a.effect.target)).length
+    + e.querySelectorAll('video,canvas,[data-parallax],[data-drift]').length);
+}"""
+
 MOTION_SCRIPT = """() => {
   const inView = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.width > 0; };
   const anims = document.getAnimations().filter(a => (a.playState === 'running' || a.playState === 'finished') && a.effect && a.effect.target
@@ -66,6 +74,14 @@ def density_issues(sections, *, desktop: bool, where: str = "") -> tuple[list[st
             flags.append({"category": "text_only_streak", "viewport": where,
                           "note": f"{TEXT_ONLY_STREAK} text-only sections in a row near '{s['cls']}'; break with a visual moment"})
     return issues, flags
+
+
+def motion_flags(sections_motion, *, where: str = "") -> list[dict]:
+    """sections_motion: per top-level section, number of running/finished animations or moving layers."""
+    if len(sections_motion) >= MIN_SECTIONS and sum(1 for n in sections_motion if n) * 2 < len(sections_motion):
+        return [{"category": "few_moving_sections", "viewport": where,
+                 "note": "fewer than half of the sections carry a moving layer; add drifting imagery, a pinned scene or a reveal"}]
+    return []
 
 
 def motion_issues(motion, *, where: str = "") -> list[str]:
