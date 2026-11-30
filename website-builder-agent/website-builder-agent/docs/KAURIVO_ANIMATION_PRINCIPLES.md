@@ -40,3 +40,10 @@ no layout-property transitions, scrub video muted/playsinline/poster).
 Pure CSS function of `--p` (0..1). Only transform and opacity (clip-path allowed for wipes). Add a reduced-motion
 static layout. Scrubbed video needs dense keyframes (`ffmpeg -g 1`) or a frame sequence. Add a test that the recipe
 renders and passes `check_animation`.
+
+## Research first (process businesses)
+The designer does not guess how a trade works. Flow: `process_research_queries(process)` -> `research_process(process, search)`
+(free cached search) -> a model extracts steps with `STEP_EXTRACTION_PROMPT` -> `pick_visible_steps` keeps the 3-5 most visible,
+concrete ones (tools, materials, matter changing; planning, measuring, curing and paperwork lose) ->
+`storyboard_from_steps` returns beats plus one still prompt per beat, all from the SAME camera and room
+(alternating wide shot and close detail). Those stills (or clips) feed `frame_story`.

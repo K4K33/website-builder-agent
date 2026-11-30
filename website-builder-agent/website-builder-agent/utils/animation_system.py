@@ -33,6 +33,10 @@ ANIMATION_BRIEF = """ANIMATION DESIGN (utils.animation_system; principles from t
 - Smooth: progress is lerped (about .12 per frame), only transform and opacity move, scenes never scroll
   internally, a direct click still works on whatever is shown. Overlay words are 1-3 words, set large.
 - Rhythm: 2-3 scenes per page, no two identical recipes in a row, quiet static sections between them.
+- Research first: for a trade, search how the work really goes (process_research_queries / research_process), extract
+  the steps (STEP_EXTRACTION_PROMPT), keep only the 3-5 most VISIBLE, concrete ones (pick_visible_steps: tools, materials,
+  matter changing; drop planning, measuring, curing, paperwork) and show them large and detailed with storyboard_from_steps:
+  one still or clip per step from the SAME camera and room, alternating wide shot and close detail.
 - Always: prefers-reduced-motion shows the same content as a static layout; videos are muted, playsinline,
   have a poster and a pause control when they loop; keyframe-dense video (ffmpeg -g 1) for scrubbing."""
 
@@ -249,6 +253,70 @@ def design_animation(profile: dict) -> list[dict]:
     if len(plan) < 2:
         add("word_cascade", "no strong visual asset yet; reveal one clear promise word by word")
     return plan
+
+
+# ---------------------------------------------------------------- research: what actually happens, what shows
+STEP_EXTRACTION_PROMPT = """From these search results list the real steps of {process} in order, as JSON
+[{{"name": "1-3 word Finnish label", "detail": "what physically happens: tool, material, motion", "visible": 0-5}}].
+visible = how clearly a viewer SEES matter change (5: wall comes down, tiles laid; 1: measuring, paperwork).
+Only steps the sources support; no invention."""
+
+_SHOWS = ("purku", "purk", "vasara", "murt", "valu", "laatoit", "asenn", "maal", "nost", "kaiv", "saha", "hitsa",
+          "liima", "paist", "leikk", "tasoit", "rappa", "saum", "kokoa", "pystyt", "demol", "tile", "pour", "weld", "install")
+_HIDDEN = ("suunnittel", "mittaus", "tarkast", "kartoit", "tilaus", "sopimus", "lupa", "dokument", "siivo", "lasku", "kuiv", "odot")
+
+
+def process_research_queries(process: str, locale: str = "fi") -> list[str]:
+    """Search queries for how a trade process really goes (Finnish first, then English for richer detail)."""
+    name = " ".join(str(process).split())
+    if not name:
+        raise ValueError("process name required")
+    fi = [f"{name} työvaiheet järjestys", f"miten {name} tehdään vaihe vaiheelta"]
+    en = [f"{name} step by step stages process"]
+    return (fi + en) if locale == "fi" else (en + fi)
+
+
+def research_process(process: str, search, *, cache_root="output/_tavily_free_cache", locale: str = "fi") -> list[dict]:
+    """Run the queries through the free cached search (search(query, max_results=8) -> [{url,title,content}], the callable the pipeline already uses).
+    Returns de-duplicated result dicts for a model to extract steps from with STEP_EXTRACTION_PROMPT."""
+    from utils.free_tavily_cache import cached_free_search
+    seen, out = set(), []
+    for q in process_research_queries(process, locale):
+        for r in cached_free_search(q, search, cache_root=cache_root):
+            if r.get("url") not in seen:
+                seen.add(r.get("url"))
+                out.append(r)
+    return out
+
+
+def _visibility(step: dict) -> float:
+    text = f'{step.get("name", "")} {step.get("detail", "")}'.lower()
+    base = float(step["visible"]) if step.get("visible") is not None else 2.5
+    return base * 2 + sum(k in text for k in _SHOWS) - 2 * sum(k in text for k in _HIDDEN)
+
+
+def pick_visible_steps(steps: list[dict], limit: int = 4) -> list[dict]:
+    """The most visible, concrete steps (kept in real order). Hidden work (planning, curing, paperwork) loses."""
+    steps = [s for s in steps if s.get("name")]
+    best = sorted(range(len(steps)), key=lambda i: -_visibility(steps[i]))[:limit]
+    return [steps[i] for i in sorted(best)]
+
+
+def storyboard_from_steps(steps: list[dict], scene: str, limit: int = 4) -> dict:
+    """Beats for frame_story plus one still prompt per beat, all from the SAME camera (before, each step, after)."""
+    picked = pick_visible_steps(steps, limit)
+    if len(picked) < 2:
+        raise ValueError("need at least 2 usable steps")
+    names = ["Ennen"] + [str(s["name"])[:40] for s in picked] + ["Valmis"]
+    n = len(names)
+    beats = [{"at": round(i / n, 3), "to": round((i + 1) / n, 3), "text": t} for i, t in enumerate(names)]
+    cam = f"Same room and exact same camera angle, height and lens as the first image: {scene}."
+    stills = [{"beat": "Ennen", "prompt": f"{scene}, dated and worn, realistic photo"}]
+    for i, st in enumerate(picked):
+        shot = "wide shot of the whole room" if i % 2 == 0 else "same view with the action in sharp visible detail"
+        stills.append({"beat": st["name"], "prompt": f"{cam} Moment during: {st.get('detail') or st['name']}. {shot}, visible tools, materials, dust or wet surfaces."})
+    stills.append({"beat": "Valmis", "prompt": f"{cam} Finished, modern, clean, same light."})
+    return {"beats": beats, "stills": stills, "steps": picked}
 
 
 # ---------------------------------------------------------------- gate

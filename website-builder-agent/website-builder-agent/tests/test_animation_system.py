@@ -56,6 +56,25 @@ class AnimationTests(unittest.TestCase):
             self.assertLessEqual(len(recipes), 3)
             self.assertTrue(all(a != b for a, b in zip(recipes, recipes[1:])))
 
+    def test_research_picks_visible_steps_and_storyboards_same_camera(self):
+        steps = [{"name": "Suunnittelu", "detail": "mittaus ja sopimus"}, {"name": "Purku", "detail": "vasara murtaa laatat", "visible": 5},
+                 {"name": "Kuivuminen", "detail": "odottelu"}, {"name": "Laatoitus", "detail": "laatat asennetaan liimalla", "visible": 5},
+                 {"name": "Tasoitus", "detail": "lattia tasoitetaan", "visible": 3}]
+        picked = [s["name"] for s in A.pick_visible_steps(steps, 3)]
+        self.assertEqual(picked, ["Purku", "Laatoitus", "Tasoitus"])
+        sb = A.storyboard_from_steps(steps, "small Finnish bathroom", 2)
+        self.assertEqual([b["text"] for b in sb["beats"]], ["Ennen", "Purku", "Laatoitus", "Valmis"])
+        self.assertTrue(all("exact same camera" in s["prompt"] for s in sb["stills"][1:]))
+        self.assertIn("kylpyhuoneremontti", A.process_research_queries("kylpyhuoneremontti")[0])
+        calls = []
+        res = A.research_process("kylpyhuoneremontti", lambda q, max_results=8: calls.append(q) or [{"url": "https://x.fi/" + str(len(calls)), "title": q}],
+                                 cache_root=self._tmp())
+        self.assertEqual(len(res), 3)
+
+    def _tmp(self):
+        import tempfile
+        return tempfile.mkdtemp()
+
     def test_gate_catches_cheap_motion(self):
         bad = ('<section data-scene="x"></section><style>.a{transition:width .3s}</style>'
                "<script>setInterval(f,10);addEventListener('scroll',f)</script>"
