@@ -214,6 +214,10 @@ PAIR_SCRIPT = """() => {
 
 
 COLOR_BRIEF = """COLOUR THEORY (applied to every site; build the palette before any layout):
+Record the choice in the page head before building: <meta name="kaurivo-palette" content="mood: <one word>;
+scene: <the object or place the colours come from>; ground: #hex; accent: #hex">. A page without it fails the build.
+Cream or beige grounds are the AI default: use one only when the mood word needs it, otherwise a clear ground
+(deep or white) with one confident accent (OKLCH chroma .10 or more) carries the brand.
 - Palette source, in order: (1) the company's own brand colours and photos, (2) a measured reference site or design
   study, (3) only if both give nothing: a MOOD WORD from the business's real scene (alpine, maritime, candlelit,
   botanical, mineral, industrial, bookish, signage, gallery...). Name the physical object each colour comes from

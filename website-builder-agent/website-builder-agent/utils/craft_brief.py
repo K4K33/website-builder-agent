@@ -35,9 +35,21 @@ Craft floor checks on the rendered page:
   own identity inside a framed [data-showcase]. Never ship wireframe guides or annotation labels; text never overlaps text.
 - Type: body 65-75 characters per line; display tracking no tighter than -0.04em; balanced headings; clear size
   and weight steps; a real display face chosen for the brand, never the platform sans as the display voice.
-- Spacing: tight inside groups, generous between them, more space above a heading than below it. Use one section
-  rhythm (about 104-200 px), one centred content measure (about 1320 px) and a calm type scale; giant type only for
-  one moment per page, never on every section.
+- Spacing and density (owner: tight pages with text everywhere look cheap; quality sites put words only where they
+  matter and use space well): copy goes only where it decides something. Hero: headline up to 12 words, one line of
+  support, one action. One idea per section, at most 60 words of body copy (hard limit 120); the rest is carried by
+  image, product, proof or empty space. Never three text-only sections in a row; alternate with full-bleed image,
+  a large single statement, or a real-work moment. Vertical rhythm from one scale (8, 16, 24, 32, 48, 64, 96, 128,
+  192 px): gaps inside a group 8-24, between groups 48-96, between sections 96-200 (never under 64 on desktop,
+  under 56 on mobile). Space above a heading is about twice the space below it. One centred measure (about 1320
+  px), text columns 45-70 characters; generous side margins instead of filling the full width with text. Empty
+  space is a design element only when something deliberate anchors it (a large image, a statement, a mark); a calm
+  page is not a sparse one. Giant type only for one moment per page.
+- Opening motion (required): the first view moves by itself on load, without any scroll or hover. One authored
+  moment, chosen from what the business has: a slow push-in on a real photo (transform scale 1 to 1.06 over 14-20 s,
+  linear), headline revealed line by line with clip-path, slats or a wipe opening onto the photo, looping footage,
+  or a restrained canvas/3D scene of the real product or process. It settles into a calm state, is gentler under
+  prefers-reduced-motion and never uses a pointer-following glow over a photograph.
 - Browser surfaces carry the design too: text selection colour, focus rings, caret, underline offset, numerals.
 - States: hover, focus, disabled, loading, error and empty all designed.
 Refuse unless the brief explicitly asks: same-size icon+heading+text cards as page structure; the big-number hero
