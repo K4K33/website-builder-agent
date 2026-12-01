@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kaurivo/scroll/paint-reveal",
+  "title": "Paint reveal (module A) – scroll-driven before/after painted stroke by stroke",
+  "description": "JSON inside <script type=\"application/json\" data-k-params> in a [data-k-paint] section. Needs the company's own BEFORE and AFTER photo of the same view, same size and framing.",
+  "type": "object",
+  "properties": {
+    "length": { "type": "string", "pattern": "^[0-9]+vh$", "default": "300vh", "description": "Scroll distance. 280-340vh reads well." },
+    "ease": { "type": "number", "minimum": 0.02, "maximum": 1, "default": 0.12 },
+    "direction": { "enum": ["rows", "columns"], "default": "rows", "description": "rows = horizontal strokes along boards/siding; columns = vertical roller lanes on a wall or ceiling." },
+    "strokes": { "type": "integer", "minimum": 4, "maximum": 40, "default": 12, "description": "Number of strokes. For siding: a divisor of the visible board count so stroke edges fall on board gaps." },
+    "alternate": { "type": "boolean", "default": true, "description": "Alternate stroke direction (the brush turns at the end and continues on the next row)." },
+    "region": { "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 1 }, "minItems": 4, "maxItems": 4, "default": [0, 0, 1, 1], "description": "[x0,y0,x1,y1] fraction of the photo that is painted. Outside it the BEFORE photo stays, so BEFORE and AFTER must match there." },
+    "paintFrom": { "type": "number", "minimum": 0, "maximum": 1, "default": 0, "description": "p where painting starts (leave time to read the 'before' caption)." },
+    "paintTo": { "type": "number", "minimum": 0, "maximum": 1, "default": 1, "description": "p where the last stroke ends (leave time for the 'after' caption)." },
+    "wet": { "type": "number", "minimum": 0, "maximum": 0.5, "default": 0.22, "description": "Darkness of the wet band behind the brush. 0 = off." }
+  },
+  "x-html": {
+    "section": "<section class=\"k-pin k-paint\" data-k-paint style=\"--k-aspect:W/H\"> … </section>",
+    "figure": ".k-paint__figure with img.k-paint__before, img.k-paint__after, canvas.k-paint__canvas, optional span.k-paint__tool (brush SVG from README)",
+    "captions": "<div data-k-at=\"FROM,TO\"> inside .k-pin__captions; one for before (0..paintFrom), one while painting, one for after (paintTo..1)",
+    "colours": "--k-paint on the section = new paint colour shown on the brush bristles"
+  }
+}

@@ -1,0 +1,32 @@
+/* Kaurivo scroll engine – paint reveal (module A). Load after pinned-scene.css.
+   Page colours: --k-paint (bristles = the new paint colour), plus pinned-scene variables. */
+.k-paint__figure { position: relative; margin: 0; }
+.k-paint__figure img { display: block; width: 100%; height: auto; }
+.k-paint__canvas, .k-paint__tool { display: none; }
+
+/* Static / no-JS / reduced motion: before and after side by side (stacked on phones). */
+.k-paint:not(.k-pin--live) .k-paint__figure { display: grid; gap: .75rem; padding: 0 clamp(1rem, 5vw, 4rem); }
+@media (min-width: 720px) { .k-paint:not(.k-pin--live) .k-paint__figure { grid-template-columns: 1fr 1fr; } }
+.k-paint:not(.k-pin--live) .k-paint__note { position: static; display: inline-block; margin: 0 clamp(1rem, 5vw, 4rem) .75rem; }
+
+/* Live: one figure centred in the sticky stage; the canvas paints the AFTER photo over BEFORE. */
+.k-paint.k-pin--live .k-pin__stage { display: grid; align-content: center; justify-items: center; padding-bottom: 9rem; }
+.k-paint.k-pin--live .k-paint__figure {
+  width: min(100%, calc((100svh - 13rem) * var(--k-aspect, 1.6)));
+  aspect-ratio: var(--k-aspect, 1.6);
+}
+.k-paint.k-pin--live .k-paint__figure img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+@media (max-width: 719px) {
+  .k-paint.k-pin--live .k-pin__stage { padding-bottom: 10rem; }
+  .k-paint.k-pin--live .k-paint__figure { width: 100%; aspect-ratio: var(--k-aspect-mobile, 0.9); max-height: calc(100svh - 14rem); }
+}
+.k-paint.k-pin--live .k-paint__after { visibility: hidden; }   /* source for the canvas only */
+.k-paint.k-pin--live .k-paint__canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.k-paint.k-pin--live .k-paint__tool {
+  display: block; position: absolute; left: 0; top: 0; width: 0; height: 0;
+  pointer-events: none; opacity: 0; transition: opacity .25s ease; will-change: transform;
+}
+.k-paint__tool svg { position: absolute; width: var(--k-tool-size, 60px); height: auto; transform: translate(-30%, -96%); filter: drop-shadow(2px 3px 2px rgb(0 0 0 / .35)); }
+.k-paint.k-pin--live .k-paint__tool.is-active { opacity: 1; }
+.k-paint .k-pin__captions { z-index: 1; }
+.k-paint.k-pin--live .k-pin__captions { background: none; }

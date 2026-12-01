@@ -29,3 +29,4 @@ a { color: inherit; }
 .contact { padding: clamp(3rem, 8vw, 6rem) var(--pad); border-top: 1px solid #d8d3c8; }
 .contact h2 { font-size: clamp(1.6rem, 3.6vw, 2.4rem); }
 .contact p { margin-top: .8rem; color: var(--muted); max-width: 36rem; }
+.k-paint { --k-paint: #c38a32; }

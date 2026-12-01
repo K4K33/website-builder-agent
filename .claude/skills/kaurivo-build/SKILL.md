@@ -20,7 +20,7 @@ Lue `CLAUDE.md`, `AGENTS.md` ja `website-builder-agent/website-builder-agent/doc
 Tee A/B/C, jotka eroavat rakenteeltaan (ei vain väreiltä), kukin yrityksen omasta aineistosta perusteltuna. Renderöi kullekin etusivu + yksi palvelupolku, mobiili 390 ja työpöytä 1440 (`build/<slug>/concepts/`). Valitse yksi ja kirjaa perustelu sekä hylkäysten syyt.
 
 ## 3. Koodi
-Staattinen HTML/CSS/JS kansioon `build/<slug>/site/`. Säännöt: CLAUDE.md:n standardit; oikea `<title>`, `lang`, meta description per sivu; logo vain jos oikea; scroll-animaatio koko sivulle (IntersectionObserver/CSS, reduced-motion-varaus); ei ulkoisia hotlinkkejä; tehtäväkohtainen ensimmäinen näkymä per sivutyyppi; yhteydenotto näkyvissä varhain.
+Staattinen HTML/CSS/JS kansioon `build/<slug>/site/`. Säännöt: CLAUDE.md:n standardit; oikea `<title>`, `lang`, meta description per sivu; logo vain jos oikea; scroll-animaatio: **älä keksi omaa** – valitse moduuli `engine/scroll/decision-tree.json`:n mukaan ja täytä sen README-pohja (`docs/SCROLL_ANIMATION_PLAYBOOK.md`), aja `node engine/scroll/test/modules.test.mjs <sivu>`; ei ulkoisia hotlinkkejä; tehtäväkohtainen ensimmäinen näkymä per sivutyyppi; yhteydenotto näkyvissä varhain.
 
 ## 4. Kuvakaappaukset
 Aja Node-Playwrightilla paikallinen palvelin ja kaappaa **jokainen reitti** leveyksillä 390, 768, 1440 (full page + ensimmäinen näkymä) kansioon `build/<slug>/shots/`. Mittaa DOM:sta: vaakavieritys, tekstipalstan leveys (ei kapeita palstoja), rikkinäiset kuvat, konsolivirheet, otsikon rivittyminen. Katso kuvat itse (Read).
