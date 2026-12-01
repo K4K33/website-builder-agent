@@ -37,6 +37,8 @@ const VIEWPORTS = {
 
 async function realScrollTo(page, cdp, mobile, targetY) {
   for (let i = 0; i < 30; i++) {
+    // wait until queued input has landed (heavy WebGL frames delay wheel/touch scrolling)
+    for (let y0 = -1, k = 0; k < 20; k++) { const y1 = await page.evaluate(() => scrollY); if (y1 === y0) break; y0 = y1; await page.waitForTimeout(80); }
     const delta = targetY - await page.evaluate(() => scrollY);
     if (Math.abs(delta) < 6) return;
     if (mobile) { // raw finger drag (synthesizeScrollGesture 'touch' does not scroll headless); hold still before lifting = no fling
@@ -79,7 +81,7 @@ for (const [name, opts] of Object.entries(VIEWPORTS)) {
       await realScrollTo(page, cdp, mobile, Math.round(geo.top + p * geo.len));
       await settle(page, i);
       const st = await page.evaluate(i => { const s = KaurivoScroll.scenes[i];
-        const cv = s.root.querySelector('canvas'); let painted = null;
+        const cv = s.root.matches('[data-k-paint]') ? s.root.querySelector('canvas') : null; let painted = null;   // 2D paint canvas only
         if (cv) { const d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; painted = 0; for (let k = 3; k < d.length; k += 4 * 97) painted += d[k] > 0; painted /= d.length / (4 * 97); }
         return { p: s.p, active: s.root.querySelectorAll('[data-k-at].is-active').length, painted,
           overflow: document.documentElement.scrollWidth > innerWidth }; }, i);

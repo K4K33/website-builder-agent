@@ -12,7 +12,7 @@ lopputila, ei JS:ää → luettava staattinen sivu. Testi: `node engine/scroll/t
 1. Haluaako yritys rauhallisen, asiallisen sivun, tai onko kuvia alle 2 laadukasta? → **ei scroll-kohtausta** (vain E, kun se on valmis).
 2. Onko yrityksellä aito **ennen + jälkeen -kuvapari samasta kuvakulmasta**? → **F drag compare** aina (vertailutyökalu, mikä tahansa ala). Lisäksi pintakäsittelyaloilla (maalaus, lattia, pesu) voi kertoa työn **A paint-revealilla** ennen F:ää.
 3. Onko yksi terävä, iso kuva (≥ 1600 px leveä), jossa on 2–4 näyttämisen arvoista kohtaa? → **B pinned scene / kamerakierros**.
-4. Rakentava toimiala (kylpyhuone, keittiö, saneeraus) eikä aitoja vaihekuvia? → C (proseduraalinen 3D, kehityksessä), muuten ei kohtausta.
+4. Märkätila-/laatoitus-/saneeraustoimiala (kylpyhuone) eikä aitoja vaihekuvia? → **C build3d** (havainne, aina merkitty). Muu rakentava toimiala → ei kohtausta, kunnes C:lle on tehty sen huonetyyppi.
 5. Muut: ei kohtausta; tavallinen sisäänajo (E, kehityksessä).
 
 Enintään **yksi** pinned-kohtaus per sivu. Kaksi peräkkäistä sticky-osiota väsyttää ja pidentää sivua.
@@ -95,3 +95,23 @@ Yleiset opit rakentajalle:
 4. **Kerrokset piilotetaan `opacity`-arvolla, ei `visibility`-arvolla**, jotta alt-teksti säilyy ruudunlukijalle.
 5. **Ohituslinkki** (`k-pin__skip`) ennen jokaista pinned-kohtausta.
 6. Tunnistin: `cream-palette` (#f5f3ee) → neutraali #f4f4f2. Uusinta ajoa: 0 löydöstä.
+
+---
+
+## C – Procedural 3D build (kylpyhuone vaihe vaiheelta)
+
+**Mitä toimii**
+- Remontin todellinen järjestys yhdessä näkymässä: purku, putket, nauha + eristys, laasti + laatat rivi kerrallaan, saumaus, kalusteet, valot.
+- Säännöt ovat koodissa ja testattu koko aikajanalta (0,005 välein): purku ylhäältä alas paikallaan, laatta vain laastin päälle, rivijärjestys, kalusteet kannetaan → laserlinja → seinään.
+- Instanssoidut laatat (satoja kappaleita yhdellä piirtokutsulla per pinta), piirto vain kun p muuttuu.
+
+**Mitä EI toiminut (korjattu)**
+- Repon aiempi kylpyhuone: laatat lensivät kallistettuina paikalleen, kalusteet liukuivat, purkua ei ollut → kirjoitettu uudelleen sääntöjen mukaan.
+- Canvas mitattiin ennen live-asettelua → mobiilissa venynyt huone (sama virhe kuin A:ssa). Sääntö kaikille moduuleille: **`pin()` ensin, mittaa sitten**.
+- Pystynäytössä 62° kuvakulma venytti huoneen torniksi → kuvakulma 38° ja kamera kauemmas.
+- Puu- ja peilimateriaalit tummuivat (tekstuuri × väri, täysi metallisuus pimeässä ympäristössä).
+
+**Milloin käyttää**: kylpyhuone-/märkätilaremontti, laatoitus, kun yritykseltä ei ole työvaihekuvia.
+**Milloin EI**: yrityksellä on aidot vaihekuvat (käytä B/A/F); muu toimiala; asiakas haluaa rauhallisen sivun; hidas kohdelaite on pääyleisö.
+
+**Avoin**: mobiilisuorituskyky. Ohjelmallisella WebGL:llä (SwiftShader) 4× CPU-hidastuksella oikean kokoinen malli: keskimäärin 43,5 ms/ruutu, 23 % yli 50 ms (raja 10 %). Pienempi malli mahtui rajaan (29,6 ms), mutta näytti liian pieneltä. Ohjelmallinen rasterointi ei vastaa puhelimen GPU:ta → **mitattava fyysisellä puhelimella** ennen asiakaskäyttöä.

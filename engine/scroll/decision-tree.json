@@ -6,14 +6,14 @@
     { "id": "calm", "ask": "Does the company want a calm, matter-of-fact site, or has it fewer than 2 good photos?", "yes": "none" },
     { "id": "before_after", "ask": "Is there a genuine before + after photo pair of the same view?", "yes": "compare", "also": "paint-reveal before the compare when the work is surface treatment (painting, floor, washing)" },
     { "id": "one_rich_image", "ask": "Is there one sharp large photo (>= 1600px wide) with 2-4 points worth showing closer?", "yes": "pinned-scene" },
-    { "id": "build_trade", "ask": "Construction trade (bathroom, kitchen, renovation) without real stage photos?", "yes": "procedural-3d", "status": "not-built" }
+    { "id": "build_trade", "ask": "Wet-room / tiling / bathroom renovation trade without real stage photos?", "yes": "procedural-3d", "note": "illustration only, always labelled Havainnekuva" }
   ],
   "default": "none",
   "modules": {
     "pinned-scene": { "path": "engine/scroll/pinned-scene", "status": "tested" },
     "paint-reveal": { "path": "engine/scroll/paint-reveal", "status": "tested-illustration-only", "note": "storytelling only; pair with compare for the direct-drag comparison" },
     "compare": { "path": "engine/scroll/compare", "status": "tested-illustration-only" },
-    "procedural-3d": { "path": "engine/scroll/procedural-3d", "status": "not-built" },
+    "procedural-3d": { "path": "engine/scroll/build3d", "status": "tested-headless", "open": "mobile frame time over budget in software WebGL; measure on a physical phone" },
     "none": { "note": "No scroll scene. Plain readable sections." }
   }
 }
