@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maalaus Valo – julkisivumaalaus (kehitysdemo)</title>
+<meta name="description" content="Kaurivon sisäinen scroll-animaatioiden kehitysdemo. Havainnekuvat ja esimerkkiteksti, ei Maalaus Valon vahvistettua sisältöä.">
+<link rel="stylesheet" href="../../engine/scroll/pinned-scene/pinned-scene.css">
+<link rel="stylesheet" href="site.css">
+<script defer src="../../engine/scroll/pinned-scene/pinned-scene.js"></script>
+</head>
+<body>
+<p class="notice">Sisäinen kehitysdemo animaatiomoduuleille. Kuvat ovat koodilla piirrettyjä havainnekuvia ja tekstit esimerkkejä; Maalaus Valon oikeaa sisältöä ei ole vielä tarkistettu.</p>
+<header class="top"><b>Maalaus Valo</b><nav aria-label="Päävalikko"><a href="#kartoitus">Kuntokartoitus</a><a href="#yhteys">Yhteys</a></nav></header>
+
+<main>
+<section class="intro">
+  <h1>Puutalon julkisivu, joka kestää taas vuosia</h1>
+  <p>Esimerkkiteksti: katsomme ensin, mitä seinä kertoo, ja maalaamme vasta sitten. Vieritä alas ja seuraa, mitä kartoituksessa huomataan.</p>
+</section>
+
+<header class="chapter" id="kartoitus">
+  <h2>Ennen kuin pensseli koskee seinään</h2>
+  <p>Esimerkkiteksti: kuntokartoituksessa käydään julkisivu läpi kohta kohdalta. Näin se etenee.</p>
+</header>
+
+<section class="k-pin" data-k-pin style="--k-aspect:1.6" aria-label="Kuntokartoitus julkisivusta">
+  <div class="k-pin__stage">
+    <div class="k-pin__media"><img src="img/julkisivu-ennen.webp" width="1600" height="1000" alt="Havainnekuva: haalistunut keltainen puujulkisivu, jossa maali hilseilee ikkunoiden alla ja sokkelin vieressä."></div>
+    <p class="k-pin__note">Havainnekuva, ei yrityksen kohde</p>
+    <div class="k-pin__marks">
+      <p class="k-pin__mark" data-k-at="0.18,0.4" data-k-x="0.33" data-k-y="0.76"><span>Paljas puu ikkunan alla</span></p>
+      <p class="k-pin__mark" data-k-at="0.42,0.62" data-k-x="0.62" data-k-y="0.29" data-k-pref="left"><span>Vuorilauta hilseilee</span></p>
+      <p class="k-pin__mark" data-k-at="0.64,0.84" data-k-x="0.2" data-k-y="0.83"><span>Likaa ja hometta alalaudoissa</span></p>
+    </div>
+    <div class="k-pin__captions">
+      <div data-k-at="0,0.18"><h3>Koko seinä ensin</h3><p>Haalistuminen kertoo auringosta, hilseily kosteudesta. Kumpikin vaatii eri esikäsittelyn.</p></div>
+      <div data-k-at="0.18,0.4"><h3>Ikkunoiden alla vesi viipyy</h3><p>Pellin alta valuva vesi irrottaa maalin ensimmäisenä. Irtoava maali kaavitaan pois paljaaseen puuhun asti.</p></div>
+      <div data-k-at="0.42,0.62"><h3>Vuorilaudat ja nurkat</h3><p>Valkoiset listat maalataan omana työvaiheenaan, jotta rajat jäävät suoriksi.</p></div>
+      <div data-k-at="0.64,0.84"><h3>Alalaudat pestään</h3><p>Home ja lika pestään pois ennen pohjamaalia, muuten uusi maali ei tartu.</p></div>
+      <div data-k-at="0.84,1"><h3>Kartoituksesta tulee työsuunnitelma</h3><p>Tiedät ennen töiden alkua, mitä seinälle tehdään ja miksi.</p></div>
+    </div>
+    <div class="k-pin__rail"></div>
+  </div>
+  <script type="application/json" data-k-params>
+  {"length":"420vh","ease":0.12,"aspect":1.6,
+   "camera":[{"at":0,"x":0.5,"y":0.5,"zoom":1},{"at":0.08,"x":0.5,"y":0.5,"zoom":1},
+             {"at":0.22,"x":0.33,"y":0.74,"zoom":1.4},{"at":0.36,"x":0.33,"y":0.74,"zoom":1.4},
+             {"at":0.46,"x":0.62,"y":0.3,"zoom":1.4},{"at":0.58,"x":0.62,"y":0.3,"zoom":1.4},
+             {"at":0.68,"x":0.2,"y":0.8,"zoom":1.4},{"at":0.8,"x":0.2,"y":0.8,"zoom":1.4},
+             {"at":0.92,"x":0.5,"y":0.5,"zoom":1},{"at":1,"x":0.5,"y":0.5,"zoom":1}]}
+  </script>
+</section>
+</main>
+
+<footer class="contact" id="yhteys">
+  <h2>Yhteystiedot</h2>
+  <p>Maalaus Valon yhteystiedot lisätään vasta, kun ne on tarkistettu yrityksen omalta sivulta.</p>
+</footer>
+</body>
+</html>
