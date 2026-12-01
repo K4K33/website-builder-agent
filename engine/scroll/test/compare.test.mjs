@@ -1,7 +1,7 @@
 // Real-input test for the drag compare module (F): mouse drag, finger drag (CDP touch events),
 // keyboard, pixel check at 0/25/50/75/100 %, vertical page scroll still works on touch, no-JS
 // and reduced-motion fallbacks.
-//   node engine/scroll/test/compare.test.mjs [page=demos/maalaus-valo/index.html]
+//   node engine/scroll/test/compare.test.mjs <page.html>
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -10,7 +10,8 @@ import { fileURLToPath } from 'node:url';
 const { chromium, devices } = createRequire(import.meta.url)('playwright'); // global install: ESM import ignores NODE_PATH
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
-const pagePath = process.argv[2] || 'demos/maalaus-valo/index.html';
+const pagePath = process.argv[2];
+if (!pagePath) { console.error('usage: node compare.test.mjs <page.html>'); process.exit(2); }
 const MIME = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.woff': 'font/woff' };
 const server = createServer(async (req, res) => {
   const file = normalize(join(ROOT, decodeURIComponent(req.url.split('?')[0])));

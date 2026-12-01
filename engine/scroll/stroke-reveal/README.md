@@ -9,20 +9,20 @@ Ei häivytystä eikä kuvan vaihtoa. Käyttää pinned-scene-moottoria (lataa se
 
 ```html
 <link rel="stylesheet" href="engine/scroll/pinned-scene/pinned-scene.css">
-<link rel="stylesheet" href="engine/scroll/paint-reveal/paint-reveal.css">
+<link rel="stylesheet" href="engine/scroll/stroke-reveal/stroke-reveal.css">
 <script defer src="engine/scroll/pinned-scene/pinned-scene.js"></script>
-<script defer src="engine/scroll/paint-reveal/paint-reveal.js"></script>
+<script defer src="engine/scroll/stroke-reveal/stroke-reveal.js"></script>
 
-<section class="k-pin k-paint" data-k-paint style="--k-aspect:1.6; --k-paint:UUSI_MAALIN_VÄRI" aria-label="AIHE vaihe vaiheelta">
+<section class="k-pin k-reveal" data-k-reveal style="--k-aspect:1.6; --k-tool-color:UUSI_MAALIN_VÄRI" aria-label="AIHE vaihe vaiheelta">
   <a class="k-pin__skip" href="#SEURAAVA_OSIO">Ohita animaatio</a>
   <div class="k-pin__stage">
-    <figure class="k-paint__figure">
+    <figure class="k-reveal__figure">
       <p class="k-pin__note">Havainnekuva</p>        <!-- vain jos kuvat eivät ole yrityksen omia -->
-      <div class="k-paint__shot k-paint__before" data-label="Ennen"><img src="ENNEN" width="W" height="H" alt="Ennen: …"></div>
-      <div class="k-paint__shot k-paint__layer" data-label="VÄLIVAIHE"><img src="VÄLIVAIHE" width="W" height="H" alt="…"></div> <!-- valinnainen -->
-      <div class="k-paint__shot k-paint__layer" data-label="Valmis"><img src="JÄLKEEN" width="W" height="H" alt="Valmis: …"></div>
-      <canvas class="k-paint__canvas" aria-hidden="true"></canvas>
-      <span class="k-paint__tool" aria-hidden="true"><!-- pensseli-SVG: kopioi demos/maalaus-valo/index.html --></span>
+      <div class="k-reveal__shot k-reveal__before" data-label="Ennen"><img src="ENNEN" width="W" height="H" alt="Ennen: …"></div>
+      <div class="k-reveal__shot k-reveal__layer" data-label="VÄLIVAIHE"><img src="VÄLIVAIHE" width="W" height="H" alt="…"></div> <!-- valinnainen -->
+      <div class="k-reveal__shot k-reveal__layer" data-label="Valmis"><img src="JÄLKEEN" width="W" height="H" alt="Valmis: …"></div>
+      <canvas class="k-reveal__canvas" aria-hidden="true"></canvas>
+      <span class="k-reveal__tool" aria-hidden="true"><!-- pensseli-SVG: kopioi demos/maalaus-valo/index.html --></span>
     </figure>
     <div class="k-pin__captions">
       <div data-k-at="0,0.08"><h3>Ennen</h3><p>…</p></div>
@@ -49,6 +49,6 @@ Parametrit: `schema.json`. Puhelimen kuvasuhde: `--k-aspect-mobile` (oletus 0.9)
 - `region` = maalattu alue (esim. seinä ilman kattoa ja sokkelia). Sen ulkopuolella näkyy ennen-kuva koko ajan.
 - Laudoitus: `strokes` = näkyvien lautojen määrä tai sen jakaja, jolloin vetojen reunat osuvat lautasaumoihin.
 - Sisäseinä/katto: `"direction":"columns"`, `strokes` 6–10 (telan kaistat).
-- Pensseli (`.k-paint__tool`) sopii havainnekuvaan. Oikean valokuvan päällä piirretty pensseli voi näyttää sarjakuvalta → jätä pois ja arvioi kuvakaappauksesta.
+- Pensseli (`.k-reveal__tool`) sopii havainnekuvaan. Oikean valokuvan päällä piirretty pensseli voi näyttää sarjakuvalta → jätä pois ja arvioi kuvakaappauksesta.
 - Ilman JS:ää / reduced-motion: kaikki tilat rinnakkain (puhelimessa allekkain), kunkin `data-label` kuvan alla.
 - Lisää `k-pin__skip`-linkki ennen jokaista kohtausta (näppäimistö ja ohittaminen).

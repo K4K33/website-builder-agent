@@ -5,7 +5,7 @@ Sticky-näyttämö, jonka edistyminen `p = 0..1` seuraa osion vieritystä. Sisä
 ja kuvateksti tulevat näkyviin. Sama moottori ajaa muita moduuleja (`KaurivoScroll.pin`, esim. paint-reveal).
 
 Käytä, kun yhdessä hyvässä kuvassa on 2–4 kohtaa, jotka kannattaa näyttää lähempää
-(kuntokartoitus, tuotteen yksityiskohdat, työmaan vaiheet yhdessä kuvassa). Ks. `docs/SCROLL_ANIMATION_PLAYBOOK.md`.
+(kuntokartoitus, tuotteen yksityiskohdat, työmaan vaiheet yhdessä kuvassa). Ks. `docs/ANIMATION_QUALITY_PLAYBOOK.md`.
 
 ## Käyttöönotto (täytä vain merkityt kohdat)
 

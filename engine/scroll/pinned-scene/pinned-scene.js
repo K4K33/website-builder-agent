@@ -4,7 +4,7 @@
    without hijacking native scrolling. Content lives in the HTML; without JS or with
    prefers-reduced-motion the section is a normal, readable static layout.
 
-   Public API:  KaurivoScroll.pin(root, render) -> scene   (used by other modules, e.g. paint-reveal)
+   Public API:  KaurivoScroll.pin(root, render) -> scene   (used by other modules, e.g. stroke-reveal)
    Test hook:   window.__setP(p [, sceneIndex])
    Built-in:    [data-k-pin] sections get the camera scene (pan/zoom over one image + markers). */
 (function () {

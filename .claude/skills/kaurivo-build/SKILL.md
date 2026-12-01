@@ -20,12 +20,13 @@ Lue `CLAUDE.md`, `AGENTS.md` ja `website-builder-agent/website-builder-agent/doc
 Tee A/B/C, jotka eroavat rakenteeltaan (ei vain väreiltä), kukin yrityksen omasta aineistosta perusteltuna. Renderöi kullekin etusivu + yksi palvelupolku, mobiili 390 ja työpöytä 1440 (`build/<slug>/concepts/`). Valitse yksi ja kirjaa perustelu sekä hylkäysten syyt.
 
 ## 3. Koodi
-Staattinen HTML/CSS/JS kansioon `build/<slug>/site/`. Säännöt: CLAUDE.md:n standardit; oikea `<title>`, `lang`, meta description per sivu; logo vain jos oikea; scroll-animaatio: **älä keksi omaa** – valitse moduuli `engine/scroll/decision-tree.json`:n mukaan ja täytä sen README-pohja (`docs/SCROLL_ANIMATION_PLAYBOOK.md`), aja `node engine/scroll/test/modules.test.mjs <sivu>`; ei ulkoisia hotlinkkejä; tehtäväkohtainen ensimmäinen näkymä per sivutyyppi; yhteydenotto näkyvissä varhain.
+Staattinen HTML/CSS/JS kansioon `build/<slug>/site/`. Säännöt: CLAUDE.md:n standardit; oikea `<title>`, `lang`, meta description per sivu; logo vain jos oikea; scroll-animaatio: **älä keksi omaa** – noudata `docs/ANIMATION_QUALITY_PLAYBOOK.md`:n prosessia (tutki työ → kuvakäsikirjoitus → päätöspuu `engine/scroll/decision-tree.json` → moduulin README + `schema.json` → itsetarkistus `engine/scroll/rubric.json` → erillinen arvioija → korjaus); aja `node engine/scroll/test/modules.test.mjs <sivu>`; ei ulkoisia hotlinkkejä; tehtäväkohtainen ensimmäinen näkymä per sivutyyppi; yhteydenotto näkyvissä varhain.
 
 ## 4. Kuvakaappaukset
 Aja Node-Playwrightilla paikallinen palvelin ja kaappaa **jokainen reitti** leveyksillä 390, 768, 1440 (full page + ensimmäinen näkymä) kansioon `build/<slug>/shots/`. Mittaa DOM:sta: vaakavieritys, tekstipalstan leveys (ei kapeita palstoja), rikkinäiset kuvat, konsolivirheet, otsikon rivittyminen. Katso kuvat itse (Read).
 
 ## 5. Kriittinen arvio
+Arvioinnin tekee **erillinen arvioija** (alitehtävä, joka ei nähnyt rakennusta) rubriikilla `engine/scroll/rubric.json`; läpäisy: jokainen kohta ≥ 4 ja KYLLÄ. Oma arvio on vain esitarkistus.
 Arvioi kuin kokenut suunnittelija, ei rakentaja. Tarkista: ensivaikutelma 5 s (mitä yritys tekee, mitä seuraavaksi), palkki/kortti-rytmi, AI-vaikutelma 0–10 (diagnostinen) perusteluineen, kuvien terävyys ja rajaus, typografia, toistuvat CTA:t, copy suomeksi, keksityt väitteet, liike ja reduced-motion, yhteydenottopolku. Listaa viat vakavuusjärjestyksessä (kriittinen / merkittävä / pieni).
 
 ## 6. Korjauskierros

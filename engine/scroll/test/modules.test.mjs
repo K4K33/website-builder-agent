@@ -2,7 +2,7 @@
 // (mouse wheel on desktop, CDP touch scroll gesture on mobile), and asserts the modules
 // initialise, follow the scroll, do not overflow horizontally and degrade under reduced motion.
 //
-//   node engine/scroll/test/modules.test.mjs [page=demos/maalaus-valo/index.html] [--shots DIR]
+//   node engine/scroll/test/modules.test.mjs <page.html> [--shots DIR]
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
@@ -13,7 +13,7 @@ const { chromium, devices } = createRequire(import.meta.url)('playwright'); // g
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 const args = process.argv.slice(2);
 const shotsDir = args.includes('--shots') ? args[args.indexOf('--shots') + 1] : null;
-const pagePath = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--shots') || 'demos/maalaus-valo/index.html';
+const pagePath = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--shots') ;
 const SAMPLES = [0, 0.25, 0.5, 0.75, 1];
 const MIME = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.woff': 'font/woff', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json' };
 
@@ -81,15 +81,15 @@ for (const [name, opts] of Object.entries(VIEWPORTS)) {
       await realScrollTo(page, cdp, mobile, Math.round(geo.top + p * geo.len));
       await settle(page, i);
       const st = await page.evaluate(i => { const s = KaurivoScroll.scenes[i];
-        const cv = s.root.matches('[data-k-paint]') ? s.root.querySelector('canvas') : null; let painted = null;   // 2D paint canvas only
-        if (cv) { const d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; painted = 0; for (let k = 3; k < d.length; k += 4 * 97) painted += d[k] > 0; painted /= d.length / (4 * 97); }
-        return { p: s.p, active: s.root.querySelectorAll('[data-k-at].is-active').length, painted,
+        const cv = s.root.matches('[data-k-reveal]') ? s.root.querySelector('canvas') : null; let revealed = null;   // 2D reveal canvas only
+        if (cv) { const d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; revealed = 0; for (let k = 3; k < d.length; k += 4 * 97) revealed += d[k] > 0; revealed /= d.length / (4 * 97); }
+        return { p: s.p, active: s.root.querySelectorAll('[data-k-at].is-active').length, revealed,
           overflow: document.documentElement.scrollWidth > innerWidth }; }, i);
       check(Math.abs(st.p - p) < 0.06, `${name}: scene ${i} real scroll to ${p} -> p=${st.p.toFixed(3)}`);
       check(st.active > 0, `${name}: scene ${i} p=${p} has an active caption`);
       check(!st.overflow, `${name}: scene ${i} p=${p} no horizontal overflow`);
-      if (st.painted !== null && p >= 0.25) check(st.painted > 0.02, `${name}: scene ${i} canvas painted ${(st.painted * 100).toFixed(1)}%`);
-      if (st.painted !== null && p === 0) check(st.painted < 0.01, `${name}: scene ${i} canvas empty at start`);
+      if (st.revealed !== null && p >= 0.25) check(st.revealed > 0.02, `${name}: scene ${i} canvas revealed ${(st.revealed * 100).toFixed(1)}%`);
+      if (st.revealed !== null && p === 0) check(st.revealed < 0.01, `${name}: scene ${i} canvas empty at start`);
       if (shotsDir) await page.screenshot({ path: join(shotsDir, `${name}-scene${i}-p${String(p).replace('.', '')}.png`) });
     }
   }

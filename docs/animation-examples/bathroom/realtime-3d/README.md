@@ -1,3 +1,5 @@
+> **ARKISTO / ESIMERKKI.** Reaaliaikainen proseduraalinen 3D (reitti R1) korvattiin 2.12.2026 esirenderöidyllä valokuvasarjalla (R2), koska se ei läpäissyt aitoustestiä. Säilytetään vertailua varten; ei moottorimoduuli.
+
 # Procedural 3D build (moduuli C)
 
 Leikkauskuva huoneesta, joka remontoidaan vieritettäessä: **purku → putket → vedeneristys → laatoitus → saumaus →

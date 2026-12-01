@@ -1,22 +1,22 @@
-/* Kaurivo scroll engine – paint reveal (module A). Requires pinned-scene.js (loaded first).
-   Input: the company's own photos of the same view: BEFORE plus one or more later states
-   (e.g. scraped + primed, finished). Each pass paints the next state in with brush strokes
-   that follow the scroll: stroke by stroke (rows = boards, columns = roller lanes), alternating
-   direction like a painter, bristle edge at the front, darker wet band drying behind it.
+/* Kaurivo scroll engine – stroke reveal (module A). Requires pinned-scene.js (loaded first).
+   Input: the company's own photos of the same view: BEFORE plus one or more later states.
+   Each pass reveals the next state with strokes that follow the scroll: stroke by stroke
+   (rows or columns), alternating direction like a hand tool, ragged leading edge, and a darker
+   band behind the front that fades (fresh surface). What the strokes mean comes from the page.
    A pass can be limited with a mask (e.g. trim only / everything except trim).
    No cross-fade, no image swap. Static (no JS / reduced motion): all states side by side. */
 (function () {
   'use strict';
-  if (!window.KaurivoScroll) { console.warn('[k-paint] load pinned-scene.js first'); return; }
+  if (!window.KaurivoScroll) { console.warn('[k-reveal] load pinned-scene.js first'); return; }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function hash(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
   function easeInOut(t) { return 0.5 - 0.5 * Math.cos(Math.PI * t); }
 
   function init(root) {
-    var fig = root.querySelector('.k-paint__figure'), cv = root.querySelector('.k-paint__canvas');
-    var before = root.querySelector('.k-paint__before img');
-    var layers = [].slice.call(root.querySelectorAll('.k-paint__layer img'));
-    var tool = root.querySelector('.k-paint__tool');
+    var fig = root.querySelector('.k-reveal__figure'), cv = root.querySelector('.k-reveal__canvas');
+    var before = root.querySelector('.k-reveal__before img');
+    var layers = [].slice.call(root.querySelectorAll('.k-reveal__layer img'));
+    var tool = root.querySelector('.k-reveal__tool');
     if (!fig || !cv || !cv.getContext || !before || !layers.length) return;
     var ctx = cv.getContext('2d'), off = document.createElement('canvas'), octx = off.getContext('2d');
     var dpr = 1, crop = null, s = null, passes = null;
@@ -39,19 +39,19 @@
       return list.map(function (ps, i) {
         var q = {}; ['direction', 'strokes', 'alternate', 'region', 'wet', 'tool'].forEach(function (k) { q[k] = ps[k] != null ? ps[k] : o[k]; });
         q.layer = layers[ps.layer != null ? ps.layer : (o.passes ? i : layers.length - 1)] || layers[layers.length - 1];
-        q.from = ps.from != null ? ps.from : (o.paintFrom || 0);
-        q.to = ps.to != null ? ps.to : (o.paintTo || 1);
+        q.from = ps.from != null ? ps.from : (o.revealFrom || 0);
+        q.to = ps.to != null ? ps.to : (o.revealTo || 1);
         if (ps.mask) { q.mask = new Image(); q.mask.src = ps.mask; q.maskMode = ps.maskMode === 'only' ? 'destination-in' : 'destination-out'; q.mask.onload = function () { KaurivoScroll.draw(s); }; }
         return q;
       });
     }
 
-    function paintPass(q, p) {   // draws one pass into the offscreen canvas, returns its brush front
+    function revealPass(q, p) {   // draws one pass into the offscreen canvas, returns its tool front
       var W = off.width, H = off.height, cols = q.direction === 'columns';
       var n = Math.max(1, q.strokes || 12), alt = q.alternate !== false, reg = q.region || [0, 0, 1, 1];
       function X(fx) { return (fx * crop.iw - crop.sx) / crop.sw * W; }
       function Y(fy) { return (fy * crop.ih - crop.sy) / crop.sh * H; }
-      var UM = cols ? H : W, VM = cols ? W : H;   // only paint what is on screen (phones crop)
+      var UM = cols ? H : W, VM = cols ? W : H;   // only reveal what is on screen (phones crop)
       var u0 = clamp(cols ? Y(reg[1]) : X(reg[0]), 0, UM), u1 = clamp(cols ? Y(reg[3]) : X(reg[2]), 0, UM);
       var v0 = clamp(cols ? X(reg[0]) : Y(reg[1]), 0, VM), v1 = clamp(cols ? X(reg[2]) : Y(reg[3]), 0, VM);
       var len = u1 - u0, sh = (v1 - v0) / n, feather = Math.min(len * 0.06, 34 * dpr);
@@ -67,7 +67,7 @@
         var dir = alt && i % 2 ? -1 : 1, va = v0 + i * sh, vb = va + sh + 0.75 * dpr;
         var reach = r * (len + feather), start = dir > 0 ? u0 : u1, core = Math.max(0, reach - feather);
         if (core > 0) rect(octx, start, start + dir * core, va, vb);
-        for (var b = 0; b < teeth; b++) {   // bristle edge: each band ends at its own length
+        for (var b = 0; b < teeth; b++) {   // ragged edge: each band ends at its own length
           var end = Math.min(reach, core + feather * (0.25 + 0.75 * hash(i * 31 + b)));
           if (end > core) rect(octx, start + dir * core, start + dir * end, va + (vb - va) * b / teeth, va + (vb - va) * (b + 1) / teeth);
         }
@@ -81,7 +81,7 @@
         octx.drawImage(q.mask, crop.sx / crop.iw * q.mask.naturalWidth, crop.sy / crop.ih * q.mask.naturalHeight,
           crop.sw / crop.iw * q.mask.naturalWidth, crop.sh / crop.ih * q.mask.naturalHeight, 0, 0, W, H);
       }
-      octx.globalCompositeOperation = 'source-atop';   // wet band only on freshly painted pixels
+      octx.globalCompositeOperation = 'source-atop';   // fresh band only on just-revealed pixels
       for (var k = 0; k < active.length; k++) {
         var a = active[k], fu = a.start + a.dir * a.reach, bu = fu - a.dir * len * 0.3;
         var g = cols ? octx.createLinearGradient(0, fu, 0, bu) : octx.createLinearGradient(fu, 0, bu, 0);
@@ -103,7 +103,7 @@
       var front = null;
       for (var i = 0; i < passes.length; i++) {
         if (p <= passes[i].from) continue;
-        var f = paintPass(passes[i], p);
+        var f = revealPass(passes[i], p);
         ctx.drawImage(off, 0, 0);
         if (f && passes[i].tool !== false) front = f;
       }
@@ -121,9 +121,9 @@
     fit(); KaurivoScroll.draw(s);
     layers.concat(before).forEach(function (img) {
       if (!img.complete) img.addEventListener('load', function () { fit(); KaurivoScroll.draw(s); });
-      img.addEventListener('error', function () { console.error('[k-paint] image failed to load: ' + img.currentSrc); });
+      img.addEventListener('error', function () { console.error('[k-reveal] image failed to load: ' + img.currentSrc); });
     });
   }
 
-  [].forEach.call(document.querySelectorAll('[data-k-paint]'), init);
+  [].forEach.call(document.querySelectorAll('[data-k-reveal]'), init);
 })();

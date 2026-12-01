@@ -1,0 +1,40 @@
+/* Kaurivo scroll engine – stroke reveal (module A). Load after pinned-scene.css.
+   Page colours: --k-tool-color (colour shown on the tool), plus pinned-scene variables. */
+.k-reveal__figure { position: relative; margin: 0; }
+.k-reveal__shot { position: relative; margin: 0; }
+.k-reveal__shot img { display: block; width: 100%; height: auto; }
+.k-reveal__canvas, .k-reveal__tool { display: none; }
+
+/* Static / no-JS / reduced motion: every state side by side, each with its own label. */
+.k-reveal:not(.k-pin--live) .k-reveal__figure { display: flex; flex-wrap: wrap; gap: 1rem .75rem; padding: 0 clamp(1rem, 5vw, 4rem); }
+.k-reveal:not(.k-pin--live) .k-reveal__shot { flex: 1 1 100%; min-width: 0; }
+@media (min-width: 720px) { .k-reveal:not(.k-pin--live) .k-reveal__shot { flex-basis: 0; } }   /* all states in one row */
+.k-reveal:not(.k-pin--live) .k-reveal__shot::after {
+  content: attr(data-label); display: block; margin-top: .4rem; font-size: .875rem; color: var(--k-ink, #f4f1ea);
+}
+.k-reveal:not(.k-pin--live) .k-pin__note { position: static; flex: 0 0 100%; margin: 0; background: none; padding: 0; }
+.k-reveal:not(.k-pin--live) .k-pin__stage { padding-top: 2rem; }
+
+/* Live: one figure centred in the sticky stage; the canvas reveals the later states over BEFORE. */
+.k-reveal.k-pin--live .k-pin__stage { display: grid; align-content: center; justify-items: center; padding-bottom: 9rem; }
+.k-reveal.k-pin--live .k-reveal__figure {
+  width: min(100%, calc((100svh - 13rem) * var(--k-aspect, 1.6)));
+  aspect-ratio: var(--k-aspect, 1.6);
+}
+.k-reveal.k-pin--live .k-reveal__shot { position: absolute; inset: 0; }
+.k-reveal.k-pin--live .k-reveal__shot img { height: 100%; object-fit: cover; }
+.k-reveal.k-pin--live .k-reveal__layer { opacity: 0; }   /* canvas sources; opacity keeps their alt text in the a11y tree */
+.k-reveal.k-pin--live .k-reveal__figure .k-pin__note { position: absolute; z-index: 1; }
+.k-reveal.k-pin--live .k-reveal__canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.k-reveal.k-pin--live .k-reveal__tool {
+  display: block; position: absolute; left: 0; top: 0; width: 0; height: 0;
+  pointer-events: none; opacity: 0; transition: opacity .25s ease; will-change: transform;
+}
+.k-reveal__tool svg { position: absolute; width: var(--k-tool-size, 60px); height: auto; transform: translate(-30%, -96%); filter: drop-shadow(2px 3px 2px rgb(0 0 0 / .35)); }
+.k-reveal.k-pin--live .k-reveal__tool.is-active { opacity: 1; }
+.k-reveal .k-pin__captions { z-index: 1; }
+.k-reveal.k-pin--live .k-pin__captions { background: none; }
+@media (max-width: 719px) {
+  .k-reveal.k-pin--live .k-pin__stage { padding-bottom: 7.5rem; }
+  .k-reveal.k-pin--live .k-reveal__figure { width: 100%; aspect-ratio: var(--k-aspect-mobile, 0.72); max-height: calc(100svh - 12rem); }
+}

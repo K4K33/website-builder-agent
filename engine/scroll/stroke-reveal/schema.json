@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "kaurivo/scroll/paint-reveal",
-  "title": "Paint reveal (module A) – scroll-driven work process painted stroke by stroke",
-  "description": "JSON inside <script type=\"application/json\" data-k-params> in a [data-k-paint] section. Needs the company's own photos of the same view, same size and framing: BEFORE plus one or more later states (.k-paint__layer, in order).",
+  "$id": "kaurivo/scroll/stroke-reveal",
+  "title": "Stroke reveal (module A) – later states of the same view revealed stroke by stroke on scroll",
+  "description": "JSON inside <script type=\"application/json\" data-k-params> in a [data-k-reveal] section. Needs the company's own photos of the same view, same size and framing: BEFORE plus one or more later states (.k-reveal__layer, in order).",
   "type": "object",
   "properties": {
     "length": {
@@ -23,7 +23,7 @@
         "columns"
       ],
       "default": "rows",
-      "description": "rows = horizontal strokes along boards/siding; columns = vertical roller lanes on a wall or ceiling."
+      "description": "rows = horizontal strokes; columns = vertical lanes. Choose what matches how the work is really done."
     },
     "strokes": {
       "type": "integer",
@@ -35,7 +35,7 @@
     "alternate": {
       "type": "boolean",
       "default": true,
-      "description": "Alternate stroke direction (the brush turns at the end and continues on the next row)."
+      "description": "Alternate stroke direction (the tool turns at the end and continues on the next row)."
     },
     "region": {
       "type": "array",
@@ -52,16 +52,16 @@
         1,
         1
       ],
-      "description": "[x0,y0,x1,y1] fraction of the photo that is painted. Outside it the BEFORE photo stays, so BEFORE and AFTER must match there."
+      "description": "[x0,y0,x1,y1] fraction of the photo that is revealed. Outside it the BEFORE photo stays, so BEFORE and AFTER must match there."
     },
-    "paintFrom": {
+    "revealFrom": {
       "type": "number",
       "minimum": 0,
       "maximum": 1,
       "default": 0,
-      "description": "p where painting starts (leave time to read the 'before' caption)."
+      "description": "p where revealing starts (leave time to read the 'before' caption)."
     },
-    "paintTo": {
+    "revealTo": {
       "type": "number",
       "minimum": 0,
       "maximum": 1,
@@ -73,18 +73,18 @@
       "minimum": 0,
       "maximum": 0.5,
       "default": 0.22,
-      "description": "Darkness of the wet band behind the brush. 0 = off."
+      "description": "Darkness of the fresh band behind the tool front. 0 = off."
     },
     "passes": {
       "type": "array",
-      "description": "Optional. Each pass paints one layer in over what is already there. Without passes: one pass of the last layer using the top-level options and paintFrom/paintTo.",
+      "description": "Optional. Each pass reveals one layer over what is already there. Without passes: one pass of the last layer using the top-level options and revealFrom/revealTo.",
       "items": {
         "type": "object",
         "properties": {
           "layer": {
             "type": "integer",
             "minimum": 0,
-            "description": "Index into .k-paint__layer images (DOM order)."
+            "description": "Index into .k-reveal__layer images (DOM order)."
           },
           "from": {
             "type": "number",
@@ -125,7 +125,7 @@
           },
           "mask": {
             "type": "string",
-            "description": "URL of a PNG whose alpha marks an area (e.g. window trim), same framing as the photos."
+            "description": "URL of a PNG whose alpha marks an area (e.g. a trim area), same framing as the photos."
           },
           "maskMode": {
             "enum": [
@@ -133,12 +133,12 @@
               "only"
             ],
             "default": "exclude",
-            "description": "exclude = paint everything except the mask; only = paint just the mask."
+            "description": "exclude = reveal everything except the mask; only = reveal just the mask."
           },
           "tool": {
             "type": "boolean",
             "default": true,
-            "description": "Show the brush for this pass."
+            "description": "Show the tool for this pass."
           }
         },
         "required": [
@@ -164,9 +164,9 @@
     }
   },
   "x-html": {
-    "section": "<section class=\"k-pin k-paint\" data-k-paint style=\"--k-aspect:W/H\"> … </section>",
-    "figure": ".k-paint__figure > p.k-pin__note?, div.k-paint__shot.k-paint__before[data-label] > img, div.k-paint__shot.k-paint__layer[data-label] > img (one per later state), canvas.k-paint__canvas, span.k-paint__tool (brush SVG)",
+    "section": "<section class=\"k-pin k-reveal\" data-k-reveal style=\"--k-aspect:W/H\"> … </section>",
+    "figure": ".k-reveal__figure > p.k-pin__note?, div.k-reveal__shot.k-reveal__before[data-label] > img, div.k-reveal__shot.k-reveal__layer[data-label] > img (one per later state), canvas.k-reveal__canvas, span.k-reveal__tool (optional tool SVG from the example page)",
     "captions": "<div data-k-at=\"FROM,TO\"> inside .k-pin__captions; one per pass plus before and after; ranges cover 0..1",
-    "colours": "--k-paint on the section = new paint colour shown on the brush bristles"
+    "colours": "--k-tool-color on the section = colour shown on the tool"
   }
 }

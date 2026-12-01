@@ -1,19 +1,22 @@
 {
-  "version": 1,
-  "doc": "docs/SCROLL_ANIMATION_PLAYBOOK.md",
-  "rule": "Walk the questions in order; the first 'yes' decides. At most one pinned scene per page. 'none' is a valid, high-quality outcome.",
+  "version": 2,
+  "doc": "docs/ANIMATION_QUALITY_PLAYBOOK.md",
+  "rule": "Walk the questions in order; the first 'yes' decides. At most one pinned scene per page. 'none' is a valid, high-quality outcome. The topic (trade) never changes the module code, only its data.",
   "questions": [
-    { "id": "calm", "ask": "Does the company want a calm, matter-of-fact site, or has it fewer than 2 good photos?", "yes": "none" },
-    { "id": "before_after", "ask": "Is there a genuine before + after photo pair of the same view?", "yes": "compare", "also": "paint-reveal before the compare when the work is surface treatment (painting, floor, washing)" },
+    { "id": "calm", "ask": "Does the company want a calm, matter-of-fact site, or is there too little true material (fewer than 2 good photos, no verified work steps)?", "yes": "none" },
+    { "id": "before_after", "ask": "Is there a genuine before + after photo pair of the same view?", "yes": "compare", "also": "stroke-reveal before the compare when the work is a surface change done stroke by stroke" },
+    { "id": "process", "ask": "Is the company's value a multi-stage physical process (stage A -> stages -> stage B) that customers do not see, and no real stage photos exist?", "yes": "photo-sequence", "note": "pre-rendered photoreal frames from a scene data file; illustration, always labelled" },
     { "id": "one_rich_image", "ask": "Is there one sharp large photo (>= 1600px wide) with 2-4 points worth showing closer?", "yes": "pinned-scene" },
-    { "id": "build_trade", "ask": "Wet-room / tiling / bathroom renovation trade without real stage photos?", "yes": "procedural-3d", "note": "illustration only, always labelled Havainnekuva" }
+    { "id": "statement", "ask": "Is the first message a short promise that should be read before anything moves?", "yes": "text-first-hero", "status": "not-built" }
   ],
   "default": "none",
   "modules": {
     "pinned-scene": { "path": "engine/scroll/pinned-scene", "status": "tested" },
-    "paint-reveal": { "path": "engine/scroll/paint-reveal", "status": "tested-illustration-only", "note": "storytelling only; pair with compare for the direct-drag comparison" },
+    "stroke-reveal": { "path": "engine/scroll/stroke-reveal", "status": "tested-illustration-only", "note": "storytelling only; pair with compare for the direct-drag comparison" },
     "compare": { "path": "engine/scroll/compare", "status": "tested-illustration-only" },
-    "procedural-3d": { "path": "engine/scroll/build3d", "status": "tested-headless", "open": "mobile frame time over budget in software WebGL; measure on a physical phone" },
+    "photo-sequence": { "path": "engine/scroll/frame-sequence", "status": "not-built", "note": "route R2 locked 2.12.2026; frames rendered offline (Blender Cycles), played on scroll" },
+    "text-first-hero": { "path": "engine/scroll/text-first-hero", "status": "not-built" },
+    "page-motion": { "path": "engine/scroll/page-motion", "status": "not-built", "note": "section entrances, parallax, text reveal without boxes" },
     "none": { "note": "No scroll scene. Plain readable sections." }
   }
 }

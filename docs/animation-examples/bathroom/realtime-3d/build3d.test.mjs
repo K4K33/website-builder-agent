@@ -3,7 +3,7 @@
 //  - tiling: a tile only appears where its row's mortar already is, rows in order
 //  - fixtures: carried low, lifted to the laser line, pushed to the wall only after the lift, laser on while lifting
 //  - reduced motion: static final state; no WebGL: poster + captions, no page errors
-//   node engine/scroll/test/build3d.test.mjs [page=demos/c-kylpyhuone/index.html]
+//   node docs/animation-examples/bathroom/realtime-3d/build3d.test.mjs [page=demos/c-kylpyhuone/index.html]
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -11,7 +11,7 @@ import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright'); // global install: ESM import ignores NODE_PATH
 
-const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
+const ROOT = fileURLToPath(new URL('../../../../', import.meta.url));
 const pagePath = process.argv[2] || 'demos/c-kylpyhuone/index.html';
 const MIME = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.woff': 'font/woff', '.png': 'image/png' };
 const server = createServer(async (req, res) => {

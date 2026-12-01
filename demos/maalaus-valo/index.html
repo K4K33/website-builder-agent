@@ -7,11 +7,11 @@
 <title>Maalaus Valo – julkisivumaalaus (kehitysdemo)</title>
 <meta name="description" content="Kaurivon sisäinen scroll-animaatioiden kehitysdemo. Havainnekuvat ja esimerkkiteksti, ei Maalaus Valon vahvistettua sisältöä.">
 <link rel="stylesheet" href="../../engine/scroll/pinned-scene/pinned-scene.css">
-<link rel="stylesheet" href="../../engine/scroll/paint-reveal/paint-reveal.css">
+<link rel="stylesheet" href="../../engine/scroll/stroke-reveal/stroke-reveal.css">
 <link rel="stylesheet" href="../../engine/scroll/compare/compare.css">
 <link rel="stylesheet" href="site.css">
 <script defer src="../../engine/scroll/pinned-scene/pinned-scene.js"></script>
-<script defer src="../../engine/scroll/paint-reveal/paint-reveal.js"></script>
+<script defer src="../../engine/scroll/stroke-reveal/stroke-reveal.js"></script>
 <script defer src="../../engine/scroll/compare/compare.js"></script>
 </head>
 <body>
@@ -63,19 +63,19 @@
   <p>Jokainen lauta maalataan yhdellä vedolla päästä päähän, jotta pintaan ei jää jatkoskohtia.</p>
 </header>
 
-<section class="k-pin k-paint" data-k-paint style="--k-aspect:1.6" aria-label="Julkisivun maalaus vaihe vaiheelta">
+<section class="k-pin k-reveal" data-k-reveal style="--k-aspect:1.6" aria-label="Julkisivun maalaus vaihe vaiheelta">
   <a class="k-pin__skip" href="#vertaa">Ohita animaatio</a>
   <div class="k-pin__stage">
-    <figure class="k-paint__figure">
+    <figure class="k-reveal__figure">
       <p class="k-pin__note">Havainnekuva, ei yrityksen kohde</p>
-      <div class="k-paint__shot k-paint__before" data-label="Ennen"><img src="img/julkisivu-ennen.webp" width="2400" height="1500" alt="Ennen: haalistunut ja hilseilevä keltainen puujulkisivu."></div>
-      <div class="k-paint__shot k-paint__layer" data-label="Kaavittu, pesty ja pohjamaalattu"><img src="img/julkisivu-pohjamaalattu.webp" width="2400" height="1500" alt="Välivaihe: irtoava maali kaavittu, lika pesty ja paljaat kohdat pohjamaalattu."></div>
-      <div class="k-paint__shot k-paint__layer" data-label="Valmis"><img src="img/julkisivu-jalkeen.webp" width="2400" height="1500" alt="Valmis: sama julkisivu okrankeltaiseksi maalattuna, listat valkoiset."></div>
-      <canvas class="k-paint__canvas" aria-hidden="true"></canvas>
-      <span class="k-paint__tool" aria-hidden="true"><svg viewBox="0 0 100 100"><g transform="rotate(28 30 96)">
+      <div class="k-reveal__shot k-reveal__before" data-label="Ennen"><img src="img/julkisivu-ennen.webp" width="2400" height="1500" alt="Ennen: haalistunut ja hilseilevä keltainen puujulkisivu."></div>
+      <div class="k-reveal__shot k-reveal__layer" data-label="Kaavittu, pesty ja pohjamaalattu"><img src="img/julkisivu-pohjamaalattu.webp" width="2400" height="1500" alt="Välivaihe: irtoava maali kaavittu, lika pesty ja paljaat kohdat pohjamaalattu."></div>
+      <div class="k-reveal__shot k-reveal__layer" data-label="Valmis"><img src="img/julkisivu-jalkeen.webp" width="2400" height="1500" alt="Valmis: sama julkisivu okrankeltaiseksi maalattuna, listat valkoiset."></div>
+      <canvas class="k-reveal__canvas" aria-hidden="true"></canvas>
+      <span class="k-reveal__tool" aria-hidden="true"><svg viewBox="0 0 100 100"><g transform="rotate(28 30 96)">
         <rect x="23" y="4" width="14" height="48" rx="7" fill="#7a5233"/><rect x="25" y="8" width="3" height="40" rx="1.5" fill="#9a6d47"/>
         <rect x="17" y="50" width="26" height="15" rx="2" fill="#a7a9ab"/><rect x="17" y="54" width="26" height="2" fill="#8a8c8e"/>
-        <path d="M18 65h24l-2 26q-10 6-20 0z" fill="#d8c7a4"/><path d="M18.6 78h22.8l-1.4 13q-10 6-20 0z" fill="var(--k-paint,#c38a32)"/>
+        <path d="M18 65h24l-2 26q-10 6-20 0z" fill="#d8c7a4"/><path d="M18.6 78h22.8l-1.4 13q-10 6-20 0z" fill="var(--k-tool-color,#c38a32)"/>
       </g></svg></span>
     </figure>
     <div class="k-pin__captions">

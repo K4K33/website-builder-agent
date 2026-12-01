@@ -1,3 +1,5 @@
+> **ESIMERKKI / HISTORIA.** Moduulien B, A, F ja C kehitysloki 1.12.2026 (maalaus- ja kylpyhuone-esimerkit). Aiheesta riippumaton ohje: `docs/ANIMATION_QUALITY_PLAYBOOK.md`.
+
 # Kaurivo – scroll-animaatioiden playbook
 
 Rakentajalle (myös Gemma/Qwen): **älä keksi animaatiota itse**. Valitse moduuli päätöspuusta
