@@ -8,7 +8,7 @@ description: Rakenna yhdelle yritykselle Kaurivo-demo briefistä: tutkimus, 3 ko
 Syöte: brief (yrityksen nimi, alkuperäinen URL, mahdolliset omistajan huomiot). Tuloste: `build/<slug>/` + `report.md`. Ei julkaisua.
 
 ## 0. Pohja
-Lue `CLAUDE.md`, `AGENTS.md` ja `APP/docs/KAURIVO_MESTARI_PROMPT.md` (APP = `website-builder-agent/website-builder-agent`). Jos alkuperäinen sivu ei aukea tai aineisto ei riitä totuudenmukaiseen sivuun → **pysähdy ja raportoi mitä puuttuu**. Älä täytä keksityllä sisällöllä.
+Lue `CLAUDE.md`, `AGENTS.md` ja `website-builder-agent/website-builder-agent/docs/KAURIVO_MESTARI_PROMPT.md` (APP = `website-builder-agent/website-builder-agent`). Jos alkuperäinen sivu ei aukea tai aineisto ei riitä totuudenmukaiseen sivuun → **pysähdy ja raportoi mitä puuttuu**. Älä täytä keksityllä sisällöllä.
 
 ## 1. Brief → tutkimus (`build/<slug>/research.md`)
 - Vahvista yritys, alkuperäinen sivu, toimialan todelliset tehtävät, yhteystiedot, kielet, brändi, käytettävissä oleva media.

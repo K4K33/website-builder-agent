@@ -5,7 +5,7 @@ Sovelluskoodi on kansiossa `website-builder-agent/website-builder-agent/` (APP).
 
 ## Ensin luettavat
 1. `AGENTS.md` (juuri) – projektin säännöt, ei saa ohittaa.
-2. `APP/docs/KAURIVO_MESTARI_PROMPT.md` – voimassa oleva master-prompt. Lue ennen jokaista rakennusta, älä muistista.
+2. `website-builder-agent/website-builder-agent/docs/KAURIVO_MESTARI_PROMPT.md` – voimassa oleva master-prompt. Lue ennen jokaista rakennusta, älä muistista.
 3. Tarvittaessa: `APP/docs/KAURIVO_VISUAL_PLAYBOOK.md`, `KAURIVO_COLOUR_GUIDE.md`, `KAURIVO_3D_PREMIUM_MOTION_STANDARD_20261109.md`, `QUALITY.md`.
 
 ## Laatustandardit (tiivistelmä – master-prompt voittaa ristiriidassa)
