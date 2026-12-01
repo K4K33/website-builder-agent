@@ -25,3 +25,12 @@ def test_demolition_precedes_build_and_ends_inside_timeline():
 def test_reduced_motion_supported_and_bundle_present():
     assert "reduce" in SRC
     assert (D / "twin.min.js").stat().st_size > 100_000
+
+
+def test_photo_twin_endpoints_and_timeline():
+    src = (D / "ptwin.js").read_text()
+    assert "mountTwin" in src and "uRefVP" in src
+    import re
+    wins = [tuple(map(float, m)) for m in re.findall(r"t: \[([\d.]+), ([\d.]+)\]", src)]
+    assert wins and all(0 <= a < b <= 1 for a, b in wins)
+    assert (D / "cutout_masks.py").exists() and (D / "build_cutouts.py").exists()
