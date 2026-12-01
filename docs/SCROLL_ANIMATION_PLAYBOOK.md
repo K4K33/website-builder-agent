@@ -10,7 +10,7 @@ lopputila, ei JS:ää → luettava staattinen sivu. Testi: `node engine/scroll/t
 ## Päätöspuu (lyhyesti; kone-luettava versio: `engine/scroll/decision-tree.json`)
 
 1. Haluaako yritys rauhallisen, asiallisen sivun, tai onko kuvia alle 2 laadukasta? → **ei scroll-kohtausta** (vain E, kun se on valmis).
-2. Onko yrityksellä aito **ennen + jälkeen -kuvapari samasta kuvakulmasta** (maalaus, julkisivu, lattia, piha, siivous)? → **A paint-reveal**.
+2. Onko yrityksellä aito **ennen + jälkeen -kuvapari samasta kuvakulmasta**? → **F drag compare** aina (vertailutyökalu, mikä tahansa ala). Lisäksi pintakäsittelyaloilla (maalaus, lattia, pesu) voi kertoa työn **A paint-revealilla** ennen F:ää.
 3. Onko yksi terävä, iso kuva (≥ 1600 px leveä), jossa on 2–4 näyttämisen arvoista kohtaa? → **B pinned scene / kamerakierros**.
 4. Rakentava toimiala (kylpyhuone, keittiö, saneeraus) eikä aitoja vaihekuvia? → C (proseduraalinen 3D, kehityksessä), muuten ei kohtausta.
 5. Muut: ei kohtausta; tavallinen sisäänajo (E, kehityksessä).
@@ -60,6 +60,38 @@ p seuraa vieritystä 0/0.25/0.5/0.75/1 (virhe < 0.06), ei vaakavieritystä, ei k
 **Milloin käyttää**: maalaus (julkisivu, sisäseinä, katto), pintakäsittely, lattian hionta/lakkaus, pesu – kun on aito kuvapari samasta kohdasta.
 **Milloin EI**: kuvat eri kulmasta tai rajaukselta; muutos ei ole pinnan käsittelyä (purku, rakentaminen → C); vain jälkeen-kuva; asiakas haluaa rauhallisen sivun; sivulla jo toinen pinned-kohtaus.
 
-**Avoin**: Mestari-prompti vaatii ennen/jälkeen-vertailuun suoran vedon kuvan päällä (hiiri + kosketus + näppäimistö). Tämä moduuli on vieritysohjattu kerronta, ei vertailutyökalu; erillinen veto-ohjaus puuttuu. Päätös tarvitaan ennen asiakaskäyttöä.
+**Vertailu**: A on kerronta, ei vertailutyökalu. Mestari-promptin vaatima suora veto on erillisessä moduulissa F; käytä A:n jälkeen F samoilla kuvilla. Vetoa ei lisätä A:han (omistajan päätös 1.12.2026).
 
 **Testattu**: kuten B (oikea vieritys 390/1440, p-seuranta, canvas tyhjä alussa ja maalattu p ≥ 0.25, reduced-motion rinnakkain, 4× CPU ei pitkiä ruutuja). Vain havainnekuvilla, ei oikealla asiakkaan kuvaparilla eikä fyysisellä puhelimella.
+
+---
+
+## F – Drag compare (ennen/jälkeen kahvalla)
+
+**Mitä toimii**
+- Veto mistä tahansa kuvan kohdasta, ei vain kahvasta → iso kosketusalue puhelimessa. Kahvan kosketusalue 44 px.
+- `clip-path` jälkeen-kuvassa: kahvan molemmin puolin näkyy täysi kuva, ei läpikuultavaa välitilaa.
+- Nimilaput kuuluvat omaan kuvaansa, joten ne peittyvät luonnollisesti kahvan mukana.
+
+**Mitä EI toiminut (korjattu)**
+- Ensiversio aloitti vedon heti kosketuksesta: pystysuuntainen pyyhkäisy kuvan päällä hyppäytti kahvan sormen kohdalle (75 → 60). → Kosketuksessa suunnan lukitus: veto vasta vaakaliikkeestä, pystyliike jää selaimelle.
+- Testi väitti ensin, ettei sivu vieritä: osio oli sivun lopussa eikä alas voinut vierittää. → Testi vierittää ylöspäin. Opetus: tarkista testin oma oletus ennen koodin korjaamista.
+
+**Milloin käyttää**: aina kun on aito kuvapari samasta kohdasta – mikä tahansa ala.
+**Milloin EI**: kuvat eri kulmasta tai eri rajauksella (vertailu valehtelee); vain yksi kuva; kuvapari ei ole yrityksen oma.
+
+**Testattu**: hiiri 1440×900 ja sormiveto 390×844 (CDP touch-tapahtumat), näppäimistö, pikselit samasta kohdasta 0/25/50/75/100 %, pystypyyhkäisy vierittää sivua eikä siirrä kahvaa, ei vaakavieritystä, reduced-motion ja ilman JS:ää rinnakkain. Fyysisellä puhelimella ei testattu.
+
+---
+
+## Impeccable-arvio 1.12.2026 (B + A) ja korjaukset
+
+Kaksi erillistä arviota (suunnittelija-arvio + automaattinen tunnistin). Lähtötaso 21/32 (Nielsen, 7 ja 10 n/a).
+Yleiset opit rakentajalle:
+
+1. **Animaatio ei saa kertoa väärää työprosessia.** Maalaus suoraan hilseilevän päälle, vedot ikkunoiden läpi ja "lauta kerrallaan" kahden laudan vedoilla → ammattilainen menettää luottamuksen. Korjaus: A tukee vaiheita (`passes`), välivaihekuvaa ja listamaskia; vetojen määrä = lautojen määrä.
+2. **Zoom-katto voi tehdä kamerakierroksesta paikallaan seisovan.** Kun kuva on vain hieman näyttöä leveämpi, eri kohteet puristuvat samaan reunaan. Korjaus: lähdekuva ≥ 1,6 × näytön leveys (havainnekuvat nyt 2400 px) ja vältä kohteita aivan kuvan reunassa.
+3. **Staattinen tila tarvitsee oman merkityksensä.** Nimeämättömät pisteet ja kuvat ilman nimilappua eivät kerro mitään → A:n tilat saavat `data-label`-nimilapun, B:n pisteet piilotetaan kapealla staattisella näytöllä.
+4. **Kerrokset piilotetaan `opacity`-arvolla, ei `visibility`-arvolla**, jotta alt-teksti säilyy ruudunlukijalle.
+5. **Ohituslinkki** (`k-pin__skip`) ennen jokaista pinned-kohtausta.
+6. Tunnistin: `cream-palette` (#f5f3ee) → neutraali #f4f4f2. Uusinta ajoa: 0 löydöstä.

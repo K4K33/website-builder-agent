@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kaurivo/compare",
+  "title": "Drag compare (module F) – before/after with a handle, any trade",
+  "description": "JSON inside <script type=\"application/json\" data-k-params> in a figure[data-k-compare]. Needs the company's own BEFORE and AFTER photo of the same view, same size and framing.",
+  "type": "object",
+  "properties": {
+    "start": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.5, "description": "Initial handle position (0 = all after, 1 = all before)." },
+    "beforeLabel": { "type": "string", "default": "ennen", "description": "Word used in the screen-reader value text." },
+    "afterLabel": { "type": "string", "default": "jälkeen" }
+  },
+  "x-html": {
+    "figure": "<figure class=\"k-cmp\" data-k-compare><div class=\"k-cmp__frame\"> .k-cmp__before(img + p.k-cmp__label) , .k-cmp__after(img + p.k-cmp__label) , div.k-cmp__handle[role=slider][tabindex=0][aria-label][aria-valuemin=0][aria-valuemax=100] > span.k-cmp__grip > svg </div><figcaption/></figure>",
+    "colours": "--k-accent = focus ring of the handle"
+  }
+}

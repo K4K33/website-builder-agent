@@ -4,14 +4,15 @@
   "rule": "Walk the questions in order; the first 'yes' decides. At most one pinned scene per page. 'none' is a valid, high-quality outcome.",
   "questions": [
     { "id": "calm", "ask": "Does the company want a calm, matter-of-fact site, or has it fewer than 2 good photos?", "yes": "none" },
-    { "id": "before_after", "ask": "Is there a genuine before + after photo pair of the same view (painting, façade, floor, yard, cleaning)?", "yes": "paint-reveal" },
+    { "id": "before_after", "ask": "Is there a genuine before + after photo pair of the same view?", "yes": "compare", "also": "paint-reveal before the compare when the work is surface treatment (painting, floor, washing)" },
     { "id": "one_rich_image", "ask": "Is there one sharp large photo (>= 1600px wide) with 2-4 points worth showing closer?", "yes": "pinned-scene" },
     { "id": "build_trade", "ask": "Construction trade (bathroom, kitchen, renovation) without real stage photos?", "yes": "procedural-3d", "status": "not-built" }
   ],
   "default": "none",
   "modules": {
     "pinned-scene": { "path": "engine/scroll/pinned-scene", "status": "tested" },
-    "paint-reveal": { "path": "engine/scroll/paint-reveal", "status": "tested-illustration-only", "open": "master prompt direct-drag comparison not implemented" },
+    "paint-reveal": { "path": "engine/scroll/paint-reveal", "status": "tested-illustration-only", "note": "storytelling only; pair with compare for the direct-drag comparison" },
+    "compare": { "path": "engine/scroll/compare", "status": "tested-illustration-only" },
     "procedural-3d": { "path": "engine/scroll/procedural-3d", "status": "not-built" },
     "none": { "note": "No scroll scene. Plain readable sections." }
   }

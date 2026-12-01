@@ -8,33 +8,36 @@
 <meta name="description" content="Kaurivon sisäinen scroll-animaatioiden kehitysdemo. Havainnekuvat ja esimerkkiteksti, ei Maalaus Valon vahvistettua sisältöä.">
 <link rel="stylesheet" href="../../engine/scroll/pinned-scene/pinned-scene.css">
 <link rel="stylesheet" href="../../engine/scroll/paint-reveal/paint-reveal.css">
+<link rel="stylesheet" href="../../engine/scroll/compare/compare.css">
 <link rel="stylesheet" href="site.css">
 <script defer src="../../engine/scroll/pinned-scene/pinned-scene.js"></script>
 <script defer src="../../engine/scroll/paint-reveal/paint-reveal.js"></script>
+<script defer src="../../engine/scroll/compare/compare.js"></script>
 </head>
 <body>
 <p class="notice">Sisäinen kehitysdemo animaatiomoduuleille. Kuvat ovat koodilla piirrettyjä havainnekuvia ja tekstit esimerkkejä; Maalaus Valon oikeaa sisältöä ei ole vielä tarkistettu.</p>
-<header class="top"><b>Maalaus Valo</b><nav aria-label="Päävalikko"><a href="#kartoitus">Kuntokartoitus</a><a href="#maalaus">Maalaus</a><a href="#yhteys">Yhteys</a></nav></header>
+<header class="top"><b>Maalaus Valo</b><nav aria-label="Päävalikko"><a href="#kartoitus">Kartoitus</a><a href="#maalaus">Maalaus</a><a href="#vertaa">Vertaa</a></nav></header>
 
 <main>
 <section class="intro">
   <h1>Puutalon julkisivu, joka kestää taas vuosia</h1>
-  <p>Esimerkkiteksti: katsomme ensin, mitä seinä kertoo, ja maalaamme vasta sitten. Vieritä alas ja seuraa, mitä kartoituksessa huomataan.</p>
+  <p>Katsomme ensin, mitä seinä kertoo, ja maalaamme vasta sitten. Vieritä alas ja seuraa, mitä kartoituksessa huomataan.</p>
 </section>
 
 <header class="chapter" id="kartoitus">
   <h2>Ennen kuin pensseli koskee seinään</h2>
-  <p>Esimerkkiteksti: kuntokartoituksessa käydään julkisivu läpi kohta kohdalta. Näin se etenee.</p>
+  <p>Kuntokartoituksessa julkisivu käydään läpi kohta kohdalta. Näin se etenee.</p>
 </header>
 
 <section class="k-pin" data-k-pin style="--k-aspect:1.6" aria-label="Kuntokartoitus julkisivusta">
+  <a class="k-pin__skip" href="#maalaus">Ohita animaatio</a>
   <div class="k-pin__stage">
-    <div class="k-pin__media"><img src="img/julkisivu-ennen.webp" width="1600" height="1000" alt="Havainnekuva: haalistunut keltainen puujulkisivu, jossa maali hilseilee ikkunoiden alla ja sokkelin vieressä."></div>
+    <div class="k-pin__media"><img src="img/julkisivu-ennen.webp" width="2400" height="1500" alt="Havainnekuva: haalistunut keltainen puujulkisivu, jossa maali hilseilee ikkunoiden alla ja sokkelin vieressä."></div>
     <p class="k-pin__note">Havainnekuva, ei yrityksen kohde</p>
     <div class="k-pin__marks">
-      <p class="k-pin__mark" data-k-at="0.18,0.4" data-k-x="0.33" data-k-y="0.76"><span>Paljas puu ikkunan alla</span></p>
+      <p class="k-pin__mark" data-k-at="0.18,0.4" data-k-x="0.33" data-k-y="0.74"><span>Paljas puu ikkunan alla</span></p>
       <p class="k-pin__mark" data-k-at="0.42,0.62" data-k-x="0.62" data-k-y="0.29" data-k-pref="left"><span>Vuorilauta hilseilee</span></p>
-      <p class="k-pin__mark" data-k-at="0.64,0.84" data-k-x="0.2" data-k-y="0.83"><span>Likaa ja hometta alalaudoissa</span></p>
+      <p class="k-pin__mark" data-k-at="0.64,0.84" data-k-x="0.2" data-k-y="0.78"><span>Likaa ja hometta alalaudoissa</span></p>
     </div>
     <div class="k-pin__captions">
       <div data-k-at="0,0.18"><h3>Koko seinä ensin</h3><p>Haalistuminen kertoo auringosta, hilseily kosteudesta. Kumpikin vaatii eri esikäsittelyn.</p></div>
@@ -48,24 +51,26 @@
   <script type="application/json" data-k-params>
   {"length":"420vh","ease":0.12,"aspect":1.6,
    "camera":[{"at":0,"x":0.5,"y":0.5,"zoom":1},{"at":0.08,"x":0.5,"y":0.5,"zoom":1},
-             {"at":0.22,"x":0.33,"y":0.74,"zoom":1.4},{"at":0.36,"x":0.33,"y":0.74,"zoom":1.4},
-             {"at":0.46,"x":0.62,"y":0.3,"zoom":1.4},{"at":0.58,"x":0.62,"y":0.3,"zoom":1.4},
-             {"at":0.68,"x":0.2,"y":0.8,"zoom":1.4},{"at":0.8,"x":0.2,"y":0.8,"zoom":1.4},
+             {"at":0.22,"x":0.33,"y":0.72,"zoom":1.9},{"at":0.36,"x":0.33,"y":0.72,"zoom":1.9},
+             {"at":0.46,"x":0.62,"y":0.32,"zoom":2},{"at":0.58,"x":0.62,"y":0.32,"zoom":2},
+             {"at":0.68,"x":0.2,"y":0.76,"zoom":1.8},{"at":0.8,"x":0.2,"y":0.76,"zoom":1.8},
              {"at":0.92,"x":0.5,"y":0.5,"zoom":1},{"at":1,"x":0.5,"y":0.5,"zoom":1}]}
   </script>
 </section>
 
 <header class="chapter" id="maalaus">
   <h2>Lauta kerrallaan, koko pituudelta</h2>
-  <p>Esimerkkiteksti: jokainen lauta maalataan yhdellä vedolla päästä päähän, jotta pintaan ei jää jatkoskohtia.</p>
+  <p>Jokainen lauta maalataan yhdellä vedolla päästä päähän, jotta pintaan ei jää jatkoskohtia.</p>
 </header>
 
-<section class="k-pin k-paint" data-k-paint style="--k-aspect:1.6" aria-label="Julkisivu ennen ja jälkeen maalauksen">
+<section class="k-pin k-paint" data-k-paint style="--k-aspect:1.6" aria-label="Julkisivun maalaus vaihe vaiheelta">
+  <a class="k-pin__skip" href="#vertaa">Ohita animaatio</a>
   <div class="k-pin__stage">
-    <p class="k-pin__note k-paint__note">Havainnekuva, ei yrityksen kohde</p>
     <figure class="k-paint__figure">
-      <img class="k-paint__before" src="img/julkisivu-ennen.webp" width="1600" height="1000" alt="Ennen: haalistunut ja hilseilevä keltainen puujulkisivu (havainnekuva).">
-      <img class="k-paint__after" src="img/julkisivu-jalkeen.webp" width="1600" height="1000" alt="Jälkeen: sama julkisivu tasaisen okrankeltaiseksi maalattuna valkoisin listoin (havainnekuva).">
+      <p class="k-pin__note">Havainnekuva, ei yrityksen kohde</p>
+      <div class="k-paint__shot k-paint__before" data-label="Ennen"><img src="img/julkisivu-ennen.webp" width="2400" height="1500" alt="Ennen: haalistunut ja hilseilevä keltainen puujulkisivu."></div>
+      <div class="k-paint__shot k-paint__layer" data-label="Kaavittu, pesty ja pohjamaalattu"><img src="img/julkisivu-pohjamaalattu.webp" width="2400" height="1500" alt="Välivaihe: irtoava maali kaavittu, lika pesty ja paljaat kohdat pohjamaalattu."></div>
+      <div class="k-paint__shot k-paint__layer" data-label="Valmis"><img src="img/julkisivu-jalkeen.webp" width="2400" height="1500" alt="Valmis: sama julkisivu okrankeltaiseksi maalattuna, listat valkoiset."></div>
       <canvas class="k-paint__canvas" aria-hidden="true"></canvas>
       <span class="k-paint__tool" aria-hidden="true"><svg viewBox="0 0 100 100"><g transform="rotate(28 30 96)">
         <rect x="23" y="4" width="14" height="48" rx="7" fill="#7a5233"/><rect x="25" y="8" width="3" height="40" rx="1.5" fill="#9a6d47"/>
@@ -74,21 +79,46 @@
       </g></svg></span>
     </figure>
     <div class="k-pin__captions">
-      <div data-k-at="0,0.1"><h3>Ennen</h3><p>Haalistunut pinta ja paljaaksi kulunut puu ikkunoiden alla.</p></div>
-      <div data-k-at="0.1,0.9"><h3>Pohjamaalin jälkeen pintamaali</h3><p>Vedot kulkevat laudan suuntaisesti, ylhäältä alas, ettei valuma osu jo maalattuun.</p></div>
-      <div data-k-at="0.9,1"><h3>Jälkeen</h3><p>Tasainen sävy ja suorat rajat listoihin.</p></div>
+      <div data-k-at="0,0.08"><h3>Ennen</h3><p>Haalistunut pinta ja paljaaksi kulunut puu ikkunoiden alla.</p></div>
+      <div data-k-at="0.08,0.36"><h3>Kaavinta, pesu ja pohjamaali</h3><p>Irtoava maali kaavitaan, seinä pestään ja paljaat kohdat pohjamaalataan.</p></div>
+      <div data-k-at="0.36,0.71"><h3>Pintamaali lauta kerrallaan</h3><p>Vedot kulkevat laudan suuntaisesti ylhäältä alas, ettei valuma osu jo maalattuun.</p></div>
+      <div data-k-at="0.71,0.9"><h3>Listat omana vaiheenaan</h3><p>Vuorilaudat ja nurkkalaudat maalataan valkoisiksi vasta seinän jälkeen.</p></div>
+      <div data-k-at="0.9,1"><h3>Valmis</h3><p>Tasainen sävy ja suorat rajat listoihin.</p></div>
     </div>
     <div class="k-pin__rail"></div>
   </div>
   <script type="application/json" data-k-params>
-  {"length":"320vh","ease":0.12,"direction":"rows","strokes":15,"alternate":true,"region":[0,0.07,1,0.85],"focus":[0.3,0.5],"paintFrom":0.1,"paintTo":0.9}
+  {"length":"400vh","ease":0.12,"focus":[0.3,0.5],"direction":"rows","alternate":true,"region":[0,0.07,1,0.85],
+   "passes":[
+     {"layer":0,"from":0.08,"to":0.34,"strokes":15,"wet":0},
+     {"layer":1,"from":0.38,"to":0.7,"strokes":30,"mask":"img/julkisivu-listat-maski.png","maskMode":"exclude"},
+     {"layer":1,"from":0.72,"to":0.88,"strokes":10,"mask":"img/julkisivu-listat-maski.png","maskMode":"only","tool":false}
+   ]}
   </script>
+</section>
+
+<section class="compare-wrap" id="vertaa">
+  <header class="chapter">
+    <h2>Vertaa itse</h2>
+    <p>Vedä kuvan päällä sivulle ja katso sama seinä ennen ja jälkeen.</p>
+  </header>
+  <figure class="k-cmp" data-k-compare>
+    <div class="k-cmp__frame">
+      <div class="k-cmp__before"><img src="img/julkisivu-ennen.webp" width="2400" height="1500" alt="Ennen: haalistunut ja hilseilevä keltainen puujulkisivu."><p class="k-cmp__label">Ennen</p></div>
+      <div class="k-cmp__after"><img src="img/julkisivu-jalkeen.webp" width="2400" height="1500" alt="Jälkeen: sama julkisivu tasaisen okrankeltaiseksi maalattuna."><p class="k-cmp__label">Jälkeen</p></div>
+      <div class="k-cmp__handle" role="slider" tabindex="0" aria-label="Ennen ja jälkeen -vertailu" aria-valuemin="0" aria-valuemax="100">
+        <span class="k-cmp__grip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
+      </div>
+    </div>
+    <figcaption>Havainnekuva, ei yrityksen kohde.</figcaption>
+    <script type="application/json" data-k-params>{"start":0.5,"beforeLabel":"ennen","afterLabel":"jälkeen"}</script>
+  </figure>
 </section>
 </main>
 
 <footer class="contact" id="yhteys">
-  <h2>Yhteystiedot</h2>
-  <p>Maalaus Valon yhteystiedot lisätään vasta, kun ne on tarkistettu yrityksen omalta sivulta.</p>
+  <h2>Kuntokartoituksen tilaus</h2>
+  <p>Tilauslinkki ja Maalaus Valon yhteystiedot lisätään tähän, kun ne on tarkistettu yrityksen omalta sivulta. Demossa ei näytetä arvattuja numeroita.</p>
 </footer>
 </body>
 </html>

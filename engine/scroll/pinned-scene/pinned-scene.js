@@ -128,7 +128,7 @@
       }
     }
     var s = pin(root, render);
-    s.resize = function () { size(s); };
+    s.resize = function () { size(s); marks.forEach(function (m) { m._lw = null; }); };   // fonts/rotation change label widths
     if (img && !img.complete) img.addEventListener('load', function () { size(s); draw(s); });
     return s;
   }

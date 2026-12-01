@@ -56,8 +56,14 @@
   font-size: .75rem; line-height: 1.5; padding: .1em .5em; color: #fff; background: rgb(20 19 17 / .72);
 }
 @media (max-width: 719px) {
-  .k-pin:not(.k-pin--live) .k-pin__mark span { display: none; } /* small static image: dots only, captions carry the text */
+  .k-pin:not(.k-pin--live) .k-pin__marks { display: none; } /* small static image: unlabeled dots mean nothing; captions carry the text */
 }
+/* Skip link: first focusable thing before a pinned section, visible on focus. */
+.k-pin__skip {
+  position: absolute; left: 1rem; top: 1rem; z-index: 3; padding: .5rem .8rem; color: #fff; background: #1b1a17;
+  outline: 2px solid var(--k-accent, #e2a13d); outline-offset: 2px;
+}
+.k-pin__skip:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; outline: 0; }
 .k-pin__rail {
   position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
   background: var(--k-accent, #e2a13d); transform-origin: 0 50%; transform: scaleX(0);
