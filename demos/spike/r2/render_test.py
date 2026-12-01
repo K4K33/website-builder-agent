@@ -5,6 +5,7 @@ No downloaded assets yet (Poly Haven / ambientCG hosts are not reachable from th
 materials are procedural Cycles node setups, fixtures are subdivision-surface models built here.
 """
 import math
+import os
 import sys
 import time
 
@@ -13,6 +14,7 @@ import bmesh
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/r2.png"
 SAMPLES = int(sys.argv[2]) if len(sys.argv) > 2 else 128
+ASSETS = os.environ.get("KAURIVO_ASSETS", "")   # Poly Haven CC0 files, see docs/ASSETS.md
 W, D, H = 2.4, 2.1, 2.5          # room: x width, y depth (back wall at y=D), z height
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -118,6 +120,48 @@ def wood_build(nt, b):
     L.new(bump.outputs["Normal"], b.inputs["Normal"])
 
 
+def img(name, prefix, size_m, box=False, coat=0.0, rough_mul=1.0, tint=None):
+    """PBR material from Poly Haven maps (diff/nor_gl/rough) in object space at real-world size."""
+    def build(nt, b):
+        N, L = nt.nodes, nt.links
+        co = N.new("ShaderNodeTexCoord")
+        mp = N.new("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = (1 / size_m,) * 3
+        L.new(co.outputs["Object"], mp.inputs["Vector"])
+        def tex(kind, srgb):
+            t = N.new("ShaderNodeTexImage")
+            t.image = bpy.data.images.load(f"{ASSETS}/{prefix}_{kind}_2k.jpg")
+            t.image.colorspace_settings.name = "sRGB" if srgb else "Non-Color"
+            if box:
+                t.projection = "BOX"
+                t.projection_blend = 0.15
+            L.new(mp.outputs["Vector"], t.inputs["Vector"])
+            return t
+        diff = tex("diff", True).outputs["Color"]
+        if tint:   # keep the texture's structure, replace its colour
+            hs = N.new("ShaderNodeHueSaturation")
+            hs.inputs["Saturation"].default_value = 0.0
+            L.new(diff, hs.inputs["Color"])
+            mx = N.new("ShaderNodeMix")
+            mx.data_type = "RGBA"
+            mx.blend_type = "MULTIPLY"
+            mx.inputs["Factor"].default_value = 1.0
+            mx.inputs["B"].default_value = (*tint, 1)
+            L.new(hs.outputs["Color"], mx.inputs["A"])
+            diff = mx.outputs["Result"]
+        L.new(diff, b.inputs["Base Color"])
+        r = N.new("ShaderNodeMath")
+        r.operation = "MULTIPLY"
+        r.inputs[1].default_value = rough_mul
+        L.new(tex("rough", False).outputs["Color"], r.inputs[0])
+        L.new(r.outputs["Value"], b.inputs["Roughness"])
+        nm = N.new("ShaderNodeNormalMap")
+        L.new(tex("nor_gl", False).outputs["Color"], nm.inputs["Color"])
+        L.new(nm.outputs["Normal"], b.inputs["Normal"])
+        b.inputs["Coat Weight"].default_value = coat
+    return mat(name, build)
+
+
 def obj_from_bm(name, bm, material, subsurf=0, bevel=0.0, smooth=True):
     me = bpy.data.meshes.new(name)
     bm.to_mesh(me)
@@ -138,12 +182,15 @@ def obj_from_bm(name, bm, material, subsurf=0, bevel=0.0, smooth=True):
     return ob
 
 
-def box(name, size, loc, material, bevel=0.0, subsurf=0, taper_front=1.0):
+def box(name, size, loc, material, bevel=0.0, subsurf=0, taper_front=1.0, taper_bottom=1.0):
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=1.0)
     for v in bm.verts:
         if v.co.y < 0 and taper_front != 1.0:      # front (-y) narrower: toilet bowl shape
             v.co.x *= taper_front
+        if v.co.z < 0 and taper_bottom != 1.0:     # narrower towards the floor
+            v.co.x *= taper_bottom
+            v.co.y *= 0.5 + taper_bottom / 2
         v.co.x *= size[0]
         v.co.y *= size[1]
         v.co.z *= size[2]
@@ -195,12 +242,21 @@ M_mat = mat("bathmat", principled((0.55, 0.53, 0.49), 1.0, **{"Sheen Weight": 0.
 M_led = mat("led", principled((1, 1, 1), 0.5, **{"Emission Color": (1.0, 0.78, 0.55, 1), "Emission Strength": 12.0}))
 M_shadow_gap = mat("gap", principled((0.02, 0.02, 0.02), 0.9))
 
+if ASSETS:
+    M_wall = img("wall_tiles_ph", "long_white_tiles", 1.27, coat=0.2, rough_mul=0.8)
+    M_floor = img("floor_tiles_ph", "large_floor_tiles_02", 1.5)
+    M_wood = img("oak_ph", "oak_veneer_01", 1.83, box=True)
+    M_towel = img("terry_ph", "terry_cloth", 0.37, tint=(1.6, 1.55, 1.45))
+
 # ---------- room ----------
 half = math.pi / 2
 plane("floor", W, D, M_floor, (W / 2, D / 2, 0), (0, 0, 0))
 plane("ceiling", W, D, M_ceiling, (W / 2, D / 2, H), (math.pi, 0, 0))
 plane("back", W, H, M_wall, (W / 2, D, H / 2), (half, 0, math.pi))
-plane("front", W, H, M_wall, (W / 2, 0, H / 2), (half, 0, 0))
+# front wall with a doorway (0.8 x 2.05 m) behind the camera: daylight from the HDRI comes in through it
+plane("front_l", 0.3, H, M_wall, (0.15, 0, H / 2), (half, 0, 0))
+plane("front_r", W - 1.1, H, M_wall, (1.1 + (W - 1.1) / 2, 0, H / 2), (half, 0, 0))
+plane("front_top", 0.8, H - 2.05, M_wall, (0.7, 0, 2.05 + (H - 2.05) / 2), (half, 0, 0))
 plane("left", D, H, M_wall, (0, D / 2, H / 2), (half, 0, -half))
 plane("right", D, H, M_wall, (W, D / 2, H / 2), (half, 0, half))
 
@@ -215,8 +271,8 @@ box("drain", (0.7, 0.06, 0.004), (0.45, D - 0.62, 0.002), M_brushed)
 
 # ---------- wall-hung toilet (back wall, centre) ----------
 tx = 1.28
-box("toilet_body", (0.36, 0.53, 0.28), (tx, D - 0.265, 0.27), M_ceramic, subsurf=3, taper_front=0.78)
-box("toilet_seat", (0.37, 0.48, 0.03), (tx, D - 0.29, 0.425), M_ceramic, bevel=0.012, subsurf=2, taper_front=0.82)
+box("toilet_body", (0.36, 0.54, 0.3), (tx, D - 0.27, 0.26), M_ceramic, bevel=0.05, taper_front=0.86, taper_bottom=0.86)
+box("toilet_lid", (0.37, 0.52, 0.04), (tx, D - 0.27, 0.43), M_ceramic, bevel=0.016, taper_front=0.86)
 box("flush_plate", (0.22, 0.012, 0.145), (tx, D - 0.006, 1.02), M_brushed, bevel=0.004)
 box("flush_gap", (0.002, 0.014, 0.12), (tx, D - 0.006, 1.02), M_shadow_gap)
 
@@ -271,7 +327,7 @@ for i, (x, y) in enumerate([(0.75, 1.35), (1.75, 1.0)]):
 door = bpy.data.lights.new("door", "AREA")
 door.shape = "RECTANGLE"
 door.size, door.size_y = 0.8, 2.0
-door.energy = 70
+door.energy = 20 if ASSETS else 70
 door.color = (0.95, 0.97, 1.0)
 ob = bpy.data.objects.new("door", door)
 ob.location = (1.0, 0.03, 1.05)
@@ -279,12 +335,25 @@ ob.rotation_euler = (-half, 0, 0)      # faces +y into the room
 scene.collection.objects.link(ob)
 scene.world = bpy.data.worlds.new("w")
 scene.world.color = (0.02, 0.02, 0.02)
+if ASSETS:   # HDRI world, seen and lit through the doorway
+    scene.world.use_nodes = True
+    wn = scene.world.node_tree
+    env = wn.nodes.new("ShaderNodeTexEnvironment")
+    env.image = bpy.data.images.load(f"{ASSETS}/bathroom_2k.hdr")
+    wn.links.new(env.outputs["Color"], wn.nodes["Background"].inputs["Color"])
+    wn.nodes["Background"].inputs["Strength"].default_value = 1.5
+    # CC0 props: basket under the floating vanity, plant in the corner
+    for gid, loc in (("wicker_basket_02", (1.95, D - 0.27, 0)), ("potted_plant_02", (W - 0.3, 0.75, 0))):
+        bpy.ops.import_scene.gltf(filepath=f"{ASSETS}/{gid}/{gid}_1k.gltf")
+        for ob in bpy.context.selected_objects:
+            if ob.parent is None:
+                ob.location = loc
 
 # ---------- camera: inside, eye level, level horizon (vertical lines stay vertical) ----------
 cd = bpy.data.cameras.new("cam")
 cd.lens = 17
 cd.sensor_width = 36
-cd.shift_y = -0.08
+cd.shift_y = -0.16
 cam = bpy.data.objects.new("cam", cd)
 cam.location = (1.45, 0.12, 1.5)
 cam.rotation_euler = (half, 0, math.radians(-4))
@@ -312,7 +381,7 @@ try:
     vs.look = "AgX - Medium High Contrast"
 except TypeError:
     pass
-vs.exposure = -0.55
+vs.exposure = -0.15 if ASSETS else -0.55
 scene.render.image_settings.file_format = "PNG"
 scene.render.filepath = OUT
 
