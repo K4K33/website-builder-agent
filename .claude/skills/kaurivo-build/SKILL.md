@@ -1,0 +1,43 @@
+---
+name: kaurivo-build
+description: Rakenna yhdelle yritykselle Kaurivo-demo briefistä: tutkimus, 3 konseptia, koodi, Playwright-kuvakaappaukset (390/768/1440), kriittinen arvio ja korjauskierrokset kunnes laatuportti menee läpi. Käytä kun pyydetään rakentamaan tai korjaamaan asiakasdemo.
+---
+
+# kaurivo-build
+
+Syöte: brief (yrityksen nimi, alkuperäinen URL, mahdolliset omistajan huomiot). Tuloste: `build/<slug>/` + `report.md`. Ei julkaisua.
+
+## 0. Pohja
+Lue `CLAUDE.md`, `AGENTS.md` ja `APP/docs/KAURIVO_MESTARI_PROMPT.md` (APP = `website-builder-agent/website-builder-agent`). Jos alkuperäinen sivu ei aukea tai aineisto ei riitä totuudenmukaiseen sivuun → **pysähdy ja raportoi mitä puuttuu**. Älä täytä keksityllä sisällöllä.
+
+## 1. Brief → tutkimus (`build/<slug>/research.md`)
+- Vahvista yritys, alkuperäinen sivu, toimialan todelliset tehtävät, yhteystiedot, kielet, brändi, käytettävissä oleva media.
+- Päätarjooma yrityksen omin sanoin + lähde-URL + tarkka lainaus.
+- Lähdekuvat: lataa ja katso ne (Read), kirjaa aihe, pikselikoko, käyttöoikeuden tila, hylätyt kandidaatit.
+- Väiteluettelo: jokainen julkinen fakta (palvelu, hinta, yhteystieto) → URL + lainaus. Tuntematon = HOLD.
+
+## 2. Suunnittelu: 3 konseptia
+Tee A/B/C, jotka eroavat rakenteeltaan (ei vain väreiltä), kukin yrityksen omasta aineistosta perusteltuna. Renderöi kullekin etusivu + yksi palvelupolku, mobiili 390 ja työpöytä 1440 (`build/<slug>/concepts/`). Valitse yksi ja kirjaa perustelu sekä hylkäysten syyt.
+
+## 3. Koodi
+Staattinen HTML/CSS/JS kansioon `build/<slug>/site/`. Säännöt: CLAUDE.md:n standardit; oikea `<title>`, `lang`, meta description per sivu; logo vain jos oikea; scroll-animaatio koko sivulle (IntersectionObserver/CSS, reduced-motion-varaus); ei ulkoisia hotlinkkejä; tehtäväkohtainen ensimmäinen näkymä per sivutyyppi; yhteydenotto näkyvissä varhain.
+
+## 4. Kuvakaappaukset
+Aja Node-Playwrightilla paikallinen palvelin ja kaappaa **jokainen reitti** leveyksillä 390, 768, 1440 (full page + ensimmäinen näkymä) kansioon `build/<slug>/shots/`. Mittaa DOM:sta: vaakavieritys, tekstipalstan leveys (ei kapeita palstoja), rikkinäiset kuvat, konsolivirheet, otsikon rivittyminen. Katso kuvat itse (Read).
+
+## 5. Kriittinen arvio
+Arvioi kuin kokenut suunnittelija, ei rakentaja. Tarkista: ensivaikutelma 5 s (mitä yritys tekee, mitä seuraavaksi), palkki/kortti-rytmi, AI-vaikutelma 0–10 (diagnostinen) perusteluineen, kuvien terävyys ja rajaus, typografia, toistuvat CTA:t, copy suomeksi, keksityt väitteet, liike ja reduced-motion, yhteydenottopolku. Listaa viat vakavuusjärjestyksessä (kriittinen / merkittävä / pieni).
+
+## 6. Korjauskierros
+Korjaa viat → kaappaa uudelleen → arvioi uudelleen. Toista kunnes **laatuportti** täyttyy tai 4 kierrosta on käytetty.
+
+Laatuportti (kaikki):
+- ei kriittisiä eikä merkittäviä vikoja viimeisellä kierroksella;
+- ei vaakavieritystä, rikkinäisiä kuvia eikä konsolivirheitä 390/768/1440;
+- jokainen väite jäljitettävissä väiteluetteloon, ei keksittyjä logoja/referenssejä;
+- AI-vaikutelma ≤ 4 perusteluineen;
+- päätarjooma ja yhteydenotto löytyvät ensimmäisestä mobiilinäkymästä.
+Jos portti ei mene läpi 4 kierroksella: raportoi jäljellä olevat viat, älä väitä valmista.
+
+## 7. Raportti (`build/<slug>/report.md`)
+Tarkastettu / muutettu / testattu (komennot + tulokset) / ei tehty / tarvittava hyväksyntä. Merkitse tila **HOLD**, ellei `utils/demo_origin_gate.py`, `utils/release_safety.py`, riippumaton visuaaliarvio ja live-selaintarkistus ole läpäisty samalle versiolle (ne vaativat omistajan toimia; älä aja niitä väittääksesi valmiutta).
