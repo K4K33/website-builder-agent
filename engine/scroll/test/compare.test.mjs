@@ -1,4 +1,4 @@
-// Real-input test for the drag compare module (F): mouse drag, finger drag (CDP touch events),
+// Real-input test for the drag compare module (F). Edge drags stop 0.5 % inside: touch points are rounded to whole px.: mouse drag, finger drag (CDP touch events),
 // keyboard, pixel check at 0/25/50/75/100 %, vertical page scroll still works on touch, no-JS
 // and reduced-motion fallbacks.
 //   node engine/scroll/test/compare.test.mjs <page.html>
@@ -58,11 +58,11 @@ for (const [name, opts] of Object.entries({
     await page.waitForTimeout(80);
   };
 
-  await drag(0.5, 0.999); const shotBefore = await probe(); check(await val() >= 99, `${name}: drag to right edge -> ${await val()}`);
-  await drag(0.999, 0.001); const shotAfter = await probe(); check(await val() <= 1, `${name}: drag to left edge -> ${await val()}`);
+  await drag(0.5, 0.995); const shotBefore = await probe(); check(await val() >= 99, `${name}: drag to right edge -> ${await val()}`);
+  await drag(0.995, 0.005); const shotAfter = await probe(); check(await val() <= 1, `${name}: drag to left edge -> ${await val()}`);
   check(!shotBefore.equals(shotAfter), `${name}: probe pixels differ between before and after`);
   for (const f of [0.25, 0.5, 0.75]) {
-    await drag(0.001, f);
+    await drag(0.005, f);
     const v = await val(), shot = await probe();
     check(Math.abs(v - f * 100) <= 2, `${name}: drag 0 -> ${f * 100}% gives ${v}`);
     // probe sits at 50 %: handle left of it shows AFTER there, right of it shows BEFORE

@@ -197,7 +197,7 @@ form.demo input:focus,form.demo textarea:focus,form.demo select:focus{outline:no
 .k-pin{--k-stage:var(--ink);--k-ink:var(--bone);--k-accent:#8b95ff}
 .k-pin h3{font-family:var(--display)}
 .motion-head{padding-block:10vh 6vh}.motion-head .ptitle{margin-bottom:3vh}.motion-head p{margin:0;max-width:56ch;color:var(--bone-2)}
-.cmp-wrap{padding-block:10vh 14vh}.cmp-wrap .k-cmp{margin:0;width:calc(100% - .7px)} /* fractional right edge: touch hit-testing rounds to whole pixels, an integer edge leaves the last pixel outside the frame */
+.cmp-wrap{padding-block:10vh 14vh}.cmp-wrap .k-cmp{margin:0}
 
 [data-rise]{transform:translateY(calc((1 - var(--v,1)) * 56px));opacity:calc(.3 + var(--v,1) * .7)}
 @media (prefers-reduced-motion:reduce){[data-rise]{transform:none;opacity:1}.hero{height:auto}.stage{position:relative}.curtain{position:relative;min-height:100svh}
