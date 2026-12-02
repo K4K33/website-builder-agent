@@ -47,6 +47,9 @@
     "page_rules.test passes for every view: one CTA in the first viewport, one visible [data-logo], text opacity >= 0.4 at load, no decorative 0X numbering, at most one 'ei ... vaan' contrast, at most one sticky scene per view, no external requests, scroll-up free.",
     "Hash-routed pages: modules re-measure after a view switch (resize event); skip links do not use #hash.",
     "Learnings: docs/BUILDER_LEARNINGS.md – every manual fix there has a machine check; run them all.",
-    "page_rules also checks: filled-button links share one label, no repeated heading in a view, big links stay inside the viewport when in view (no drifting call to action), [data-required-label] not covered and contrast >= 4.5, descriptive <title> and meta description."
+    "page_rules also checks: filled-button links share one label, no repeated heading in a view, big links stay inside the viewport when in view (no drifting call to action), [data-required-label] not covered and contrast >= 4.5, descriptive <title> and meta description.",
+    "Brand flight (module G) where used: brand-flight.test passes – target hidden until arrival, path ends on the target rect (±3 px, also after a resize mid-flight), star arrives at the target's size, CLS < 0.01, flight writes only transform/opacity, mobile 4x CPU long frames < 10 % (median of 3), plays once, keys free after landing, navigation mid-flight ends it, reduced motion skips.",
+    "Sliders/drag handles only inside a before/after comparison; it works by touch and keyboard (role=slider). No horizontally scrolling lists elsewhere.",
+    "Before/after shows the same company on both sides; a fabricated old site is labelled as an illustration (havainnekuva)."
   ]
 }

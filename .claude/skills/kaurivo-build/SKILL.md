@@ -25,6 +25,8 @@ Staattinen HTML/CSS/JS kansioon `build/<slug>/site/`. Säännöt: CLAUDE.md:n st
 ## 3b. Sivusäännöt ja opit
 Aja `node engine/scroll/test/page_rules.test.mjs <sivu> <näkymät…>` (yksi kehotus, logo kerran, teksti heti luettava, ei 01–04-numerointia, ≤ 1 "ei … vaan", ≤ 1 kiinnitetty kohtaus/näkymä, ei ulkoisia pyyntöjä, vieritys ylös vapaa). Lue `docs/BUILDER_LEARNINGS.md` ennen rakentamista; älä toista siellä korjattuja virheitä.
 
+Jos sivulla on logointro (moduuli G `engine/scroll/brand-flight/`), aja myös `node engine/scroll/test/brand-flight.test.mjs <sivu>`. Vetäjä/liukusäädin vain ennen/jälkeen-vertailussa (näppäimistö + kosketus), ei vaakavieritteisiä listoja. Ennen/jälkeen = sama yritys, keksitty vanha sivu merkitään havainnekuvaksi.
+
 ## 4. Kuvakaappaukset
 Aja Node-Playwrightilla paikallinen palvelin ja kaappaa **jokainen reitti** leveyksillä 390, 768, 1440 (full page + ensimmäinen näkymä) kansioon `build/<slug>/shots/`. Mittaa DOM:sta: vaakavieritys, tekstipalstan leveys (ei kapeita palstoja), rikkinäiset kuvat, konsolivirheet, otsikon rivittyminen. Katso kuvat itse (Read).
 

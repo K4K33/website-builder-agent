@@ -14,6 +14,7 @@
     "pinned-scene": { "path": "engine/scroll/pinned-scene", "status": "tested" },
     "stroke-reveal": { "path": "engine/scroll/stroke-reveal", "status": "tested-illustration-only", "note": "storytelling only; pair with compare for the direct-drag comparison" },
     "compare": { "path": "engine/scroll/compare", "status": "tested-illustration-only" },
+    "brand-flight": { "path": "engine/scroll/brand-flight", "status": "tested", "use_when": "opening where the company's own logo is the hero: it draws itself and the first scroll flies it to the header logo, once per load" },
     "photo-sequence": { "path": "engine/scroll/frame-sequence", "status": "not-built", "note": "route R2 locked 2.12.2026; frames rendered offline (Blender Cycles), played on scroll" },
     "text-first-hero": { "path": "engine/scroll/text-first-hero", "status": "not-built" },
     "page-motion": { "path": "engine/scroll/page-motion", "status": "not-built", "note": "section entrances, parallax, text reveal without boxes" },
