@@ -1,5 +1,6 @@
 <!doctype html><html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kaurivo</title>
+<title>Kaurivo – verkkosivut yrityksille, demo ennen päätöstä</title>
+<meta name="description" content="Kaurivo suunnittelee ja rakentaa yritysten verkkosivut. Näet ensin ilmaisen demon nykyisen sivusi pohjalta. Yrityssivut alkaen 990 € (alv 0 %).">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="engine/pinned-scene.css"><link rel="stylesheet" href="engine/compare.css">
 <script defer src="engine/pinned-scene.js"></script><script defer src="engine/compare.js"></script>
@@ -94,7 +95,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   font-size:14px;color:#fff;opacity:var(--c,0)}
 @media (min-width:900px){.caption{left:max(5vw,env(safe-area-inset-left,0px));right:max(5vw,env(safe-area-inset-right,0px))}}
 .caption p{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
-.caption .open{flex:none;display:inline-flex;align-items:center;gap:10px;background:var(--bone);color:var(--ink);text-decoration:none;font:600 14px var(--body);padding:11px 16px;
+.caption .open{flex:none;display:inline-flex;align-items:center;gap:10px;background:none;color:#fff;text-decoration:underline;text-underline-offset:.2em;font:600 14px var(--body);padding:11px 0;
   transition:transform 160ms var(--ease-out)}
 .caption .open:active{transform:scale(.97)}
 .caption{align-items:center!important;pointer-events:auto}
@@ -148,7 +149,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* ---------- closing ---------- */
 .close{background:var(--cobalt);padding-block:16vh 12vh;overflow:hidden}
 .close a{display:block;text-decoration:none}
-.close .big{font:700 clamp(64px,11vw,220px)/.9 var(--display);letter-spacing:-.028em;white-space:nowrap;display:inline-block;will-change:transform;}
+.close .big{font:700 clamp(64px,8vw,170px)/.9 var(--display);letter-spacing:-.028em;white-space:nowrap;display:inline-block;will-change:transform;}
 .close p{margin:28px 0 0;max-width:46ch}
 footer{padding-block:42px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:13px;color:var(--bone-2)}
 footer a{text-decoration:none}
@@ -203,6 +204,10 @@ form.demo input:focus,form.demo textarea:focus,form.demo select:focus{outline:no
 @media (prefers-reduced-motion:reduce){[data-rise]{transform:none;opacity:1}.hero{height:auto}.stage{position:relative}.curtain{position:relative;min-height:100svh}
   .scene{position:relative;height:100svh}.cue i::after{animation:none}.mf .w{opacity:1}
   .curtain,.curtain h1,.curtain .row{transform:none!important;opacity:1!important}.frame,.caption{display:none}}
+/* review fixes 2.12.: rules placed after the base rules so they win the cascade */
+@media (max-width:700px){.close .big{white-space:normal;font-size:clamp(48px,15vw,96px);transform:none!important}}
+.k-pin--live .k-pin__note{top:calc(84px + env(safe-area-inset-top,0px))}   /* below the fixed header */
+.k-cmp>figcaption{color:var(--bone-2)}
 </style>
 
 <header class="top">
@@ -267,7 +272,7 @@ form.demo input:focus,form.demo textarea:focus,form.demo select:focus{outline:no
   </section>
 
   <section class="close wrap" aria-label="Pyydä oma demo">
-    <a href="#yhteys"><span class="big" data-drift>Pyydä oma demo ↗</span></a>
+    <a href="#yhteys"><span class="big">Pyydä oma demo ↗</span></a>
     <p>Ilmainen demo, ei sitoumusta. Vastaan yleensä saman päivän aikana: hello@kaurivo.com</p>
   </section>
 </div>
@@ -286,14 +291,14 @@ form.demo input:focus,form.demo textarea:focus,form.demo select:focus{outline:no
     <div class="svc-row" data-rise><h3>Sivut, joita voit muokata</h3><div><p>Valitsemme sopivan sisällönhallinnan, jotta voit päivittää tekstit, kuvat ja yhteystiedot itse.</p><p class="tags">Sisällönhallinta · opastus · omistajuus</p></div></div>
   </section>
   <section class="wrap motion-head">
-    <h2 class="ptitle">Liike, joka näyttää työn</h2>
+    <h2 class="ptitle">Näin työ näkyy sivulla</h2>
     <p>Esimerkki remonttiyrityksen sivulta: ensin valmis työ kokonaisuutena ja tärkeät kohdat lähempää, sitten sama huone ennen ja jälkeen. Kuvat ovat tekoälyllä luotuja havainnekuvia.</p>
   </section>
   <section class="k-pin" data-k-pin style="--k-aspect:1.7778" aria-label="Valmis kylpyhuone kokonaisuutena ja lähempää">
     <a class="k-pin__skip" href="#palvelut" data-skip>Ohita animaatio</a>
     <div class="k-pin__stage">
       <div class="k-pin__media"><img src="img/kylpyhuone-jalkeen.webp" width="1536" height="864" alt="Havainnekuva: valmis kylpyhuone, harmaat laatat, sadesuihku lasiseinän takana ja seinä-wc."></div>
-      <p class="k-pin__note">Havainnekuva, tekoälyllä luotu</p>
+      <p class="k-pin__note" data-required-label>Havainnekuva, tekoälyllä luotu</p>
       <div class="k-pin__marks">
         <p class="k-pin__mark" data-k-at="0.2,0.47" data-k-x="0.38" data-k-y="0.18"><span>Sadesuihku</span></p>
         <p class="k-pin__mark" data-k-at="0.47,0.74" data-k-x="0.7" data-k-y="0.8" data-k-side="left"><span>Seinä-wc</span></p>
@@ -317,11 +322,11 @@ form.demo input:focus,form.demo textarea:focus,form.demo select:focus{outline:no
         <div class="k-cmp__after"><img src="img/kylpyhuone-jalkeen.webp" width="1536" height="864" alt="Havainnekuva: sama kylpyhuone remontin jälkeen."><p class="k-cmp__label">Jälkeen</p></div>
         <div class="k-cmp__handle" role="slider" tabindex="0" aria-label="Ennen ja jälkeen -vertailu" aria-valuemin="0" aria-valuemax="100"><span class="k-cmp__grip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
       </div>
-      <figcaption>Havainnekuva (tekoälyllä luotu): sama kylpyhuone ennen ja jälkeen. Vedä kuvan päällä.</figcaption>
+      <figcaption data-required-label>Havainnekuva (tekoälyllä luotu): sama kylpyhuone ennen ja jälkeen. Vedä kuvan päällä.</figcaption>
       <script type="application/json" data-k-params>{"start":0.5,"beforeLabel":"ennen","afterLabel":"jälkeen"}</script>
     </figure>
   </section>
-  <section class="close wrap"><a href="#yhteys"><span class="big" data-drift>Pyydä oma demo ↗</span></a></section>
+  <section class="close wrap"><a href="#yhteys"><span class="big">Pyydä oma demo ↗</span></a></section>
 </div>
 
 <!-- ================= HINNAT ================= -->
@@ -344,7 +349,7 @@ form.demo input:focus,form.demo textarea:focus,form.demo select:focus{outline:no
     <div><span>Ylläpito ja päivitykset</span><b>sovitaan erikseen</b></div>
     <p class="note">Verkkotunnus ja palvelintila ovat yrityksesi omissa nimissä, ja autamme käyttöönotossa.</p>
   </section>
-  <section class="close wrap"><a href="#yhteys"><span class="big" data-drift>Pyydä oma demo ↗</span></a></section>
+  <section class="close wrap"><a href="#yhteys"><span class="big">Pyydä oma demo ↗</span></a></section>
 </div>
 
 <!-- ================= PROSESSI ================= -->
@@ -360,7 +365,7 @@ form.demo input:focus,form.demo textarea:focus,form.demo select:focus{outline:no
     <div class="svc-row" data-rise><h3>Toteutus</h3><p>Rakennamme ja testaamme sivuston puhelimella ja koneella: luettavuus, nopeus ja yhteydenotto ensin.</p></div>
     <div class="svc-row" data-rise><h3>Julkaisu</h3><p>Hyväksynnän jälkeen sivusto julkaistaan, ja saat käyttöösi pääsyn sekä opastuksen.</p></div>
   </section>
-  <section class="close wrap"><a href="#yhteys"><span class="big" data-drift>Pyydä oma demo ↗</span></a></section>
+  <section class="close wrap"><a href="#yhteys"><span class="big">Pyydä oma demo ↗</span></a></section>
 </div>
 
 <!-- ================= UKK ================= -->
@@ -380,7 +385,7 @@ form.demo input:focus,form.demo textarea:focus,form.demo select:focus{outline:no
     <details><summary>Hoidatteko verkkotunnuksen ja palvelintilan?</summary><p>Autamme valinnassa. Verkkotunnuksen, palvelintilan ja muiden palveluiden kulut eritellään tarjouksessa.</p></details>
     <details><summary>Näkyykö yritykseni Googlessa?</summary><p>Rakennamme sivut selkeällä rakenteella ja hakukoneiden ymmärtämällä sisällöllä. Tiettyjä sijoituksia tai kävijämääriä ei voi taata.</p></details>
   </section>
-  <section class="close wrap"><a href="#yhteys"><span class="big" data-drift>Pyydä oma demo ↗</span></a></section>
+  <section class="close wrap"><a href="#yhteys"><span class="big">Pyydä oma demo ↗</span></a></section>
 </div>
 
 <!-- ================= YHTEYS ================= -->

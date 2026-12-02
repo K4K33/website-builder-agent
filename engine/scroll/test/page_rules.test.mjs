@@ -115,7 +115,55 @@ for (const [w, opts] of Object.entries(sizes)) {
     check(nums.length === 0, `${tag} no decorative numbering${nums.length ? ' - ' + nums.join(' | ') : ''}`);
     allText.push(await page.evaluate(inPage.viewText));
 
-    // scroll-up freedom: wheel down, then back up
+    // whole active view: filled-button links share one label, no repeated heading, title and description
+    const vw = await page.evaluate(() => {
+      const view = document.querySelector('[data-view].on') || document.body;
+      const shown = el => { const r = el.getBoundingClientRect(), cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none'; };
+      const alpha = c => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return 0; const p = m[1].split(',').map(Number); return p.length > 3 ? p[3] : 1; };
+      const label = t => t.replace(/[^\p{L}\p{N} ]/gu, '').replace(/\s+/g, ' ').trim().toLowerCase();
+      const filled = [...view.querySelectorAll('a')].filter(a => shown(a) && !a.closest('header, nav') && alpha(getComputedStyle(a).backgroundColor) >= 0.5).map(a => label(a.textContent));
+      const heads = [...view.querySelectorAll('h1, h2, h3')].filter(shown).map(h => label(h.textContent));
+      const dup = heads.filter((h, i) => h && heads.indexOf(h) !== i);
+      const desc = document.querySelector('meta[name="description"]');
+      return { filled: [...new Set(filled)], dup, title: document.title, desc: desc ? desc.content : '' };
+    });
+    check(vw.filled.length <= 1, `${tag} filled-button links use one label (${vw.filled.join(' | ')})`);
+    check(vw.dup.length === 0, `${tag} no repeated heading in the view${vw.dup.length ? ' - ' + vw.dup.join(' | ') : ''}`);
+    check(vw.title.length >= 15 && vw.desc.length >= 50, `${tag} descriptive <title> and meta description (${vw.title.length}/${vw.desc.length} chars)`);
+
+    // big links stay inside the viewport horizontally once scrolled to (clipped call-to-action text)
+    const bigCount = await page.evaluate(() => { const view = document.querySelector('[data-view].on') || document.body;
+      return [...view.querySelectorAll('a, button')].filter(el => { const r = el.getBoundingClientRect(); return r.width > innerWidth * 0.4 || parseFloat(getComputedStyle(el).fontSize) >= 40; }).length; });
+    for (let i = 0; i < bigCount; i++) {
+      const res = await page.evaluate(async i => {
+        const view = document.querySelector('[data-view].on') || document.body;
+        const el = [...view.querySelectorAll('a, button')].filter(e => { const r = e.getBoundingClientRect(); return r.width > innerWidth * 0.4 || parseFloat(getComputedStyle(e).fontSize) >= 40; })[i];
+        el.scrollIntoView({ block: 'center' }); await new Promise(r => setTimeout(r, 450));
+        const out = [el, ...el.querySelectorAll('*')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.left < -1 || r.right > innerWidth + 1); });
+        return out.length ? el.textContent.trim().slice(0, 40) : null;
+      }, i);
+      check(res === null, `${tag} big link inside the viewport when in view${res ? ' - "' + res + '"' : ''}`);
+    }
+
+    // mandatory labels: not covered by fixed elements and readable (contrast >= 4.5)
+    const labels = await page.evaluate(async () => {
+      const view = document.querySelector('[data-view].on') || document.body;
+      const lum = c => { const p = c.match(/[\d.]+/g).map(Number).slice(0, 3).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2]; };
+      const bgOf = el => { for (let e = el; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; const a = (c.match(/[\d.]+/g) || []).map(Number); if (a.length && (a.length < 4 || a[3] > 0.5)) return c; } return 'rgb(255,255,255)'; };
+      const out = [];
+      for (const el of view.querySelectorAll('[data-required-label]')) {
+        el.scrollIntoView({ block: 'center' }); await new Promise(r => setTimeout(r, 450));
+        const r = el.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        const covered = !(hit && (el === hit || el.contains(hit)));
+        const L1 = lum(getComputedStyle(el).color), L2 = lum(bgOf(el)), ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
+        out.push({ text: el.textContent.trim().slice(0, 30), covered, ratio: Math.round(ratio * 10) / 10 });
+      }
+      return out;
+    });
+    for (const l of labels) check(!l.covered && l.ratio >= 4.5, `${tag} required label "${l.text}" visible (covered=${l.covered}, contrast ${l.ratio})`);
+
+    // scroll-up freedom: wheel down, then back up (start from the top: the checks above scrolled the page)
+    await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(400);
     await page.mouse.move(opts.viewport.width / 2, opts.viewport.height / 2);
     for (let i = 0; i < 25; i++) { await page.mouse.wheel(0, 100); await page.waitForTimeout(25); }
     await page.waitForTimeout(250);
