@@ -209,16 +209,23 @@ for (const [w, opts] of Object.entries(sizes)) {
       const small = []; for (const el of texts) { const eff = parseFloat(getComputedStyle(el).fontSize) * scaleOf(el), floor = el.closest('[data-demo-frame]') ? 14 : 12; if (eff < floor - .2) small.push(`${el.textContent.trim().slice(0, 20)} ${eff.toFixed(1)}px`); }
       // page screenshots inside demo frames ([data-shot]): shown at >= .85 of their pixels (a readable crop, not a whole page shrunk)
       for (const im of view.querySelectorAll('[data-demo-frame] img[data-shot]')) { if (!vis(im) || !im.naturalWidth) continue; const r = im.getBoundingClientRect(), fit = getComputedStyle(im).objectFit;
-        const sc = fit === 'cover' ? Math.max(r.width / im.naturalWidth, r.height / im.naturalHeight) : fit === 'none' ? 1 : Math.min(r.width / im.naturalWidth, r.height / im.naturalHeight); if (sc < .85) small.push(`shot ${im.getAttribute('src').split('/').pop()} scale ${sc.toFixed(2)}`); }
+        const sc = fit === 'cover' ? Math.max(r.width / im.naturalWidth, r.height / im.naturalHeight) : fit === 'none' ? 1 : Math.min(r.width / im.naturalWidth, r.height / im.naturalHeight); if (sc < .85) small.push(`shot ${im.getAttribute('src').split('/').pop()} scale ${sc.toFixed(2)}`);
+        if (r.width / (im.naturalWidth * sc) < .98) small.push(`shot ${im.getAttribute('src').split('/').pop()} cropped sideways (${Math.round(r.width / (im.naturalWidth * sc) * 100)} % of its width shown: words get cut)`); }
       for (const f of view.querySelectorAll('[data-demo-frame] iframe')) { if (!vis(f)) continue; const sc = f.getBoundingClientRect().width / f.offsetWidth; if (16 * sc < 14) small.push(`iframe scale ${sc.toFixed(2)}`); }
       const tagHits = []; for (const fr of view.querySelectorAll('[data-demo-frame]')) { const fb = fr.getBoundingClientRect(); for (const tg of view.querySelectorAll('[data-tag]')) { if (!vis(tg)) continue; const b = tg.getBoundingClientRect(); if (b.left < fb.right - 1 && b.right > fb.left + 1 && b.top < fb.bottom - 1 && b.bottom > fb.top + 1) tagHits.push(tg.textContent.trim()); } }
+      // static gaps between content blocks (a pinned scene's container counts as content: it is filled while scrolling)
+      const pinned = [...view.querySelectorAll('*')].filter(e => getComputedStyle(e).position === 'sticky').map(e => e.parentElement);
+      const iv = [...cand.filter(vis), ...pinned].map(el => { const r = el.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; }).filter(([a, b]) => b - a > 2).sort((p, q) => p[0] - q[0]);
+      let end = iv.length ? iv[0][1] : 0, gap = 0, gapAt = 0; for (const [a, b] of iv) { if (a - end > gap) { gap = a - end; gapAt = end; } end = Math.max(end, b); }
       const hero = view.querySelector('[data-hero]');
       const faq = [...view.querySelectorAll('details > summary')].filter(vis).map(s => s.textContent.trim());
       const ld = [...view.querySelectorAll('script[type="application/ld+json"]')].map(s => { try { return JSON.parse(s.textContent); } catch { return null; } }).filter(j => j && j['@type'] === 'FAQPage');
       const ldQ = ld.flatMap(j => (j.mainEntity || []).map(q => q.name));
-      return { worst: worst / H, worstAt: Math.round(worstAt), clipped: [...new Set(clipped)], small: [...new Set(small)].slice(0, 6), tagHits, hero: hero ? hero.dataset.hero : null, faq, ldQ };
+      return { gap: Math.round(gap), gapAt: Math.round(gapAt), worst: worst / H, worstAt: Math.round(worstAt), clipped: [...new Set(clipped)], small: [...new Set(small)].slice(0, 6), tagHits, hero: hero ? hero.dataset.hero : null, faq, ldQ };
     });
     check(lay.worst <= 1.2, `${tag} no empty stretch over 1.2 x viewport height while scrolling (worst ${lay.worst.toFixed(2)} at ${lay.worstAt}px)`);
+    { const lim = innerW => innerW < 700 ? 110 : 160; const W = page.viewportSize().width;
+      check(lay.gap <= lim(W), `${tag} largest empty gap between content blocks <= ${lim(W)}px (${lay.gap}px at ${lay.gapAt}px)`); }
     check(lay.clipped.length === 0, `${tag} no clipped text${lay.clipped.length ? ' - ' + lay.clipped.join(' | ') : ''}`);
     check(lay.small.length === 0, `${tag} effective text size >= 14px in demo frames, >= 12px elsewhere${lay.small.length ? ' - ' + lay.small.join(' | ') : ''}`);
     check(lay.tagHits.length === 0, `${tag} demo tags sit outside the demo frame${lay.tagHits.length ? ' - ' + lay.tagHits.join(' | ') : ''}`);
