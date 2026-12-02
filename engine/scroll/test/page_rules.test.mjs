@@ -103,6 +103,11 @@ for (const [w, opts] of Object.entries(sizes)) {
     page.on('response', r => { if (r.status() >= 400) bad.push(`${r.url()} ${r.status()}`); });
     await page.goto(`${base}#${hash}`, { waitUntil: 'load' });
     await page.waitForTimeout(600);
+    // a brand-flight intro (module G) hides the hero until it lands: play it out, then judge the page
+    if (await page.evaluate(() => ['idle', 'flying'].includes(window.__brandFlight?.phase))) {
+      await page.mouse.move(100, 300); await page.mouse.wheel(0, 120);
+      await page.waitForFunction(() => window.__brandFlight.phase === 'landed', null, { timeout: 15000 }); await page.waitForTimeout(1000);
+    }
     await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300);
 
     const fv = await page.evaluate(inPage.firstViewport);
@@ -121,7 +126,8 @@ for (const [w, opts] of Object.entries(sizes)) {
       const shown = el => { const r = el.getBoundingClientRect(), cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none'; };
       const alpha = c => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return 0; const p = m[1].split(',').map(Number); return p.length > 3 ? p[3] : 1; };
       const label = t => t.replace(/[^\p{L}\p{N} ]/gu, '').replace(/\s+/g, ' ').trim().toLowerCase();
-      const filled = [...view.querySelectorAll('a')].filter(a => shown(a) && !a.closest('header, nav') && alpha(getComputedStyle(a).backgroundColor) >= 0.5).map(a => label(a.textContent));
+      // tiles (own heading or image) are navigation, not buttons
+      const filled = [...view.querySelectorAll('a')].filter(a => shown(a) && !a.closest('header, nav, [aria-hidden="true"]') && !a.querySelector('h2, h3, img') && alpha(getComputedStyle(a).backgroundColor) >= 0.5).map(a => label(a.textContent));
       const heads = [...view.querySelectorAll('h1, h2, h3')].filter(shown).map(h => label(h.textContent));
       const dup = heads.filter((h, i) => h && heads.indexOf(h) !== i);
       const desc = document.querySelector('meta[name="description"]');

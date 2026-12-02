@@ -1,6 +1,7 @@
 
 <meta charset="utf-8">
-<title>Kaurivo</title>
+<script>(()=>{const h=location.hash;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&scrollY<40&&(!h||h==='#'||h==='#etusivu'))document.documentElement.classList.add('fl','home')})()</script>
+<title>Kaurivo · verkkosivut, jotka näet ennen kuin päätät</title>
 <meta name="kaurivo-palette" content="mood: precise; scene: cobalt steel of a private jet livery under studio light; ground: #0b0b0d; accent: #1c24c4">
 <meta name="description" content="Kaurivo suunnittelee ja rakentaa yritysten verkkosivut. Näet demon ennen kuin päätät. Yrityssivut alkaen 990 € (alv 0 %).">
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,7 +31,8 @@ section{position:relative}
 .links{display:flex;align-items:center;gap:clamp(18px,3vw,40px);font-size:15px}
 .links a{text-decoration:none;opacity:.85}
 .links .cta-top{background:#fff;color:var(--ink);padding:12px 20px;border-radius:999px;font-weight:600;opacity:1}
-body.pilled .top{opacity:0;transform:translateY(-16px);pointer-events:none}
+body.pilled .top{opacity:0;transform:translateY(-16px);pointer-events:none;visibility:hidden;transition:opacity .3s,transform .3s,visibility 0s .3s}
+@media(prefers-reduced-motion:reduce){html [data-view].on{animation:none}}
 .pill{position:fixed;z-index:60;top:16px;left:50%;transform:translate(-50%,-140%);display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(20,21,28,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);transition:transform .5s var(--ease);max-width:calc(100vw - 24px)}
 body.pilled .pill{transform:translate(-50%,0)}
 .pill a,.pill button{font:500 14px/1 Inter,sans-serif;color:var(--mist);text-decoration:none;padding:11px 16px;border-radius:999px;background:none;border:0;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
@@ -67,34 +69,14 @@ body.pilled .pill{transform:translate(-50%,0)}
 @media(max-width:700px){.c-a,.c-e,.c-d{display:none}.card{left:auto!important;right:auto!important;top:auto!important;width:56vw}.c-c{left:-6%!important;bottom:3%!important}.c-b{right:-10%!important;bottom:14%!important}}
 
 
-/* LOGO INTRO: born on load, flies to the header corner on scroll (transform/opacity only) */
+/* LOGO INTRO: engine/brand-flight.js draws the K, flies it to the pill; page only reveals the hero */
 .herowrap{position:relative}
-.fl .hero .copy,.fl .hero .collage{opacity:var(--hp,0);will-change:opacity}
+/* .002 floor: content stays rasterised while hidden, so the reveal does not pay paint+decode mid-flight */
+.fl .hero .copy,.fl .hero .collage{opacity:max(.002,var(--hp,0))}.fl:not(.landed) .hero .copy,.fl:not(.landed) .hero .collage{will-change:opacity,transform}
 .fl .hero .copy{transform:translateY(calc((1 - var(--hp,0))*28px))}
+.fl:not(.risen) .hero h1 span i{animation-play-state:paused}
 .fl.home .top{opacity:0;visibility:hidden;pointer-events:none}.fl.home .pill{transform:translate(-50%,0);transition:none}
-.fl .pill .pk svg{opacity:0}.fl.landed .pill .pk svg{opacity:1;animation:fl-kpop .8s cubic-bezier(.2,.9,.2,1) both}
-@keyframes fl-kpop{0%{transform:scale(.2);opacity:0;filter:brightness(4) drop-shadow(0 0 10px #8fa0ff)}40%{transform:scale(1.45);opacity:1;filter:brightness(2.2) drop-shadow(0 0 12px #8fa0ff)}100%{transform:scale(1);filter:none}}
-.flogo{position:fixed;left:0;top:0;z-index:70;pointer-events:none;will-change:transform;color:#fff;transform-origin:50% 50%}
-.flogo svg{display:block;width:100%;height:auto;overflow:visible}
-.flstar,.flgh{position:fixed;left:0;top:0;z-index:72;pointer-events:none;opacity:0;will-change:transform,opacity;color:#fff}
-.flstar svg,.flgh svg{display:block;width:100%;height:100%;overflow:visible}.flstar svg{filter:drop-shadow(0 0 10px #7d8cff) drop-shadow(0 0 26px rgba(90,110,255,.9))}.flgh svg{filter:blur(1.5px)}
-.flburst{position:fixed;left:0;top:0;z-index:73;pointer-events:none;width:0;height:0}.flburst b{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:2px solid #cfd6ff;opacity:0;box-shadow:0 0 24px rgba(110,130,255,.8),inset 0 0 18px rgba(110,130,255,.6)}
-.flburst i{position:absolute;left:0;top:0;width:18px;height:2px;margin-top:-1px;border-radius:2px;background:linear-gradient(90deg,#fff,rgba(120,140,255,0));opacity:0;transform-origin:0 50%}
-.flburst.go b{animation:fl-ring .75s cubic-bezier(.1,.7,.2,1) forwards}.flburst.go i{animation:fl-spark .7s cubic-bezier(.1,.7,.2,1) forwards}
-@keyframes fl-ring{0%{transform:scale(.2);opacity:1}100%{transform:scale(3.4);opacity:0}}
-@keyframes fl-spark{0%{transform:rotate(var(--a)) translateX(6px) scaleX(.3);opacity:1}100%{transform:rotate(var(--a)) translateX(var(--d)) scaleX(1.6);opacity:0}}
-.flogo .m{position:relative}
-.flogo .m path{fill:currentColor;fill-opacity:0;stroke:currentColor;stroke-width:2.4;stroke-dasharray:1;stroke-dashoffset:1;animation:fl-draw 1.5s cubic-bezier(.6,0,.2,1) forwards,fl-fill .7s 1.2s ease forwards}
-.flogo .m path:nth-child(2){animation-delay:.15s,1.3s}.flogo .m path:nth-child(3){animation-delay:.3s,1.4s}
-.flogo.glow .m{filter:drop-shadow(0 0 26px rgba(70,90,255,.6));animation:fl-glow 2.4s ease-in-out 1.3s infinite alternate}
-@keyframes fl-born{0%{transform:scale(0);opacity:0}60%{transform:scale(1.25);opacity:1}100%{transform:scale(1)}}@keyframes fl-breathe{from{transform:scale(.92)}to{transform:scale(1.08)}}
-.flstar.born svg{animation:fl-born 1.2s cubic-bezier(.2,.8,.2,1) both}.flstar.idle svg{animation:fl-breathe 2.2s ease-in-out infinite alternate}
-@keyframes fl-draw{to{stroke-dashoffset:0}}@keyframes fl-fill{to{fill-opacity:1;stroke-opacity:0}}
-@keyframes fl-glow{from{filter:drop-shadow(0 0 14px rgba(70,90,255,.35))}to{filter:drop-shadow(0 0 34px rgba(90,110,255,.75))}}
-.flhint{cursor:pointer;pointer-events:auto!important;position:fixed;z-index:71;left:50%;bottom:max(26px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);font:500 13px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);opacity:0;display:flex;flex-direction:column;align-items:center;gap:10px;animation:fl-hint .8s 1.7s ease forwards}
-.flhint i{width:1px;height:34px;background:linear-gradient(var(--mist),transparent);animation:fl-line 1.8s ease-in-out infinite}
-@keyframes fl-hint{to{opacity:var(--hh,1)}}@keyframes fl-line{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media(prefers-reduced-motion:reduce){.flogo,.flhint,.flstar,.flgh,.flburst{display:none}}
+.fl:not(.landed) .pill .pk svg{opacity:0}
 /* MANIFESTO */
 .mf{padding-block:var(--sec)}
 .mf p{font:600 clamp(32px,6vw,92px)/1.04 'Bricolage Grotesque',sans-serif;letter-spacing:-.035em;max-width:17ch}
@@ -494,7 +476,7 @@ function route(){const hp=location.hash.slice(1).split('/');let n=hp[0];if(!name
   views.forEach(v=>v.classList.toggle('on',v.dataset.view===n));
   document.documentElement.style.scrollBehavior='auto';scrollTo(0,0);document.documentElement.style.scrollBehavior='';
   now.textContent=label[n];spy.forEach(a=>a.setAttribute('aria-current',a.dataset.spy===n?'true':'false'));
-  document.title=n==='etusivu'?'Kaurivo':label[n]+' | Kaurivo';pillState();cur=-1;frame();}
+  document.title=n==='etusivu'?'Kaurivo · verkkosivut, jotka näet ennen kuin päätät':label[n]+' | Kaurivo verkkosivut';pillState();cur=-1;frame();}
 new IntersectionObserver(([e])=>{heroOut=!e.isIntersecting||e.intersectionRatio<.35;pillState();},{threshold:[0,.35,.7]}).observe(hero);
 addEventListener('hashchange',route);
 // sheet
@@ -549,40 +531,15 @@ const fit=()=>document.querySelectorAll('.oldsite').forEach(o=>o.style.setProper
 {let vis=false,user=false;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(ba);const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mv=e=>{const r=ba.getBoundingClientRect();setBA(Math.min(100,Math.max(0,((e.clientX-r.left)/r.width)*100)))};let drag=false;
 ba.addEventListener('pointerdown',e=>{user=true;drag=true;ba.setPointerCapture(e.pointerId);mv(e)});ba.addEventListener('pointermove',e=>drag&&mv(e));ba.addEventListener('pointerup',()=>drag=false);
-if(!rm){const t0=performance.now();(function f(t){if(vis&&!user){const c=(Math.sin((t-t0)/1700-1.57)+1)/2;const e=c*c*(3-2*c);setBA(6+88*e)}requestAnimationFrame(f)})(t0)}}
+const hd=ba.querySelector('.hd');hd.setAttribute('role','slider');hd.tabIndex=0;hd.setAttribute('aria-label','Vertailu: vedä tai käytä nuolinäppäimiä, vasemmalla vanha sivu');hd.removeAttribute('aria-hidden');hd.setAttribute('aria-valuemin','0');hd.setAttribute('aria-valuemax','100');
+const cur=()=>parseFloat(ba.style.getPropertyValue('--p'))||50;const sync=()=>hd.setAttribute('aria-valuenow',Math.round(cur()));sync();
+hd.addEventListener('keydown',e=>{const st={ArrowLeft:-2,ArrowDown:-2,ArrowRight:2,ArrowUp:2,PageDown:-10,PageUp:10}[e.key];let v=e.key==='Home'?0:e.key==='End'?100:st!=null?cur()+st:null;if(v==null)return;e.preventDefault();user=true;setBA(Math.min(100,Math.max(0,v)));sync()});
+hd.addEventListener('focus',()=>user=true);ba.addEventListener('pointerup',sync);
+let t0=performance.now(),run=false;const f=t=>{if(!vis||user){run=false;return}const c=(Math.sin((t-t0)/1700-1.57)+1)/2;const e=c*c*(3-2*c);setBA(6+88*e);requestAnimationFrame(f)};
+if(!rm)new IntersectionObserver(e=>{if(e[0].isIntersecting&&!run&&!user){run=true;requestAnimationFrame(f)}}).observe(ba)}
 
-// LOGO INTRO: big K is drawn, on the first scroll it collapses into a streak, the streak flies like a shooting star to the pill and pops into the K. Plays once, time-based.
-{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const tgtEl=()=>document.querySelector('.pill .pk svg');const root=document.documentElement;const hero=document.querySelector('.hero');const src=document.querySelector('.top .word svg');
-const skip=rm||!tgtEl()||!hero||!src||scrollY>40||(location.hash&&location.hash!=='#etusivu'&&location.hash!=='#');
-root.classList.add('fl');root.classList.toggle('home',cur_view==='etusivu');hero&&hero.style.setProperty('--hp','1');
-if(skip){root.classList.add('landed')}else{
-hero.style.setProperty('--hp','0');root.style.overflow='hidden';
-const paths=[...src.querySelectorAll('path')].map(p=>`<path pathLength="1" d="${p.getAttribute('d')}"/>`).join('');
-const fl=document.createElement('div');fl.className='flogo glow';fl.setAttribute('aria-hidden','true');fl.innerHTML=`<div class="m"><svg viewBox="28 22 428 300">${paths}</svg></div>`;document.body.appendChild(fl);
-const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');cv.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;z-index:72;pointer-events:none';document.body.appendChild(cv);const g=cv.getContext('2d');
-const burst=document.createElement('div');burst.className='flburst';burst.setAttribute('aria-hidden','true');burst.innerHTML='<b></b>'+Array.from({length:14},(_,k)=>`<i style="--a:${k*360/14+(k%2?6:0)}deg;--d:${40+(k%3)*16}px"></i>`).join('');document.body.appendChild(burst);
-const hint=document.createElement('div');hint.className='flhint';hint.innerHTML='Vieritä<i></i>';hint.setAttribute('role','button');hint.setAttribute('tabindex','0');hint.setAttribute('aria-label','Jatka etusivulle');document.body.appendChild(hint);
-let W,H,cx,cy,tx,ty,tw,bw,bh,px,py,ang;const AR=300/428;
-const measure=()=>{W=innerWidth;H=innerHeight;cx=W/2;cy=H/2;const r=tgtEl().getBoundingClientRect();tw=r.width||26;tx=r.left+r.width/2;ty=r.top+r.height/2;bw=Math.min(W*(W<700?.6:.42),340);bh=bw*AR;fl.style.width=bw+'px';px=tx+(cx-tx)*.9;py=ty;ang=Math.atan2(py-cy,px-cx);const d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);burst.style.transform=`translate3d(${tx}px,${ty}px,0)`;if(!started)setK(0)};
-const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
-const ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-const P=u=>{const v=1-u;return[v*v*cx+2*v*u*px+u*u*tx,v*v*cy+2*v*u*py+u*u*ty]};
-function setK(t){const e=sm(0,.2,t),sx=1+3*e,sy=1-.96*e;fl.style.transform=`translate3d(${cx-bw/2}px,${cy-bh/2}px,0) rotate(${ang}rad) scale(${sx},${sy}) rotate(${-ang}rad)`;fl.style.opacity=String(1-sm(.1,.22,t));fl.classList.toggle('glow',t<.01)}
-function draw(t){g.clearRect(0,0,W,H);const k=sm(.04,.2,t);if(k<=0)return;const u=ez(Math.min(1,Math.max(0,(t-.06)/.94)));const L=.34*(1-.5*u*u*u);const N=44;g.globalCompositeOperation='lighter';g.lineCap='round';
- for(let i=0;i<N;i++){const a=Math.max(0,u-L+L*i/N),b=Math.max(0,u-L+L*(i+1)/N);if(b<=0)continue;const f=(i+1)/N,[x1,y1]=P(a),[x2,y2]=P(b);
-  g.strokeStyle=`rgba(110,130,255,${.16*f*k})`;g.lineWidth=2+16*f*f;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();
-  g.strokeStyle=`rgba(235,240,255,${.95*f*f*k})`;g.lineWidth=.8+4.4*f;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
- const[hx,hy]=P(u);const r=(W<700?16:22)*(1-.35*u)*k;const gr=g.createRadialGradient(hx,hy,0,hx,hy,r*2.6);gr.addColorStop(0,`rgba(255,255,255,${k})`);gr.addColorStop(.25,`rgba(160,175,255,${.8*k})`);gr.addColorStop(1,'rgba(80,100,255,0)');g.fillStyle=gr;g.beginPath();g.arc(hx,hy,r*2.6,0,6.283);g.fill();
- g.save();g.translate(hx,hy);g.rotate(t*5);g.fillStyle=`rgba(255,255,255,${.85*k})`;g.beginPath();g.moveTo(0,-r*1.9);g.quadraticCurveTo(r*.14,-r*.14,r*1.9,0);g.quadraticCurveTo(r*.14,r*.14,0,r*1.9);g.quadraticCurveTo(-r*.14,r*.14,-r*1.9,0);g.quadraticCurveTo(-r*.14,-r*.14,0,-r*1.9);g.fill();g.restore();g.globalCompositeOperation='source-over'}
-let started=false;measure();addEventListener('resize',measure);
-const finish=()=>{fl.remove();cv.remove();hint.remove();hero.style.setProperty('--hp','1');root.style.overflow='';root.classList.add('landed');burst.classList.add('go');setTimeout(()=>burst.remove(),1200)};
-function go(){if(started)return;started=true;fl.classList.remove('glow');hint.style.animation='none';hint.style.opacity='0';hint.style.pointerEvents='none';const D=3600,t0=performance.now();
- (function f(now){const t=Math.min(1,(now-t0)/D);setK(t);draw(t);hero.style.setProperty('--hp',String(sm(.6,1,t)));if(t<1)requestAnimationFrame(f);else finish()})(t0)}
-const kd=e=>{if([' ','PageDown','ArrowDown','End','Enter'].includes(e.key)){e.preventDefault();go()}};
-addEventListener('wheel',e=>{if(e.deltaY>0)go()},{passive:true});addEventListener('touchmove',go,{passive:true});addEventListener('keydown',kd);hint.addEventListener('click',go);setTimeout(go,10000);
-}
-const h=()=>{const home=cur_view==='etusivu';root.classList.toggle('home',home);if(!home)root.classList.add('landed')};addEventListener('hashchange',()=>setTimeout(h,0));h();
-}
+// LOGO INTRO lives in the module script below; here only the view class
+{const root=document.documentElement;const h=()=>{const home=cur_view==='etusivu';root.classList.toggle('home',home);if(!home&&window.__bfFinish)window.__bfFinish()};addEventListener('hashchange',()=>setTimeout(h,0));h();}
 // editable prices
 const lst=$('#ed-list');lst.addEventListener('input',e=>{if(e.target.tagName==='B'){const t=e.target.textContent.replace(/[^\d,.]/g,'').slice(0,5);if(t!==e.target.textContent){e.target.textContent=t;const r=document.createRange();r.selectNodeContents(e.target);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r);}}$('#saved').textContent='Päivitetty sivulle.';});lst.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault();});
 // faq filter
@@ -610,5 +567,11 @@ const kick=()=>{if(!run){run=true;requestAnimationFrame(frame)}};
 addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);kick();})();
 addEventListener('hashchange',()=>setTimeout(()=>dispatchEvent(new Event('resize')),80));document.addEventListener('click',()=>setTimeout(()=>dispatchEvent(new Event('resize')),120));</script><script type="module">const sec=document.querySelector('[data-scene=reno3d]');if(sec){const cv=sec.querySelector('canvas');const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const io=new IntersectionObserver(async es=>{if(!es.some(e=>e.isIntersecting)||!cv.clientWidth)return;io.disconnect();
-try{const hv=await fetch('rt/reno.mp4',{method:'HEAD'}).then(r=>r.ok&&/video/.test(r.headers.get('content-type')||'')).catch(()=>false);if(hv){const v=Object.assign(document.createElement('video'),{src:'rt/reno.mp4',muted:true,playsInline:true,preload:'auto',className:'reno-cv'});v.setAttribute('aria-label',cv.getAttribute('aria-label')||'');cv.replaceWith(v);sec.classList.add('rt-ready');await new Promise(r=>v.addEventListener('loadedmetadata',r,{once:true}));sec.__set=p=>{v.currentTime=(RM?1:p)*(v.duration-.05)};sec.__set(RM?1:+getComputedStyle(sec).getPropertyValue('--p')||0);return}const {mountLayers}=await import('./rl.js');const m=await mountLayers(cv,{reduce:RM,base:'rt/'});sec.classList.add('rt-ready');sec.__set=p=>m.jump(p);if(RM)m.jump(1);else m.jump(+getComputedStyle(sec).getPropertyValue('--p')||0)}catch(e){cv.replaceWith(Object.assign(document.createElement('img'),{src:'img/kylpyhuone-uusi.webp',alt:'Remontoitu kylpyhuone'}))}},{rootMargin:'200px'});io.observe(cv);
+try{const hv=sec.dataset.video&&await fetch(sec.dataset.video,{method:'HEAD'}).then(r=>r.ok&&/video/.test(r.headers.get('content-type')||'')).catch(()=>false);if(hv){const v=Object.assign(document.createElement('video'),{src:'rt/reno.mp4',muted:true,playsInline:true,preload:'auto',className:'reno-cv'});v.setAttribute('aria-label',cv.getAttribute('aria-label')||'');cv.replaceWith(v);sec.classList.add('rt-ready');await new Promise(r=>v.addEventListener('loadedmetadata',r,{once:true}));sec.__set=p=>{v.currentTime=(RM?1:p)*(v.duration-.05)};sec.__set(RM?1:+getComputedStyle(sec).getPropertyValue('--p')||0);return}const {mountLayers}=await import('./rl.js');const m=await mountLayers(cv,{reduce:RM,base:'rt/'});sec.classList.add('rt-ready');sec.__set=p=>m.jump(p);if(RM)m.jump(1);else m.jump(+getComputedStyle(sec).getPropertyValue('--p')||0)}catch(e){cv.replaceWith(Object.assign(document.createElement('img'),{src:'img/kylpyhuone-uusi.webp',alt:'Remontoitu kylpyhuone'}))}},{rootMargin:'200px'});io.observe(cv);
 addEventListener('hashchange',()=>setTimeout(()=>io.takeRecords(),100));}</script>
+<script type="module">import{mountBrandFlight}from'./engine/brand-flight.js';const root=document.documentElement,hero=document.querySelector('.hero');
+let hp='';const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const done=()=>{root.classList.add('landed','risen');hero&&hero.style.setProperty('--hp','1')};
+{const f=mountBrandFlight({enabled:root.classList.contains('fl'),logo:document.querySelector('.top .word svg'),target:()=>document.querySelector('.pill .pk svg'),
+ hint:{label:'Vieritä',ariaLabel:'Jatka etusivulle'},onProgress:t=>{const v=sm(.6,1,t).toFixed(3);if(v!==hp){hp=v;hero.style.setProperty('--hp',v)}if(t>=.6)root.classList.add('risen')},onLand:done});
+ window.__bfFinish=()=>f.finish&&f.finish()}</script>

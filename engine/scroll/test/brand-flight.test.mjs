@@ -1,0 +1,131 @@
+// Real-input test for the brand flight module (G). Generic: any page that mounts mountBrandFlight.
+//   node engine/scroll/test/brand-flight.test.mjs <page.html> [--shots DIR]
+// Checks: target hidden until arrival, star ends on the target's rect at the target's size, no layout
+// shift, flight touches only transform/opacity, 4x-CPU mobile long frames < 10 %, plays once (scroll up,
+// view switch), keys work after landing, resize mid-flight still lands on target, reduced motion skips.
+import { createRequire } from 'node:module';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname, join, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const { chromium, devices } = createRequire(import.meta.url)('playwright');
+
+const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
+const pagePath = process.argv[2]; const shots = process.argv.includes('--shots') ? process.argv[process.argv.indexOf('--shots') + 1] : null;
+if (!pagePath) { console.error('usage: node brand-flight.test.mjs <page.html> [--shots DIR]'); process.exit(2); }
+const MIME = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
+const server = createServer(async (req, res) => {
+  const file = normalize(join(ROOT, decodeURIComponent(req.url.split('?')[0])));
+  if (!file.startsWith(ROOT)) { res.writeHead(403).end(); return; }
+  try { res.writeHead(200, { 'content-type': MIME[extname(file)] || 'application/octet-stream' }).end(await readFile(file)); } catch { res.writeHead(404).end(); }
+});
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const url = `http://127.0.0.1:${server.address().port}/${pagePath}`;
+let failures = 0; const check = (ok, msg) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${msg}`); if (!ok) failures++; };
+
+// Instrument before any page script: layout shifts, inline-style writes, frame times.
+const INSTR = () => {
+  window.__cls = 0; window.__styleProps = new Set(); window.__frames = [];
+  new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true });
+  // records are only stored during flight (cheap); the old/new diff runs once afterwards, so the
+  // instrumentation does not eat the frame budget it is measuring
+  window.__recs = []; const watch = () => new MutationObserver(ms => { if (window.__brandFlight?.phase !== 'flying' || window.__resizing) return;
+    for (const m of ms) window.__recs.push([m.target, m.oldValue, m.target.getAttribute('style')]); })
+    .observe(document.documentElement, { attributes: true, attributeOldValue: true, attributeFilter: ['style'], subtree: true });
+  window.__diffStyles = () => { const a = document.createElement('i'), b = document.createElement('i');
+    for (const [el, o, n] of window.__recs) { a.style.cssText = o || ''; b.style.cssText = n || '';
+      for (const p of new Set([...a.style, ...b.style])) if (a.style.getPropertyValue(p) !== b.style.getPropertyValue(p)) window.__styleProps.add(`${p}@${(el.className?.baseVal ?? el.className) || el.tagName}`); } };
+  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', watch) : watch();
+  let last = 0; const f = t => { if (window.__brandFlight?.phase === 'flying') { if (last) window.__frames.push(t - last); last = t; } else last = 0; requestAnimationFrame(f); }; requestAnimationFrame(f);
+};
+const state = p => p.evaluate(() => ({ ...window.__brandFlight, tgtOpacity: (() => { const e = document.querySelector('[data-bf-target]'); return e ? +getComputedStyle(e).opacity : null; })() }));
+const waitPhase = (p, ph, ms = 8000) => p.waitForFunction(x => window.__brandFlight?.phase === x, ph, { timeout: ms });
+
+const browser = await chromium.launch();
+for (const [name, opts] of Object.entries({
+  desktop: { viewport: { width: 1440, height: 900 } },
+  mobile: { ...devices['iPhone 13'], viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 },
+})) {
+  const ctx = await browser.newContext(opts); await ctx.addInitScript(INSTR);
+  const page = await ctx.newPage(); const errors = [];
+  page.on('pageerror', e => errors.push(e.message)); page.on('console', m => m.type() === 'error' && errors.push(m.text()));
+  const cdp = await ctx.newCDPSession(page);
+  await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(1800);
+  let s = await state(page);
+  check(s.phase === 'idle', `${name}: waits for the first gesture (phase ${s.phase})`);
+  check(s.tgtOpacity === 0, `${name}: target logo hidden before the star arrives (opacity ${s.tgtOpacity})`);
+  if (shots) await page.screenshot({ path: `${shots}/bf-${name}-0.png` });
+  if (name === 'mobile') { const t = (type, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: 200, y }] });
+    await t('touchStart', 600); for (let k = 1; k <= 5; k++) await t('touchMove', 600 - k * 30); await t('touchEnd'); }
+  else { await page.mouse.move(700, 500); await page.mouse.wheel(0, 120); }
+  await waitPhase(page, 'flying', 2000).catch(() => {});
+  check((await state(page)).phase === 'flying', `${name}: first gesture starts the flight`);
+  if (name === 'desktop') {   // resize mid-flight: still lands on the (moved) target
+    await page.waitForTimeout(900); await page.evaluate(() => { window.__resizing = true; }); await page.setViewportSize({ width: 1200, height: 860 }); await page.waitForTimeout(250); await page.evaluate(() => { window.__resizing = false; });
+  }
+  if (shots) for (const ms of [600, 1500]) { await page.waitForTimeout(ms === 600 ? 600 : 900); await page.screenshot({ path: `${shots}/bf-${name}-${ms}.png` }); }
+  // last frame before landing: head and size against the target rect
+  await page.waitForFunction(() => window.__brandFlight.t > .985 || window.__brandFlight.phase === 'landed', null, { timeout: 12000 });
+  s = await state(page); await waitPhase(page, 'landed'); await page.waitForTimeout(900);
+  const r = await page.evaluate(() => { const b = document.querySelector('[data-bf-target]').getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2, w: b.width }; });
+  const dist = Math.hypot(s.head[0] - r.x, s.head[1] - r.y);
+  check(dist <= 3, `${name}: flight path ends on the target rect centre (off by ${dist.toFixed(1)} px)`);
+  check(Math.abs(s.headSize - r.w) <= Math.max(3, r.w * .15), `${name}: star arrives at the target's size (${s.headSize.toFixed(1)} vs ${r.w.toFixed(1)} px)`);
+  s = await state(page);
+  check(s.tgtOpacity === 1, `${name}: target logo visible after landing`);
+  const m = await page.evaluate(() => (window.__diffStyles(), { cls: window.__cls, props: [...window.__styleProps], frames: window.__frames }));
+  check(m.cls < 0.01, `${name}: no layout shift during intro (CLS ${m.cls.toFixed(4)})`);
+  const bad = m.props.filter(p => !/^(transform|opacity|--[\w-]+)@/.test(p));   // resize-time writes are excluded (window.__resizing)
+  check(bad.length === 0, `${name}: flight writes only transform/opacity (+custom props)${bad.length ? ' bad: ' + bad.join(', ') : ''}`);
+  if (name === 'desktop') { const long = m.frames.filter(d => d > 25).length / Math.max(1, m.frames.length);
+    check(long < 0.10, `desktop: long frames ${(long * 100).toFixed(1)} % of ${m.frames.length}`); }
+  check(await page.evaluate(() => !document.querySelector('.bf-logo,.bf-cv,.bf-hint') && document.documentElement.style.overflow === ''), `${name}: intro layers removed, page scroll unlocked`);
+  if (shots) await page.screenshot({ path: `${shots}/bf-${name}-landed.png` });
+  if (name === 'desktop') {
+    const y0 = await page.evaluate(() => scrollY); await page.keyboard.press('ArrowDown'); await page.keyboard.press('PageDown'); await page.waitForTimeout(700);
+    check(await page.evaluate(() => scrollY) > y0, 'desktop: ArrowDown/PageDown scroll the page after landing (keys not swallowed)');
+  }
+  // plays once: scrolling back up and switching views do not bring it back
+  await page.mouse.wheel(0, 1600); await page.waitForTimeout(400); await page.evaluate(() => scrollTo(0, 0)); await page.mouse.wheel(0, -400); await page.mouse.wheel(0, 200); await page.waitForTimeout(500);
+  const links = await page.evaluate(() => [...document.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute('href')).filter(h => h.length > 1));
+  if (links.length) { await page.evaluate(h => { location.hash = h; }, links.find(h => h !== '#') ); await page.waitForTimeout(400); await page.evaluate(() => { location.hash = ''; }); await page.waitForTimeout(400); }
+  check(await page.evaluate(() => window.__brandFlight.phase === 'landed' && !document.querySelector('.bf-logo,.bf-cv')), `${name}: plays only once (scroll up + view switch)`);
+  check(errors.length === 0, `${name}: no console errors ${errors.join(' | ')}`);
+  await ctx.close();
+}
+// Mobile 4x CPU frame budget: three fresh runs, median (a shared CI box is noisy; the 10 % limit stays).
+{
+  const runs = [];
+  for (let k = 0; k < 3; k++) {
+    const ctx = await browser.newContext({ ...devices['iPhone 13'], viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 }); await ctx.addInitScript(INSTR);
+    const page = await ctx.newPage(); const cdp = await ctx.newCDPSession(page);
+    await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(1800); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    const t = (type, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: 200, y }] });
+    await t('touchStart', 600); for (let i = 1; i <= 5; i++) await t('touchMove', 600 - i * 30); await t('touchEnd');
+    await waitPhase(page, 'landed', 20000).catch(() => {});
+    const f = await page.evaluate(() => window.__frames); runs.push(f.filter(d => d > 25).length / Math.max(1, f.length)); await ctx.close();
+  }
+  const med = [...runs].sort((a, b) => a - b)[1];
+  check(med < 0.10, `mobile 4x CPU: long frames median ${(med * 100).toFixed(1)} % (runs ${runs.map(r => (r * 100).toFixed(0)).join('/')} %)`);
+}
+// Navigation mid-flight finishes the intro at once (never blocks the menu).
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }); const page = await ctx.newPage();
+  await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(800); await page.mouse.move(700, 500); await page.mouse.wheel(0, 120);
+  await page.waitForTimeout(500); const h = await page.evaluate(() => [...document.querySelectorAll('nav a[href^="#"], a[href^="#"]')].map(a => a.getAttribute('href')).find(h => h.length > 1 && h !== '#etusivu'));
+  if (h) { await page.evaluate(x => { location.hash = x; }, h); await page.waitForTimeout(300);
+    check(await page.evaluate(() => window.__brandFlight.phase === 'landed' && document.documentElement.style.overflow === ''), `navigation to ${h} mid-flight ends the intro at once`); }
+  await ctx.close();
+}
+// Reduced motion: nothing flies, target and page content visible immediately.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const page = await ctx.newPage();
+  await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(600);
+  const r = await page.evaluate(() => ({ ph: window.__brandFlight?.phase, layers: !!document.querySelector('.bf-logo,.bf-cv,.bf-hint'), h1: +getComputedStyle(document.querySelector('h1')).opacity,
+    tgt: (() => { const e = document.querySelector('[data-bf-target]'); return e ? +getComputedStyle(e).opacity : 1; })() }));
+  check(r.ph === 'skipped' && !r.layers && r.tgt === 1 && r.h1 > .9, `reduced-motion: skipped, no layers, target and h1 visible (${JSON.stringify(r)})`);
+  await ctx.close();
+}
+await browser.close(); server.close();
+console.log(failures ? `\n${failures} check(s) failed` : '\nall checks passed');
+process.exit(failures ? 1 : 0);
