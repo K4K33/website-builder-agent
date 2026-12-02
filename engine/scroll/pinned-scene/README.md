@@ -45,3 +45,7 @@ Parametrit: `schema.json`. Värit sivulta: `--k-ink`, `--k-stage`, `--k-accent`.
 - Oikea vieritys: passiivinen scroll-kuuntelija, ei vierityksen kaappausta; `p` lähestyy tavoitetta ruudunpäivitystaajuudesta riippumattomalla lerpillä.
 - Ilman JS:ää tai `prefers-reduced-motion`: kuva merkkeineen + kaikki kuvatekstit tavallisena tekstinä (ei sticky). Kapealla näytöllä merkeistä näkyy vain piste.
 - Testaus: `window.__setP(p)` asettaa kaikki kohtaukset; `node engine/scroll/test/modules.test.mjs` ajaa oikean vierityksen testit.
+
+## Hash-reititetyt sivut (opittu 2.12.2026)
+- Jos sivu vaihtaa näkymiä URL-hashilla ja piilottaa muut (`display:none`), lähetä näkymän vaihdon jälkeen `dispatchEvent(new Event('resize'))`: moduuli mittaa näyttämön vasta näkyvänä.
+- Ohita-linkki ei saa käyttää `#hash`-kohdetta, joka vaihtaisi näkymän: vieritä JS:llä (`scrollIntoView`) ja siirrä fokus.

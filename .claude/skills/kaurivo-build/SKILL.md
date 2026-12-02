@@ -22,6 +22,9 @@ Tee A/B/C, jotka eroavat rakenteeltaan (ei vain väreiltä), kukin yrityksen oma
 ## 3. Koodi
 Staattinen HTML/CSS/JS kansioon `build/<slug>/site/`. Säännöt: CLAUDE.md:n standardit; oikea `<title>`, `lang`, meta description per sivu; logo vain jos oikea; scroll-animaatio: **älä keksi omaa** – noudata `docs/ANIMATION_QUALITY_PLAYBOOK.md`:n prosessia (tutki työ → kuvakäsikirjoitus → päätöspuu `engine/scroll/decision-tree.json` → moduulin README + `schema.json` → itsetarkistus `engine/scroll/rubric.json` → erillinen arvioija → korjaus); aja `node engine/scroll/test/modules.test.mjs <sivu>`; ei ulkoisia hotlinkkejä; tehtäväkohtainen ensimmäinen näkymä per sivutyyppi; yhteydenotto näkyvissä varhain.
 
+## 3b. Sivusäännöt ja opit
+Aja `node engine/scroll/test/page_rules.test.mjs <sivu> <näkymät…>` (yksi kehotus, logo kerran, teksti heti luettava, ei 01–04-numerointia, ≤ 1 "ei … vaan", ≤ 1 kiinnitetty kohtaus/näkymä, ei ulkoisia pyyntöjä, vieritys ylös vapaa). Lue `docs/BUILDER_LEARNINGS.md` ennen rakentamista; älä toista siellä korjattuja virheitä.
+
 ## 4. Kuvakaappaukset
 Aja Node-Playwrightilla paikallinen palvelin ja kaappaa **jokainen reitti** leveyksillä 390, 768, 1440 (full page + ensimmäinen näkymä) kansioon `build/<slug>/shots/`. Mittaa DOM:sta: vaakavieritys, tekstipalstan leveys (ei kapeita palstoja), rikkinäiset kuvat, konsolivirheet, otsikon rivittyminen. Katso kuvat itse (Read).
 

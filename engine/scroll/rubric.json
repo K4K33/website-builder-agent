@@ -1,22 +1,51 @@
 {
-  "version": 1,
+  "version": 2,
   "doc": "docs/ANIMATION_QUALITY_PLAYBOOK.md#c-arviointirubriikki",
   "scale": "0-5",
-  "pass": { "min_each": 4, "applies_to": "every reviewed frame", "overall_verdict": "YES", "reviewer": "independent: did not build, sees only frames, goal, rules and this rubric" },
+  "pass": {
+    "min_each": 4,
+    "applies_to": "every reviewed frame",
+    "overall_verdict": "YES",
+    "reviewer": "independent: did not build, sees only frames, goal, rules and this rubric"
+  },
   "criteria": [
-    { "id": "authenticity", "ask": "Would an outsider believe on a phone screen at first glance that this is a real photographed scene?" },
-    { "id": "physical_plausibility", "ask": "Is everything supported and in contact, with correct cause and effect, order and materials?" },
-    { "id": "reads_as_work", "ask": "Does each change look like work being done, not an image swap or an object sliding?" },
-    { "id": "rhythm", "ask": "Slow-fast-slow with readable rest frames at the start and end of every stage?" },
-    { "id": "mobile_performance", "ask": "Long frames (>50 ms) under 10% at 4x CPU throttle, measured, and on a physical phone before client use?" },
-    { "id": "accessibility", "ask": "Reduced motion gives a static end state, skip link, text in the DOM, alt texts, fallback without JS/WebGL?" },
-    { "id": "company_specific", "ask": "Is this clearly this company's work, material and voice, not a generic example?" }
+    {
+      "id": "authenticity",
+      "ask": "Would an outsider believe on a phone screen at first glance that this is a real photographed scene?"
+    },
+    {
+      "id": "physical_plausibility",
+      "ask": "Is everything supported and in contact, with correct cause and effect, order and materials?"
+    },
+    {
+      "id": "reads_as_work",
+      "ask": "Does each change look like work being done, not an image swap or an object sliding?"
+    },
+    {
+      "id": "rhythm",
+      "ask": "Slow-fast-slow with readable rest frames at the start and end of every stage?"
+    },
+    {
+      "id": "mobile_performance",
+      "ask": "Long frames (>50 ms) under 10% at 4x CPU throttle, measured, and on a physical phone before client use?"
+    },
+    {
+      "id": "accessibility",
+      "ask": "Reduced motion gives a static end state, skip link, text in the DOM, alt texts, fallback without JS/WebGL?"
+    },
+    {
+      "id": "company_specific",
+      "ask": "Is this clearly this company's work, material and voice, not a generic example?"
+    }
   ],
   "self_check_before_review": [
     "Every stage of the storyboard has a cited source for how the work is really done.",
     "No floating object in any rendered moment; the collision check printed 0.",
     "Props and evidence change with the stage; nothing finished still shows work-in-progress items.",
     "Light has a visible, motivated source.",
-    "Module tests pass: modules.test, compare.test where used, topic_words.test."
+    "Module tests pass: modules.test, compare.test where used, topic_words.test.",
+    "page_rules.test passes for every view: one CTA in the first viewport, one visible [data-logo], text opacity >= 0.4 at load, no decorative 0X numbering, at most one 'ei ... vaan' contrast, at most one sticky scene per view, no external requests, scroll-up free.",
+    "Hash-routed pages: modules re-measure after a view switch (resize event); skip links do not use #hash.",
+    "Learnings: docs/BUILDER_LEARNINGS.md – every manual fix there has a machine check; run them all."
   ]
 }
