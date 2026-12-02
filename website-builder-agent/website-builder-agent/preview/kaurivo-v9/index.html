@@ -11,7 +11,8 @@
 <style>@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2')}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/bricolage-grotesque-latin-wght-normal.woff2) format('woff2')}</style>
 <style>.edone{max-width:640px;margin:0 auto}.edr [contenteditable]{outline:0;border-radius:6px;padding:2px 6px;margin:-2px -6px;cursor:text;transition:background .15s}.edr [contenteditable]:hover{background:rgba(0,0,0,.05)}.edr [contenteditable]:focus{background:#fff;box-shadow:0 0 0 2px #1c24c4}.edr li b::after{content:" €"}.edr .saved{color:#7a5a52;margin-top:14px}
 :root{--ink:#0b0b0d;--ink-2:#14151c;--bone:#fff;--mist:#eceef7;--soft:#b9bdd6;--cobalt:#1c24c4;--cobalt-hi:#6b74ff;--paper:#f1f2f8;--line:rgba(236,238,247,.16);
---ease:cubic-bezier(.23,1,.32,1);--wrap:1320px;--gut:clamp(20px,5vw,64px);--sec:clamp(96px,15vh,200px)}
+--ease:cubic-bezier(.23,1,.32,1);--wrap:1320px;--gut:clamp(20px,5vw,64px);--s1:clamp(16px,2vw,24px);--s2:clamp(32px,4vw,56px);--s3:clamp(56px,7vw,104px);--s4:clamp(88px,11vw,160px);--sec:clamp(96px,15vh,200px)}
+/* --sec: vain etusivun heron omaan sisäpaddingiin (hero ei muutu); kaikki muu käyttää --s1..--s4 */
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{background:var(--ink);color:var(--mist);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -85,7 +86,7 @@ body.pilled .pill{transform:translate(-50%,0)}
 .fl.home .top{opacity:0;visibility:hidden;pointer-events:none}.fl.home .pill{transform:translate(-50%,0);transition:none}
 .fl:not(.landed) .pill .pk svg{opacity:0}
 /* MANIFESTO */
-.mf{padding-block:var(--sec)}
+.mf{padding-block:var(--s4)}
 .mf p{font:600 clamp(32px,6vw,92px)/1.04 'Bricolage Grotesque',sans-serif;letter-spacing:-.035em;max-width:17ch}
 .mf p b{font-weight:600;color:var(--bone);opacity:.18;transition:opacity .3s}
 .mf p b.lit{opacity:1}
@@ -107,8 +108,8 @@ body.pilled .pill{transform:translate(-50%,0)}
 @media(max-width:820px){.scene{height:230vh}.scene .pin{grid-template-columns:1fr;align-content:center;gap:28px}.scene .meta{min-height:5em}}
 
 /* SERVICES BENTO */
-.svc{padding-block:var(--sec)}
-.svc h2{font-size:clamp(40px,6vw,92px);margin-bottom:clamp(40px,7vh,88px)}
+.svc{padding-block:var(--s4)}
+.svc h2{font-size:clamp(40px,6vw,92px);margin-bottom:var(--s2)}
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
 .cell{position:relative;overflow:hidden;border-radius:18px;background:var(--ink-2);border:1px solid var(--line);display:flex;flex-direction:column;min-height:340px}
 .cell .pv{flex:1;min-height:200px;overflow:hidden}
@@ -119,15 +120,15 @@ body.pilled .pill{transform:translate(-50%,0)}
 @media(max-width:820px){.bento{grid-template-columns:1fr}.c1,.c2,.c3,.c4{grid-column:auto}}
 
 /* STRIP of real work */
-.strip{overflow:hidden;padding-block:clamp(48px,8vh,96px);border-block:1px solid var(--line)}
+.strip{overflow:hidden;padding-block:var(--s3);border-block:1px solid var(--line)}
 .strip .rail{display:flex;gap:20px;width:max-content;animation:rail 60s linear infinite}
 .strip img{height:clamp(150px,22vw,300px);width:auto;border-radius:10px;display:block}
 @keyframes rail{to{transform:translateX(-50%)}}
 .strip:hover .rail{animation-play-state:paused}
 
 /* PROCESS */
-.proc{padding-block:var(--sec)}
-.proc h2{font-size:clamp(40px,6vw,92px);max-width:14ch;margin-bottom:clamp(40px,7vh,88px)}
+.proc{padding-block:var(--s4)}
+.proc h2{font-size:clamp(40px,6vw,92px);max-width:14ch;margin-bottom:var(--s2)}
 .proc ol{list-style:none;padding:0}
 .proc li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:baseline;padding-block:clamp(28px,5vh,56px);border-top:1px solid var(--line)}
 .proc li:last-child{border-bottom:1px solid var(--line)}
@@ -136,8 +137,8 @@ body.pilled .pill{transform:translate(-50%,0)}
 @media(max-width:820px){.proc li{grid-template-columns:1fr}}
 
 /* PRICES (light) */
-.prices{background:var(--paper);color:var(--ink);padding-block:var(--sec)}
-.prices h2{font-size:clamp(40px,6vw,92px);margin-bottom:clamp(40px,7vh,88px);color:var(--ink)}
+.prices{background:var(--paper);color:var(--ink);padding-block:var(--s4)}
+.prices h2{font-size:clamp(40px,6vw,92px);margin-bottom:var(--s2);color:var(--ink)}
 .prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px 48px;align-items:baseline;padding-block:clamp(24px,4vh,44px);border-top:1px solid rgba(11,11,13,.18)}
 .amount{font:600 clamp(36px,5.5vw,84px)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;color:var(--cobalt)}
 .amount small{display:block;font:500 15px/1.4 Inter,sans-serif;color:#3c3f55;letter-spacing:0;margin-top:8px}
@@ -146,8 +147,8 @@ body.pilled .pill{transform:translate(-50%,0)}
 @media(max-width:820px){.prow{grid-template-columns:1fr}}
 
 /* FAQ */
-.faq{padding-block:var(--sec)}
-.faq h2{font-size:clamp(40px,6vw,92px);margin-bottom:clamp(40px,7vh,88px)}
+.faq{padding-block:var(--s4)}
+.faq h2{font-size:clamp(40px,6vw,92px);margin-bottom:var(--s2)}
 .faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:28px 0;font:600 clamp(20px,2.4vw,30px)/1.2 'Bricolage Grotesque',sans-serif}
 .faq summary::-webkit-details-marker{display:none}
@@ -156,7 +157,7 @@ body.pilled .pill{transform:translate(-50%,0)}
 .faq details p{padding:0 0 32px;max-width:62ch;color:var(--soft)}
 
 /* CONTACT */
-.contact{padding-block:var(--sec);background:var(--cobalt);color:#fff}
+.contact{padding-block:var(--s4);background:var(--cobalt);color:#fff}
 .contact h2{font-size:clamp(52px,10vw,160px);letter-spacing:-.045em;line-height:.92;margin-bottom:clamp(40px,7vh,80px)}
 .contact .cols{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:48px}
 .contact ol{padding-left:1.2em;max-width:34ch}.contact li+li{margin-top:12px}.contact .mail{margin-top:28px}
@@ -171,9 +172,9 @@ form .btn{background:var(--ink)}
 @media(max-width:820px){.contact .cols,.f2{grid-template-columns:1fr}}
 
 /* FOOTER */
-footer{padding:clamp(72px,12vh,140px) 0 40px;overflow:hidden}
+footer{padding:var(--s4) 0 var(--s2);overflow:hidden}
 footer .big{font:700 clamp(54px,13.5vw,230px)/.9 'Bricolage Grotesque',sans-serif;letter-spacing:-.05em;color:var(--bone)}
-footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 40px;margin-top:clamp(40px,8vh,96px);padding-top:28px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 40px;margin-top:var(--s3);padding-top:28px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
 footer .row nav{display:flex;flex-wrap:wrap;gap:8px 28px}
 
 
@@ -188,19 +189,19 @@ main{overflow-x:clip}[data-view]{display:none}[data-view].on{display:block;anima
 .pc{position:absolute;border-radius:10px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}.pc img{display:block;width:100%;height:auto;filter:brightness(.8)}
 .p1{width:26vw;right:3%;top:16%}.p2{width:19vw;right:24%;top:42%}.p3{width:14vw;right:2%;top:62%}
 @media(max-width:820px){.p1{width:46vw;right:-8%;top:10%}.p2,.p3{display:none}.ph h1{max-width:9ch}}
-.srows{padding-block:clamp(24px,5vh,60px) var(--sec)}
+.srows{padding-block:var(--s2) var(--s4)}
 .srow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;padding-block:clamp(32px,7vh,80px)}
 .srow.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.srow.rev .sshot{order:2}
 .sshot{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 50px 100px -40px rgba(0,0,0,.8)}.sshot img{display:block;width:100%;height:auto}
 .srow h2{font-size:clamp(32px,4.4vw,64px);margin-bottom:18px}.srow p{color:var(--soft);max-width:34ch}
 @media(max-width:820px){.srow,.srow.rev{grid-template-columns:1fr}.srow.rev .sshot{order:0}}
-.closing{padding-block:var(--sec);text-align:center}.closing .big{display:inline-block;font:700 clamp(48px,11vw,180px)/.95 'Bricolage Grotesque',sans-serif;letter-spacing:-.05em;text-decoration:none}.closing a{text-decoration:none}.closing p{margin-top:24px;color:var(--soft)}
+.closing{padding-block:var(--s4);text-align:center}.closing .big{display:inline-block;font:700 clamp(48px,11vw,180px)/.95 'Bricolage Grotesque',sans-serif;letter-spacing:-.05em;text-decoration:none}.closing a{text-decoration:none}.closing p{margin-top:24px;color:var(--soft)}
 .cell{text-decoration:none;color:inherit}.cell .pv img{object-position:top}
 [data-view=hinnat].light{background:var(--paper)}
 [data-view=hinnat] .ph h1{color:var(--ink)}[data-view=hinnat] .ph>p{color:#2f3247}
 [data-view=hinnat] .pc{box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
 .prices{padding-top:0!important}
-.contact{padding-top:calc(var(--sec)*.6)!important}
+.contact{padding-top:var(--s3)!important}
 .proc{padding-top:0!important}.faq{padding-top:0!important}
 .pill a[aria-current=true]{background:var(--mist);color:var(--ink)}
 .pill .go{background:transparent;color:#fff;border:1px solid rgba(236,238,247,.5);font-weight:600}
@@ -217,7 +218,7 @@ main{overflow-x:clip}[data-view]{display:none}[data-view].on{display:block;anima
 .demos .device{max-width:1100px;aspect-ratio:16/10.5}.slide:not(.on){pointer-events:none}.demos .meta{margin-top:20px;color:var(--soft)}.demos .meta b{color:var(--bone)}
 .ph.short{padding-bottom:clamp(24px,4vh,56px)}.ph.short h1{font-size:clamp(44px,6.5vw,96px)}
 /* services explorer */
-.sv{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.6fr);gap:clamp(24px,4vw,64px);padding-bottom:var(--sec);align-items:start}
+.sv{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.6fr);gap:clamp(24px,4vw,64px);padding-bottom:var(--s4);align-items:start}
 .svlist{display:flex;flex-direction:column;gap:8px;position:sticky;top:90px}
 .svlist button{text-align:left;background:none;border:0;border-left:2px solid var(--line);border-radius:0;padding:12px 0 12px 20px;color:var(--mist);cursor:pointer;display:grid;gap:6px;transition:background .2s,border-color .2s}
 .svlist b{font:600 20px/1.2 'Bricolage Grotesque',sans-serif}.svlist span{font-size:15px;color:var(--soft)}
@@ -237,7 +238,7 @@ main{overflow-x:clip}[data-view]{display:none}[data-view].on{display:block;anima
 .o-head{background:linear-gradient(#1b3f8f,#0b2260);padding:16px 18px;border-bottom:3px solid #c00}.o-logo{display:block;font:italic 700 38px/1 'Times New Roman',serif;color:#fff;text-shadow:2px 2px #000}.o-tag{display:block;color:#ffd;font-size:12px;margin-top:6px}.o-new{float:right;margin-top:-34px;background:#ff0;color:#c00;font:700 14px Arial;padding:2px 8px;border:1px solid #c00}
 .o-menu{width:150px;background:#c9c6ba;padding:8px;border-right:1px solid #888}.o-menu a{display:block;background:#e4e1d6;border:2px outset #fff;padding:4px 8px;margin-bottom:5px;font-size:12px;color:#00c;text-decoration:underline}
 .o-count{margin-top:16px;font-size:11px;text-align:center}.o-count b{display:inline-block;background:#000;color:#0f0;font:700 13px 'Courier New',monospace;padding:1px 3px;margin:2px 1px}
-.o-main{padding:12px 16px;width:560px}.o-main h1{font:700 22px/1.15 'Times New Roman',serif;color:#0b2260;margin:0 0 10px}.o-main p{margin:0 0 9px}.o-main ul{margin:0 0 10px 18px;padding:0}.o-img{width:210px;height:120px;border:2px inset #999;background:#bbb;color:#555;display:grid;place-items:center;margin:6px 0}.o-small{font-size:10px;color:#666}
+.o-main{padding:12px 16px;width:560px}.o-main .o-h1{font:700 22px/1.15 'Times New Roman',serif;color:#0b2260;margin:0 0 10px}.o-main p{margin:0 0 9px}.o-main ul{margin:0 0 10px 18px;padding:0}.o-img{width:210px;height:120px;border:2px inset #999;background:#bbb;color:#555;display:grid;place-items:center;margin:6px 0}.o-small{font-size:10px;color:#666}
 .o-side{width:170px;padding:10px}.o-box{background:#ffffe0;border:1px solid #886;padding:8px;font-size:11px}.o-box p{margin:6px 0}
 .o-foot{background:#ddd;border-top:1px solid #888;text-align:center;font-size:10px;padding:6px}
 .oldp{position:absolute;inset:0;overflow:hidden}
@@ -266,7 +267,7 @@ main{overflow-x:clip}[data-view]{display:none}[data-view].on{display:block;anima
 .edr{background:#f4eeea;color:#222;border-radius:14px;padding:22px;font-family:Georgia,serif}.edb{font:600 14px/1 Inter,sans-serif;color:#7a5a52;margin-bottom:14px}.edr ul{list-style:none;padding:0}.edr li{display:flex;justify-content:space-between;gap:12px;font-size:18px;border-bottom:1px solid rgba(0,0,0,.14);padding:12px 0}
 @media(max-width:900px){.sv{grid-template-columns:1fr}.svlist{position:static;flex-direction:column;gap:0}.svlist button{min-width:0;padding:10px 0 10px 16px}.svlist span{display:none}.ed{grid-template-columns:1fr}}
 /* faq */
-.faq2{padding-bottom:var(--sec);max-width:900px}
+.faq2{padding-bottom:var(--s4);max-width:900px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}.chips button{font:500 15px/1 Inter,sans-serif;color:var(--mist);background:none;border:1px solid var(--line);border-radius:999px;padding:12px 18px;cursor:pointer}.chips button[aria-pressed=true]{background:var(--mist);color:var(--ink)}
 .flist details{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:var(--ink-2)}
 .flist summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 24px;font:600 19px/1.3 Inter,sans-serif}.flist summary::-webkit-details-marker{display:none}.flist summary::after{content:"+";font-size:26px;line-height:1}.flist details[open] summary::after{content:"–"}
@@ -352,53 +353,11 @@ footer .big{font-size:clamp(30px,4.4vw,60px)!important;line-height:1.05;letter-s
 .demopick button{font:600 15px/1 Inter,sans-serif;color:var(--soft);background:none;border:0;border-bottom:2px solid transparent;padding:10px 12px;cursor:pointer}
 .demopick button[aria-pressed=true]{color:var(--bone);border-bottom-color:var(--cobalt-hi)}
 @media(hover:hover) and (pointer:fine){.demopick button:hover{color:var(--bone)}}
-/* prosessi */
-.ph.big{min-height:min(74svh,760px);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(40px,8vh,96px)}
-.ph.big h1{font-size:clamp(56px,10.5vw,176px);max-width:9.5ch;line-height:.92}
-.procgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
-.proc .steps{list-style:none;padding:0;margin:0}
-.proc .steps li{display:block;min-height:78vh;padding-block:12vh 0;border:0;color:var(--soft)}
-.proc .steps li:last-child{border:0;min-height:60vh}
-.proc .steps>li>h3{font-size:clamp(40px,5.2vw,84px);letter-spacing:-.04em;line-height:1;color:var(--soft);transition:color .35s var(--ease)}
-.proc .steps>li>p{margin-top:18px;font-size:19px;color:var(--soft);max-width:34ch;transition:color .35s var(--ease)}
-.proc .steps li.on>h3,.proc .steps li.on>p{color:var(--bone)}
-.stage{position:sticky;top:max(92px,calc(50svh - 25vw*.62));}
-.sframe{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 90px -40px rgba(0,0,0,.8);background:#fff}
-.sview{position:relative;aspect-ratio:16/10;overflow:hidden;background:#d6d3c8}
-.ly{position:absolute;inset:0;clip-path:inset(0 100% 0 0);transition:clip-path .7s var(--ease)}
-.ly.on{clip-path:inset(0 0 0 0)}
-.ly img{display:block;width:100%;height:100%;object-fit:cover}
-.ly2{background:#eceef4}
-.wb{position:absolute;display:block;border-radius:3px;background:#c9ccd8;transform-origin:0 50%;transform:scaleX(0);transition:transform .6s var(--ease) calc(var(--d)*70ms + 150ms)}
-.wb.d{background:#9da2b8}.wb.o{background:none;border:2px solid #9da2b8}
-.ly2.on .wb{transform:none}
-.ly4{background:rgba(11,11,13,.62);clip-path:none;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility 0s .45s}
-.ly4.on{opacity:1;visibility:visible;transition:opacity .45s var(--ease)}
-.phone{position:absolute;left:50%;top:7%;height:86%;aspect-ratio:9/18.5;margin-left:calc(-.5*86%*9/18.5*.625);border:5px solid #1a1b22;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.5);transform:translateY(26px);transition:transform .6s var(--ease) .1s;display:flex;flex-direction:column}
-.ly4.on .phone{transform:none}
-.pbar{flex:none;background:#eceef4;color:#3c3f55;font:500 10px/18px Inter,sans-serif;text-align:center;padding:3px 0 0;height:22px}
-.phone img{flex:1;min-height:0;object-position:6% 0}
-.rmfig{display:none}
-@media(max-width:700px){
-.ph.big{min-height:52svh}.ph.big h1{font-size:clamp(48px,15vw,80px)}
-.procgrid{grid-template-columns:1fr;gap:0}
-.stage{order:-1;top:68px;z-index:4;background:var(--ink);padding:10px 0 12px}
-.sframe{width:min(100%,290px)}
-.proc .steps li{min-height:52vh;padding-block:6vh 0}.proc .steps li:last-child{min-height:44vh}
-.proc .steps>li>h3{font-size:clamp(36px,11vw,56px)}
-}
-@media(prefers-reduced-motion:reduce){
-.stage{display:none}
-.proc .steps li,.proc .steps li:last-child{min-height:0;padding-block:clamp(36px,7vh,72px);border-top:1px solid var(--line)}
-.proc .steps>li>h3,.proc .steps>li>p{color:var(--bone)}
-.rmfig{display:block;margin-top:24px;max-width:480px}
-.rmfig .ly,.rmfig .wb,.rmfig .phone{transition:none}
-}
 /* hinnat */
 .pricehead{padding-top:clamp(104px,15vh,150px)!important;padding-bottom:clamp(8px,2vh,24px)!important}
 [data-view=hinnat] .ph h1{font-size:clamp(40px,5.6vw,88px);max-width:none}
 [data-view=hinnat] .ph>p{margin-top:16px}
-[data-view=hinnat] .prices{padding-block:0 var(--sec)!important}
+[data-view=hinnat] .prices{padding-block:0 var(--s4)!important}
 .prow{display:block;padding-block:clamp(12px,2.5vh,28px) clamp(32px,6vh,64px)}
 .pmask{overflow:hidden;padding-block:.02em .1em;font-size:clamp(88px,16vw,260px);line-height:1}
 .amount{display:block;font-size:1em;font-weight:700;line-height:.95;letter-spacing:-.065em;color:var(--ink);will-change:transform}
@@ -465,23 +424,237 @@ footer .big{font-size:clamp(30px,4.4vw,60px)!important;line-height:1.05;letter-s
 @media(max-width:700px){.contact .prog{gap:12px}.contact .prog .pl{font-size:17px}}
 @media(prefers-reduced-motion:reduce){#wipe{display:none}.contact .prog li::after{transition:none}}
 /* hienosäätö */
-.proc .oldsite p{color:#000;max-width:none}.proc .oldsite li{display:list-item;grid-template-columns:none;padding:0;border:0;color:#000}.proc .oldsite li+li{margin:0}.proc .oldsite .o-box p{color:#000}
-.proc .steps li{min-height:62vh;padding-block:9vh 0}
 .amount{word-spacing:.1em}
 .faq2{max-width:var(--wrap)}.faq2 .flist,.faq2 .fhelp{max-width:1000px}
 [data-view=yhteys] .ph{padding-top:clamp(104px,15vh,150px);padding-bottom:clamp(12px,2vh,24px)}
 [data-view=yhteys] .ph h1{max-width:none;font-size:clamp(44px,6vw,92px)}
-[data-view=yhteys] .contact{padding-top:clamp(28px,5vh,56px)!important;padding-bottom:var(--sec)}
+[data-view=yhteys] .contact{padding-top:var(--s3)!important;padding-bottom:var(--s4)}
 .contact .prog{margin-bottom:clamp(24px,4vh,40px)}
-@media(max-width:700px){.proc .steps li{min-height:46vh;padding-block:5vh 0}.draft{max-width:240px}.dt{font-size:18px}[data-view=yhteys] .ph{padding-top:100px}}
-@media(prefers-reduced-motion:reduce){.proc .steps li,.proc .steps li:last-child{min-height:0;padding-block:clamp(36px,7vh,72px)}}
+@media(max-width:700px){.draft{max-width:240px}.dt{font-size:18px}}
 @media(min-width:960px){.faq2{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:clamp(48px,6vw,96px);align-items:start}.faq2>.chips,.faq2>.flist{grid-column:1}.faq2>.fhelp{grid-column:2;grid-row:1/3;position:sticky;top:110px;margin-top:0;border-top:0;border-left:2px solid var(--cobalt-hi);padding:4px 0 4px 24px;flex-direction:column;align-items:flex-start}.faq2>.fhelp b{font:600 clamp(24px,2.2vw,32px)/1.15 'Bricolage Grotesque',sans-serif;color:var(--bone)}}
+</style>
+<style>
+/* ===== v9b (2.12.): pystyrytmi, luettavat demot, alasivujen herot, sivukohtaiset UKK ===== */
+/* demokehys: kuvakaappaus 1:1 rajauksena (ei koko sivua pienenä), tagit kehyksen ulkopuolella */
+[data-demo-frame] img[data-shot]{object-fit:none!important;object-position:var(--op,0 0)!important}
+@media(max-width:820px){[data-demo-frame] img[data-shot]{object-position:var(--opm,var(--op,0 0))!important}}
+.oldsite{transform:none;font:14px/1.35 Verdana,Tahoma,sans-serif}
+.o-main .o-h1{font:700 22px/1.15 'Times New Roman',serif;color:#0b2260;margin:0 0 10px}
+.o-tag,.o-menu a,.o-count,.o-count b,.o-small,.o-box,.o-foot{font-size:14px}
+.o-count b{font-size:14px}
+.burl,.surl{font-size:14px}
+.dlink span{display:none}
+.demos .meta,.demos .dots{position:relative}
+.demos .meta{margin-top:var(--s1)}
+.demos .meta a{color:var(--mist)}
+.mf{padding-block:var(--s4) var(--s3)}
+.mf small{margin-top:var(--s2)}
+.svc h2{margin-bottom:var(--s2)}
+.bento{gap:var(--s1)}
+.cell .pv{min-height:220px}
+@media(max-width:820px){.dpin{padding-top:72px}}
+
+/* palvelut: H5 esine näyttämöllä */
+.stg{position:relative;min-height:100svh;display:grid;grid-template-rows:auto auto 1fr auto;gap:var(--s1);padding:clamp(88px,13vh,132px) var(--gut) var(--s2);background:radial-gradient(70% 46% at 50% 78%,rgba(28,36,196,.32),transparent 72%),var(--ink);overflow:hidden}
+.stg-c{font:500 14px/1.4 Inter,sans-serif;color:var(--soft)}
+.stg-tl{display:flex;align-items:center;gap:12px;color:var(--mist);margin:0}
+.star{display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px var(--cobalt-hi),0 0 22px 6px rgba(107,116,255,.5)}
+.stg h1{font-size:clamp(34px,5.4vw,84px);line-height:.98;max-width:15ch;letter-spacing:-.04em}
+.stg-scene{display:grid;place-items:start center;perspective:1400px;min-height:0}
+.stg-tilt{position:relative;width:min(780px,100%);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform}
+.stg-win{border-radius:14px;overflow:hidden;background:#fff;border:1px solid rgba(236,238,247,.2);box-shadow:0 50px 100px -40px rgba(0,0,0,.9)}
+.stg-bar{display:flex;align-items:center;gap:6px;padding:0 12px;height:34px;background:#eceef4;color:#3c3f55}
+.stg-bar i{width:9px;height:9px;border-radius:50%;background:#c3c6d2;flex:none}
+.stg-bar span{margin-left:8px;flex:1;min-width:0;height:22px;line-height:22px;border-radius:11px;background:#fff;padding:0 12px;font:500 14px/22px Inter,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stg-view{position:relative;height:clamp(240px,min(31vw,41vh),420px);background:#0b0b0d;overflow:hidden}
+.stg-s{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility 0s .5s;pointer-events:none}
+.stg-s.on{opacity:1;visibility:visible;transition:opacity .5s var(--ease)}
+.stg-s>img{display:block;width:100%;height:100%;object-fit:cover}
+.stg-s.two{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#fff}
+.stg-half{position:relative;overflow:hidden;min-width:0}
+.stg-half img{display:block;width:100%;height:100%;object-fit:cover}
+.stg-half.o{background:#d6d3c8}.stg-half .oldsite{position:absolute;left:0;top:0}
+.stg-s.pl{background:#fff;color:var(--ink);padding:clamp(18px,3vw,36px);display:flex;flex-direction:column;justify-content:center}
+.pl-h{font:700 clamp(18px,2vw,24px)/1.2 'Bricolage Grotesque',sans-serif;margin-bottom:12px}
+.pl-r{display:flex;justify-content:space-between;align-items:center;gap:16px;font:500 clamp(16px,1.6vw,20px)/1.2 Inter,sans-serif;padding:10px 0;border-top:1px solid rgba(11,11,13,.14)}
+.pl-r b{font-weight:700;padding:2px 8px;border-radius:5px}
+.pl-r.hit b{outline:2px solid var(--cobalt);color:var(--cobalt)}
+.pl-n{margin-top:12px;font:500 14px/1.3 Inter,sans-serif;color:var(--cobalt)}
+.stg-refc{position:relative;height:clamp(70px,min(10vw,11vh),150px);margin-top:6px;overflow:hidden;opacity:.22;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%);pointer-events:none}
+.stg-ref{position:absolute;left:0;right:0;bottom:100%;transform-origin:50% 100%;transform:scaleY(-1)}
+.stg-hit{position:absolute;inset:0;z-index:3;background:none;border:0;cursor:pointer;border-radius:14px}
+.stg-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px var(--s2)}
+.stg-cap{max-width:36ch;margin:0}
+.stg-tabs{display:flex;flex-direction:column;align-items:flex-end}
+.stg-tabs button{font:500 14px/1.2 Inter,sans-serif;color:var(--soft);background:none;border:0;border-bottom:1px solid transparent;padding:7px 0;cursor:pointer;text-align:right}
+.stg-tabs button[aria-selected=true]{color:#fff;border-bottom-color:var(--cobalt-hi)}
+@media(hover:hover) and (pointer:fine){.stg-tabs button:hover{color:#fff}}
+@keyframes sway{from{transform:rotateX(2deg) rotateY(-5deg)}to{transform:rotateX(-2deg) rotateY(5deg)}}
+@media(hover:none),(pointer:coarse){.stg-tilt{animation:sway 8s ease-in-out infinite alternate}}
+@media(max-width:820px){.stg-view{height:clamp(230px,70vw,300px)}.stg-s.two{grid-template-columns:1fr 1fr}.stg-tabs{align-items:flex-start}.stg-foot{align-items:flex-start}}
+.svh{padding-top:var(--s3);padding-bottom:var(--s2)}.svh h2{font-size:clamp(28px,3.4vw,48px);max-width:24ch}
+.sv{padding-bottom:var(--s3)}
+.bview{aspect-ratio:auto;height:min(72vh,640px)}
+.bview iframe{width:100%;height:100%;transform:none}
+@media(max-width:820px){.bview{height:min(84svh,720px)}}
+.ba{aspect-ratio:16/10}
+@media(max-width:820px){.ba{aspect-ratio:4/5}}
+.batags{display:flex;justify-content:space-between;margin-bottom:10px;font:600 14px/1 Inter,sans-serif;color:var(--soft)}
+.batags span{padding:8px 0}
+.batags span+span{text-align:right}
+
+/* prosessi: H6 jättityyppi + rakentuva viivapiirros */
+.pr-hero{position:relative;height:230svh}
+.pr-pin{position:sticky;top:0;height:100svh;display:grid;align-content:start;padding:clamp(92px,15vh,150px) var(--gut) 0;overflow:hidden}
+.pr-hero h1{position:relative;z-index:2;font-size:clamp(46px,12vw,188px);line-height:.9;letter-spacing:-.05em;max-width:none;text-shadow:0 0 28px var(--ink),0 0 3px var(--ink)}
+.pr-hero h1 span{display:block}
+.pr-sub{position:relative;z-index:2;margin-top:var(--s1);color:var(--soft);font-size:19px;max-width:30ch}
+.pr-wire{position:absolute;z-index:1;right:var(--gut);bottom:clamp(12px,4vh,48px);width:min(66vw,960px,calc(100svh*1.1));height:auto}
+.pr-defs{position:absolute;width:0;height:0;overflow:hidden}
+.w{fill:none;stroke:var(--cobalt-hi);stroke-width:2.4;stroke-linecap:butt;stroke-dasharray:1;stroke-dashoffset:calc(1 - clamp(0,calc(var(--p,0)*13 - var(--i,0)),1))}
+.w.f{stroke:#fff;stroke-opacity:.5}
+@media(max-width:700px){.pr-wire{width:calc(100% - 2*var(--gut))}.w{stroke-width:4.5}.pr-hero h1{font-size:clamp(44px,15vw,80px)}}
+.pr-steps{list-style:none;padding:0;margin:0}
+.pr-steps>li{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:var(--s2) var(--s3);align-items:center;padding-block:var(--s3);border-top:1px solid var(--line)}
+.pr-steps>li:nth-child(even){grid-template-columns:minmax(0,1.28fr) minmax(0,.72fr)}
+.pr-steps>li:nth-child(even) .pr-t{order:2}
+.pr-t h2{font-size:clamp(40px,5.2vw,84px);letter-spacing:-.04em}
+.pr-t p{margin-top:var(--s1);font-size:19px;color:var(--soft);max-width:34ch}
+@media(max-width:820px){.pr-steps>li,.pr-steps>li:nth-child(even){grid-template-columns:1fr}.pr-steps>li:nth-child(even) .pr-t{order:0}}
+.pr-v{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 90px -40px rgba(0,0,0,.8);transition:clip-path 1s var(--ease);min-width:0}
+.rv .pr-v:not(.in){clip-path:inset(0 100% 0 0)}
+.pr-v.in,html:not(.rv) .pr-v{clip-path:inset(0)}
+.v-map{height:clamp(330px,36vw,520px);background:#d6d3c8}
+.v-map .oldsite{position:absolute;left:0;top:0}
+.vm-n{position:absolute;left:var(--x);top:var(--y);z-index:2;display:flex;align-items:center;gap:8px;font:600 14px/1.2 Inter,sans-serif;color:var(--cobalt);background:#fff;border:1px solid var(--cobalt);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.vm-n::before{content:"";position:absolute;right:100%;top:50%;width:var(--ll,36px);height:1px;background:var(--cobalt)}
+.vm-n::after{content:"";position:absolute;right:calc(100% + var(--ll,36px));top:50%;width:9px;height:9px;margin:-4px -4px 0 0;border-radius:50%;background:var(--cobalt);box-shadow:0 0 0 3px rgba(28,36,196,.25)}
+.vm-n.v::before{right:auto;left:28px;top:100%;width:1px;height:var(--ll,26px)}
+.vm-n.v::after{right:auto;left:28px;top:calc(100% + var(--ll,26px));margin:-4px 0 0 -4px}
+@media(max-width:820px){.v-map{height:430px}.vm-n{left:var(--mx,var(--x));top:var(--my,var(--y));--ll:14px;white-space:normal;max-width:140px;border-radius:14px}.vm-n.dk{display:none}}
+.v-demo{height:clamp(330px,36vw,500px);background:var(--ink-2)}
+.v-demo>svg{position:absolute;inset:0;width:100%;height:100%;padding:var(--s1)}
+.vd-shot{position:absolute;inset:0;transition:clip-path 1.5s var(--ease) .6s}
+.rv .v-demo:not(.in) .vd-shot{clip-path:inset(0 100% 0 0)}
+.vd-shot img{display:block;width:100%;height:100%}
+.v-cms{display:grid;grid-template-columns:minmax(0,1fr) clamp(40px,6vw,88px) minmax(0,1fr);background:var(--ink-2)}
+.cms-a,.cms-b{padding:0 clamp(14px,2vw,28px) clamp(14px,2vw,24px);min-width:0}
+.cms-b{background:#fff;color:var(--ink)}
+.cms-h{height:56px;display:flex;align-items:center;font:600 14px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:0}
+.cms-b .cms-h{color:#3c3f55}
+.cms-r{height:56px;display:flex;align-items:center;justify-content:space-between;gap:10px;font:500 15px/1.2 Inter,sans-serif;border-top:1px solid var(--line)}
+.cms-b .cms-r{border-top-color:rgba(11,11,13,.14)}
+.cms-r b{font-weight:600;padding:4px 10px;border-radius:6px;background:#fff;color:var(--ink);min-width:3.6em;text-align:right}
+.cms-a .hit b{outline:2px solid var(--cobalt-hi);outline-offset:1px}
+.cms-b .hit b{background:var(--cobalt);color:#fff}
+.cms-m{position:relative;background:var(--ink-2);padding-top:112px}
+.cms-m::before{content:"";position:absolute;left:0;right:0;top:140px;height:1px;background:var(--cobalt-hi)}
+.cms-m::after{content:"";position:absolute;right:-3px;top:137px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px var(--cobalt-hi)}
+.cms-s{grid-column:1/-1;margin:0;padding:12px clamp(14px,2vw,28px);font:500 14px/1.3 Inter,sans-serif;color:var(--soft);border-top:1px solid var(--line)}
+@media(max-width:820px){.v-cms{grid-template-columns:1fr}.cms-m{height:48px;padding:0}.cms-m::before{left:50%;right:auto;top:0;bottom:0;width:1px;height:auto}.cms-m::after{left:calc(50% - 3px);right:auto;top:auto;bottom:-3px}}
+.v-pub{background:var(--ink-2);padding:var(--s2) var(--s1);display:grid;place-items:center}
+.ph-dev{width:min(290px,100%);border:6px solid #1a1b22;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.ph-bar{height:34px;background:#eceef4;color:#3c3f55;font:500 14px/34px Inter,sans-serif;text-align:center}
+.ph-dev iframe{display:block;width:100%;height:500px;border:0;pointer-events:none;background:#fff}
+@media(max-width:700px){.pr-wire{bottom:clamp(8px,3vh,24px)}}
+@media(prefers-reduced-motion:reduce){.pr-hero{height:auto;--p:1}.pr-pin{position:relative;height:auto;padding-bottom:var(--s3)}.pr-wire{position:relative;right:auto;bottom:auto;margin:var(--s2) 0 0 auto}.pr-v,.vd-shot{transition:none}.rv .pr-v:not(.in),.rv .v-demo:not(.in) .vd-shot{clip-path:none}}
+
+/* hinnat: H12 pelkkä jättityyppi */
+.pz{padding-top:clamp(100px,15vh,150px);padding-bottom:var(--s3)}
+.pz h1{font-size:clamp(28px,3.2vw,48px);max-width:none;color:var(--ink);letter-spacing:-.03em}
+.pz-sub{margin-top:var(--s1);color:#171a2e;font-size:19px;max-width:44ch}
+.pz-scale{margin-top:var(--s3);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 clamp(18px,2.4vw,40px)}
+.pz-n{display:block;overflow:hidden;padding-block:.02em .12em;font:700 clamp(64px,8.8vw,150px)/.95 'Bricolage Grotesque',sans-serif;letter-spacing:-.06em;color:var(--ink)}
+.pz-n.a{color:var(--cobalt)}
+.pz-n span{display:block;white-space:nowrap;transition:transform .9s var(--ease)}
+.pz-n.b span{transition-delay:1.6s}
+.rv .pz:not(.in) .pz-n span{transform:translateY(105%)}
+.pz-line{position:relative;height:clamp(120px,13vw,190px)}
+.pz-line::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--ink);transform-origin:0 50%;transition:transform 1.5s var(--ease) .3s}
+.rv .pz:not(.in) .pz-line::before{transform:scaleX(0)}
+.pz-k{position:absolute;left:var(--x);top:0;bottom:0;width:0;transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(.5s + var(--i)*.5s)}
+.rv .pz:not(.in) .pz-k{opacity:0;transform:translateY(8px)}
+.pz-k::before{content:"";position:absolute;left:-6px;top:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:var(--cobalt);box-shadow:0 0 0 4px var(--paper),0 0 16px 4px rgba(28,36,196,.5)}
+.pz-k b{position:absolute;left:0;transform:translateX(var(--tx,-50%));white-space:nowrap;font:600 clamp(15px,1.3vw,18px)/1.2 Inter,sans-serif;color:var(--ink)}
+.pz-k.pz-dn b{top:calc(50% + 20px)}.pz-k.pz-up b{bottom:calc(50% + 20px)}
+@media(max-width:820px){
+.pz-scale{grid-template-columns:1fr}
+.pz-n{font-size:clamp(64px,24vw,150px)}
+.pz-line{height:210px;margin-left:6px}
+.pz-line::before{left:0;right:auto;top:0;bottom:0;width:2px;height:auto;transform-origin:50% 0}
+.rv .pz:not(.in) .pz-line::before{transform:scaleY(0)}
+.pz-k{left:0;top:var(--y);bottom:auto;height:0}
+.pz-k::before{left:-5px;top:-6px}
+.pz-k b,.pz-k.pz-up b,.pz-k.pz-dn b{left:24px;top:-11px;bottom:auto;transform:none}
+}
+@media(prefers-reduced-motion:reduce){.pz-n span,.pz-line::before,.pz-k{transition:none}.rv .pz:not(.in) .pz-n span,.rv .pz:not(.in) .pz-k{transform:none;opacity:1}.rv .pz:not(.in) .pz-line::before{transform:none}}
+.pmask{font-size:clamp(56px,7.4vw,112px)}
+@media(max-width:820px){.pmask{font-size:clamp(56px,17vw,120px)}}
+.prices{padding-top:0}
+
+/* yhteys: H4 kosketeltava pinta */
+.yh{padding:clamp(100px,14vh,140px) 0 var(--s3)}
+.yh-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--s1) var(--s2);margin-bottom:var(--s2)}
+.yh h1{font-size:clamp(44px,7vw,112px);letter-spacing:-.045em;max-width:none}
+.yh-head p{max-width:28ch;color:var(--soft);font-size:19px}
+.lens{position:relative;height:clamp(340px,58vh,540px);border-radius:14px;overflow:hidden;border:1px solid var(--line);touch-action:pan-y;background:#8f98ab;--r:150px;--lx:62%;--ly:48%}
+.lens-old{position:absolute;left:0;top:0}
+.lens-new{position:absolute;inset:0;background:#0b0b0d;clip-path:circle(var(--r) at var(--lx) var(--ly))}
+.lens-new img{position:absolute;left:0;top:0;display:block;width:1280px;height:800px;max-width:none}
+.lens-rim{position:absolute;left:0;top:0;width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;border:2px solid var(--cobalt-hi);box-shadow:0 0 0 1px rgba(11,11,13,.45),0 0 36px rgba(107,116,255,.5);pointer-events:none;transform:translate3d(calc(var(--lx) - var(--r)),calc(var(--ly) - var(--r)),0)}
+.lens-rim::after{content:"";position:absolute;left:50%;top:-5px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px var(--cobalt-hi)}
+.lens-cap{margin-top:var(--s1);font-size:14px;color:var(--soft);max-width:70ch}
+.ok{width:1280px;height:800px;overflow:hidden;background:#8f98ab;font:16px/1.4 Verdana,Tahoma,sans-serif;color:#000}
+.ok-h{background:#3b0a0a;border-bottom:5px double #d4af37;padding:22px 40px}
+.ok-logo{display:block;font:italic 700 58px/1 'Times New Roman',serif;color:#f5d76e;text-shadow:3px 3px #000}
+.ok-sub{display:block;margin-top:8px;color:#fff;font-size:16px}
+.ok-nav{display:flex;gap:8px;background:#c9c9c9;padding:8px 40px;border-bottom:2px solid #666}
+.ok-nav a{background:#e8e8e8;border:2px outset #fff;padding:6px 16px;font-size:16px;color:#0000ee;text-decoration:underline}
+.ok-body{display:flex;background:#fff;margin:18px 40px;border:2px solid #444;min-height:520px}
+.ok-side{width:230px;flex:none;background:#d9d9d9;border-right:1px solid #888;padding:14px;font-size:15px}
+.ok-side p{margin:8px 0}
+.ok-cnt{font:700 15px 'Courier New',monospace;background:#000;color:#0f0;padding:4px 6px;display:inline-block}
+.ok-main{padding:18px 26px;width:760px}
+.ok-main .ok-t{font:700 30px/1.15 'Times New Roman',serif;color:#3b0a0a;margin-bottom:12px}
+.ok-main p{margin:0 0 10px;font-size:18px}
+.ok-main ul{margin:0 0 12px 20px;padding:0;font-size:18px}
+.ok-img{width:300px;height:140px;border:2px inset #999;background:#bbb;color:#444;display:grid;place-items:center;font-size:16px;margin:8px 0}
+.ok-small{font-size:15px;color:#555}
+.contact{padding-block:var(--s3)}
+.contact h2{margin-bottom:var(--s2)}
+.contact .prog{margin-bottom:var(--s2)}
+@media(max-width:820px){.lens{height:clamp(320px,52vh,420px);--r:110px}}
+
+/* UKK: sivukohtainen osio */
+.faqs{padding-block:var(--s3)}
+.faqs h2{font-size:clamp(32px,4.4vw,64px);margin-bottom:var(--s2)}
+.faqs .flist{max-width:1000px}
+[data-view=hinnat] .flist details{border-top-color:rgba(11,11,13,.18)}[data-view=hinnat] .flist details:last-child{border-bottom-color:rgba(11,11,13,.18)}
+[data-view=hinnat] .flist summary{color:var(--ink)}[data-view=hinnat] .flist details p{color:#171a2e}
+[data-view=hinnat] .faqs h2{color:var(--ink)}
+
+/* pystyrytmi: loput osiot */
+.closing{padding-block:var(--s3)}
+.nextp{padding-block:var(--s2)}
+footer{padding:var(--s3) 0 var(--s2)}
+footer .row{margin-top:var(--s3)}
+
+/* mobiili ja reduced-motion viimeisinä */
+@media(prefers-reduced-motion:reduce){.stg-tilt{animation:none;transform:none}.stg-s,.stg-s.on{transition:none}.lens-new,.lens-rim{transition:none}.rv .pr-v:not(.in){clip-path:none}}
+
+/* bento c2: vanha/uusi pinottuna, kevyt DOM (ei 1000 px leveää havainnekuvaa linkkilaatan sisällä) */
+.cell .pv.split .oldp{bottom:50%}
+.cell .pv.split img{clip-path:inset(50% 0 0 0)}
+.oldmini{background:#d6d3c8;height:100%;overflow:hidden}
+.om-h{background:linear-gradient(#1b3f8f,#0b2260);padding:10px 14px;border-bottom:3px solid #c00}
+.om-h .o-logo{font-size:26px;text-shadow:1px 1px #000}
+.om-h .o-tag{font-size:14px;margin-top:2px}
 </style>
 
 <header class="top">
   <a class="word" href="#etusivu" aria-label="Kaurivo, etusivu"><svg viewBox="28 22 428 300" aria-hidden="true"><path fill="currentColor" d="M106 27H211V107L106 216Z M30 314L324 24L454 25Z M208 222L293 170L452 319H296Z"/></svg><span>KAURIVO</span></a>
   <nav class="links" aria-label="Päävalikko">
-    <a href="#palvelut">Palvelut</a><a href="#prosessi">Työprosessi</a><a href="#hinnat">Hinnat</a><a href="#ukk">UKK</a>
+    <a href="#palvelut">Palvelut</a><a href="#prosessi">Työprosessi</a><a href="#hinnat">Hinnat</a>
     <a class="cta-top" href="#yhteys">Pyydä oma demo</a>
   </nav>
 </header>
@@ -489,19 +662,19 @@ footer .big{font-size:clamp(30px,4.4vw,60px)!important;line-height:1.05;letter-s
 <div class="pill" id="pill" role="navigation" aria-label="Pikavalikko">
   <a class="pk" href="#etusivu" aria-label="Etusivu"><svg viewBox="28 22 428 300" aria-hidden="true"><path fill="currentColor" d="M106 27H211V107L106 216Z M30 314L324 24L454 25Z M208 222L293 170L452 319H296Z"/></svg></a>
   <span class="now" id="now">Etusivu</span>
-  <a href="#palvelut" data-spy="palvelut">Palvelut</a><a href="#prosessi" data-spy="prosessi">Työprosessi</a><a href="#hinnat" data-spy="hinnat">Hinnat</a><a href="#ukk" data-spy="ukk">UKK</a>
+  <a href="#palvelut" data-spy="palvelut">Palvelut</a><a href="#prosessi" data-spy="prosessi">Työprosessi</a><a href="#hinnat" data-spy="hinnat">Hinnat</a>
   <a class="go" href="#yhteys">Pyydä demo</a>
   <button class="burger" type="button" id="open" aria-label="Avaa valikko" aria-expanded="false" aria-controls="sheet"><i></i></button>
 </div>
 <div class="sheet" id="sheet" aria-label="Valikko">
   <button class="x" type="button" id="close" aria-label="Sulje valikko">×</button>
-  <nav aria-label="Päävalikko (puhelin)"><a href="#palvelut">Palvelut</a><a href="#prosessi">Työprosessi</a><a href="#hinnat">Hinnat</a><a href="#ukk">UKK</a><a href="#yhteys">Pyydä oma demo</a></nav>
+  <nav aria-label="Päävalikko (puhelin)"><a href="#palvelut">Palvelut</a><a href="#prosessi">Työprosessi</a><a href="#hinnat">Hinnat</a><a href="#yhteys">Pyydä oma demo</a></nav>
   <p style="color:var(--soft)">hello@kaurivo.com · Ilmainen demo, ei sitoumusta.</p>
 </div>
 
 <div id="wipe" aria-hidden="true"></div>
 <main>
-<div data-view="etusivu" class="on"><div class="herowrap"><section class="hero" data-nav="Etusivu" aria-labelledby="h-home">
+<div data-view="etusivu" class="on"><div class="herowrap"><section class="hero" data-nav="Etusivu" aria-labelledby="h-home" data-hero="B0" data-hero-note="brand-flight-logointro">
     <div class="collage" aria-hidden="true" id="collage">
       <div class="card d2 c-a" style="left:64%;top:7%;animation-delay:.5s" data-parallax="-.2"><div class="dr" style="animation-duration:16s"><img src="img/shot-siru-a.jpg" alt="" width="1280" height="800"></div></div>
       <div class="card d1 c-b" style="right:-4%;top:28%;animation-delay:.3s" data-parallax="-.1"><div class="dr" style="animation-duration:22s"><img src="img/shot-ahven-a.jpg" alt="" width="1280" height="800"></div></div>
@@ -524,21 +697,35 @@ footer .big{font-size:clamp(30px,4.4vw,60px)!important;line-height:1.05;letter-s
     <small>Sivusi rakentuvat yrityksesi palveluista, väreistä ja kuvista, ei valmiista pohjasta.</small>
   </section>
 
-  <section class="demos" id="demos" aria-labelledby="h-scene"><div class="dpin wrap"><div class="dm-head"><h2 id="h-scene">Kolme alaa. Kolme eri sivustoa.</h2><div class="dots" role="tablist" aria-label="Valitse esimerkki"><button type="button" role="tab" class="on" aria-selected="true">Kuura</button><button type="button" role="tab" aria-selected="false">Siru</button><button type="button" role="tab" aria-selected="false">Ahven</button></div></div>
-<div class="device" data-parallax="0"><a class="dlink" id="dlink" href="demot/kuura.html" target="_blank" rel="noopener" aria-label="Avaa demo kokonäytölle"><span>Avaa demo</span></a><div class="slide on" data-name="Ravintola Kuura" data-note="Pimeä ja lämmin: ilta on tuote."><img class="sp" data-src="demot/kuura.html" src="img/shot-kuura-a.jpg" alt="Ravintola Kuura, näkymä 1/3" width="1280" height="800" loading="lazy"></div><div class="slide" data-name="Salonki Siru" data-note="Vaalea ja rauhallinen."><img class="sp" data-src="demot/siru.html" src="img/shot-siru-a.jpg" alt="Salonki Siru, näkymä 1/3" width="1280" height="800" loading="lazy"></div><div class="slide" data-name="Saunamökki Ahven" data-note="Järvi, puu ja löyly."><img class="sp" data-src="demot/ahven.html" src="img/shot-ahven-a.jpg" alt="Saunamökki Ahven, näkymä 1/3" width="1280" height="800" loading="lazy"></div></div>
-<p class="meta" aria-live="polite"><b id="sc-name">Ravintola Kuura</b> <span id="sc-note">Pimeä ja lämmin: ilta on tuote.</span> Vieritä, niin seuraavan yrityksen etusivu nousee esiin. <a id="sc-link" href="demot/kuura.html" target="_blank" rel="noopener">Avaa kokonäytölle</a></p></div></section>
+  <section class="demos" id="demos" aria-labelledby="h-scene"><div class="dpin wrap"><div class="dm-head"><h2 id="h-scene">Kolme alaa. Kolme eri sivustoa.</h2><div class="dots" data-tag role="tablist" aria-label="Valitse esimerkki"><button type="button" role="tab" class="on" aria-selected="true">Kuura</button><button type="button" role="tab" aria-selected="false">Siru</button><button type="button" role="tab" aria-selected="false">Ahven</button></div></div>
+<div class="device" data-demo-frame data-parallax="0"><a class="dlink" id="dlink" href="demot/kuura.html" target="_blank" rel="noopener" aria-label="Avaa demo kokonäytölle"></a><div class="slide on" data-name="Ravintola Kuura" data-note="Pimeä ja lämmin: ilta on tuote."><img class="sp" data-shot style="--op:0 0;--opm:-30px -140px" data-src="demot/kuura.html" src="img/shot-kuura-a.jpg" alt="Ravintola Kuura, näkymä 1/3" width="1280" height="800" loading="lazy"></div><div class="slide" data-name="Salonki Siru" data-note="Vaalea ja rauhallinen."><img class="sp" data-shot style="--op:0 -40px;--opm:-30px -100px" data-src="demot/siru.html" src="img/shot-siru-a.jpg" alt="Salonki Siru, näkymä 1/3" width="1280" height="800" loading="lazy"></div><div class="slide" data-name="Saunamökki Ahven" data-note="Järvi, puu ja löyly."><img class="sp" data-shot style="--op:0 0;--opm:-20px -60px" data-src="demot/ahven.html" src="img/shot-ahven-a.jpg" alt="Saunamökki Ahven, näkymä 1/3" width="1280" height="800" loading="lazy"></div></div>
+<p class="meta" data-tag aria-live="polite"><b id="sc-name">Ravintola Kuura</b> <span id="sc-note">Pimeä ja lämmin: ilta on tuote.</span> Vieritä, niin seuraavan yrityksen etusivu nousee esiin. <a id="sc-link" href="demot/kuura.html" target="_blank" rel="noopener">Avaa kokonäytölle</a></p></div></section>
 <section class="svc wrap" aria-labelledby="h-svc"><h2 id="h-svc">Mitä teemme.</h2><div class="bento">
-<a class="cell c1" href="#palvelut/uudet"><div class="pv"><img src="img/shot-kuura-a.jpg" alt="" loading="lazy"></div><div class="t"><h3>Uudet yrityssivut</h3><p>Rakenne ja ilme palveluidesi ympärille.</p></div></a>
-<a class="cell c2" href="#palvelut/vanha"><div class="pv split"><div class="oldp"><div class="oldsite" aria-hidden="true"><table class="o-wrap"><tr><td colspan="3" class="o-head"><span class="o-logo">Salonki Siru</span><span class="o-tag">Kampaamo &bull; Parturi &bull; Hiusvärit &bull; Vuodesta 1994</span><span class="o-new">UUTTA!</span></td></tr>
-<tr><td class="o-menu"><a>Etusivu</a><a>Yritys</a><a>Palvelut</a><a>Hinnasto</a><a>Kuvia</a><a>Linkit</a><a>Vieraskirja</a><a>Yhteystiedot</a><div class="o-count">Kävijöitä:<br><b>0</b><b>0</b><b>4</b><b>5</b><b>2</b><b>1</b></div></td>
-<td class="o-main"><h1>Tervetuloa Salonki Sirun kotisivuille!</h1><p>Salonki Siru on perustettu vuonna 1994 ja toimii <b>Jyväskylän Kortepohjassa</b>. Teemme kaikki hiustenleikkaukset, värjäykset ja kampaukset <font color="#c00">edullisesti ja ammattitaidolla</font>.</p><p>Tutustu palveluihimme vasemmalla olevasta valikosta. Ota rohkeasti yhteyttä!!</p><ul><li>Leikkaukset naisille, miehille ja lapsille</li><li>Värjäykset ja raidoitukset</li><li>Juhla- ja hääkampaukset</li><li>Parranajo ja parturipalvelut</li></ul><div class="o-img">kuva</div><p class="o-small">Parhaiten toimii Internet Explorer 6, resoluutio 1024x768.</p></td>
-<td class="o-side"><div class="o-box"><b>Ajankohtaista</b><p>12.5.2009<br>Kesäloma 6.7.-2.8.</p><p>3.2.2009<br>Uusi hinnasto voimassa</p><p>Linkki: <u>hiusmaailma.fi</u></p></div></td></tr>
-<tr><td colspan="3" class="o-foot">Sivu päivitetty viimeksi 14.5.2009 &middot; &copy; Salonki Siru &middot; Webmaster: <u>kaisa.siru@phnet.fi</u></td></tr></table></div></div><img src="img/shot-siru-a.jpg" alt="" loading="lazy"></div><div class="t"><h3>Vanhan sivun uudistus</h3><p>Katso ennen ja jälkeen.</p></div></a>
-<a class="cell c3" href="#palvelut/liike"><div class="pv vpv"><img class="bvid" src="img/kylpyhuone-uusi.webp" alt="Remontoitu kylpyhuone" loading="lazy"></div><div class="t"><h3>Liike, joka näyttää työn</h3><p>Työvaiheet rakentuvat selatessa.</p></div></a>
-<a class="cell c4" href="#palvelut/muokkaa"><div class="pv mini"><div class="mr"><span>Lyhyiden hiusten leikkaus</span><b>52 €</b></div><div class="mr"><span>Pitkien hiusten leikkaus</span><b>64 €</b></div><div class="mr"><span>Lapsen leikkaus</span><b>32 €</b></div></div><div class="t"><h3>Sivut, joita voit muokata</h3><p>Kokeile hinnan vaihtoa.</p></div></a></div></section>
+<a class="cell c1" href="#palvelut/uudet"><div class="pv" data-demo-frame><img data-shot style="--opm:-30px -140px" src="img/shot-kuura-a.jpg" alt="" loading="lazy"></div><div class="t"><h3>Uudet yrityssivut</h3><p>Rakenne ja ilme palveluidesi ympärille.</p></div></a>
+<a class="cell c2" href="#palvelut/vanha"><div class="pv split" data-demo-frame><div class="oldp"><div class="oldmini" aria-hidden="true"><div class="om-h"><span class="o-logo">Salonki Siru</span><span class="o-tag">Kampaamo &bull; Parturi &bull; Vuodesta 1994</span></div></div></div><img data-shot style="--op:0 -140px;--opm:0 -140px" src="img/shot-siru-a.jpg" alt="" loading="lazy"></div><div class="t"><h3>Vanhan sivun uudistus</h3><p>Katso ennen ja jälkeen.</p></div></a>
+<a class="cell c3" href="#palvelut/liike"><div class="pv vpv" data-demo-frame><img class="bvid" src="img/kylpyhuone-uusi.webp" alt="Remontoitu kylpyhuone" loading="lazy"></div><div class="t"><h3>Liike, joka näyttää työn</h3><p>Työvaiheet rakentuvat selatessa.</p></div></a>
+<a class="cell c4" href="#palvelut/muokkaa"><div class="pv mini" data-demo-frame><div class="mr"><span>Lyhyiden hiusten leikkaus</span><b>52 €</b></div><div class="mr"><span>Pitkien hiusten leikkaus</span><b>64 €</b></div><div class="mr"><span>Lapsen leikkaus</span><b>32 €</b></div></div><div class="t"><h3>Sivut, joita voit muokata</h3><p>Kokeile hinnan vaihtoa.</p></div></a></div></section>
+<section class="faqs wrap" id="ukk-etusivu" aria-labelledby="h-ukk-etusivu"><h2 id="h-ukk-etusivu">Usein kysyttyä</h2><div class="flist"><details><summary>Voinko ottaa yhteyttä, vaikka en tiedä vielä mitä tarvitsen?</summary><p>Totta kai. Lyhyt kuvaus yrityksestäsi, nykyisestä sivustostasi ja tavoitteistasi riittää aluksi.</p></details><details><summary>Miksi sivuillanne ei ole asiakasreferenssejä?</summary><p>Kaurivo on suomalainen itsenäinen verkkosivustudio. Esittelemme omat konseptimme rehellisesti emmekä väitä asiakkaita tai tuloksia, joita emme voi todentaa. Esimerkit ovat demoja kuvitteellisille yrityksille.</p></details><details><summary>Kuinka kauan projekti kestää?</summary><p>Aikataulu riippuu laajuudesta, materiaalien valmiudesta, palautteesta ja teknisistä tarpeista. Sovimme aikataulusta yhdessä ennen aloitusta.</p></details><details><summary>Näkyykö yritykseni Googlessa?</summary><p>Rakennamme sivut selkeällä rakenteella ja hakukoneiden ymmärtämällä sisällöllä. Tiettyjä sijoituksia tai kävijämääriä ei voi taata.</p></details></div></section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Voinko ottaa yhteyttä, vaikka en tiedä vielä mitä tarvitsen?", "acceptedAnswer": {"@type": "Answer", "text": "Totta kai. Lyhyt kuvaus yrityksestäsi, nykyisestä sivustostasi ja tavoitteistasi riittää aluksi."}}, {"@type": "Question", "name": "Miksi sivuillanne ei ole asiakasreferenssejä?", "acceptedAnswer": {"@type": "Answer", "text": "Kaurivo on suomalainen itsenäinen verkkosivustudio. Esittelemme omat konseptimme rehellisesti emmekä väitä asiakkaita tai tuloksia, joita emme voi todentaa. Esimerkit ovat demoja kuvitteellisille yrityksille."}}, {"@type": "Question", "name": "Kuinka kauan projekti kestää?", "acceptedAnswer": {"@type": "Answer", "text": "Aikataulu riippuu laajuudesta, materiaalien valmiudesta, palautteesta ja teknisistä tarpeista. Sovimme aikataulusta yhdessä ennen aloitusta."}}, {"@type": "Question", "name": "Näkyykö yritykseni Googlessa?", "acceptedAnswer": {"@type": "Answer", "text": "Rakennamme sivut selkeällä rakenteella ja hakukoneiden ymmärtämällä sisällöllä. Tiettyjä sijoituksia tai kävijämääriä ei voi taata."}}]}</script>
 <section class="closing wrap"><a href="#yhteys"><span class="big" data-drift>Pyydä oma demo</span></a><p>Ilmainen demo, ei sitoumusta. hello@kaurivo.com</p></section></div>
 <div data-view="palvelut">
-<header class="ph wrap short"><h1>Palvelut</h1><p>Valitse, niin näet miltä se näyttää.</p></header>
+<section class="stg" data-hero="H5" data-hero-note="Esine näyttämöllä: kallistuva selainikkuna vaihtaa sisältöä neljän palvelun välillä, alla lattiaheijastus." aria-labelledby="h-stg">
+<p class="stg-c stg-tl"><i class="star" aria-hidden="true"></i>Palvelut</p>
+<h1 id="h-stg">Yksi sivu. Neljä tapaa tehdä siitä parempi.</h1>
+<div class="stg-scene"><div class="stg-tilt" id="stg-tilt">
+<div class="stg-win" id="stg-win" data-demo-frame><div class="stg-bar" aria-hidden="true"><i></i><i></i><i></i><span id="stg-url">yrityksesi.fi</span></div><div class="stg-view">
+<div class="stg-s on" data-s="uudet"><img data-shot style="--op:0 0;--opm:-30px -140px" src="img/shot-kuura-a.jpg" alt="Uusi yrityssivu: Ravintola Kuuran etusivu" width="1280" height="800"></div>
+<div class="stg-s two" data-s="vanha"><div class="stg-half o"></div><div class="stg-half"><img data-shot style="--op:-420px -90px;--opm:-420px -90px" src="img/shot-siru-a.jpg" alt="Uusi sivu: Salonki Sirun etusivu" width="1280" height="800"></div></div>
+<div class="stg-s two" data-s="liike"><div class="stg-half"><img src="img/kylpyhuone-vanha.webp" alt="Vanha kylpyhuone" loading="lazy"></div><div class="stg-half"><img src="img/kylpyhuone-uusi.webp" alt="Remontoitu kylpyhuone" loading="lazy"></div></div>
+<div class="stg-s pl" data-s="muokkaa"><div class="pl-h">Salonki Siru · Hinnasto</div><div class="pl-r"><span>Lyhyiden hiusten leikkaus</span><b>52 €</b></div><div class="pl-r hit"><span>Pitkien hiusten leikkaus</span><b>64 €</b></div><div class="pl-r"><span>Otsatukan siistiminen</span><b>15 €</b></div><div class="pl-r"><span>Lapsen leikkaus (alle 12 v.)</span><b>32 €</b></div><p class="pl-n">Muutos näkyy sivulla heti.</p></div>
+</div></div>
+<div class="stg-refc" aria-hidden="true"><div class="stg-win stg-ref" id="stg-ref"></div></div>
+<button type="button" class="stg-hit" id="stg-hit" aria-label="Näytä seuraava palvelu"></button>
+</div></div>
+<div class="stg-foot"><p class="stg-c stg-cap" id="stg-cap" aria-live="polite">Uusi yrityssivu: rakenne ja ilme palveluidesi ympärille.</p>
+<div class="stg-tabs" role="tablist" aria-label="Palvelut"><button type="button" role="tab" aria-selected="true">Uudet yrityssivut</button><button type="button" role="tab" aria-selected="false">Vanhan sivun uudistus</button><button type="button" role="tab" aria-selected="false">Liike, joka näyttää työn</button><button type="button" role="tab" aria-selected="false">Sivut, joita voit muokata</button></div></div>
+</section>
+<div class="svh wrap"><h2>Valitse, niin näet miltä se näyttää.</h2></div>
 <section class="sv wrap" aria-label="Palvelut">
 <div class="svlist" role="tablist" aria-label="Palvelut">
 <button type="button" role="tab" data-svc="uudet" aria-selected="true"><b>Uudet yrityssivut</b><span>Rakenne ja ilme palveluidesi ympärille.</span></button>
@@ -547,40 +734,53 @@ footer .big{font-size:clamp(30px,4.4vw,60px)!important;line-height:1.05;letter-s
 <button type="button" role="tab" data-svc="muokkaa" aria-selected="false"><b>Sivut, joita voit muokata</b><span>Kokeile: vaihda hinta ja katso sivua.</span></button>
 </div>
 <div class="svstage">
-<div class="pane on" data-pane="uudet"><div class="bframe"><div class="bbar" aria-hidden="true"><i></i><i></i><i></i><span class="burl" id="live-url">demot/kuura.html</span></div><div class="bview" id="live-view"><iframe id="live-if" data-src="demot/kuura.html" loading="lazy" width="1280" height="800" title="Elävä esimerkki: Kuura-demon etusivu. Sivua voi vierittää kehyksen sisällä."></iframe><button type="button" class="poster" id="live-go" aria-label="Käynnistä elävä demo"><img src="img/shot-kuura-a.jpg" alt="" width="1280" height="800"><span>Käynnistä demo</span></button></div></div>
-<div class="demopick" role="group" aria-label="Valitse esimerkkisivu"><button type="button" aria-pressed="true" data-demo="kuura">Kuura</button><button type="button" aria-pressed="false" data-demo="siru">Siru</button><button type="button" aria-pressed="false" data-demo="ahven">Ahven</button></div>
+<div class="pane on" data-pane="uudet"><div class="bframe" data-demo-frame><div class="bbar" aria-hidden="true"><i></i><i></i><i></i><span class="burl" id="live-url">demot/kuura.html</span></div><div class="bview" id="live-view"><iframe id="live-if" data-src="demot/kuura.html" loading="lazy" width="1280" height="800" title="Elävä esimerkki: Kuura-demon etusivu. Sivua voi vierittää kehyksen sisällä."></iframe><button type="button" class="poster" id="live-go" aria-label="Käynnistä elävä demo"><img data-shot src="img/shot-kuura-a.jpg" alt="" width="1280" height="800"><span>Käynnistä demo</span></button></div></div>
+<div class="demopick" data-tag role="group" aria-label="Valitse esimerkkisivu"><button type="button" aria-pressed="true" data-demo="kuura">Kuura</button><button type="button" aria-pressed="false" data-demo="siru">Siru</button><button type="button" aria-pressed="false" data-demo="ahven">Ahven</button></div>
 <p class="cap">Kuura, Siru ja Ahven ovat kuvitteellisia yrityksiä. Demoa voi vierittää kehyksen sisällä. Rakenne, värit ja kuvat tulevat yrityksen omista palveluista. Vieritä demoa kehyksen sisällä tai <a id="live-open" href="demot/kuura.html" target="_blank" rel="noopener">avaa se omaan välilehteen</a>.</p></div>
-<div class="pane" data-pane="vanha"><div class="ba" id="ba" data-compare><div class="after"><img src="img/shot-siru-a.jpg" alt="Jälkeen: uusi sivu" width="1280" height="800"></div><div class="before"><div class="oldsite" aria-hidden="true"><table class="o-wrap"><tr><td colspan="3" class="o-head"><span class="o-logo">Salonki Siru</span><span class="o-tag">Kampaamo &bull; Parturi &bull; Hiusvärit &bull; Vuodesta 1994</span><span class="o-new">UUTTA!</span></td></tr>
+<div class="pane" data-pane="vanha"><div class="batags" data-tag><span>Ennen</span><span>Jälkeen</span></div><div class="ba" id="ba" data-compare data-demo-frame><div class="after"><img data-shot src="img/shot-siru-a.jpg" alt="Jälkeen: uusi sivu" width="1280" height="800"></div><div class="before"><div class="oldsite" aria-hidden="true"><table class="o-wrap"><tr><td colspan="3" class="o-head"><span class="o-logo">Salonki Siru</span><span class="o-tag">Kampaamo &bull; Parturi &bull; Hiusvärit &bull; Vuodesta 1994</span><span class="o-new">UUTTA!</span></td></tr>
 <tr><td class="o-menu"><a>Etusivu</a><a>Yritys</a><a>Palvelut</a><a>Hinnasto</a><a>Kuvia</a><a>Linkit</a><a>Vieraskirja</a><a>Yhteystiedot</a><div class="o-count">Kävijöitä:<br><b>0</b><b>0</b><b>4</b><b>5</b><b>2</b><b>1</b></div></td>
-<td class="o-main"><h1>Tervetuloa Salonki Sirun kotisivuille!</h1><p>Salonki Siru on perustettu vuonna 1994 ja toimii <b>Jyväskylän Kortepohjassa</b>. Teemme kaikki hiustenleikkaukset, värjäykset ja kampaukset <font color="#c00">edullisesti ja ammattitaidolla</font>.</p><p>Tutustu palveluihimme vasemmalla olevasta valikosta. Ota rohkeasti yhteyttä!!</p><ul><li>Leikkaukset naisille, miehille ja lapsille</li><li>Värjäykset ja raidoitukset</li><li>Juhla- ja hääkampaukset</li><li>Parranajo ja parturipalvelut</li></ul><div class="o-img">kuva</div><p class="o-small">Parhaiten toimii Internet Explorer 6, resoluutio 1024x768.</p></td>
+<td class="o-main"><div class="o-h1">Tervetuloa Salonki Sirun kotisivuille!</div><p>Salonki Siru on perustettu vuonna 1994 ja toimii <b>Jyväskylän Kortepohjassa</b>. Teemme kaikki hiustenleikkaukset, värjäykset ja kampaukset <font color="#c00">edullisesti ja ammattitaidolla</font>.</p><p>Tutustu palveluihimme vasemmalla olevasta valikosta. Ota rohkeasti yhteyttä!!</p><ul><li>Leikkaukset naisille, miehille ja lapsille</li><li>Värjäykset ja raidoitukset</li><li>Juhla- ja hääkampaukset</li><li>Parranajo ja parturipalvelut</li></ul><div class="o-img">kuva</div><p class="o-small">Parhaiten toimii Internet Explorer 6, resoluutio 1024x768.</p></td>
 <td class="o-side"><div class="o-box"><b>Ajankohtaista</b><p>12.5.2009<br>Kesäloma 6.7.-2.8.</p><p>3.2.2009<br>Uusi hinnasto voimassa</p><p>Linkki: <u>hiusmaailma.fi</u></p></div></td></tr>
-<tr><td colspan="3" class="o-foot">Sivu päivitetty viimeksi 14.5.2009 &middot; &copy; Salonki Siru &middot; Webmaster: <u>kaisa.siru@phnet.fi</u></td></tr></table></div></div><i class="hd" aria-hidden="true"></i><span class="tg tb">Ennen</span><span class="tg ta">Jälkeen</span></div><p class="cap">Vasemmalla havainnekuva vanhentuneesta sivusta, oikealla uusi. Tunnistettava ilme säilyy, rakenne ja mobiili uudistuvat.</p></div>
+<tr><td colspan="3" class="o-foot">Sivu päivitetty viimeksi 14.5.2009 &middot; &copy; Salonki Siru &middot; Webmaster: <u>kaisa.siru@phnet.fi</u></td></tr></table></div></div><i class="hd" aria-hidden="true"></i></div><p class="cap">Vasemmalla havainnekuva vanhentuneesta sivusta, oikealla uusi. Tunnistettava ilme säilyy, rakenne ja mobiili uudistuvat.</p></div>
 <div class="pane" data-pane="liike"><section class="sc sc-reno" data-scene="reno3d" style="--vh:640;" aria-label="Vanha kylpyhuone puretaan ja uusi rakennetaan vaihe vaiheelta"><div class="sc-stage"><div class="reno-wrap"><canvas class="reno-cv" role="img" aria-label="Vanha kylpyhuone puretaan ja uusi rakennetaan tilalle samasta kuvakulmasta"></canvas><img class="reno-ph a" src="img/kylpyhuone-vanha.webp" alt="" aria-hidden="true"><img class="reno-ph b" src="img/kylpyhuone-uusi.webp" alt="" aria-hidden="true"></div><div class="sc-beats"><span class="sc-beat" style="--a:0;--b:0.05">Vanha tila</span><span class="sc-beat" style="--a:0.06;--b:0.4">Purku</span><span class="sc-beat" style="--a:0.44;--b:0.49">Paljas runko</span><span class="sc-beat" style="--a:0.5;--b:0.61">Vedeneristys</span><span class="sc-beat" style="--a:0.62;--b:0.73">Laatoitus</span><span class="sc-beat" style="--a:0.74;--b:0.89">Kalusteet</span><span class="sc-beat" style="--a:0.9;--b:1.02">Valmis</span></div></div></section><p class="cap wrap">Vanha laatoitus rikotaan ja uusi laatoitetaan tilalle samasta kulmasta, kun skrollaat. Havainnekuva, ei yrityksen oma työ. Mitoitamme liikkeen tarpeen mukaan.</p></div>
 <div class="pane" data-pane="muokkaa"><div class="edr edone"><div class="edb">Salonki Siru · Hinnasto</div><ul id="ed-list"><li><span contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Palvelu 1">Lyhyiden hiusten leikkaus</span><b contenteditable="plaintext-only" inputmode="numeric" role="textbox" aria-label="Hinta 1">52</b></li><li><span contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Palvelu 2">Pitkien hiusten leikkaus</span><b contenteditable="plaintext-only" inputmode="numeric" role="textbox" aria-label="Hinta 2">64</b></li><li><span contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Palvelu 3">Otsatukan siistiminen</span><b contenteditable="plaintext-only" inputmode="numeric" role="textbox" aria-label="Hinta 3">15</b></li><li><span contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Palvelu 4">Lapsen leikkaus (alle 12 v.)</span><b contenteditable="plaintext-only" inputmode="numeric" role="textbox" aria-label="Hinta 4">32</b></li></ul><p class="saved" id="saved" aria-live="polite">Klikkaa hintaa tai nimeä ja kirjoita. Muutos näkyy heti.</p></div><p class="cap">Hinnat, tekstit ja kuvat päivität itse sovitulla sisällönhallinnalla. Tämä on havainnekuva.</p></div>
 </div></section>
+<section class="faqs wrap" id="ukk-palvelut" aria-labelledby="h-ukk-palvelut"><h2 id="h-ukk-palvelut">Kysyttyä palveluista</h2><div class="flist"><details><summary>Toimiiko sivusto puhelimella ja tabletilla?</summary><p>Kyllä. Suunnittelemme sivut eri näyttökoille ja testaamme navigaation, luettavuuden ja tärkeimmät toiminnot ennen luovutusta.</p></details><details><summary>Mitä julkaisun jälkeen tapahtuu?</summary><p>Saat sovitun sisällönhallinnan. Myöhemmistä muutoksista ja ylläpidosta voidaan sopia erikseen; ne eivät sisälly automaattisesti kaikkiin projekteihin.</p></details><details><summary>Voinko päivittää hintoja ja kuvia itse?</summary><p>Hinnat, tekstit ja kuvat päivität itse sovitulla sisällönhallinnalla. Sisällönhallinta kuuluu laajempaan sivustoon.</p></details><details><summary>Ovatko esimerkkiyritykset oikeita?</summary><p>Kuura, Siru ja Ahven ovat kuvitteellisia yrityksiä. Rakenne, värit ja kuvat tulevat yrityksen omista palveluista.</p></details></div></section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Toimiiko sivusto puhelimella ja tabletilla?", "acceptedAnswer": {"@type": "Answer", "text": "Kyllä. Suunnittelemme sivut eri näyttökoille ja testaamme navigaation, luettavuuden ja tärkeimmät toiminnot ennen luovutusta."}}, {"@type": "Question", "name": "Mitä julkaisun jälkeen tapahtuu?", "acceptedAnswer": {"@type": "Answer", "text": "Saat sovitun sisällönhallinnan. Myöhemmistä muutoksista ja ylläpidosta voidaan sopia erikseen; ne eivät sisälly automaattisesti kaikkiin projekteihin."}}, {"@type": "Question", "name": "Voinko päivittää hintoja ja kuvia itse?", "acceptedAnswer": {"@type": "Answer", "text": "Hinnat, tekstit ja kuvat päivität itse sovitulla sisällönhallinnalla. Sisällönhallinta kuuluu laajempaan sivustoon."}}, {"@type": "Question", "name": "Ovatko esimerkkiyritykset oikeita?", "acceptedAnswer": {"@type": "Answer", "text": "Kuura, Siru ja Ahven ovat kuvitteellisia yrityksiä. Rakenne, värit ja kuvat tulevat yrityksen omista palveluista."}}]}</script>
 <a class="nextp wrap" href="#prosessi"><small>Seuraavaksi</small><span>Työprosessi</span><i aria-hidden="true">→</i></a>
 </div>
-<div data-view="prosessi"><header class="ph wrap big"><h1>Vanhasta sivusta uuteen neljässä vaiheessa.</h1><p>Kartoitus, demo, toteutus ja julkaisu. Tarjous tulee vasta, kun olet nähnyt demon.</p></header><section class="proc wrap" data-nav="Työprosessi" aria-label="Työprosessi">
-<div class="procgrid">
-<ol class="steps">
-<li data-step="0"><h3>Kartoitus</h3><p>Käymme läpi nykyisen sivusi ja sen, mitä asiakkaasi etsivät.</p></li>
-<li data-step="1"><h3>Demo</h3><p>Rakennamme etusivusta demon. Ilmainen, ei sitoumusta.</p></li>
-<li data-step="2"><h3>Toteutus</h3><p>Miellyttääkö demo, saat kirjallisen tarjouksen. Jos ei, et tee mitään.</p></li>
-<li data-step="3"><h3>Julkaisu</h3><p>Omat kuvasi korvaavat havainnekuvat, ja julkaisemme sivuston.</p></li>
-</ol>
-<div class="stage" aria-hidden="true"><div class="sframe"><div class="sbar"><i></i><i></i><i></i><span class="surl">yrityksesi.fi</span></div><div class="sview">
-<div class="ly ly1 on"></div>
-<div class="ly ly2"><b class="wb" style="--d:0;left:4.5%;top:4.2%;width:6%;height:3.4%"></b><b class="wb" style="--d:1;left:62%;top:4.6%;width:6%;height:2.2%"></b><b class="wb" style="--d:1;left:69.5%;top:4.6%;width:7%;height:2.2%"></b><b class="wb" style="--d:1;left:78%;top:4.6%;width:6%;height:2.2%"></b><b class="wb d" style="--d:2;left:86%;top:2.4%;width:9.4%;height:5.6%"></b>
-<b class="wb d" style="--d:3;left:4.5%;top:17%;width:64%;height:13%"></b><b class="wb" style="--d:4;left:4.5%;top:33.5%;width:71%;height:13%"></b>
-<b class="wb" style="--d:5;left:4.5%;top:54%;width:33%;height:2.4%"></b><b class="wb" style="--d:5;left:4.5%;top:59%;width:33%;height:2.4%"></b><b class="wb" style="--d:6;left:4.5%;top:64%;width:15%;height:2.4%"></b><b class="wb o" style="--d:6;left:83.5%;top:58%;width:11.9%;height:5.8%"></b>
-<b class="wb" style="--d:7;left:4.5%;top:70%;width:91%;height:40%"></b></div>
-<div class="ly ly3"><img src="img/shot-siru-a.jpg" alt="" width="1280" height="800"></div>
-<div class="ly ly4"><div class="phone"><div class="pbar">yrityksesi.fi</div><img src="img/shot-siru-a.jpg" alt="" width="1280" height="800"></div></div>
-</div></div></div>
+<div data-view="prosessi">
+<svg class="pr-defs" aria-hidden="true" focusable="false"><symbol id="wf" viewBox="0 0 1200 760"><g>
+<rect class="w" pathLength="1" style="--i:0" x="2" y="2" width="1196" height="756" rx="18"/>
+<path class="w" pathLength="1" style="--i:1" d="M2 56H1198"/><circle class="w" pathLength="1" style="--i:1" cx="34" cy="29" r="7"/><circle class="w" pathLength="1" style="--i:1" cx="58" cy="29" r="7"/><circle class="w" pathLength="1" style="--i:1" cx="82" cy="29" r="7"/><rect class="w" pathLength="1" style="--i:1" x="120" y="16" width="420" height="26" rx="13"/>
+<rect class="w" pathLength="1" style="--i:2" x="48" y="94" width="110" height="30" rx="6"/><path class="w" pathLength="1" style="--i:2" d="M640 110H700M730 110H790M820 110H880"/><rect class="w" pathLength="1" style="--i:2" x="1010" y="92" width="140" height="36" rx="18"/>
+<rect class="w" pathLength="1" style="--i:3" x="48" y="190" width="560" height="46" rx="6"/><rect class="w" pathLength="1" style="--i:4" x="48" y="252" width="470" height="46" rx="6"/><rect class="w" pathLength="1" style="--i:5" x="48" y="314" width="330" height="46" rx="6"/>
+<path class="w" pathLength="1" style="--i:6" d="M48 400H520"/><path class="w" pathLength="1" style="--i:6" d="M48 428H460"/><rect class="w" pathLength="1" style="--i:7" x="48" y="470" width="170" height="48" rx="24"/>
+<rect class="w" pathLength="1" style="--i:6" x="700" y="170" width="452" height="360" rx="10"/><path class="w f" pathLength="1" style="--i:7" d="M700 170L1152 530"/><path class="w f" pathLength="1" style="--i:7" d="M1152 170L700 530"/>
+<rect class="w" pathLength="1" style="--i:8" x="48" y="580" width="300" height="30" rx="6"/><path class="w" pathLength="1" style="--i:9" d="M48 640H560"/><path class="w" pathLength="1" style="--i:9" d="M48 668H500"/><path class="w" pathLength="1" style="--i:10" d="M48 696H540"/><rect class="w" pathLength="1" style="--i:9" x="700" y="580" width="452" height="150" rx="10"/>
+</g></symbol></svg>
+<section class="pr-hero" data-hero="H6" data-hero-note="Jättityyppi ja ohut rautalankapiirros, joka piirtyy vierittäessä." aria-labelledby="h-pr"><div class="pr-pin">
+<h1 id="h-pr"><span>Näin uusi</span><span>sivusi syntyy.</span></h1>
+<p class="pr-sub">Kartoitus, demo, toteutus ja julkaisu. Tarjous tulee vasta, kun olet nähnyt demon.</p>
+<svg class="pr-wire" viewBox="0 0 1200 760" aria-hidden="true" focusable="false"><use href="#wf"/></svg>
 </div></section>
-
-  <section class="closing wrap"><a href="#yhteys"><span class="big" data-drift>Pyydä oma demo</span></a><p>Ilmainen demo, ei sitoumusta. hello@kaurivo.com</p></section><a class="nextp wrap" href="#hinnat"><small>Seuraavaksi</small><span>Hinnat</span><i aria-hidden="true">→</i></a></div>
-<div data-view="hinnat" class="light"><header class="ph wrap pricehead"><h1>Mitä verkkosivut maksavat.</h1><p>Kiinteä tarjous tulee vasta, kun olet nähnyt demon.</p></header><section class="prices" data-nav="Hinnat" aria-label="Hinnat">
+<section class="wrap" data-nav="Työprosessi" aria-label="Työprosessi"><ol class="pr-steps">
+<li><div class="pr-t"><h2>Kartoitus</h2><p>Käymme läpi nykyisen sivusi ja sen, mitä asiakkaasi etsivät.</p></div>
+<div class="pr-v v-map" data-demo-frame aria-hidden="true"><span class="vm-n" style="--x:226px;--y:371px;--mx:204px;--my:356px">Yhteystiedot alalaidassa</span><span class="vm-n v dk" style="--x:400px;--y:392px">Ei toimi puhelimella</span></div></li>
+<li><div class="pr-t"><h2>Demo</h2><p>Rakennamme etusivusta demon. Ilmainen, ei sitoumusta.</p></div>
+<div class="pr-v v-demo" data-demo-frame aria-hidden="true"><svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid meet" style="--p:1" focusable="false"><use href="#wf"/></svg><div class="vd-shot"><img data-shot style="--op:0 0" src="img/shot-siru-a.jpg" alt="" width="1280" height="800" loading="lazy"></div></div></li>
+<li><div class="pr-t"><h2>Toteutus</h2><p>Miellyttääkö demo, saat kirjallisen tarjouksen. Jos ei, et tee mitään.</p></div>
+<div class="pr-v v-cms" data-demo-frame aria-hidden="true"><div class="cms-a"><p class="cms-h">Sisällönhallinta</p><div class="cms-r"><span>Lyhyiden hiusten leikkaus</span><b>52</b></div><div class="cms-r hit"><span>Pitkien hiusten leikkaus</span><b>64</b></div><div class="cms-r"><span>Otsatukan siistiminen</span><b>15</b></div><div class="cms-r"><span>Lapsen leikkaus (alle 12 v.)</span><b>32</b></div></div><div class="cms-m"></div><div class="cms-b"><p class="cms-h">Sivu</p><div class="cms-r"><span>Lyhyiden hiusten leikkaus</span><b>52 €</b></div><div class="cms-r hit"><span>Pitkien hiusten leikkaus</span><b>64 €</b></div><div class="cms-r"><span>Otsatukan siistiminen</span><b>15 €</b></div><div class="cms-r"><span>Lapsen leikkaus (alle 12 v.)</span><b>32 €</b></div></div><p class="cms-s">Kenttään kirjoitettu hinta näkyy sivulla. Havainnekuva.</p></div></li>
+<li><div class="pr-t"><h2>Julkaisu</h2><p>Omat kuvasi korvaavat havainnekuvat, ja julkaisemme sivuston.</p></div>
+<div class="pr-v v-pub" aria-hidden="true"><div class="ph-dev" data-demo-frame><div class="ph-bar">yrityksesi.fi</div><iframe src="demot/siru.html" title="Uusi sivu puhelimessa" tabindex="-1" loading="lazy"></iframe></div></div></li>
+</ol></section>
+<section class="faqs wrap" id="ukk-prosessi" aria-labelledby="h-ukk-prosessi"><h2 id="h-ukk-prosessi">Kysyttyä prosessista</h2><div class="flist"><details><summary>Maksaako demo mitään?</summary><p>Demo on ilmainen, eikä siihen liity sitoumusta. Rakennamme etusivusta demon, ja päätät vasta kun olet nähnyt sen.</p></details><details><summary>Milloin saan tarjouksen?</summary><p>Kun demo miellyttää, saat kirjallisen tarjouksen. Kiinteä tarjous tulee vasta, kun olet nähnyt demon.</p></details><details><summary>Mitä tapahtuu, jos demo ei miellytä?</summary><p>Silloin et tee mitään.</p></details><details><summary>Mitä kartoituksessa käydään läpi?</summary><p>Käymme läpi nykyisen sivusi ja sen, mitä asiakkaasi etsivät.</p></details></div></section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Maksaako demo mitään?", "acceptedAnswer": {"@type": "Answer", "text": "Demo on ilmainen, eikä siihen liity sitoumusta. Rakennamme etusivusta demon, ja päätät vasta kun olet nähnyt sen."}}, {"@type": "Question", "name": "Milloin saan tarjouksen?", "acceptedAnswer": {"@type": "Answer", "text": "Kun demo miellyttää, saat kirjallisen tarjouksen. Kiinteä tarjous tulee vasta, kun olet nähnyt demon."}}, {"@type": "Question", "name": "Mitä tapahtuu, jos demo ei miellytä?", "acceptedAnswer": {"@type": "Answer", "text": "Silloin et tee mitään."}}, {"@type": "Question", "name": "Mitä kartoituksessa käydään läpi?", "acceptedAnswer": {"@type": "Answer", "text": "Käymme läpi nykyisen sivusi ja sen, mitä asiakkaasi etsivät."}}]}</script>
+<section class="closing wrap"><a href="#yhteys"><span class="big" data-drift>Pyydä oma demo</span></a><p>Ilmainen demo, ei sitoumusta. hello@kaurivo.com</p></section><a class="nextp wrap" href="#hinnat"><small>Seuraavaksi</small><span>Hinnat</span><i aria-hidden="true">→</i></a></div>
+<div data-view="hinnat" class="light"><section class="pz wrap" data-hero="H12" data-hero-note="Pelkkä jättityyppi: hinta-asteikko 990 eurosta 3 500 euroon, merkit ilmestyvät vasemmalta oikealle." aria-labelledby="h-pz"><h1 id="h-pz">Mitä verkkosivut maksavat.</h1><p class="pz-sub">Kiinteä tarjous tulee vasta, kun olet nähnyt demon.</p>
+<div class="pz-scale" role="group" aria-label="Hinta-asteikko: Yrityssivu 990 euroa alkaen, laajempi sivusto, räätälöity toteutus 3 500 euroa alkaen"><span class="pz-n a"><span>990&nbsp;€</span></span>
+<div class="pz-line"><span class="pz-k pz-dn" style="--x:0%;--y:0%;--i:0;--tx:0%"><b>Yrityssivu</b></span><span class="pz-k pz-up" style="--x:50%;--y:50%;--i:1"><b>Laajempi sivusto</b></span><span class="pz-k pz-dn" style="--x:100%;--y:100%;--i:2;--tx:-100%"><b>Räätälöity toteutus</b></span></div>
+<span class="pz-n b"><span>3&nbsp;500&nbsp;€</span></span></div></section><section class="prices" data-nav="Hinnat" aria-label="Hinnat">
     <div class="wrap">
       <div class="prow"><div class="pmask"><div class="amount">990&nbsp;€<small>alkaen</small></div></div><div class="pbody"><div class="pt"><h3>Yrityssivu</h3><p>Etusivu, palvelut ja yhteystiedot yhdellä tai muutamalla sivulla.</p></div><div class="incl"><span class="il">Sisältää</span><ul><li class="add">Etusivu</li><li class="add">Palvelut</li><li class="add">Yhteystiedot</li><li class="add">Yksi tai muutama sivu</li></ul></div></div></div>
       <div class="prow"><div class="pmask"><div class="amount r">1&nbsp;900–<wbr>3&nbsp;500&nbsp;€</div></div><div class="pbody"><div class="pt"><h3>Laajempi sivusto</h3><p>4–8 sivua, työnäytteet ja sisällönhallinta, jolla päivität tekstit ja kuvat itse.</p></div><div class="incl"><span class="il">Sisältää</span><ul><li>Yrityssivun sisältö</li><li class="add">4–8 sivua</li><li class="add">Työnäytteet</li><li class="add">Sisällönhallinta</li></ul></div></div></div>
@@ -589,15 +789,12 @@ footer .big{font-size:clamp(30px,4.4vw,60px)!important;line-height:1.05;letter-s
     </div>
   </section>
 
-  <section class="closing wrap"><a href="#yhteys"><span class="big" data-drift>Pyydä oma demo</span></a><p>Ilmainen demo, ei sitoumusta. hello@kaurivo.com</p></section><a class="nextp wrap" href="#ukk"><small>Seuraavaksi</small><span>UKK</span><i aria-hidden="true">→</i></a></div>
-<div data-view="ukk">
-<header class="ph wrap short"><h1>Kysyttyä</h1><p>Valitse aihe tai avaa kysymys.</p></header>
-<section class="faq2 wrap" aria-label="Usein kysytyt kysymykset">
-<div class="chips" role="group" aria-label="Aihe"><button type="button" aria-pressed="true" data-f="all">Kaikki</button><button type="button" aria-pressed="false" data-f="aloitus">Aloittaminen</button><button type="button" aria-pressed="false" data-f="hinta">Aikataulu</button><button type="button" aria-pressed="false" data-f="sivusto">Sivusto</button><button type="button" aria-pressed="false" data-f="tieto">Tietosuoja</button></div>
-<div class="flist"><details data-cat="aloitus"><summary>Voinko ottaa yhteyttä, vaikka en tiedä vielä mitä tarvitsen?</summary><p>Totta kai. Lyhyt kuvaus yrityksestäsi, nykyisestä sivustostasi ja tavoitteistasi riittää aluksi.</p></details><details data-cat="aloitus"><summary>Miksi sivuillanne ei ole asiakasreferenssejä?</summary><p>Kaurivo on suomalainen itsenäinen verkkosivustudio. Esittelemme omat konseptimme rehellisesti emmekä väitä asiakkaita tai tuloksia, joita emme voi todentaa. Esimerkit ovat demoja kuvitteellisille yrityksille.</p></details><details data-cat="hinta"><summary>Kuinka kauan projekti kestää?</summary><p>Aikataulu riippuu laajuudesta, materiaalien valmiudesta, palautteesta ja teknisistä tarpeista. Sovimme aikataulusta yhdessä ennen aloitusta.</p></details><details data-cat="sivusto"><summary>Näkyykö yritykseni Googlessa?</summary><p>Rakennamme sivut selkeällä rakenteella ja hakukoneiden ymmärtämällä sisällöllä. Tiettyjä sijoituksia tai kävijämääriä ei voi taata.</p></details><details data-cat="sivusto"><summary>Toimiiko sivusto puhelimella ja tabletilla?</summary><p>Kyllä. Suunnittelemme sivut eri näyttökoille ja testaamme navigaation, luettavuuden ja tärkeimmät toiminnot ennen luovutusta.</p></details><details data-cat="sivusto"><summary>Mitä julkaisun jälkeen tapahtuu?</summary><p>Saat sovitun sisällönhallinnan. Myöhemmistä muutoksista ja ylläpidosta voidaan sopia erikseen; ne eivät sisälly automaattisesti kaikkiin projekteihin.</p></details><details data-cat="tieto"><summary>Miten lähetettyjä tietoja käsitellään?</summary><p>Käytämme yhteydenottotietoja vain pyyntöösi vastaamiseen. Lomake käyttää ulkoista palvelua viestin välittämiseen.</p></details></div>
-<div class="fhelp"><b>Ei löytynyt vastausta?</b><a href="mailto:hello@kaurivo.com">hello@kaurivo.com</a><a class="btn light" href="#yhteys">Pyydä oma demo</a></div>
-</section></div>
-<div data-view="yhteys"><header class="ph wrap short"><h1>Pyydä oma demo.</h1><p>Täytä lomake, päätä vasta kun olet nähnyt demon.</p></header><section class="contact" data-nav="Yhteys" aria-label="Demopyyntö">
+  <section class="faqs wrap" id="ukk-hinnat" aria-labelledby="h-ukk-hinnat"><h2 id="h-ukk-hinnat">Kysyttyä hinnoista</h2><div class="flist"><details><summary>Sisältävätkö hinnat arvonlisäveron?</summary><p>Hinnat ovat ilman arvonlisäveroa (alv 0 %).</p></details><details><summary>Mitä verkkotunnus ja palvelintila maksavat?</summary><p>Verkkotunnus noin 10–30 €/vuosi ja palvelintila noin 5–20 €/kk ovat omissa nimissäsi.</p></details><details><summary>Milloin saan kiinteän tarjouksen?</summary><p>Kiinteä tarjous tulee vasta, kun olet nähnyt demon.</p></details><details><summary>Mitä yrityssivu sisältää?</summary><p>Etusivu, palvelut ja yhteystiedot yhdellä tai muutamalla sivulla.</p></details></div></section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Sisältävätkö hinnat arvonlisäveron?", "acceptedAnswer": {"@type": "Answer", "text": "Hinnat ovat ilman arvonlisäveroa (alv 0 %)."}}, {"@type": "Question", "name": "Mitä verkkotunnus ja palvelintila maksavat?", "acceptedAnswer": {"@type": "Answer", "text": "Verkkotunnus noin 10–30 €/vuosi ja palvelintila noin 5–20 €/kk ovat omissa nimissäsi."}}, {"@type": "Question", "name": "Milloin saan kiinteän tarjouksen?", "acceptedAnswer": {"@type": "Answer", "text": "Kiinteä tarjous tulee vasta, kun olet nähnyt demon."}}, {"@type": "Question", "name": "Mitä yrityssivu sisältää?", "acceptedAnswer": {"@type": "Answer", "text": "Etusivu, palvelut ja yhteystiedot yhdellä tai muutamalla sivulla."}}]}</script>
+<section class="closing wrap"><a href="#yhteys"><span class="big" data-drift>Pyydä oma demo</span></a><p>Ilmainen demo, ei sitoumusta. hello@kaurivo.com</p></section></div>
+<div data-view="yhteys"><section class="yh wrap" data-hero="H4" data-hero-note="Kosketeltava pinta: pyöreä linssi paljastaa vanhan sivun päältä uuden demon, kiertää itse kun ei kosketa." aria-labelledby="h-yh"><div class="yh-head"><h1 id="h-yh">Pyydä oma demo.</h1><p>Täytä lomake, päätä vasta kun olet nähnyt demon.</p></div>
+<div class="lens" id="lens" data-demo-frame role="img" aria-label="Havainnekuva: Ravintola Kuuran vanha sivu, jonka päällä liikkuva linssi näyttää uuden demon"><div class="lens-old ok" aria-hidden="true"><div class="ok-h"><span class="ok-logo">Ravintola Kuura</span><span class="ok-sub">Ruokaa &bull; Juomaa &bull; Tunnelmaa &bull; Yksityistilaisuudet</span></div><div class="ok-nav"><a>Etusivu</a><a>Ruokalista</a><a>Kuvia</a><a>Yhteystiedot</a><a>Vieraskirja</a></div><div class="ok-body"><div class="ok-side"><b>Ajankohtaista</b><p>Aukioloajat muuttuvat juhlapyhinä.</p><p>Katso ruokalista valikosta.</p><p class="ok-cnt">Kävijöitä: 001873</p></div><div class="ok-main"><div class="ok-t">Tervetuloa Ravintola Kuuran kotisivuille!</div><p>Ravintola Kuura sijaitsee Jyväskylän keskustassa. Tarjoamme ruokaa ja juomaa pohjoisista raaka-aineista. Ota yhteyttä pöytävarauksiin!!</p><ul><li>Illallinen tiistaista lauantaihin</li><li>Yksityistilaisuudet</li><li>Pöytävaraukset puhelimitse</li></ul><div class="ok-img">kuva</div><p class="ok-small">Parhaiten toimii 1024 x 768 -resoluutiolla.</p></div></div></div><div class="lens-new" aria-hidden="true"><img data-shot src="img/shot-kuura-a.jpg" alt="" width="1280" height="800"></div><div class="lens-rim" aria-hidden="true"></div></div>
+<p class="lens-cap">Havainnekuva: sama kohta vanhana ja uutena. Ravintola Kuura on kuvitteellinen yritys. Liikuta tai kosketa pintaa.</p></section><section class="contact" data-nav="Yhteys" aria-label="Demopyyntö">
     <div class="wrap">
       <ol class="prog" id="prog"><li class="cur"><span class="pl">Täytä</span><span class="pd">Täytät lomakkeen, siihen menee pari minuuttia.</span></li><li><span class="pl">Teemme demon</span><span class="pd">Teemme etusivustasi demon nykyisen sivusi pohjalta.</span></li><li><span class="pl">Päätät</span><span class="pd">Päätät vasta, kun olet nähnyt sen.</span></li></ol>
       <div class="cols">
@@ -616,13 +813,15 @@ footer .big{font-size:clamp(30px,4.4vw,60px)!important;line-height:1.05;letter-s
       </div>
     </div>
   </section>
+<section class="faqs wrap" id="ukk-yhteys" aria-labelledby="h-ukk-yhteys"><h2 id="h-ukk-yhteys">Kysyttyä demosta</h2><div class="flist"><details><summary>Mitä lomakkeeseen kannattaa kirjoittaa?</summary><p>Lyhyt kuvaus yrityksestäsi, nykyisestä sivustostasi ja tavoitteistasi riittää aluksi.</p></details><details><summary>Mitä lomakkeen jälkeen tapahtuu?</summary><p>Teemme etusivustasi demon nykyisen sivusi pohjalta. Päätät vasta, kun olet nähnyt sen.</p></details><details><summary>Miten lähetettyjä tietoja käsitellään?</summary><p>Käytämme yhteydenottotietoja vain pyyntöösi vastaamiseen. Lomake käyttää ulkoista palvelua viestin välittämiseen.</p></details><details><summary>Voinko kirjoittaa myös sähköpostilla?</summary><p>Voit kirjoittaa osoitteeseen hello@kaurivo.com.</p></details></div></section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Mitä lomakkeeseen kannattaa kirjoittaa?", "acceptedAnswer": {"@type": "Answer", "text": "Lyhyt kuvaus yrityksestäsi, nykyisestä sivustostasi ja tavoitteistasi riittää aluksi."}}, {"@type": "Question", "name": "Mitä lomakkeen jälkeen tapahtuu?", "acceptedAnswer": {"@type": "Answer", "text": "Teemme etusivustasi demon nykyisen sivusi pohjalta. Päätät vasta, kun olet nähnyt sen."}}, {"@type": "Question", "name": "Miten lähetettyjä tietoja käsitellään?", "acceptedAnswer": {"@type": "Answer", "text": "Käytämme yhteydenottotietoja vain pyyntöösi vastaamiseen. Lomake käyttää ulkoista palvelua viestin välittämiseen."}}, {"@type": "Question", "name": "Voinko kirjoittaa myös sähköpostilla?", "acceptedAnswer": {"@type": "Answer", "text": "Voit kirjoittaa osoitteeseen hello@kaurivo.com."}}]}</script>
 </div>
 </main>
 
 <footer>
   <div class="wrap">
     <p class="big" data-drift>Näe ensin.<br>Päätä sitten.</p>
-    <div class="row"><span>KAURIVO · verkkosivustudio, Suomi</span><nav aria-label="Alatunniste"><a href="#palvelut">Palvelut</a><a href="#prosessi">Työprosessi</a><a href="#hinnat">Hinnat</a><a href="#ukk">UKK</a><a href="mailto:hello@kaurivo.com">hello@kaurivo.com</a></nav><span>Esimerkkien kuvat: Unsplash ja Pixabay</span></div>
+    <div class="row"><span>KAURIVO · verkkosivustudio, Suomi</span><nav aria-label="Alatunniste"><a href="#palvelut">Palvelut</a><a href="#prosessi">Työprosessi</a><a href="#hinnat">Hinnat</a><a href="mailto:hello@kaurivo.com">hello@kaurivo.com</a></nav><span>Esimerkkien kuvat: Unsplash ja Pixabay</span></div>
   </div>
 </footer>
 
@@ -632,7 +831,7 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 // router: pages with depth, two-state nav
 const views=$$('[data-view]'),names=views.map(v=>v.dataset.view),hero=$('.hero');
-const label={etusivu:'Etusivu',palvelut:'Palvelut',prosessi:'Työprosessi',hinnat:'Hinnat',ukk:'UKK',yhteys:'Pyydä demo'};
+const label={etusivu:'Etusivu',palvelut:'Palvelut',prosessi:'Työprosessi',hinnat:'Hinnat',yhteys:'Pyydä demo'};
 const now=$('#now'),spy=$$('[data-spy]');
 let heroOut=false;
 function pillState(){const home=cur_view==='etusivu';document.body.classList.toggle('pilled',!home||heroOut);}
@@ -641,7 +840,7 @@ function route(){const hp=location.hash.slice(1).split('/');let n=hp[0];if(!name
   views.forEach(v=>v.classList.toggle('on',v.dataset.view===n));
   document.documentElement.style.scrollBehavior='auto';scrollTo(0,0);document.documentElement.style.scrollBehavior='';
   now.textContent=label[n];$('#pill').classList.toggle('at-cta',n==='yhteys');spy.forEach(a=>a.setAttribute('aria-current',a.dataset.spy===n?'true':'false'));
-  document.title=n==='etusivu'?'Kaurivo · verkkosivut, jotka näet ennen kuin päätät':label[n]+' | Kaurivo verkkosivut';pillState();cur=-1;frame();if(changed)sweep();if(window.__step)window.__step(0);routed=true;}
+  document.title=n==='etusivu'?'Kaurivo · verkkosivut, jotka näet ennen kuin päätät':label[n]+' | Kaurivo verkkosivut';pillState();cur=-1;frame();if(changed)sweep();routed=true;}
 new IntersectionObserver(([e])=>{heroOut=!e.isIntersecting||e.intersectionRatio<.35;pillState();},{threshold:[0,.35,.7]}).observe(hero);
 addEventListener('hashchange',route);
 // sheet
@@ -717,14 +916,6 @@ const T={kuura:'Kuura-demon etusivu',siru:'Siru-demon etusivu',ahven:'Ahven-demo
 const start=()=>{const u='demot/'+k+'.html';if(fr.getAttribute('src')!==u)fr.src=u;vw.classList.add('live');};
 bs.forEach(b=>b.onclick=()=>{k=b.dataset.demo;const u='demot/'+k+'.html';bs.forEach(x=>x.setAttribute('aria-pressed',x===b));go.querySelector('img').src='img/shot-'+k+'-a.jpg';fr.title='Elävä esimerkki: '+T[k]+'. Sivua voi vierittää kehyksen sisällä.';url.textContent=u;open.href=u;start();});
 go.onclick=start;new IntersectionObserver(e=>{if(e[0].isIntersecting)start()}).observe(vw);}
-// v9: prosessi, rakentuva näyttämö
-{const lis=$$('.steps li'),ly=$$('.sview .ly'),old=$('.before .oldsite');
-if(old)ly[0].append(old.cloneNode(true));
-if(!RM)document.documentElement.classList.add('rv');
-const setStep=k=>{ly.forEach((l,i)=>l.classList.toggle('on',i===3?k===3:i<=k));lis.forEach((li,i)=>li.classList.toggle('on',i===k));};
-window.__step=setStep;setStep(0);
-if(RM){const fm=$('.sframe');lis.forEach((li,i)=>{const f=document.createElement('div');f.className='rmfig';const c=fm.cloneNode(true);const cl=[...c.querySelectorAll('.ly')];cl.forEach((l,j)=>l.classList.toggle('on',j===3?i===3:j<=i));f.append(c);li.append(f);});fit();}
-else{const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&setStep(lis.indexOf(e.target))),{rootMargin:'-45% 0px -45% 0px'});lis.forEach(l=>io.observe(l));}}
 // v9: hinnat, luku nousee maskin takaa kerran
 {const rows=$$('.prow');if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.2});rows.forEach(r=>io.observe(r));}else rows.forEach(r=>r.classList.add('in'));}
 // v9: yhteys, elävä luonnos
@@ -738,14 +929,59 @@ const ok=F.checkValidity();st.classList.toggle('done',ok);};
 F.addEventListener('input',upd);F.addEventListener('change',upd);upd();}
 // editable prices
 const lst=$('#ed-list');lst.addEventListener('input',e=>{if(e.target.tagName==='B'){const t=e.target.textContent.replace(/[^\d,.]/g,'').slice(0,5);if(t!==e.target.textContent){e.target.textContent=t;const r=document.createRange();r.selectNodeContents(e.target);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r);}}$('#saved').textContent='Päivitetty sivulle.';});lst.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault();});
-// faq filter
-$$('.chips button').forEach(b=>b.onclick=()=>{$$('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.flist details').forEach(d=>d.hidden=b.dataset.f!=='all'&&d.dataset.cat!==b.dataset.f);});
 // drifting headings
 const dr=$$('[data-drift]');
 if(!RM)addEventListener('scroll',()=>requestAnimationFrame(()=>dr.forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;el.style.transform=`translate3d(${((r.top-innerHeight/2)*-.04).toFixed(1)}px,0,0)`;})),{passive:true});
 route();
 // form (preview does not send)
 $('#demo-form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.checkValidity()){f.reportValidity();return;}$('#sent').hidden=false;});
+})();
+</script>
+<script>
+// v9b: alasivujen herot. Liike vain transform/opacity/clip-path; reduced-motion = staattinen luettava versio.
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const hov=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const jump=y=>{const h=document.documentElement;h.style.scrollBehavior='auto';scrollTo(0,y);h.style.scrollBehavior=''};
+// Palvelut: esine näyttämöllä
+{const win=$('#stg-win'),ref=$('#stg-ref'),tilt=$('#stg-tilt'),sec=$('.stg'),cap=$('#stg-cap'),url=$('#stg-url'),tabs=$$('.stg-tabs button'),ss=$$('.stg-s',win);
+const KEYS=['uudet','vanha','liike','muokkaa'];let k=0;
+const T={uudet:['Uusi yrityssivu: rakenne ja ilme palveluidesi ympärille.','yrityksesi.fi'],vanha:['Vasemmalla havainnekuva vanhasta sivusta, oikealla uusi.','yrityksesi.fi'],liike:['Vanha ja valmis kylpyhuone samasta kulmasta. Havainnekuva.','yrityksesi.fi/tyot'],muokkaa:['Hinnan vaihto näkyy sivulla heti. Havainnekuva.','yrityksesi.fi/hinnasto']};
+const old=$('#ba .oldsite');const oh=$('.stg-half.o',win);if(old&&oh)oh.append(old.cloneNode(true));
+const mirror=()=>{ref.innerHTML=win.innerHTML;$$('[data-shot]',ref).forEach(i=>i.removeAttribute('data-shot'));$$('img',ref).forEach(i=>i.setAttribute('loading','eager'))};
+function set(n){k=n;ss.forEach(s=>s.classList.toggle('on',s.dataset.s===KEYS[n]));tabs.forEach((t,i)=>t.setAttribute('aria-selected',i===n));cap.textContent=T[KEYS[n]][0];url.textContent=T[KEYS[n]][1];mirror()}
+window.__stg=k=>{const n=KEYS.indexOf(k);if(n>=0)set(n)};
+tabs.forEach((t,i)=>t.onclick=()=>set(i));$('#stg-hit').onclick=()=>set((k+1)%4);set(0);
+if(!RM&&hov){let tx=0,ty=0,x=0,y=0,run=false;
+ const loop=()=>{x+=(tx-x)*.1;y+=(ty-y)*.1;tilt.style.setProperty('--ry',x.toFixed(2)+'deg');tilt.style.setProperty('--rx',y.toFixed(2)+'deg');if(Math.abs(tx-x)+Math.abs(ty-y)>.02)requestAnimationFrame(loop);else run=false};
+ sec.addEventListener('pointermove',e=>{const r=sec.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*12;ty=-((e.clientY-r.top)/r.height-.5)*8;if(!run){run=true;requestAnimationFrame(loop)}});
+ sec.addEventListener('pointerleave',()=>{tx=0;ty=0;if(!run){run=true;requestAnimationFrame(loop)}});}
+}
+// Prosessi: viivapiirros piirtyy heron vierityksen myötä, vaiheiden visuaalit paljastuvat kerran
+{const hero=$('.pr-hero'),old=$('#ba .oldsite'),vm=$('.v-map');if(old&&vm)vm.prepend(old.cloneNode(true));
+if(!RM&&hero){let t=false;const f=()=>{t=false;if(!hero.offsetParent)return;const r=hero.getBoundingClientRect();hero.style.setProperty('--p',clamp(-r.top/Math.max(1,r.height-innerHeight)).toFixed(4))};
+ addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(f)}},{passive:true});addEventListener('hashchange',()=>setTimeout(f,50));f();}
+if(!RM&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});$$('.pr-v').forEach(v=>io.observe(v))}else $$('.pr-v').forEach(v=>v.classList.add('in'));}
+// Hinnat: asteikko ilmestyy kerran vasemmalta oikealle
+{const pz=$('.pz');if(pz){if(!RM&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){pz.classList.add('in');io.disconnect()}}),{threshold:.2});io.observe(pz)}else pz.classList.add('in')}}
+// Pyydä demo: linssi paljastaa uuden demon vanhan sivun päältä
+{const L=$('#lens');if(L){let W=0,H=0,R=150,x=0,y=0,tx=0,ty=0,idle=0,on=false,raf=0;
+ const size=()=>{const r=L.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;R=Math.round(clamp(Math.min(W,H)*.34,90,170));L.style.setProperty('--r',R+'px')};
+ const put=()=>{L.style.setProperty('--lx',x.toFixed(1)+'px');L.style.setProperty('--ly',y.toFixed(1)+'px')};
+ const auto=t=>{tx=W*(.5+.3*Math.cos(t/2200));ty=H*(.5+.2*Math.sin(t/1500))};
+ const tick=t=>{raf=0;if(!on)return;if(t>idle)auto(t);x+=(tx-x)*.12;y+=(ty-y)*.12;put();raf=requestAnimationFrame(tick)};
+ const go=()=>{if(on&&!raf)raf=requestAnimationFrame(tick)};
+ const aim=e=>{const r=L.getBoundingClientRect();x=tx=clamp(e.clientX-r.left,0,r.width);y=ty=clamp(e.clientY-r.top,0,r.height);idle=performance.now()+1800;put()};
+ new ResizeObserver(()=>{size();if(RM){x=W*.62;y=H*.5;put()}}).observe(L);size();
+ if(RM){x=W*.62;y=H*.5;put();L.addEventListener('pointermove',aim);L.addEventListener('pointerdown',aim)}
+ else{x=tx=W*.62;y=ty=H*.5;put();L.addEventListener('pointermove',e=>{aim(e);go()});L.addEventListener('pointerdown',e=>{aim(e);go()});
+  new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on)go()}).observe(L)}}}
+// reititys: #palvelut/<palvelu> ja #ukk
+{const where=()=>{const h=location.hash.slice(1).split('/');
+ if(h[0]==='palvelut'&&h[1]){window.__stg&&window.__stg(h[1]);setTimeout(()=>{const s=$('.svh');if(s&&s.offsetParent)jump(s.getBoundingClientRect().top+scrollY-72)},60)}
+ if(h[0]==='ukk')[120,700].forEach(ms=>setTimeout(()=>{const s=$('#ukk-etusivu');if(s&&s.offsetParent)jump(s.getBoundingClientRect().top+scrollY-72)},ms))};
+ addEventListener('hashchange',where);where()}
 })();
 </script>
 <script>(()=>{const S=[...document.querySelectorAll('[data-scene]')];if(!S.length)return;

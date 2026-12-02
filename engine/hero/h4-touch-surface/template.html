@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H4 kosketeltava pinta, malli</title>
+<meta name="description" content="Yleinen malli: pinta, jonka päällä pyöreä linssi paljastaa toisen kerroksen osoittimen tai sormen kohdalta.">
+<style>
+/* PARAMETRIT: --r linssin säde (JS laskee pinnan koosta, 90..170 px), data-idle = ms ennen kuin automaattikierto jatkuu */
+:root{--ink:#0d0e12;--paper:#f4f5f8;--accent:#2a35d6;--gut:clamp(20px,5vw,64px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ink);color:var(--paper);font:400 18px/1.55 system-ui,sans-serif}
+.hero{width:min(1320px,100% - 2*var(--gut));margin:0 auto;padding:clamp(88px,12vh,140px) 0 clamp(56px,7vw,104px)}
+h1{font:700 clamp(40px,7vw,110px)/.95 system-ui,sans-serif;letter-spacing:-.04em;margin-bottom:clamp(24px,3vw,48px)}
+.surface{position:relative;height:clamp(340px,58vh,540px);overflow:hidden;border-radius:14px;touch-action:pan-y;--r:150px;--lx:62%;--ly:48%}
+/* Kerrokset ovat samassa koordinaatistossa (vasen yläkulma), joten linssi paljastaa saman kohdan toisena versiona */
+.base,.top{position:absolute;inset:0;padding:24px;font-size:20px;display:grid;place-content:center;text-align:center}
+.base{background:#8a93a6;color:#111;font-family:Georgia,serif}
+.top{background:linear-gradient(135deg,#1c2370,#0d0e12 70%);clip-path:circle(var(--r) at var(--lx) var(--ly))}
+.rim{position:absolute;left:0;top:0;width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;border:2px solid #8f98ff;pointer-events:none;transform:translate3d(calc(var(--lx) - var(--r)),calc(var(--ly) - var(--r)),0)}
+.cap{margin-top:16px;font-size:14px;opacity:.75}
+@media(max-width:820px){.surface{--r:110px}}
+@media(prefers-reduced-motion:reduce){.rim{box-shadow:none}}
+</style>
+<body>
+<section class="hero" aria-labelledby="t"><h1 id="t">Kosketa ja katso.</h1>
+<div class="surface" id="s" role="img" aria-label="Pinta, jonka päällä liikkuva linssi näyttää toisen version">
+  <div class="base" aria-hidden="true"><b>Vanha versio</b><p>Tähän tulee ensimmäisen kerroksen sisältö (esim. vanha sivu tai kuva).</p></div>
+  <div class="top" aria-hidden="true"><b>Uusi versio</b><p>Tähän tulee toisen kerroksen sisältö samassa kohdassa.</p></div>
+  <div class="rim" aria-hidden="true"></div>
+</div>
+<p class="cap">Liikuta osoitinta tai kosketa pintaa. Ilman kosketusta linssi kiertää itse.</p></section>
+<script>
+(()=>{const L=document.getElementById('s'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches,c=(x,a,b)=>Math.min(b,Math.max(a,x));
+let W=0,H=0,x=0,y=0,tx=0,ty=0,idle=0,on=false,raf=0;
+const size=()=>{const r=L.getBoundingClientRect();W=r.width;H=r.height;L.style.setProperty('--r',Math.round(c(Math.min(W,H)*.34,90,170))+'px')};
+const put=()=>{L.style.setProperty('--lx',x.toFixed(1)+'px');L.style.setProperty('--ly',y.toFixed(1)+'px')};
+const tick=t=>{raf=0;if(!on)return;if(t>idle){tx=W*(.5+.3*Math.cos(t/2200));ty=H*(.5+.2*Math.sin(t/1500))}x+=(tx-x)*.12;y+=(ty-y)*.12;put();raf=requestAnimationFrame(tick)};
+const go=()=>{if(on&&!raf)raf=requestAnimationFrame(tick)};
+const aim=e=>{const r=L.getBoundingClientRect();x=tx=c(e.clientX-r.left,0,r.width);y=ty=c(e.clientY-r.top,0,r.height);idle=performance.now()+1800;put()};
+new ResizeObserver(()=>{size();if(RM){x=W*.62;y=H*.5;put()}}).observe(L);size();x=tx=W*.62;y=ty=H*.5;put();
+L.addEventListener('pointermove',e=>{aim(e);go()});L.addEventListener('pointerdown',e=>{aim(e);go()});
+if(!RM)new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on)go()}).observe(L);
+})();
+</script>
