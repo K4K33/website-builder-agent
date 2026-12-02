@@ -86,6 +86,7 @@ const inPage = {
 
 const browser = await chromium.launch();
 const allText = [];
+const heroTypes = {};
 const sizes = {
   '390': { ...devices['iPhone 13'], viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 },
   '1440': { viewport: { width: 1440, height: 900 } },
@@ -187,6 +188,44 @@ for (const [w, opts] of Object.entries(sizes)) {
     check(up < 50, `${tag} scroll-up returns to top (down ${Math.round(down)} -> up ${Math.round(up)})`);
     check(ovf <= 1, `${tag} no horizontal overflow after scrolling (${ovf}px)`);
 
+    // --- 2.12. owner rules: empty gaps, clipped/small text, demo tags, hero type, per-view FAQ ---
+    const lay = await page.evaluate(async () => {
+      const view = document.querySelector('[data-view].on') || document.body, H = innerHeight;
+      const effOp = el => { let o = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') return 0; o *= +cs.opacity; } return o; };
+      const hasText = el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 1);
+      const cand = [...view.querySelectorAll('*')].filter(el => /^(IMG|CANVAS|VIDEO|IFRAME|svg|PICTURE)$/.test(el.tagName) || hasText(el) || getComputedStyle(el).backgroundImage !== 'none');
+      // walk the page like a reader: viewport positions with nothing visible in them, summed into runs
+      let run = 0, worst = 0, worstAt = 0; const step = H / 4, max = document.documentElement.scrollHeight - H;
+      for (let y = 0; y <= max + 1; y += step) {
+        scrollTo(0, y); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const any = cand.some(el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < H && r.width > 4 && r.height > 4 && effOp(el) > .1; });
+        if (any) run = 0; else { run += step; if (run > worst) { worst = run; worstAt = y; } }
+      }
+      scrollTo(0, 0);
+      const vis = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && effOp(el) > .1; };
+      const texts = [...view.querySelectorAll('*')].filter(el => hasText(el) && vis(el));
+      const clipped = texts.filter(el => { const cs = getComputedStyle(el); return cs.overflowX !== 'visible' && el.scrollWidth > el.clientWidth + 1; }).map(el => el.textContent.trim().slice(0, 30));
+      const scaleOf = el => el.offsetHeight ? el.getBoundingClientRect().height / el.offsetHeight : 1;
+      const small = []; for (const el of texts) { const eff = parseFloat(getComputedStyle(el).fontSize) * scaleOf(el), floor = el.closest('[data-demo-frame]') ? 14 : 12; if (eff < floor - .2) small.push(`${el.textContent.trim().slice(0, 20)} ${eff.toFixed(1)}px`); }
+      // page screenshots inside demo frames ([data-shot]): shown at >= .85 of their pixels (a readable crop, not a whole page shrunk)
+      for (const im of view.querySelectorAll('[data-demo-frame] img[data-shot]')) { if (!vis(im) || !im.naturalWidth) continue; const r = im.getBoundingClientRect(), fit = getComputedStyle(im).objectFit;
+        const sc = fit === 'cover' ? Math.max(r.width / im.naturalWidth, r.height / im.naturalHeight) : fit === 'none' ? 1 : Math.min(r.width / im.naturalWidth, r.height / im.naturalHeight); if (sc < .85) small.push(`shot ${im.getAttribute('src').split('/').pop()} scale ${sc.toFixed(2)}`); }
+      for (const f of view.querySelectorAll('[data-demo-frame] iframe')) { if (!vis(f)) continue; const sc = f.getBoundingClientRect().width / f.offsetWidth; if (16 * sc < 14) small.push(`iframe scale ${sc.toFixed(2)}`); }
+      const tagHits = []; for (const fr of view.querySelectorAll('[data-demo-frame]')) { const fb = fr.getBoundingClientRect(); for (const tg of view.querySelectorAll('[data-tag]')) { if (!vis(tg)) continue; const b = tg.getBoundingClientRect(); if (b.left < fb.right - 1 && b.right > fb.left + 1 && b.top < fb.bottom - 1 && b.bottom > fb.top + 1) tagHits.push(tg.textContent.trim()); } }
+      const hero = view.querySelector('[data-hero]');
+      const faq = [...view.querySelectorAll('details > summary')].filter(vis).map(s => s.textContent.trim());
+      const ld = [...view.querySelectorAll('script[type="application/ld+json"]')].map(s => { try { return JSON.parse(s.textContent); } catch { return null; } }).filter(j => j && j['@type'] === 'FAQPage');
+      const ldQ = ld.flatMap(j => (j.mainEntity || []).map(q => q.name));
+      return { worst: worst / H, worstAt: Math.round(worstAt), clipped: [...new Set(clipped)], small: [...new Set(small)].slice(0, 6), tagHits, hero: hero ? hero.dataset.hero : null, faq, ldQ };
+    });
+    check(lay.worst <= 1.2, `${tag} no empty stretch over 1.2 x viewport height while scrolling (worst ${lay.worst.toFixed(2)} at ${lay.worstAt}px)`);
+    check(lay.clipped.length === 0, `${tag} no clipped text${lay.clipped.length ? ' - ' + lay.clipped.join(' | ') : ''}`);
+    check(lay.small.length === 0, `${tag} effective text size >= 14px in demo frames, >= 12px elsewhere${lay.small.length ? ' - ' + lay.small.join(' | ') : ''}`);
+    check(lay.tagHits.length === 0, `${tag} demo tags sit outside the demo frame${lay.tagHits.length ? ' - ' + lay.tagHits.join(' | ') : ''}`);
+    check(!!lay.hero, `${tag} first section declares its hero type (data-hero)`);
+    heroTypes[hash] = lay.hero;
+    check(lay.faq.length >= 3 && lay.faq.every(q => lay.ldQ.includes(q)), `${tag} own FAQ (>= 3 questions) mirrored in FAQPage JSON-LD (${lay.faq.length} visible, ${lay.ldQ.length} in JSON-LD)`);
+
     check(errors.length === 0, `${tag} no console/page errors${errors.length ? ' - ' + errors.slice(0, 3).join(' | ') : ''}`);
     check(bad.length === 0, `${tag} no failed requests${bad.length ? ' - ' + bad.slice(0, 3).join(' | ') : ''}`);
     check(foreign.length === 0, `${tag} no request to a foreign host${foreign.length ? ' - ' + [...new Set(foreign)].join(', ') : ''}`);
@@ -194,6 +233,7 @@ for (const [w, opts] of Object.entries(sizes)) {
   }
 }
 
+{ const v = Object.values(heroTypes); check(new Set(v).size === v.length, `every view has its own hero type (${Object.entries(heroTypes).map(([k, x]) => k + '=' + x).join(', ')})`); }
 const hits = allText.join('\n').match(CONTRAST_RE) || [];
 check(hits.length <= 1, `at most one "ei ... vaan" contrast over all views (${hits.length}${hits.length ? ': ' + hits.join(' | ') : ''})`);
 
