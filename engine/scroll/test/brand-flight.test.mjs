@@ -93,10 +93,10 @@ for (const [name, opts] of Object.entries({
   check(errors.length === 0, `${name}: no console errors ${errors.join(' | ')}`);
   await ctx.close();
 }
-// Mobile 4x CPU frame budget: three fresh runs, median (a shared CI box is noisy; the 10 % limit stays).
+// Mobile 4x CPU frame budget: five fresh runs, median (a shared CI box is noisy; the 10 % limit stays).
 {
   const runs = [];
-  for (let k = 0; k < 3; k++) {
+  for (let k = 0; k < 5; k++) {
     const ctx = await browser.newContext({ ...devices['iPhone 13'], viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 }); await ctx.addInitScript(INSTR);
     const page = await ctx.newPage(); const cdp = await ctx.newCDPSession(page);
     await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(1800); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
@@ -105,7 +105,7 @@ for (const [name, opts] of Object.entries({
     await waitPhase(page, 'landed', 20000).catch(() => {});
     const f = await page.evaluate(() => window.__frames); runs.push(f.filter(d => d > 25).length / Math.max(1, f.length)); await ctx.close();
   }
-  const med = [...runs].sort((a, b) => a - b)[1];
+  const med = [...runs].sort((a, b) => a - b)[2];
   check(med < 0.10, `mobile 4x CPU: long frames median ${(med * 100).toFixed(1)} % (runs ${runs.map(r => (r * 100).toFixed(0)).join('/')} %)`);
 }
 // Navigation mid-flight finishes the intro at once (never blocks the menu).
