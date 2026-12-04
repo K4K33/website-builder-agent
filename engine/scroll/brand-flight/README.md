@@ -20,6 +20,7 @@ Säännöt (konetarkistukset `engine/scroll/test/brand-flight.test.mjs <sivu>`):
 - kohdelogo piilossa kunnes tähti saapuu; tähti saapuu kohteen keskelle ja sen kokoisena
 - vain transform/opacity DOMissa; häntä yhdessä canvasissa, joka kattaa vain radan alueen
 - sivu lukittu vain lennon ajan; navigointi kesken lennon lopettaa heti
+- klikkaus tai fokus mihin tahansa muuhun linkkiin/painikkeeseen (esim. valikko) ennen lentoa tai sen aikana lopettaa intron heti
 - näppäimet vapaat laskeutumisen jälkeen (kuuntelijat poistetaan)
 - reduced motion: ei lentoa, sisältö heti näkyvissä
 - sivu lisää `fl`-tyyppisen luokan `<head>`-skriptissä ennen ensimmäistä maalausta, ettei sisältö vilahda

@@ -108,6 +108,15 @@ for (const [name, opts] of Object.entries({
   const med = [...runs].sort((a, b) => a - b)[2];
   check(med < 0.10, `mobile 4x CPU: long frames median ${(med * 100).toFixed(1)} % (runs ${runs.map(r => (r * 100).toFixed(0)).join('/')} %)`);
 }
+// Pressing any other control (e.g. a mobile menu button) before the flight ends the intro at once.
+{
+  const ctx = await browser.newContext({ ...devices['iPhone 13'], viewport: { width: 390, height: 844 } }); const page = await ctx.newPage();
+  await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(800);
+  const sel = await page.evaluate(() => { const b = [...document.querySelectorAll('button, a')].find(e => !e.classList.contains('bf-hint') && e.getBoundingClientRect().width > 0 && getComputedStyle(e).visibility !== 'hidden'); if (!b) return null; b.setAttribute('data-bf-probe', ''); return '[data-bf-probe]'; });
+  if (sel) { await page.tap(sel).catch(() => {}); await page.waitForTimeout(300);
+    check(await page.evaluate(() => window.__brandFlight.phase === 'landed' && !document.querySelector('.bf-logo,.bf-cv,.bf-hint')), 'pressing another control before the flight ends the intro (menu never covered)'); }
+  await ctx.close();
+}
 // Navigation mid-flight finishes the intro at once (never blocks the menu).
 {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }); const page = await ctx.newPage();

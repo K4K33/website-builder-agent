@@ -100,7 +100,9 @@ export function mountBrandFlight(o) {
     g.globalAlpha = k; g.save(); g.translate(hx, hy); g.rotate(t * 5); g.drawImage(spr, -r * 2.6, -r * 2.6, r * 5.2, r * 5.2); g.restore();
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   }
-  const off = () => { removeEventListener('wheel', onWheel); removeEventListener('touchmove', start); removeEventListener('keydown', onKey); removeEventListener('resize', measure); clearTimeout(auto); };
+  // a click/focus on any other link or button (menu, nav; a swipe is no click) while the intro waits or flies ends it at once: it must never cover UI
+  const onPress = e => { const t = e.target.closest && e.target.closest('a,button,[role=button],summary,input,select,textarea'); if (t && t !== hint) finish(); };
+  const off = () => { removeEventListener('click', onPress, true); removeEventListener('focusin', onPress, true); removeEventListener('wheel', onWheel); removeEventListener('touchmove', start); removeEventListener('keydown', onKey); removeEventListener('resize', measure); clearTimeout(auto); };
   function finish() {   // also the escape hatch: navigation mid-flight jumps straight to the end
     if (done) return; done = true; off(); fl.remove(); cv.remove(); hint.remove(); root.style.overflow = '';
     S.t = 1; root.classList.remove('bf-flying'); land(false);
@@ -117,6 +119,7 @@ export function mountBrandFlight(o) {
   const onWheel = e => { if (e.deltaY > 0) start(); };
   // only while waiting: scroll keys start the flight; never swallow keys after that
   const onKey = e => { if ([' ', 'PageDown', 'ArrowDown', 'End'].includes(e.key) && !started) { e.preventDefault(); start(); } };
+  addEventListener('click', onPress, true); addEventListener('focusin', onPress, true);
   addEventListener('wheel', onWheel, { passive: true }); addEventListener('touchmove', start, { passive: true });
   addEventListener('keydown', onKey); addEventListener('resize', measure); hint.addEventListener('click', start);
   const auto = o.autoStartMs === 0 ? 0 : setTimeout(start, o.autoStartMs ?? 10000);
