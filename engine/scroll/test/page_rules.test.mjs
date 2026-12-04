@@ -22,7 +22,10 @@ assert.ok(NUMBERING_RE.test('01 Otsikko') && NUMBERING_RE.test(' 02') && NUMBERI
 assert.ok(!NUMBERING_RE.test('10 asiaa') && !NUMBERING_RE.test('0') && !NUMBERING_RE.test('012') && !NUMBERING_RE.test('Vaihe 01'));
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
-const [pagePath, ...hashes] = process.argv.slice(2);
+// --widths 821,900,1024 adds in-between desktop widths (all rules run at each); default 390 + 1440
+const argv = process.argv.slice(2), wi = argv.indexOf('--widths');
+const extraWidths = wi >= 0 ? argv.splice(wi, 2)[1].split(',').map(Number) : [];
+const [pagePath, ...hashes] = argv;
 if (!pagePath || !hashes.length) { console.error('usage: node page_rules.test.mjs <page.html> <hash1> [hash2 ...]'); process.exit(2); }
 const MIME = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.woff': 'font/woff', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.svg': 'image/svg+xml' };
 const server = createServer(async (req, res) => {
@@ -91,6 +94,7 @@ const sizes = {
   '390': { ...devices['iPhone 13'], viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 },
   '1440': { viewport: { width: 1440, height: 900 } },
 };
+for (const w of extraWidths) sizes[String(w)] = { viewport: { width: w, height: Math.round(w * .62) } };
 for (const [w, opts] of Object.entries(sizes)) {
   for (const hash of hashes) {
     const tag = `${hash}@${w}`;
