@@ -131,7 +131,7 @@ for (const [w, opts] of Object.entries(sizes)) {
       const shown = el => { const r = el.getBoundingClientRect(), cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none'; };
       const alpha = c => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return 0; const p = m[1].split(',').map(Number); return p.length > 3 ? p[3] : 1; };
       const label = t => t.replace(/[^\p{L}\p{N} ]/gu, '').replace(/\s+/g, ' ').trim().toLowerCase();
-      // tiles (own heading or image) are navigation, not buttons
+      // navigation blocks with their own heading or image are not buttons
       const filled = [...view.querySelectorAll('a')].filter(a => shown(a) && !a.closest('header, nav, [aria-hidden="true"]') && !a.querySelector('h2, h3, img') && alpha(getComputedStyle(a).backgroundColor) >= 0.5).map(a => label(a.textContent));
       const heads = [...view.querySelectorAll('h1, h2, h3')].filter(shown).map(h => label(h.textContent));
       const dup = heads.filter((h, i) => h && heads.indexOf(h) !== i);

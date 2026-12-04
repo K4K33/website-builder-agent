@@ -14,7 +14,7 @@ h1{font:700 clamp(40px,7vw,110px)/.95 system-ui,sans-serif;letter-spacing:-.04em
 .surface{position:relative;height:clamp(340px,58vh,540px);overflow:hidden;border-radius:14px;touch-action:pan-y;--r:150px;--lx:62%;--ly:48%}
 /* Kerrokset ovat samassa koordinaatistossa (vasen yläkulma), joten linssi paljastaa saman kohdan toisena versiona */
 .base,.top{position:absolute;inset:0;padding:24px;font-size:20px;display:grid;place-content:center;text-align:center}
-.base{background:#8a93a6;color:#111;font-family:Georgia,serif}
+.base{background:#8a93a6;color:#111;font-family:system-ui,sans-serif}
 .top{background:linear-gradient(135deg,#1c2370,#0d0e12 70%);clip-path:circle(var(--r) at var(--lx) var(--ly))}
 .rim{position:absolute;left:0;top:0;width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;border:2px solid #8f98ff;pointer-events:none;transform:translate3d(calc(var(--lx) - var(--r)),calc(var(--ly) - var(--r)),0)}
 .cap{margin-top:16px;font-size:14px;opacity:.75}

@@ -51,6 +51,7 @@ for (const [name, opts] of Object.entries({
   page.on('pageerror', e => errors.push(e.message)); page.on('console', m => m.type() === 'error' && errors.push(m.text()));
   const cdp = await ctx.newCDPSession(page);
   await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(1800);
+  if (!(await page.evaluate(() => !!window.__brandFlight))) { console.log('SKIP  page does not mount brand-flight'); await browser.close(); server.close(); process.exit(0); }
   let s = await state(page);
   check(s.phase === 'idle', `${name}: waits for the first gesture (phase ${s.phase})`);
   check(s.tgtOpacity === 0, `${name}: target logo hidden before the star arrives (opacity ${s.tgtOpacity})`);

@@ -70,7 +70,9 @@ for (const [name, opts] of Object.entries(VIEWPORTS)) {
   await page.goto(url, { waitUntil: 'load' });
   const cdp = await ctx.newCDPSession(page);
   const mobile = name === 'mobile';
-  const count = await page.evaluate(() => window.KaurivoScroll ? KaurivoScroll.scenes.length : 0);
+  // a page without the scroll engine chose module 'none' (decision tree): nothing to test, not a failure
+  if (!(await page.evaluate(() => !!window.KaurivoScroll))) { console.log('SKIP  page does not load the scroll engine (module "none")'); await browser.close(); process.exit(0); }
+  const count = await page.evaluate(() => KaurivoScroll.scenes.length);
   check(count > 0, `${name}: ${count} scroll scene(s) initialised`);
   check(await page.evaluate(() => [...document.querySelectorAll('.k-pin')].every(e => e.classList.contains('k-pin--live'))), `${name}: every .k-pin is live`);
   check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name}: no horizontal overflow`);

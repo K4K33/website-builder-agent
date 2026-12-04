@@ -5,7 +5,7 @@ description: Rakenna yhdelle yritykselle Kaurivo-demo briefistä: tutkimus, 3 ko
 
 # kaurivo-build
 
-Syöte: brief (yrityksen nimi, alkuperäinen URL, mahdolliset omistajan huomiot). Tuloste: `build/<slug>/` + `report.md`. Ei julkaisua.
+Syöte: brief (yrityksen nimi, alkuperäinen URL **tai paikallinen tiedosto** – mock-/dry-run-testissä vanha sivu on paikallinen HTML eikä verkkoon mennä –, mahdolliset omistajan huomiot). Tuloste: `build/<slug>/` + `report.md`. Ei julkaisua.
 
 ## 0. Pohja
 Lue `CLAUDE.md`, `AGENTS.md` ja `website-builder-agent/website-builder-agent/docs/KAURIVO_MESTARI_PROMPT.md` (APP = `website-builder-agent/website-builder-agent`). Jos alkuperäinen sivu ei aukea tai aineisto ei riitä totuudenmukaiseen sivuun → **pysähdy ja raportoi mitä puuttuu**. Älä täytä keksityllä sisällöllä.
@@ -23,6 +23,7 @@ Tee A/B/C, jotka eroavat rakenteeltaan (ei vain väreiltä), kukin yrityksen oma
 Staattinen HTML/CSS/JS kansioon `build/<slug>/site/`. Säännöt: CLAUDE.md:n standardit; oikea `<title>`, `lang`, meta description per sivu; logo vain jos oikea; scroll-animaatio: **älä keksi omaa** – noudata `docs/ANIMATION_QUALITY_PLAYBOOK.md`:n prosessia (tutki työ → kuvakäsikirjoitus → päätöspuu `engine/scroll/decision-tree.json` → moduulin README + `schema.json` → itsetarkistus `engine/scroll/rubric.json` → erillinen arvioija → korjaus); aja `node engine/scroll/test/modules.test.mjs <sivu>`; ei ulkoisia hotlinkkejä; tehtäväkohtainen ensimmäinen näkymä per sivutyyppi; yhteydenotto näkyvissä varhain.
 
 ## 3b. Sivusäännöt ja opit
+Testit: `modules.test.mjs` ja `brand-flight.test.mjs` tulostavat SKIP, jos sivu ei käytä moduulia (päätöspuun `none` on pätevä valinta). Python-laatuportti: `website-builder-agent/website-builder-agent/utils/kaurivo_site_quality_gate.py` (`lint_site_directory`). Hero-mallien värit, fontit ja kehykset ovat esimerkkejä: sovita ne yrityksen omaan ilmeeseen (ei serif-italicia, ei oletuksena tummaa).
 Aja `node engine/scroll/test/page_rules.test.mjs <sivu> <näkymät…>` (yksi kehotus, logo kerran, teksti heti luettava, ei 01–04-numerointia, ≤ 1 "ei … vaan", ≤ 1 kiinnitetty kohtaus/näkymä, ei ulkoisia pyyntöjä, vieritys ylös vapaa). Lue `docs/BUILDER_LEARNINGS.md` ennen rakentamista; älä toista siellä korjattuja virheitä.
 
 Hero: valitse jokaiselle näkymälle oma tyyppi `docs/animation-references/hero/README.md`:stä (pieni paikallinen yritys: H1/H4/H5/H6), merkitse `data-hero`. Spacing yhdellä asteikolla, demokehykset `data-demo-frame` (teksti ≥ 14 px, tagit ulkopuolelle), UKK aiheen sivulle + FAQPage JSON-LD. Jos sivulla on logointro (moduuli G `engine/scroll/brand-flight/`), aja myös `node engine/scroll/test/brand-flight.test.mjs <sivu>`. Vetäjä/liukusäädin vain ennen/jälkeen-vertailussa (näppäimistö + kosketus), ei vaakavieritteisiä listoja. Ennen/jälkeen = sama yritys, keksitty vanha sivu merkitään havainnekuvaksi.
