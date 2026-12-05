@@ -99,3 +99,17 @@ Katsominen (Claude 390 ja 1440, kuva kerrallaan):
 4. Ei peilejä tai heijastuksia, ei ihmisiä tai ihmisen osia, ei logoja.
 5. Ei tekoälyn tyypillisiä virheitä: sulautuneet esineet, ylimääräiset jalat tuoleissa, kelluvat esineet, väärä määrä hanoja.
 Hylätty kuva → pyydetään uusi samalla kehotteella tai tarkennetulla kehotteella.
+
+## Canvan ehdot (omistajan tarkistus 5.12.2026)
+Lähde: Canva AI Product Terms, päivätty 26.6.2026; omistaja tarkisti hakutulosten otteista, ei täysiä sivuja (Claude ei päässyt sivuille: 403). Kirjattu sellaisenaan:
+- Kaupallinen käyttö sallittu AI-ehtojen puitteissa.
+- C2PA/provenance-metatietoja ei saa poistaa kuvista → kuvia **ei muunneta eikä pakata uudelleen** (ei webp-muunnosta, ei rajausta tiedostoon); sivu rajaa CSS:llä. Vastaanotossa tarkistetaan, että alkuperäinen tiedosto on sellaisenaan.
+- Kuvia ei esitetä ihmisen tekeminä → havainnekuva-merkintä pysyy jokaisessa kuvassa.
+- Kehotteissa ei brändinimiä, hahmoja eikä oikeita ihmisiä → tarkistettu 5.12.: 18 kehotteessa ei yritys- tai brändinimiä (Kuura, Siru, Ahven vain tämän listan otsikoissa).
+- Omistus vain "lain sallimissa rajoissa" → kuvia ei väitetä Kaurivon yksinoikeudeksi; raportissa merkintä "Lähde: Canva-tekoälygenerointi (omistaja), lisenssi: Canva AI Product Terms 26.6.2026, omistus lain sallimissa rajoissa".
+
+## Vastaanotto (kun zip tulee)
+1. Pura omaan tyhjään kansioon; tarkista tiedostonimet listaa vastaan.
+2. Kopioi tiedostot **muuttamattomina** sivun img/-kansioon (tiivisteet raporttiin ennen ja jälkeen: sama tiiviste = ei muutettu).
+3. Kirjaa C2PA-metatiedon olemassaolo (JPEG APP11/JUMBF tai PNG caBX -lohko) – jos sitä ei ole alkuperäisessä, kirjataan "ei C2PA-tietoa toimitetussa tiedostossa", ei lisätä eikä poisteta.
+4. Merkitse `<img data-ai alt="Havainnekuva, kuvitteellinen yritys: …">`; aja page_rules (havainnekuvamerkintä, ei samaa kuvaa kahdesti) ja katso jokainen kuva 390 ja 1440.
