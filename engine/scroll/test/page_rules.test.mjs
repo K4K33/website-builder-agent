@@ -145,12 +145,17 @@ for (const [w, opts] of Object.entries(sizes)) {
       // drag handles only inside a before/after comparison ([data-compare] or module F), no sideways-scrolling lists
       const sliders = [...view.querySelectorAll('[role=slider], input[type=range]')].filter(e => !e.closest('[data-compare], .k-cmp')).map(e => e.getAttribute('aria-label') || e.className);
       const hscroll = [...view.querySelectorAll('*')].filter(e => shown(e) && /(auto|scroll)/.test(getComputedStyle(e).overflowX) && e.scrollWidth > e.clientWidth + 2).map(e => e.tagName.toLowerCase() + '.' + e.className);
-      return { filled: [...new Set(filled)], dup, title: document.title, desc: desc ? desc.content : '', sliders, hscroll, std: document.compatMode === 'CSS1Compat', iw: innerWidth };
+      // the same picture twice on one page (size/density variants of one file count as one picture)
+      const base = u => (u || '').split('/').pop().split('?')[0].replace(/(-\d{3,4}w?)?(-[12]x)?(@[12]x)?\.(webp|jpe?g|png|avif)$/i, '');
+      const pics = [...view.querySelectorAll('img')].filter(i => i.getBoundingClientRect().width > 40 && !i.closest('[aria-hidden="true"]')).map(i => base(i.currentSrc || i.src));
+      const dupPics = [...new Set(pics.filter((p, i) => p && pics.indexOf(p) !== i))];
+      return { filled: [...new Set(filled)], dup, title: document.title, desc: desc ? desc.content : '', sliders, hscroll, std: document.compatMode === 'CSS1Compat', iw: innerWidth, dupPics };
     });
     check(vw.filled.length <= 1, `${tag} filled-button links use one label (${vw.filled.join(' | ')})`);
     check(vw.sliders.length === 0 && vw.hscroll.length === 0, `${tag} no sliders outside a before/after comparison, no sideways-scrolling lists${vw.sliders.length + vw.hscroll.length ? ' - ' + [...vw.sliders, ...vw.hscroll].join(' | ') : ''}`);
     // without <!doctype> + viewport meta a phone lays the page out 980 px wide (quirks mode, tiny text)
     check(vw.std && vw.iw <= page.viewportSize().width + 1, `${tag} standards mode and device-width viewport (${vw.std ? 'doctype ok' : 'QUIRKS'}, layout width ${vw.iw})`);
+    check(vw.dupPics.length === 0, `${tag} no picture shown twice on the page${vw.dupPics.length ? ' - ' + vw.dupPics.join(' | ') : ''}`);
     check(vw.dup.length === 0, `${tag} no repeated heading in the view${vw.dup.length ? ' - ' + vw.dup.join(' | ') : ''}`);
     check(vw.title.length >= 15 && vw.desc.length >= 50, `${tag} descriptive <title> and meta description (${vw.title.length}/${vw.desc.length} chars)`);
 
