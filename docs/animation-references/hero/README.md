@@ -48,4 +48,4 @@ Kaurivo v9 alasivut (etusivu = brand-flight-intro, oma tyyppinsä `B0`):
 - Työprosessi: H6 jättityyppi + rakentuva viivapiirros
 - Hinnat: H12 pelkkä jättityyppi
 - Pyydä demo: H4 kosketeltava pinta
-Toteutukset ovat sivun sisällä (`preview/kaurivo-v9/index.html`, `data-hero`-merkinnät); yleiset mallit eriytetään `engine/hero/`-kansioon, kun toinen sivusto käyttää samaa tyyppiä (ei etukäteen).
+Toteutukset ovat sivun sisällä (`preview/kaurivo-vanha-v9/index.html (vanha sivu, viitemateriaali)`, `data-hero`-merkinnät); yleiset mallit eriytetään `engine/hero/`-kansioon, kun toinen sivusto käyttää samaa tyyppiä (ei etukäteen).
