@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kaurivo/scroll/build3d",
+  "title": "Procedural 3D build (module C) – a cutaway room renovated on scroll",
+  "description": "JSON inside <script type=\"application/json\" data-k-params> in a section[data-k-build3d]. Every value is optional; omitted values use DEFAULTS in build3d.js. Units: metres, colours as CSS hex. Illustration only – label it 'Havainnekuva'.",
+  "type": "object",
+  "properties": {
+    "length": { "type": "string", "pattern": "^[0-9]+vh$", "default": "700vh", "description": "~100vh per stage." },
+    "room": { "type": "object", "properties": { "width": { "type": "number", "minimum": 1.2, "maximum": 5 }, "depth": { "type": "number", "minimum": 1.2, "maximum": 5 }, "height": { "type": "number", "minimum": 2, "maximum": 3.2 } } },
+    "tiles": { "type": "object", "properties": {
+      "wall": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2, "description": "[width, height] of a wall tile, e.g. [0.6, 0.3]" },
+      "floor": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+      "joint": { "type": "number", "minimum": 0.001, "maximum": 0.01 } } },
+    "oldTiles": { "type": "object", "description": "What is demolished.", "properties": { "wall": { "type": "array" }, "floor": { "type": "array" }, "wallHeight": { "type": "number" } } },
+    "colors": { "type": "object", "description": "background (null = page shows through), concrete, oldTile, oldFloor, membrane, mortar, grout, wallTile, floorTile, pipe, metal, ceramic, wood, glass, laser, warmLight", "additionalProperties": { "type": ["string", "null"] } },
+    "stages": { "type": "object", "description": "[from, to] in p (0..1) per stage; keep the order demolition < pipes < waterproofing < tiling < grout < fixtures < light, and match the data-k-at captions.",
+      "properties": { "demolition": { "$ref": "#/$defs/range" }, "pipes": { "$ref": "#/$defs/range" }, "waterproofing": { "$ref": "#/$defs/range" }, "tiling": { "$ref": "#/$defs/range" }, "grout": { "$ref": "#/$defs/range" }, "fixtures": { "$ref": "#/$defs/range" }, "light": { "$ref": "#/$defs/range" } } },
+    "fixtures": { "type": "array", "description": "Installed in this order (carried in, lifted to the laser line, pushed to the wall).",
+      "items": { "type": "object", "required": ["type", "wall", "at"], "properties": {
+        "type": { "enum": ["shower", "glass", "toilet", "vanity", "mirror", "rail"] },
+        "wall": { "enum": ["back", "left"] },
+        "at": { "type": "number", "description": "Metres along the wall: back wall from the left corner; left wall from the front edge towards the back." } } } },
+    "camera": { "type": "object", "properties": { "from": { "type": "array", "description": "[radius m, polar deg, azimuth deg]" }, "to": { "type": "array" }, "lookFrom": { "type": "array" }, "lookTo": { "type": "array" } } }
+  },
+  "$defs": { "range": { "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 1 }, "minItems": 2, "maxItems": 2 } }
+}

@@ -1,0 +1,59 @@
+{
+  "version": 2,
+  "doc": "docs/ANIMATION_QUALITY_PLAYBOOK.md#c-arviointirubriikki",
+  "scale": "0-5",
+  "pass": {
+    "min_each": 4,
+    "applies_to": "every reviewed frame",
+    "overall_verdict": "YES",
+    "reviewer": "independent: did not build, sees only frames, goal, rules and this rubric"
+  },
+  "criteria": [
+    {
+      "id": "authenticity",
+      "ask": "Would an outsider believe on a phone screen at first glance that this is a real photographed scene?"
+    },
+    {
+      "id": "physical_plausibility",
+      "ask": "Is everything supported and in contact, with correct cause and effect, order and materials?"
+    },
+    {
+      "id": "reads_as_work",
+      "ask": "Does each change look like work being done, not an image swap or an object sliding?"
+    },
+    {
+      "id": "rhythm",
+      "ask": "Slow-fast-slow with readable rest frames at the start and end of every stage?"
+    },
+    {
+      "id": "mobile_performance",
+      "ask": "Long frames (>50 ms) under 10% at 4x CPU throttle, measured, and on a physical phone before client use?"
+    },
+    {
+      "id": "accessibility",
+      "ask": "Reduced motion gives a static end state, skip link, text in the DOM, alt texts, fallback without JS/WebGL?"
+    },
+    {
+      "id": "company_specific",
+      "ask": "Is this clearly this company's work, material and voice, not a generic example?"
+    }
+  ],
+  "self_check_before_review": [
+    "Every stage of the storyboard has a cited source for how the work is really done.",
+    "No floating object in any rendered moment; the collision check printed 0.",
+    "Props and evidence change with the stage; nothing finished still shows work-in-progress items.",
+    "Light has a visible, motivated source.",
+    "Module tests pass: modules.test, compare.test where used, topic_words.test.",
+    "page_rules.test passes for every view: one CTA in the first viewport, one visible [data-logo], text opacity >= 0.4 at load, no decorative 0X numbering, at most one 'ei ... vaan' contrast, at most one sticky scene per view, no external requests, scroll-up free.",
+    "Hash-routed pages: modules re-measure after a view switch (resize event); skip links do not use #hash.",
+    "Learnings: docs/BUILDER_LEARNINGS.md – every manual fix there has a machine check; run them all.",
+    "page_rules also checks: filled-button links share one label, no repeated heading in a view, big links stay inside the viewport when in view (no drifting call to action), [data-required-label] not covered and contrast >= 4.5, descriptive <title> and meta description.",
+    "Brand flight (module G) where used: brand-flight.test passes – target hidden until arrival, path ends on the target rect (±3 px, also after a resize mid-flight), star arrives at the target's size, CLS < 0.01, flight writes only transform/opacity, mobile 4x CPU long frames < 10 % (median of 3), plays once, keys free after landing, navigation mid-flight ends it, reduced motion skips.",
+    "Sliders/drag handles only inside a before/after comparison; it works by touch and keyboard (role=slider). No horizontally scrolling lists elsewhere.",
+    "Before/after shows the same company on both sides; a fabricated old site is labelled as an illustration (havainnekuva).",
+    "Spacing: one vertical rhythm scale (3-4 clamp values); scrolling never shows an empty stretch over 1.2 x viewport height (page_rules, 390 and 1440, every view). Judge sticky sections by scrolling, not from a full-page screenshot.",
+    "Demo frames ([data-demo-frame]): all text readable at >= 14px effective size, screenshots shown as a crop at >= .85 scale, iframes not scaled below .875, tags ([data-tag]) outside the frame.",
+    "Heroes: every view declares data-hero, all different, chosen from docs/animation-references/hero/ by what the company is known for; no two views share an image layout.",
+    "FAQ lives on the page it is about (3-5 questions) with a matching FAQPage JSON-LD; answers only from existing content."
+  ]
+}

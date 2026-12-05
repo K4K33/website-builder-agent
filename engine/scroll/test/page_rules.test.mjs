@@ -1,0 +1,327 @@
+// Generic page rules for Kaurivo single-page sites whose views are switched by URL hash.
+//   node engine/scroll/test/page_rules.test.mjs <page.html> <hash1> [hash2 ...]
+// Per view, at 390x844 and 1440x900: clean console/network, self-hosted assets only, no horizontal overflow,
+// calm first viewport (one CTA, one logo, readable text), one sticky element, no decorative numbering,
+// scroll-up freedom. Over all views: at most one "not X but Y" contrast. Reduced motion: h1 visible.
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname, join, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const { chromium, devices } = createRequire(import.meta.url)('playwright'); // global install: ESM import ignores NODE_PATH
+
+const CONTRAST_RE = /\bei\b[^.!?]{0,80}\bvaan\b/gi;
+const NUMBERING_RE = /^\s*0[1-9](\s|$)/;
+
+// self-check of the two text patterns
+assert.equal('Ei hinta vaan hyöty.'.match(CONTRAST_RE)?.length, 1);
+assert.equal('Se ei ole nopea. Mutta se on vaan hyvä.'.match(CONTRAST_RE), null);
+assert.equal('Ei tämä, ei tuo, vaan toinen. Ei se vaan tämä.'.match(CONTRAST_RE)?.length, 2);
+assert.ok(NUMBERING_RE.test('01 Otsikko') && NUMBERING_RE.test(' 02') && NUMBERING_RE.test('09 asia'));
+assert.ok(!NUMBERING_RE.test('10 asiaa') && !NUMBERING_RE.test('0') && !NUMBERING_RE.test('012') && !NUMBERING_RE.test('Vaihe 01'));
+
+const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
+// --widths 821,900,1024 adds in-between desktop widths (all rules run at each); default 390 + 1440
+const argv = process.argv.slice(2), wi = argv.indexOf('--widths');
+const extraWidths = wi >= 0 ? argv.splice(wi, 2)[1].split(',').map(Number) : [];
+// --require-faq: the source site has an FAQ, so every view must carry one (>= 3); otherwise an FAQ is optional but must match its JSON-LD
+const fi = argv.indexOf('--require-faq'), requireFaq = fi >= 0; if (requireFaq) argv.splice(fi, 1);
+// --report build/report.md: every top-level section must have an id that the build report names (hero type + text model reasoning)
+const ri = argv.indexOf('--report'), reportText = ri >= 0 ? (await import('node:fs')).readFileSync(argv.splice(ri, 2)[1], 'utf8') : null;
+const [pagePath, ...hashes] = argv;
+if (!pagePath || !hashes.length) { console.error('usage: node page_rules.test.mjs <page.html> <hash1> [hash2 ...]'); process.exit(2); }
+const MIME = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.woff': 'font/woff', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.svg': 'image/svg+xml' };
+const server = createServer(async (req, res) => {
+  const file = normalize(join(ROOT, decodeURIComponent(req.url.split('?')[0])));
+  if (!file.startsWith(ROOT)) { res.writeHead(403).end(); return; }
+  try { const body = await readFile(file); res.writeHead(200, { 'content-type': MIME[extname(file)] || 'application/octet-stream' }).end(body); }
+  catch { res.writeHead(404).end(); }
+});
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const host = `127.0.0.1:${server.address().port}`;
+const base = `http://${host}/${pagePath}`;
+// a view ending in .html is a separate page next to <page> (multi-page sites); anything else is a #hash view
+const urlFor = v => v.endsWith('.html') ? new URL(v, base).href : `${base}#${v}`;
+
+let failures = 0;
+const check = (ok, msg) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${msg}`); if (!ok) failures++; };
+
+// runs in the page: the displayed view element, or body when the page has no views
+const inPage = {
+  firstViewport() {
+    const root = [...document.querySelectorAll('[data-view]')].find(v => getComputedStyle(v).display !== 'none') || document.body;
+    const vw = innerWidth, vh = innerHeight;
+    const shown = el => {
+      const cs = getComputedStyle(el), r = el.getBoundingClientRect();
+      return cs.visibility !== 'hidden' && cs.display !== 'none' && r.width > 0 && r.height > 0;
+    };
+    const inView = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < vh && r.right > 0 && r.left < vw; };
+    const eff = el => { let o = 1; for (let e = el; e; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity); return o; };
+    const label = el => `${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/)[0] : ''} "${(el.textContent || '').trim().slice(0, 30)}"`;
+    const visible = sel => [...document.querySelectorAll(sel)].filter(el => shown(el) && inView(el));
+    const faint = visible('h1,h2,p,li,a').map(el => [el, eff(el)]).filter(([, o]) => o < 0.4).map(([el, o]) => `${label(el)} opacity ${o.toFixed(2)}`);
+    const stickyUp = el => { for (let p = el.parentElement; p && p !== root.parentElement; p = p.parentElement) if (getComputedStyle(p).position === 'sticky') return true; return false; };
+    const sticky = [...root.querySelectorAll('*')].filter(el => shown(el) && getComputedStyle(el).position === 'sticky' && !stickyUp(el));
+    return {
+      ctas: visible('a.btn, button.btn, [data-cta]').map(label),
+      logos: visible('[data-logo]').length,
+      faint,
+      sticky: sticky.map(label),
+      overflow: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth,
+    };
+  },
+  numbering(reSrc) {
+    const re = new RegExp(reSrc);
+    const root = [...document.querySelectorAll('[data-view]')].find(v => getComputedStyle(v).display !== 'none') || document.body;
+    return [...root.querySelectorAll('*')].filter(el => {
+      const cs = getComputedStyle(el), r = el.getBoundingClientRect();
+      if (cs.visibility === 'hidden' || r.width === 0 || r.height === 0) return false;
+      const own = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('');
+      return re.test(own);
+    }).map(el => (el.textContent || '').trim().slice(0, 30));
+  },
+  viewText() {
+    const root = [...document.querySelectorAll('[data-view]')].find(v => getComputedStyle(v).display !== 'none') || document.body;
+    return root.innerText;
+  },
+  h1State() {
+    const h = [...document.querySelectorAll('h1')].find(el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
+    if (!h) return null;
+    let o = 1; for (let e = h; e; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity);
+    return { opacity: o, visibility: getComputedStyle(h).visibility };
+  },
+};
+
+const browser = await chromium.launch();
+const allText = [];
+const heroTypes = {};
+const sizes = {
+  '390': { ...devices['iPhone 13'], viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 },
+  '1440': { viewport: { width: 1440, height: 900 } },
+};
+for (const w of extraWidths) sizes[String(w)] = { viewport: { width: w, height: Math.round(w * .62) } };
+for (const [w, opts] of Object.entries(sizes)) {
+  for (const hash of hashes) {
+    const tag = `${hash}@${w}`;
+    const ctx = await browser.newContext(opts);
+    const page = await ctx.newPage();
+    const errors = [], foreign = [], bad = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('console', m => m.type() === 'error' && errors.push(m.text()));
+    page.on('request', r => { const u = new URL(r.url()); if (/^https?:$/.test(u.protocol) && u.host !== host) foreign.push(u.host); });
+    page.on('requestfailed', r => bad.push(`${r.url()} ${r.failure()?.errorText}`));
+    page.on('response', r => { if (r.status() >= 400) bad.push(`${r.url()} ${r.status()}`); });
+    await page.goto(urlFor(hash), { waitUntil: 'load' });
+    await page.waitForTimeout(600);
+    // a brand-flight intro (module G) hides the hero until it lands: play it out, then judge the page
+    if (await page.evaluate(() => ['idle', 'flying'].includes(window.__brandFlight?.phase))) {
+      await page.mouse.move(100, 300); await page.mouse.wheel(0, 120);
+      await page.waitForFunction(() => window.__brandFlight.phase === 'landed', null, { timeout: 15000 }); await page.waitForTimeout(1000);
+    }
+    await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300);
+
+    const fv = await page.evaluate(inPage.firstViewport);
+    check(fv.ctas.length <= 1, `${tag} at most one CTA in first viewport (${fv.ctas.length}${fv.ctas.length ? ': ' + fv.ctas.join(' | ') : ''})`);
+    check(fv.logos <= 1, `${tag} at most one logo in first viewport (${fv.logos})`);
+    check(fv.faint.length === 0, `${tag} first-viewport text opacity >= 0.4${fv.faint.length ? ' - ' + fv.faint.join(' | ') : ''}`);
+    check(fv.sticky.length <= 1, `${tag} at most one outermost sticky element (${fv.sticky.length}${fv.sticky.length ? ': ' + fv.sticky.join(' | ') : ''})`);
+    check(fv.overflow <= 1, `${tag} no horizontal overflow at load (${fv.overflow}px)`);
+    const nums = await page.evaluate(inPage.numbering, NUMBERING_RE.source);
+    check(nums.length === 0, `${tag} no decorative numbering${nums.length ? ' - ' + nums.join(' | ') : ''}`);
+    allText.push(await page.evaluate(inPage.viewText));
+
+    // whole active view: filled-button links share one label, no repeated heading, title and description
+    const vw = await page.evaluate(() => {
+      const view = document.querySelector('[data-view].on') || document.body;
+      const shown = el => { const r = el.getBoundingClientRect(), cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none'; };
+      const alpha = c => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return 0; const p = m[1].split(',').map(Number); return p.length > 3 ? p[3] : 1; };
+      const label = t => t.replace(/[^\p{L}\p{N} ]/gu, '').replace(/\s+/g, ' ').trim().toLowerCase();
+      // navigation blocks with their own heading or image are not buttons
+      const filled = [...view.querySelectorAll('a')].filter(a => shown(a) && !a.closest('header, nav, [aria-hidden="true"]') && !a.querySelector('h2, h3, img') && alpha(getComputedStyle(a).backgroundColor) >= 0.5).map(a => label(a.textContent));
+      const heads = [...view.querySelectorAll('h1, h2, h3')].filter(shown).map(h => label(h.textContent));
+      const dup = heads.filter((h, i) => h && heads.indexOf(h) !== i);
+      const desc = document.querySelector('meta[name="description"]');
+      // drag handles only inside a before/after comparison ([data-compare] or module F), no sideways-scrolling lists
+      const sliders = [...view.querySelectorAll('[role=slider], input[type=range]')].filter(e => !e.closest('[data-compare], .k-cmp')).map(e => e.getAttribute('aria-label') || e.className);
+      const hscroll = [...view.querySelectorAll('*')].filter(e => shown(e) && /(auto|scroll)/.test(getComputedStyle(e).overflowX) && e.scrollWidth > e.clientWidth + 2).map(e => e.tagName.toLowerCase() + '.' + e.className);
+      // the same picture twice on one page (size/density variants of one file count as one picture)
+      const base = u => (u || '').split('/').pop().split('?')[0].replace(/(-\d{3,4}w?)?(-[12]x)?(@[12]x)?\.(webp|jpe?g|png|avif)$/i, '');
+      const pics = [...view.querySelectorAll('img')].filter(i => i.getBoundingClientRect().width > 40 && !i.closest('[aria-hidden="true"]')).map(i => base(i.currentSrc || i.src));
+      const dupPics = [...new Set(pics.filter((p, i) => p && pics.indexOf(p) !== i))];
+      // CSS brace balance per stylesheet: one stray '}' silently drops every rule after it (v10 intro bug)
+      const cssBad = []; for (const el of document.querySelectorAll('style')) { const c = el.textContent.replace(/\/\*[\s\S]*?\*\//g, '').replace(/"[^"]*"|'[^']*'/g, ''); let d = 0; for (const ch of c) { if (ch === '{') d++; else if (ch === '}' && --d < 0) break; } if (d !== 0) cssBad.push('inline <style> ' + (d < 0 ? 'extra }' : 'unclosed {')); }
+      return { filled: [...new Set(filled)], dup, title: document.title, desc: desc ? desc.content : '', sliders, hscroll, std: document.compatMode === 'CSS1Compat', iw: innerWidth, dupPics, cssBad };
+    });
+    check(vw.filled.length <= 1, `${tag} filled-button links use one label (${vw.filled.join(' | ')})`);
+    check(vw.sliders.length === 0 && vw.hscroll.length === 0, `${tag} no sliders outside a before/after comparison, no sideways-scrolling lists${vw.sliders.length + vw.hscroll.length ? ' - ' + [...vw.sliders, ...vw.hscroll].join(' | ') : ''}`);
+    // without <!doctype> + viewport meta a phone lays the page out 980 px wide (quirks mode, tiny text)
+    check(vw.std && vw.iw <= page.viewportSize().width + 1, `${tag} standards mode and device-width viewport (${vw.std ? 'doctype ok' : 'QUIRKS'}, layout width ${vw.iw})`);
+    vw.cssBad.push(...await page.evaluate(async () => { const out = []; for (const l of document.querySelectorAll('link[rel=stylesheet]')) { if (new URL(l.href).host !== location.host) continue;
+      const c = (await (await fetch(l.href)).text()).replace(/\/\*[\s\S]*?\*\//g, '').replace(/"[^"]*"|'[^']*'/g, ''); let d = 0; for (const ch of c) { if (ch === '{') d++; else if (ch === '}' && --d < 0) break; } if (d !== 0) out.push(l.getAttribute('href') + (d < 0 ? ' extra }' : ' unclosed {')); } return out; }));
+    check(vw.cssBad.length === 0, `${tag} stylesheets have balanced braces${vw.cssBad.length ? ' - ' + vw.cssBad.join(' | ') : ''}`);
+    check(vw.dupPics.length === 0, `${tag} no picture shown twice on the page${vw.dupPics.length ? ' - ' + vw.dupPics.join(' | ') : ''}`);
+    check(vw.dup.length === 0, `${tag} no repeated heading in the view${vw.dup.length ? ' - ' + vw.dup.join(' | ') : ''}`);
+    check(vw.title.length >= 15 && vw.desc.length >= 50, `${tag} descriptive <title> and meta description (${vw.title.length}/${vw.desc.length} chars)`);
+
+    // big links stay inside the viewport horizontally once scrolled to (clipped call-to-action text)
+    const bigCount = await page.evaluate(() => { const view = document.querySelector('[data-view].on') || document.body;
+      return [...view.querySelectorAll('a, button')].filter(el => { const r = el.getBoundingClientRect(); return r.width > innerWidth * 0.4 || parseFloat(getComputedStyle(el).fontSize) >= 40; }).length; });
+    for (let i = 0; i < bigCount; i++) {
+      const res = await page.evaluate(async i => {
+        const view = document.querySelector('[data-view].on') || document.body;
+        const el = [...view.querySelectorAll('a, button')].filter(e => { const r = e.getBoundingClientRect(); return r.width > innerWidth * 0.4 || parseFloat(getComputedStyle(e).fontSize) >= 40; })[i];
+        el.scrollIntoView({ block: 'center' }); await new Promise(r => setTimeout(r, 450));
+        const out = [el, ...el.querySelectorAll('*')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.left < -1 || r.right > innerWidth + 1); });
+        return out.length ? el.textContent.trim().slice(0, 40) : null;
+      }, i);
+      check(res === null, `${tag} big link inside the viewport when in view${res ? ' - "' + res + '"' : ''}`);
+    }
+
+    // mandatory labels: not covered by fixed elements and readable (contrast >= 4.5)
+    const labels = await page.evaluate(async () => {
+      const view = document.querySelector('[data-view].on') || document.body;
+      const lum = c => { const p = c.match(/[\d.]+/g).map(Number).slice(0, 3).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2]; };
+      const bgOf = el => { for (let e = el; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; const a = (c.match(/[\d.]+/g) || []).map(Number); if (a.length && (a.length < 4 || a[3] > 0.5)) return c; } return 'rgb(255,255,255)'; };
+      const out = [];
+      for (const el of view.querySelectorAll('[data-required-label]')) {
+        el.scrollIntoView({ block: 'center' }); await new Promise(r => setTimeout(r, 450));
+        const r = el.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        const covered = !(hit && (el === hit || el.contains(hit)));
+        const L1 = lum(getComputedStyle(el).color), L2 = lum(bgOf(el)), ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
+        out.push({ text: el.textContent.trim().slice(0, 30), covered, ratio: Math.round(ratio * 10) / 10 });
+      }
+      return out;
+    });
+    for (const l of labels) check(!l.covered && l.ratio >= 4.5, `${tag} required label "${l.text}" visible (covered=${l.covered}, contrast ${l.ratio})`);
+
+    // scroll-up freedom: wheel down, then back up (start from the top: the checks above scrolled the page)
+    await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(400);
+    await page.mouse.move(opts.viewport.width / 2, opts.viewport.height / 2);
+    for (let i = 0; i < 25; i++) { await page.mouse.wheel(0, 100); await page.waitForTimeout(25); }
+    await page.waitForTimeout(250);
+    const down = await page.evaluate(() => scrollY);
+    const ovf = await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth);
+    for (let i = 0; i < 25; i++) { await page.mouse.wheel(0, -100); await page.waitForTimeout(25); }
+    await page.waitForTimeout(500);
+    const up = await page.evaluate(() => scrollY);
+    check(up < 50, `${tag} scroll-up returns to top (down ${Math.round(down)} -> up ${Math.round(up)})`);
+    check(ovf <= 1, `${tag} no horizontal overflow after scrolling (${ovf}px)`);
+
+    // --- 2.12. owner rules: empty gaps, clipped/small text, demo tags, hero type, per-view FAQ ---
+    const lay = await page.evaluate(async () => {
+      const view = document.querySelector('[data-view].on') || document.body, H = innerHeight;
+      const effOp = el => { let o = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') return 0; o *= +cs.opacity; } return o; };
+      const hasText = el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 1);
+      const cand = [...view.querySelectorAll('*')].filter(el => /^(IMG|CANVAS|VIDEO|IFRAME|svg|PICTURE)$/.test(el.tagName) || hasText(el) || getComputedStyle(el).backgroundImage !== 'none');
+      // walk the page like a reader: viewport positions with nothing visible in them, summed into runs
+      let run = 0, worst = 0, worstAt = 0; const step = H / 4, max = document.documentElement.scrollHeight - H;
+      for (let y = 0; y <= max + 1; y += step) {
+        scrollTo(0, y); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const any = cand.some(el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < H && r.width > 4 && r.height > 4 && effOp(el) > .1; });
+        if (any) run = 0; else { run += step; if (run > worst) { worst = run; worstAt = y; } }
+      }
+      scrollTo(0, 0);
+      const vis = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && effOp(el) > .1; };
+      const texts = [...view.querySelectorAll('*')].filter(el => hasText(el) && vis(el));
+      const clipped = texts.filter(el => { const cs = getComputedStyle(el); return cs.overflowX !== 'visible' && el.scrollWidth > el.clientWidth + 1; }).map(el => el.textContent.trim().slice(0, 30));
+      const scaleOf = el => el.offsetHeight ? el.getBoundingClientRect().height / el.offsetHeight : 1;
+      const small = []; for (const el of texts) { const eff = parseFloat(getComputedStyle(el).fontSize) * scaleOf(el), floor = el.closest('[data-demo-frame]') ? 14 : 12; if (eff < floor - .2) small.push(`${el.textContent.trim().slice(0, 20)} ${eff.toFixed(1)}px`); }
+      // page screenshots inside demo frames ([data-shot]): shown at >= .85 of their pixels (a readable crop, not a whole page shrunk)
+      for (const im of view.querySelectorAll('[data-demo-frame] img[data-shot]')) { if (!vis(im) || !im.naturalWidth) continue; const r = im.getBoundingClientRect(), fit = getComputedStyle(im).objectFit;
+        const sc = fit === 'cover' ? Math.max(r.width / im.naturalWidth, r.height / im.naturalHeight) : fit === 'none' ? 1 : Math.min(r.width / im.naturalWidth, r.height / im.naturalHeight); if (sc < .85) small.push(`shot ${im.getAttribute('src').split('/').pop()} scale ${sc.toFixed(2)}`);
+        if (r.width / (im.naturalWidth * sc) < .98) small.push(`shot ${im.getAttribute('src').split('/').pop()} cropped sideways (${Math.round(r.width / (im.naturalWidth * sc) * 100)} % of its width shown: words get cut)`); }
+      for (const f of view.querySelectorAll('[data-demo-frame] iframe')) { if (!vis(f)) continue; const sc = f.getBoundingClientRect().width / f.offsetWidth; if (16 * sc < 14) small.push(`iframe scale ${sc.toFixed(2)}`); }
+      const tagHits = []; for (const fr of view.querySelectorAll('[data-demo-frame]')) { const fb = fr.getBoundingClientRect(); for (const tg of view.querySelectorAll('[data-tag]')) { if (!vis(tg)) continue; const b = tg.getBoundingClientRect(); if (b.left < fb.right - 1 && b.right > fb.left + 1 && b.top < fb.bottom - 1 && b.bottom > fb.top + 1) tagHits.push(tg.textContent.trim()); } }
+      // static gaps between content blocks (a pinned scene's container counts as content: it is filled while scrolling)
+      const pinned = [...view.querySelectorAll('*')].filter(e => getComputedStyle(e).position === 'sticky').map(e => e.parentElement);
+      const iv = [...cand.filter(vis), ...pinned].map(el => { const r = el.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; }).filter(([a, b]) => b - a > 2).sort((p, q) => p[0] - q[0]);
+      let end = iv.length ? iv[0][1] : 0, gap = 0, gapAt = 0; for (const [a, b] of iv) { if (a - end > gap) { gap = a - end; gapAt = end; } end = Math.max(end, b); }
+      const hero = view.querySelector('[data-hero]');
+      const faq = [...view.querySelectorAll('details > summary')].filter(vis).map(s => s.textContent.trim());
+      const ld = [...view.querySelectorAll('script[type="application/ld+json"]')].map(s => { try { return JSON.parse(s.textContent); } catch { return null; } }).filter(j => j && j['@type'] === 'FAQPage');
+      const ldQ = ld.flatMap(j => (j.mainEntity || []).map(q => q.name));
+      return { gap: Math.round(gap), gapAt: Math.round(gapAt), worst: worst / H, worstAt: Math.round(worstAt), clipped: [...new Set(clipped)], small: [...new Set(small)].slice(0, 6), tagHits, hero: hero ? hero.dataset.hero : null, faq, ldQ };
+    });
+    // --- 5.12. V10 rules: small text, bands, body size, empty area <= 60 %, text model per section ---
+    const sec = await page.evaluate(async () => {
+      const view = document.querySelector('[data-view].on') || document.querySelector('main') || document.body, vw = innerWidth;
+      const effOp = el => { let o = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') return 0; o *= +cs.opacity; } return o; };
+      const ownText = el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 1);
+      const scale = el => el.offsetHeight ? el.getBoundingClientRect().height / el.offsetHeight : 1;
+      const tops = [...view.querySelectorAll('section, header, footer, [data-section]')].filter(e => !e.parentElement.closest('section, [data-section]') && !e.closest('nav, .pill, .sheet'));
+      const out = [];
+      for (const s of tops) {
+        s.scrollIntoView({ block: 'start' }); await new Promise(r => setTimeout(r, 450));
+        const sticky = [...s.querySelectorAll('*')].find(e => getComputedStyle(e).position === 'sticky');
+        const box = (sticky || s).getBoundingClientRect(); if (box.height < 4 || effOp(s) < .1) continue;
+        const name = s.id || s.className.toString().split(' ')[0] || s.tagName.toLowerCase();
+        const texts = [...s.querySelectorAll('*')].filter(e => ownText(e) && effOp(e) > .1 && e.getBoundingClientRect().width > 0);
+        const small = texts.filter(e => !e.closest('[data-allow-small], [aria-hidden="true"]') && parseFloat(getComputedStyle(e).fontSize) * scale(e) < 13.8).map(e => e.textContent.trim().slice(0, 24));
+        const bodyMin = vw >= 1024 ? 18 : 16;
+        const bodySmall = texts.filter(e => /^(P|LI)$/.test(e.tagName) && e.textContent.trim().length >= 60 && !e.closest('[data-allow-small], footer') && parseFloat(getComputedStyle(e).fontSize) * scale(e) < bodyMin - .2).map(e => e.textContent.trim().slice(0, 24));
+        const visuals = [...s.querySelectorAll('img, canvas, svg, video, iframe, picture, input, textarea, select, button, [data-visual]')].filter(e => effOp(e) > .1);
+        const bgs = [s, ...s.querySelectorAll('*')].filter(e => getComputedStyle(e).backgroundImage !== 'none' && !/gradient/.test(getComputedStyle(e).backgroundImage));
+        const hasVisual = visuals.length + bgs.length > 0;
+        const band = box.height < 140 && texts.length && !s.querySelector('h1, h2, h3') && !hasVisual && !s.closest('[data-allow-band]');
+        // caption strips: a short small line right after a picture/frame (the 'little band after every block')
+        const vis = el => el.matches('img, picture, iframe, canvas, video, svg, figure, [data-demo-frame]') || !!el.querySelector('img, picture, iframe, canvas, video, [data-demo-frame]');
+        const caps = [...s.querySelectorAll('figcaption, p, small, span, div')].filter(e => e.textContent.trim().length > 1 && effOp(e) > .1 && !e.closest('[data-allow-small], [data-allow-band]') && e.textContent.trim().length < 220
+          && parseFloat(getComputedStyle(e).fontSize) * scale(e) < 16 && e.previousElementSibling && vis(e.previousElementSibling)).map(e => e.textContent.trim().slice(0, 24));
+        // covered area: tight text line boxes (Range client rects) + visual boxes, sampled on a 24 px grid inside the section box
+        const rects = [];
+        for (const e of texts) for (const n of e.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { const r = document.createRange(); r.selectNodeContents(n); for (const q of r.getClientRects()) rects.push(q); }
+        for (const e of [...visuals, ...bgs]) rects.push(e.getBoundingClientRect());
+        let tot = 0, cov = 0;
+        for (let y = box.top + 12; y < box.bottom; y += 24) for (let x = box.left + 12; x < box.right; x += 24) { tot++; if (rects.some(q => x >= q.left && x <= q.right && y >= q.top && y <= q.bottom)) cov++; }
+        out.push({ name, id: s.id, model: s.dataset.textModel || null, small: [...new Set(small)].slice(0, 4), bodySmall: [...new Set(bodySmall)].slice(0, 3), band, caps: [...new Set(caps)].slice(0, 3), empty: tot ? 1 - cov / tot : 0 });
+      }
+      scrollTo(0, 0); return out;
+    });
+    const fails = (f, fmt) => sec.filter(f).map(fmt);
+    check(!fails(x => x.small.length, x => 1).length, `${tag} no text under 14px effective outside [data-allow-small]${fails(x => x.small.length, x => ` [${x.name}: ${x.small.join(' | ')}]`).join('')}`);
+    check(!fails(x => x.bodySmall.length, x => 1).length, `${tag} body text >= ${page.viewportSize().width >= 1024 ? 18 : 16}px${fails(x => x.bodySmall.length, x => ` [${x.name}: ${x.bodySmall.join(' | ')}]`).join('')}`);
+    check(!fails(x => x.caps.length, x => 1).length, `${tag} no small caption strips after pictures${fails(x => x.caps.length, x => ` [${x.name}: ${x.caps.join(' | ')}]`).join('')}`);
+    check(!fails(x => x.band, x => 1).length, `${tag} no label bands between blocks${fails(x => x.band, x => ` [${x.name}]`).join('')}`);
+    check(!fails(x => x.empty > .6, x => 1).length, `${tag} every section <= 60 % empty (text line boxes + visuals sampled on a 24px grid)${fails(x => x.empty > .6, x => ` [${x.name} ${(x.empty * 100).toFixed(0)} %]`).join('')}`);
+    if (reportText) {
+      check(sec.every(x => x.model), `${tag} every section declares data-text-model${fails(x => !x.model, x => ` [${x.name}]`).join('')}`);
+      check(sec.every(x => x.id && reportText.includes(x.id)), `${tag} build report names every section id (hero + text model reasoning)${fails(x => !(x.id && reportText.includes(x.id)), x => ` [${x.name}]`).join('')}`);
+    }
+    check(lay.worst <= 1.2, `${tag} no empty stretch over 1.2 x viewport height while scrolling (worst ${lay.worst.toFixed(2)} at ${lay.worstAt}px)`);
+    { const lim = innerW => innerW < 700 ? 110 : 160; const W = page.viewportSize().width;
+      check(lay.gap <= lim(W), `${tag} largest empty gap between content blocks <= ${lim(W)}px (${lay.gap}px at ${lay.gapAt}px)`); }
+    check(lay.clipped.length === 0, `${tag} no clipped text${lay.clipped.length ? ' - ' + lay.clipped.join(' | ') : ''}`);
+    check(lay.small.length === 0, `${tag} effective text size >= 14px in demo frames, >= 12px elsewhere${lay.small.length ? ' - ' + lay.small.join(' | ') : ''}`);
+    check(lay.tagHits.length === 0, `${tag} demo tags sit outside the demo frame${lay.tagHits.length ? ' - ' + lay.tagHits.join(' | ') : ''}`);
+    check(!!lay.hero, `${tag} first section declares its hero type (data-hero)`);
+    heroTypes[hash] = lay.hero;
+    if (requireFaq) check(lay.faq.length >= 3 && lay.faq.every(q => lay.ldQ.includes(q)), `${tag} own FAQ (>= 3 questions) mirrored in FAQPage JSON-LD (${lay.faq.length} visible, ${lay.ldQ.length} in JSON-LD)`);
+    else if (lay.faq.length) check(lay.faq.every(q => lay.ldQ.includes(q)), `${tag} FAQ mirrored in FAQPage JSON-LD (${lay.faq.length} visible, ${lay.ldQ.length} in JSON-LD)`);
+
+    check(errors.length === 0, `${tag} no console/page errors${errors.length ? ' - ' + errors.slice(0, 3).join(' | ') : ''}`);
+    check(bad.length === 0, `${tag} no failed requests${bad.length ? ' - ' + bad.slice(0, 3).join(' | ') : ''}`);
+    check(foreign.length === 0, `${tag} no request to a foreign host${foreign.length ? ' - ' + [...new Set(foreign)].join(', ') : ''}`);
+    await ctx.close();
+  }
+}
+
+{ const v = Object.values(heroTypes); check(new Set(v).size === v.length, `every view has its own hero type (${Object.entries(heroTypes).map(([k, x]) => k + '=' + x).join(', ')})`); }
+const hits = allText.join('\n').match(CONTRAST_RE) || [];
+check(hits.length <= 1, `at most one "ei ... vaan" contrast over all views (${hits.length}${hits.length ? ': ' + hits.join(' | ') : ''})`);
+
+for (const hash of hashes) {
+  const ctx = await browser.newContext({ ...sizes['390'], reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto(urlFor(hash), { waitUntil: 'load' });
+  await page.waitForTimeout(500);
+  const h1 = await page.evaluate(inPage.h1State);
+  const ovf = await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth);
+  check(!!h1 && h1.opacity === 1 && h1.visibility === 'visible', `reduced-motion ${hash}@390 h1 visible with opacity 1 (${h1 ? h1.opacity : 'no h1'})`);
+  check(ovf <= 1, `reduced-motion ${hash}@390 no horizontal overflow (${ovf}px)`);
+  await ctx.close();
+}
+
+await browser.close(); server.close();
+console.log(failures ? `\n${failures} FAILED` : '\nALL PASS');
+process.exit(failures ? 1 : 0);
