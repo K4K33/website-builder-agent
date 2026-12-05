@@ -11,6 +11,7 @@
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
+
 </head>
 <body>
 <a class="skip" href="#sisalto">Siirry sisältöön</a>
@@ -28,7 +29,7 @@
 <div class="hin" data-rvg><h1 data-rv>Näe uudet sivusi ennen kuin päätät.</h1><p class="lead" data-rv>Teemme demon yrityksesi omista palveluista ja kuvista. Ilmaiseksi, ilman sitoumusta.</p><a class="btn" data-rv href="yhteys.html">Pyydä oma demo</a></div>
 </section>
 
-<section id="esimerkit" class="t2" data-text-model="T2">
+<section id="esimerkit" class="t2" data-text-model="jättiotsikko + lyhyt rivi">
 <div class="stick"><div class="grp"><h2 data-rv>Jokainen yritys tekee jotain, mikä kannattaa näyttää.</h2><p class="lead" data-rv>Me teemme sivut, jotka näyttävät sen. Sivusi rakentuvat yrityksesi palveluista, väreistä ja kuvista, ei valmiista pohjasta.</p></div></div>
 <div class="stack">
 <figure class="fig"><img src="img/demo-kuura.webp" alt="Kuvitteellisen Ravintola Kuuran sivu työpöydällä ja puhelimella" width="1600" height="1000" loading="lazy" decoding="async"><span class="on-img">Kuvitteellinen yritys: Ravintola Kuura</span></figure>
@@ -54,7 +55,7 @@
 </section>
 
 <section id="usein" class="sec faqsec ink" data-text-model="kaksi saraketta">
-<div class="cols wide-l"><div class="grp"><h2 data-rv>Usein kysyttyä.</h2><div class="faq"><details data-rv><summary>Voinko ottaa yhteyttä, vaikka en tiedä vielä mitä tarvitsen?</summary><p>Totta kai. Lyhyt kuvaus yrityksestäsi, nykyisestä sivustostasi ja tavoitteistasi riittää aluksi.</p></details><details data-rv><summary>Miksi sivuillanne ei ole asiakasreferenssejä?</summary><p>Kaurivo on suomalainen itsenäinen verkkosivustudio. Esittelemme omat konseptimme rehellisesti emmekä väitä asiakkaita tai tuloksia, joita emme voi todentaa. Esimerkit ovat demoja kuvitteellisille yrityksille.</p></details><details data-rv><summary>Kuinka kauan projekti kestää?</summary><p>Aikataulu riippuu laajuudesta, materiaalien valmiudesta, palautteesta ja teknisistä tarpeista. Sovimme aikataulusta yhdessä ennen aloitusta.</p></details><details data-rv><summary>Näkyykö yritykseni Googlessa?</summary><p>Rakennamme sivut selkeällä rakenteella ja hakukoneiden ymmärtämällä sisällöllä. Tiettyjä sijoituksia tai kävijämääriä ei voi taata.</p></details></div></div><figure class="fig"><img src="img/kuura.webp" alt="Kuvitteellisen Ravintola Kuuran pöytäasetelma: lasi, lautanen ja kynttilä" width="1600" height="1000" loading="lazy" decoding="async"><span class="on-img">Kuvitteellinen yritys: Ravintola Kuura</span></figure></div>
+<div class="cols wide-l"><div class="grp"><h2 data-rv>Usein kysyttyä.</h2><div class="faq"><details data-rv><summary>Voinko ottaa yhteyttä, vaikka en tiedä vielä mitä tarvitsen?</summary><p>Totta kai. Lyhyt kuvaus yrityksestäsi, nykyisestä sivustostasi ja tavoitteistasi riittää aluksi.</p></details><details data-rv><summary>Miksi sivuillanne ei ole asiakasreferenssejä?</summary><p>Kaurivo on suomalainen itsenäinen verkkosivustudio. Esittelemme omat konseptimme rehellisesti emmekä väitä asiakkaita tai tuloksia, joita emme voi todentaa. Esimerkit ovat demoja kuvitteellisille yrityksille.</p></details><details data-rv><summary>Kuinka kauan projekti kestää?</summary><p>Aikataulu riippuu laajuudesta, materiaalien valmiudesta, palautteesta ja teknisistä tarpeista. Sovimme aikataulusta yhdessä ennen aloitusta.</p></details><details data-rv><summary>Näkyykö yritykseni Googlessa?</summary><p>Rakennamme sivut selkeällä rakenteella ja hakukoneiden ymmärtämällä sisällöllä. Tiettyjä sijoituksia tai kävijämääriä ei voi taata.</p></details></div></div><figure class="fig"><img src="img/kuura-b.webp" alt="Kuvitteellisen Ravintola Kuuran viinilasi ja kynttilä" width="1600" height="1000" loading="lazy" decoding="async"><span class="on-img">Kuvitteellinen yritys: Ravintola Kuura</span></figure></div>
 </section>
 
 <section id="kutsu" class="sec cobalt" data-text-model="iso lause">
@@ -69,11 +70,12 @@
 <div class="kmark-wrap"><svg class="mark" viewBox="28 22 428 300" aria-hidden="true" focusable="false" ><path fill="currentColor" d="M106 27H211V107L106 216Z M30 314L324 24L454 25Z M208 222L293 170L452 319H296Z"/></svg></div>
 </div>
 </footer>
+
 <script src="site.js" defer></script>
 <script type="module">
 import {mountBrandFlight} from './engine/brand-flight.js';
 const root=document.documentElement,risen=()=>root.classList.add('risen');
-const f=mountBrandFlight({enabled:root.classList.contains('fl'),logo:document.getElementById('bf-src'),target:()=>document.querySelector('.top .logo svg'),arc:.5,
+const f=mountBrandFlight({enabled:root.classList.contains('fl'),logo:document.getElementById('bf-src'),target:()=>document.querySelector('.top .logo svg'),arc:.5,duration:1250,durationMobile:1050,
  hint:{label:'Vieritä',ariaLabel:'Jatka etusivulle'},onLandStart:risen,onLand:()=>{risen();try{sessionStorage.setItem('kv10','1')}catch(e){}}});
 addEventListener('hashchange',()=>f.finish&&f.finish());
 </script>

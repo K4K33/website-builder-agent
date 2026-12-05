@@ -35,6 +35,17 @@
     if (RM) prog.forEach(el => el.style.setProperty('--p', 1)); else { addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); upd(); }
   }
 
+  // yläpalkki mukautuu taustaan: vaalea osio -> paperinsävy, tumma -> ink (läpinäkymätön)
+  const top = document.querySelector('.top');
+  if (top) {
+    const lum = c => { const m = c.match(/[\d.]+/g).map(Number); const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(m[0]) + .7152 * f(m[1]) + .0722 * f(m[2]); };
+    const tone = () => { for (let el = document.elementFromPoint(innerWidth / 2, 70); el && el !== document.documentElement; el = el.parentElement) { const c = getComputedStyle(el).backgroundColor, m = c.match(/[\d.]+/g) || []; if (c !== 'rgba(0, 0, 0, 0)' && (m.length < 4 || +m[3] > .5)) { top.classList.toggle('light', lum(c) > .5); return; } } };
+    let tt = false; const tq = () => { if (!tt) { tt = true; requestAnimationFrame(() => { tt = false; tone(); }); } };
+    addEventListener('scroll', tq, { passive: true }); addEventListener('resize', tq); tone();
+  }
+  // muokattava hinta: Tab/napautus valitsee koko arvon
+  $('.panel [contenteditable]').forEach(el => el.addEventListener('focus', () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }));
+
   // lomake: avaa valmiiksi täytetyn sähköpostiviestin (mitään ei lähetetä ennen kuin lähetät sen omasta sähköpostistasi)
   const f = document.querySelector('form.form');
   if (f) f.addEventListener('submit', e => { e.preventDefault();
