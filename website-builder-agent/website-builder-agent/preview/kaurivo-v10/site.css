@@ -1,0 +1,247 @@
+/* Kaurivo V10 – yksi tyylitiedosto. Värit ink #0b0b0d / cobalt #1c24c4, Bricolage Grotesque + Inter (omalta palvelimelta). */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/bricolage-grotesque-latin-wght-normal.woff2) format('woff2')}
+:root{
+  --ink:#0b0b0d;--ink2:#14151b;--cobalt:#1c24c4;--paper:#f1f2f6;--white:#fff;
+  --text:#0b0b0d;--mute:#44485a;--on-dark:#c3c7d9;--on-cobalt:#e6e8ff;
+  --out:cubic-bezier(.16,1,.3,1);--in:cubic-bezier(.7,0,.84,0);
+  --px:clamp(20px,4vw,56px);
+  /* yksi pystyrytmi: osion ylä- ja alareunus on aina --sec; ryhmän sisällä --gap */
+  --sec:clamp(36px,4.2vw,60px);--gap:clamp(16px,2vw,28px);--gap2:clamp(28px,3.4vw,48px);
+  --fs:16px;--bar:64px;
+  --disp:'Bricolage Grotesque','Inter',system-ui,sans-serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media(min-width:1024px){:root{--fs:18px}}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 var(--fs)/1.55 var(--sans);color:var(--text);background:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.disp{font-family:var(--disp);font-weight:800;letter-spacing:-.03em;line-height:.98}
+h1{font-size:clamp(44px,7.4vw,118px)}
+h2{font-size:clamp(34px,5.2vw,80px)}
+h3{font-size:clamp(24px,2.6vw,38px);line-height:1.05}
+.lead{font-size:clamp(18px,1.7vw,24px);line-height:1.45;max-width:36ch}
+p{max-width:44ch}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:transparent;color:transparent;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:600}
+.skip:focus{top:12px;background:var(--cobalt);color:#fff}
+:focus-visible{outline:3px solid #8b93ff;outline-offset:3px}
+
+/* yläpalkki */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--bar);display:flex;align-items:center;justify-content:space-between;padding-inline:var(--px);background:rgba(11,11,13,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 19px/1 var(--disp);letter-spacing:.14em}
+.logo svg{width:30px;height:auto;color:#fff}
+.nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,36px)}
+.nav a{text-decoration:none;font:500 15px/1 var(--sans);padding:10px 0;color:#e8eaf6}
+.nav a[aria-current=page]{color:#fff;box-shadow:0 2px 0 var(--cobalt) inset;border-bottom:2px solid #7d86ff}
+.nav a.pill{background:var(--cobalt);color:#fff;padding:11px 18px;border-radius:999px;border:0;font-weight:600}
+.nav a.pill[aria-current=page]{box-shadow:none;border:0}
+.menu-btn{display:none;appearance:none;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;font:600 15px/1 var(--sans);padding:12px 18px;border-radius:999px;min-height:44px}
+.sheet{position:fixed;inset:var(--bar) 0 0 0;z-index:49;background:var(--ink);color:#fff;padding:var(--gap2) var(--px);display:none;flex-direction:column;gap:6px}
+.sheet.on{display:flex}
+.sheet a{font:800 clamp(34px,10vw,56px)/1.1 var(--disp);letter-spacing:-.03em;text-decoration:none;padding:10px 0}
+@media(max-width:819px){.nav{display:none}.menu-btn{display:block}}
+/* intro: yläpalkin sisältö odottaa kunnes tähti laskeutuu */
+html.fl:not(.bf-landed) .top .logo span,html.fl:not(.bf-landed) .top .nav,html.fl:not(.bf-landed) .top .menu-btn{opacity:.002}
+html.fl:not(.bf-landed) .top .logo svg{opacity:0}
+.top .logo span,.top .nav,.top .menu-btn{transition:opacity .2s var(--out)}
+
+/* osiot */
+.sec{padding:var(--sec) var(--px);position:relative}
+.ink{background:var(--ink);color:#fff}.cobalt{background:var(--cobalt);color:#fff}.paper{background:var(--paper)}.white{background:#fff}
+.ink p,.ink .lead{color:var(--on-dark)}.cobalt p,.cobalt .lead{color:var(--on-cobalt)}.paper p,.white p{color:var(--mute)}
+.ink h1,.ink h2,.cobalt h1,.cobalt h2{color:#fff}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap2) clamp(28px,6vw,96px);align-items:center}
+.cols>.fig{align-self:stretch;min-height:clamp(260px,38vw,560px)}.cols>.fig img{height:100%;object-fit:cover}
+.cols.wide-l{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.cols.wide-r{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+@media(max-width:819px){.cols,.cols.wide-l,.cols.wide-r{grid-template-columns:minmax(0,1fr)}}
+.grp{font-size:calc(var(--fs) + 1px);display:flex;flex-direction:column;gap:var(--gap);align-items:flex-start}
+.fig{position:relative;margin:0;overflow:hidden;border-radius:4px;background:var(--ink2)}
+.fig img{width:100%;height:auto}
+.fig .on-img{position:absolute;left:14px;bottom:12px;font:500 17px/1.2 var(--sans);color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border-radius:999px;background:var(--cobalt);color:#fff;font:600 17px/1 var(--sans);text-decoration:none;transition:transform .18s var(--out),background .18s var(--out)}
+.btn:hover{background:#2630e6;transform:translateY(-2px)}
+.btn:active{transform:none}
+.ink .btn,.cobalt .btn{background:#fff;color:var(--ink)}
+.ink .btn:hover,.cobalt .btn:hover{background:#e8eaff}
+.cobalt .btn{color:var(--cobalt)}
+.lnk{font-weight:600;color:inherit;text-underline-offset:5px;text-decoration-thickness:2px}
+.lnk:hover{text-decoration-color:var(--cobalt)}
+
+/* hero (etusivu, H5) */
+.hero{position:relative;min-height:100svh;background:var(--ink);color:#fff;display:flex;align-items:center;overflow:hidden;padding:calc(var(--bar) + var(--sec)) var(--px) var(--sec)}
+.hero picture,.hero>img{position:absolute;inset:0;display:block}
+.hero picture img{width:100%;height:100%;object-fit:cover;object-position:68% 50%}
+.hero .btn{background:#fff;color:var(--ink)}.hero .btn:hover{background:#e8eaff}.hero .hin{font-size:17px;position:relative;z-index:2;max-width:760px;display:flex;flex-direction:column;gap:var(--gap2);align-items:flex-start}
+.hero h1{max-width:11ch}
+@media(max-width:819px){
+  .hero{align-items:flex-start}
+  .hero picture img{object-position:50% 100%;height:68%;top:auto;bottom:0;position:absolute}
+  .hero .hin{gap:var(--gap)}
+}
+/* intro: hero paljastuu vasta laskeutuessa. Kuva pyyhkäisee (clip-path), sitten teksti nousee maskin takaa (transform). Yksi liike kerrallaan */
+html.fl:not(.risen) .hero picture{clip-path:inset(0 0 0 100%)}
+.hero picture{transition:clip-path .7s var(--out)}
+.hero{--hd:.5s}
+
+/* tekstin paljastus: teksti nousee kiinteän maskin takaa (vain transform); kuvat, lista ja lomake paljastuvat clip-pathilla (vain clip-path) */
+.js .rvt{overflow:hidden;padding-block:.08em .18em;margin-block:-.08em -.18em}
+.js a.rvt{display:inline-block}
+.js .rvt>.rvi{display:block;transform:translateY(112%)}
+.js .rvt.in>.rvi{transform:none;transition:transform .6s var(--out);transition-delay:calc(var(--hd,0s) + var(--i,0) * 60ms)}
+.js [data-rv]:not(.rvt){clip-path:inset(-4% -2% 100% -2%)}
+.js [data-rv]:not(.rvt).in{clip-path:inset(-4% -2% -20% -2%);transition:clip-path .6s var(--out);transition-delay:calc(var(--hd,0s) + var(--i,0) * 60ms)}
+html.fl:not(.risen) .hero .rvt>.rvi{transform:translateY(112%);transition:none}
+html.fl:not(.risen) .hero [data-rv]:not(.rvt){clip-path:inset(-4% -2% 100% -2%);transition:none}
+
+/* T2: lause pysyy paikallaan, kuvat liukuvat sen päälle (natiivi vieritys, ei scroll-jackia) */
+.t2{padding:0;background:var(--paper)}
+.t2 .stick{position:sticky;top:0;height:100svh;display:flex;align-items:flex-start;padding:calc(var(--bar) + var(--sec)) var(--px) 0}
+.t2 .stick h2{font-size:clamp(36px,7.2vw,116px);max-width:16ch}
+.t2 .stick .grp{gap:var(--gap)}
+.t2 .stack{position:relative;z-index:2;margin-top:-36svh;padding:0 var(--px) var(--sec);display:flex;flex-direction:column;gap:var(--gap2)}
+.t2 .stack .fig{width:64%;box-shadow:0 30px 80px -30px rgba(11,11,13,.55)}
+.t2 .stack .fig:nth-child(2){margin-left:auto;width:58%}
+.t2 .stack .fig:nth-child(3){margin-left:12%;width:60%}
+@media(max-width:819px){.t2 .stick h2{font-size:clamp(34px,10.5vw,52px)}.t2 .stack{margin-top:-36svh}.t2 .stack .fig,.t2 .stack .fig:nth-child(2),.t2 .stack .fig:nth-child(3){width:100%;margin-left:0}}
+
+/* T7: lista rakentuu rivi riviltä */
+.rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:var(--gap) 0;border-top:1px solid rgba(255,255,255,.22)}
+.rows li:last-child{border-bottom:1px solid rgba(255,255,255,.22)}
+.rows h3{font-size:clamp(26px,3.2vw,48px)}
+.rows p{max-width:40ch}
+.paper .rows li,.white .rows li{border-color:rgba(11,11,13,.18)}
+.rows.stages li{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:var(--gap2);padding:var(--gap2) 0}.rows.stages h2{font-size:clamp(40px,6vw,92px);margin-bottom:var(--gap)}.rows.stages li:last-child{padding-bottom:0;border-bottom:0}
+.rows.stages li .fig{background:none}
+@media(max-width:819px){.rows.stages li{grid-template-columns:minmax(0,1fr)}.rows.stages h2{font-size:clamp(38px,12vw,60px)}}
+
+/* jättityyppi (H12) ja numerot */
+.giant{font:800 clamp(120px,24vw,400px)/.82 var(--disp);letter-spacing:-.06em;white-space:nowrap}
+.giant small{font:inherit;font-size:.5em;letter-spacing:-.03em}
+.price-h{font:800 clamp(58px,10.4vw,170px)/.9 var(--disp);letter-spacing:-.05em}
+@media(max-width:819px){.giant{font-size:clamp(96px,32vw,200px)}.price-h{font-size:clamp(46px,14vw,90px)}}
+/* T5: värillinen pyyhkäisy paljastaa jättisanan */
+.wipe{position:relative;display:block}
+.js .wipe::after{content:"";position:absolute;inset:0;background:var(--wipe,#fff);transform:scaleX(1);transform-origin:100% 50%;transition:transform .7s var(--out)}
+.js .wipe.in::after{transform:scaleX(0)}
+
+/* ennen/jälkeen-pari */
+.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap)}
+
+@media(max-width:819px){.pair{grid-template-columns:minmax(0,1fr)}}
+
+/* kuvasarja: työvaiheet rakentuvat vierittäessä (clip-path suoraan vierityksestä) */
+.seq{position:relative;aspect-ratio:16/10;background:var(--ink2);border-radius:4px;overflow:hidden}
+.seq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.js .seq img:nth-child(n+2){clip-path:inset(calc((1 - clamp(0, var(--p,0) * 5.2 - (var(--k) - .1), 1)) * 100%) 0 0 0)}
+
+/* muokattava hinnasto */
+.panel{font-size:calc(var(--fs) + 1px);background:#fff;color:var(--ink);border-radius:6px;padding:var(--gap2);box-shadow:0 30px 70px -34px rgba(11,11,13,.5);display:flex;flex-direction:column;gap:var(--gap)}
+.panel h3{font-size:clamp(26px,2.6vw,38px)}
+.panel ul{list-style:none;margin:0;padding:0}
+.panel li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #dcdfe8;font-size:var(--fs)}
+.panel li:last-child{border-bottom:1px solid #dcdfe8}
+.panel [contenteditable]{min-width:5ch;text-align:right;font-weight:700;border-radius:4px;padding:2px 8px;margin:-2px -8px;outline:0;cursor:text;transition:background .15s var(--out)}
+.panel [contenteditable]:hover{background:#eceefa}
+.panel [contenteditable]:focus{background:#e3e6ff;box-shadow:0 0 0 2px var(--cobalt)}
+.panel p{color:var(--mute)}
+
+/* H6: viivapiirros piirtyy vierityksen mukana (--p), yksi kiinnitetty kohtaus */
+.h6{position:relative;height:230svh;background:var(--ink);color:#fff}
+.h6 .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center;padding:calc(var(--bar) + 8px) var(--px) var(--sec)}
+.h6 h1{position:relative;z-index:2;max-width:9ch;font-size:clamp(52px,9.6vw,150px)}
+.h6 .sub{position:relative;z-index:2;margin-top:var(--gap);max-width:26ch}
+.h6 .wire{position:absolute;right:var(--px);bottom:4svh;width:min(58vw,960px);height:auto;color:#7d86ff;opacity:.95}
+.h6 .wire path,.h6 .wire rect,.h6 .wire line{fill:none;stroke:currentColor;stroke-width:2.4;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:calc(1 - clamp(0, .35 + var(--p,1) * 14 - var(--i,0), 1))}
+.h6 .wire .fill{fill:var(--cobalt);stroke:none;stroke-dasharray:none;opacity:clamp(0, calc(var(--p,1) * 14 - 11), 1)}
+@media(max-width:819px){.h6{height:190svh}.h6 .stage{align-items:flex-start}.h6 .wire{width:calc(100% - 2 * var(--px));right:var(--px);bottom:var(--sec)}.h6 h1{font-size:clamp(46px,15vw,76px)}}
+
+/* usein kysyttyä */
+details{border-top:1px solid rgba(255,255,255,.22)}
+details:last-of-type{border-bottom:1px solid rgba(255,255,255,.22)}
+.paper details,.white details{border-color:rgba(11,11,13,.18)}
+summary{cursor:pointer;list-style:none;font:700 clamp(19px,2.3vw,32px)/1.2 var(--disp);letter-spacing:-.01em;padding:18px 36px 18px 0;position:relative;min-height:48px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);transition:transform .25s var(--out)}
+details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+details p{padding:0 0 20px;max-width:52ch}
+.faq{display:flex;flex-direction:column}
+.faqsec .faq{width:100%}
+
+/* lomake */
+.form{display:grid;gap:var(--gap)}
+.form label{display:grid;gap:8px;font:600 16px/1.2 var(--sans)}
+.form input[type=text],.form input[type=email],.form input[type=url],.form textarea{font:400 17px/1.4 var(--sans);padding:14px 16px;border:1.5px solid #b9bdcf;border-radius:8px;background:#fff;color:var(--ink);width:100%;min-height:52px}
+.form textarea{min-height:130px;resize:vertical}
+.form input:focus,.form textarea:focus{outline:3px solid #8b93ff;outline-offset:1px;border-color:var(--cobalt)}
+.form .chk{display:flex;align-items:flex-start;gap:12px;font-weight:400;font-size:16px;line-height:1.45}
+.form .chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--cobalt);flex:none}
+.form button.btn{border:0;cursor:pointer;justify-self:start}
+.note{font-size:var(--fs);line-height:1.45}
+
+/* H20: iso lause */
+.stmt{padding:calc(var(--bar) + var(--sec)) var(--px) var(--sec);background:var(--paper);color:var(--ink)}
+.stmt h1{font-size:clamp(38px,6.2vw,98px);max-width:18ch;letter-spacing:-.035em;line-height:1}
+.stmt h1 em{font-style:normal;color:var(--cobalt)}
+
+/* alatunniste */
+footer.ft{background:var(--ink);color:#fff;padding:var(--sec) var(--px);position:relative;overflow:hidden}
+footer.ft .cols{align-items:end}
+footer.ft .mail{font:800 clamp(26px,4.4vw,64px)/1 var(--disp);letter-spacing:-.03em;text-decoration:none;color:#fff;overflow-wrap:anywhere}
+footer.ft nav{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:var(--gap)}
+footer.ft nav a{font-size:16px;color:var(--on-dark);text-decoration:none;padding:10px 0}
+footer.ft nav a:hover{color:#fff}
+footer.ft .mark{width:clamp(120px,22vw,300px);height:auto;color:var(--cobalt)}
+
+/* K-merkki isona kuvana (omaa logoa grafiikkana) */
+.kmark{width:min(58vw,760px);height:auto;color:#2a33e0}
+.kmark-wrap{display:flex;justify-content:flex-end}
+@media(max-width:819px){.kmark-wrap{justify-content:flex-start}.kmark{width:86vw}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js [data-rv],.js [data-rv].in,.js .rvt>.rvi,html.fl:not(.risen) .hero [data-rv]{clip-path:none!important;transform:none!important;opacity:1!important}
+  html.fl:not(.risen) .hero picture{clip-path:none!important}
+  .js .wipe::after{display:none}
+  .js .seq img:nth-child(n+2){clip-path:none}
+  .h6{height:auto}.h6 .stage{position:relative;height:auto;min-height:100svh}
+  .t2 .stick{position:relative;height:auto;padding-bottom:var(--sec)}.t2 .stack{margin-top:0}
+}
+
+.vh{position:absolute;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;left:0;top:0}
+.price-m{font:800 clamp(44px,6.6vw,104px)/.95 var(--disp);letter-spacing:-.045em}
+@media(max-width:819px){.price-m{font-size:clamp(40px,12vw,72px)}}
+.panel .ph{font:800 clamp(24px,2.4vw,34px)/1.05 var(--disp);letter-spacing:-.02em;color:var(--ink)}
+/* H11: jättiotsikko + oma kuvamosaiikki (epäsymmetrinen, ei korttirivi) */
+.mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);margin-top:var(--gap2)}
+.mosaic .fig{background:var(--ink2)}.mosaic .fig img{height:100%;object-fit:cover}
+.mosaic .m1{grid-column:1/8;grid-row:1/3}.mosaic .m2{grid-column:8/13;aspect-ratio:16/10}.mosaic .m3{grid-column:8/13;aspect-ratio:16/10}
+@media(max-width:819px){.mosaic .m1{grid-column:1/13;grid-row:auto;aspect-ratio:16/10}.mosaic .m2{grid-column:1/10}.mosaic .m3{grid-column:4/13}}
+.pg-hero{padding:calc(var(--bar) + var(--sec)) var(--px) var(--sec);background:var(--paper);color:var(--ink)}
+.pg-hero h1{max-width:12ch}
+.pg-hero .top-row{display:flex;flex-direction:column;gap:var(--gap)}
+.t6{position:relative;min-height:92svh;display:flex;align-items:flex-end;padding:var(--sec) var(--px);background:var(--ink);overflow:hidden}
+.t6 .bg{position:absolute;inset:0;--e:clamp(0, calc(var(--p,1) * 2.4), 1);clip-path:inset(calc((1 - var(--e)) * 14%) calc((1 - var(--e)) * 9%) calc((1 - var(--e)) * 14%) calc((1 - var(--e)) * 9%))}
+.t6 .bg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.t6 .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,13,.82),rgba(11,11,13,.2) 62%,transparent)}
+.t6 .grp{position:relative;z-index:2;max-width:620px}
+.t6{--hd:.35s}
+
+.price-xl{font:800 clamp(96px,20vw,320px)/.9 var(--disp);letter-spacing:-.06em;white-space:nowrap}
+@media(max-width:819px){.price-xl{font-size:24vw}}
+.scene{position:relative}.scene>.fig{aspect-ratio:16/10}.scene>.fig img{height:100%;object-fit:cover}
+.scene .panel{position:absolute;right:-2%;bottom:-8%;width:min(78%,460px)}
+@media(max-width:819px){.scene .panel{position:relative;right:auto;bottom:auto;width:92%;margin:-14% 0 0 auto}}
+.star{width:min(40vw,520px);height:auto;color:var(--cobalt)}
+.stmt .cols{align-items:center}
+@media(max-width:819px){.star{width:58vw}}
+
+.cols.hinta{grid-template-columns:auto minmax(0,1fr);align-items:end}
+@media(max-width:819px){.cols.hinta{grid-template-columns:minmax(0,1fr)}}
+
+.liike-h{margin-bottom:var(--gap2);max-width:62ch}.liike-h h2{font-size:clamp(40px,6.4vw,100px)}
+.sec>.seq{width:100%}
+.t6{color:#fff}.t6 h2{color:#fff}.t6 p{color:#dfe2f2}
