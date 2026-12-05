@@ -10,6 +10,7 @@ a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid currentCo
 .btn{display:inline-block;text-decoration:none;font:600 19px/1 Inter;padding:20px 30px;border-radius:99px}
 section,footer{padding:clamp(44px,5.4vw,76px) clamp(20px,5vw,72px)}.wrap{max-width:1300px;margin:0 auto}
 img{display:block;max-width:100%}
+
 .rv{opacity:1}
 .end{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);align-items:center}.art{width:clamp(240px,46vw,640px);height:auto;justify-self:end;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.end h2{font-size:clamp(36px,5.2vw,100px)!important}.end p{font-size:clamp(21px,2.8vw,38px)!important;max-width:30ch!important}
 @media(max-width:800px){.end{grid-template-columns:1fr}.art{justify-self:start;width:84%}}body{background:#0e1620;color:#f1ece2;font-family:Georgia,"Times New Roman",serif}.fic{background:#070c12;color:#c9d2de;font-family:Inter,sans-serif}
@@ -20,13 +21,12 @@ h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing
 .btn{background:#e8b86a;color:#10161d}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:stretch}.two img{width:100%;height:100%;object-fit:cover;min-height:300px}.two>div{align-self:center}
 .two p{max-width:38ch;margin-top:22px}.menu{list-style:none;margin-top:26px}.menu li{padding:clamp(16px,2vw,28px) 0;border-top:1px solid rgba(241,236,226,.3);font-size:clamp(28px,3.6vw,56px)}
-.alt{background:#1a2634}.cta{background:#e8b86a;color:#10161d}.cta p{margin-top:18px;max-width:42ch}
+.alt{background:#1a2634}.note{font-size:clamp(20px,2.2vw,30px);margin-top:26px;max-width:36ch}.cta{background:#e8b86a;color:#10161d}.cta p{margin-top:18px;max-width:42ch}
 @media(max-width:800px){.two{grid-template-columns:1fr}}</style></head><body>
 <div class="fic"><span>Esimerkkisivu: Ravintola Kuura on kuvitteellinen yritys, ja kuvat ovat havainnekuvia.</span><a href="../index.html">Takaisin Kaurivoon</a></div>
-<section id="koti" class="hero" data-hero="H16" data-hero-note="Koko alan tunnelmakuva ja teksti päällä"><img src="../img/pending/kuura-sali.svg" width="1600" height="900" alt="Havainnekuva, kuvitteellinen yritys: ravintola Kuuran ruokasali talvi-iltana" data-pending-photo="kuura-sali.jpg">
-<div class="wrap"><h1>Kuura</h1><p>Talvi-ilta, kynttilät ja pöytä ikkunan ääressä.</p><a class="btn" href="#varaus">Varaa pöytä</a></div></section>
+<section id="koti" class="hero" data-hero="H16" data-hero-note="Koko alan tunnelmakuva ja teksti päällä"><img src="../img/pending/kuura-sali.svg" data-text-free width="1600" height="900" alt="Havainnekuva, kuvitteellinen yritys: ravintola Kuuran ruokasali talvi-iltana" data-pending-photo="kuura-sali.jpg">
+<div class="wrap"><h1>Kuura</h1><p>Talvi-ilta, kynttilät ja pöytä ikkunan ääressä.</p><a class="btn" href="#ruoka">Varaa pöytä</a></div></section>
 <section id="ruoka" class="alt"><div class="wrap two"><div><h2>Ruoka vuodenajan mukaan.</h2><p>Ruokalista vaihtuu sen mukaan, mitä kullakin kaudella on tarjolla.</p>
-<ul class="menu"><li>Ruisleipä ja voi</li><li>Päivän keitto</li><li>Kauden pääruoka</li><li>Jälkiruoka</li></ul></div>
-<img src="../img/pending/kuura-kattaus.svg" width="1200" height="1200" alt="Havainnekuva, kuvitteellinen yritys: katettu pöytä kynttilän valossa" data-pending-photo="kuura-kattaus.jpg"></div></section>
-<section id="varaus" class="cta"><div class="wrap end"><div><h2>Pöytävaraus.</h2><p>Tämä on esimerkkisivu, joten yhteystietoja ei ole. Oikealla ravintolalla tähän tulisivat puhelin, osoite ja aukioloajat.</p></div><svg class="art" viewBox="-50 -50 100 100" aria-hidden="true"><g transform="rotate(0)"><path d="M0 -46V46M0 -30L-10 -40M0 -30L10 -40M0 -16L-14 -30M0 -16L14 -30M0 30L-10 40M0 30L10 40M0 16L-14 30M0 16L14 30"/></g><g transform="rotate(60)"><path d="M0 -46V46M0 -30L-10 -40M0 -30L10 -40M0 -16L-14 -30M0 -16L14 -30M0 30L-10 40M0 30L10 40M0 16L-14 30M0 16L14 30"/></g><g transform="rotate(120)"><path d="M0 -46V46M0 -30L-10 -40M0 -30L10 -40M0 -16L-14 -30M0 -16L14 -30M0 30L-10 40M0 30L10 40M0 16L-14 30M0 16L14 30"/></g></svg></div></section>
+<ul class="menu"><li>Ruisleipä ja voi</li><li>Päivän keitto</li><li>Kauden pääruoka</li><li>Jälkiruoka</li></ul><p class="note">Pöytävaraus: tämä on esimerkkisivu, joten yhteystietoja ei ole. Oikealla ravintolalla tähän tulisivat puhelin, osoite ja aukioloajat.</p></div>
+<img src="../img/pending/kuura-kattaus.svg" data-text-free width="1200" height="1200" alt="Havainnekuva, kuvitteellinen yritys: katettu pöytä kynttilän valossa" data-pending-photo="kuura-kattaus.jpg"></div></section>
 </body></html>

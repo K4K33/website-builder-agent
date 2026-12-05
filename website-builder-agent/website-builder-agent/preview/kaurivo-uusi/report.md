@@ -107,3 +107,26 @@ Kaikki rivit ovat `docs/BUILDER_LEARNINGS.md`:n lopussa. Uudet tarkistukset on l
 
 ## 8. Suositus
 Odota oikeat kuvat ennen arviota: nykyiset paikanpitäjät rajoittavat vaikutelmaa eniten (etusivun tunnuskuva on kohtuullinen Blender-renderöinti, esimerkkisivujen kuvat ovat piirroksia). Kun kuvat on vaihdettu ja julisteet kuvattu uudelleen, aja kaikki portit ja anna riippumattoman arvioijan katsoa 390/1440-kuvat ja liikesarjat. Harkitse peitto-säännön tarkennusta (ankkuroiva kuva tai teksti, ei pelkkä koristegrafiikka) omistajan päätöksellä.
+
+## 9. Korjauskierros 5.12. (omistajan 1200 px -havainnot)
+Päivitetty `site/engine/brand-flight.js` repon moduulista (itsestartti 1 s + varmistin; sivun koodi ei ohita `autoStartMs`-oletusta). Portit uudelleen: page_rules pääsivut `--widths 821,1024,1200 --report` ALL PASS (1016), esimerkkisivut `--widths 821,1024,1200` ALL PASS (504), brand-flight.test all checks passed, topic_words PASS, laatuportti pass. Fresh kuvat 390/1200/1440: `shots/*.png`, katsottu etusivu, esimerkkikortit, yhteys.
+1. **Intro:** hero ei jää piiloon (sivun 3,5 s varmistin + moduulin guard), K ei jää ruudulle; hiiri, kosketus (mobiili) ja näppäimet (nuolet, välilyönti, PageDown) testattu brand-flight.test:llä; valikko/linkki ja hashchange lopettavat intron.
+2. **Leikkautuva muste:** `.ln`-maskilaatikoille sivusuuntainen reunus (`padding-inline:.1em`, vastakkainen marginaali), jättiluvun kirjainväli -.035em; "990 €" ja "Päätä sitten." mahtuvat 390–1440 (uusi muste-tarkistus läpi).
+3. **Esimerkkikortit:** kuvateksti on kortin alla (ei posterin päällä). `data-text-free` valokuvissa ja lavakuvassa (ei postereissa).
+4. **Tyhjä tila ilman koristeita:** koristegrafiikat (tähti, K, esimerkkisivujen aihegrafiikat) poistettu täytteenä; osiot tiivistettiin ja täytettiin sisällöllä: palvelut 2×2, UKK kaksi saraketta ja kaikki vastaukset auki, vaiheet 2×2, hintaportaat/ehdot lauseeksi, päätösosiot ja alatunniste tiiviiksi isoksi tekstiksi, yhteyslomake leveäksi kaksisarakkeiseksi. Esimerkkisivujen päätösosiot yhdistettiin edeltäviin osioihin; Sirun tuoli-kuva siirrettiin palvelut-osioon (tehtävä: kuva listan vieressä); Ahvenen mobiiliheron viivapiirros piilotettu ≤ 600 px (teksti ensin).
+Poistuneet: etusivun tähti/K-koristeet, hinnat-sivun ja UKK:n koristeet; alatunnisteen K-merkki.
+
+## 10. 390 px -tulokset
+Portit 390-rivit kaikki PASS: ei vaakavieritystä (0 px), leipäteksti ≥ 16 px, ei alle 14 px tekstiä, osiot ≤ 60 % tyhjää (koristeet eivät lasketa), ei leikkautunutta tekstiä (muste), suurin tyhjä väli ≤ 110 px, ei konsolivirheitä, reduced-motion h1 näkyy. Havaittu ja korjattu 390:ssä: jättiluku ylitti leveyden (435 px), kaari 7,7 % (nyt yli 8 %), yhteysotsikon pakotetut rivit rivittyivät rumasti (fontti 9,1vw), sivupalkin valikko kattaa intron (klikkaus lopettaa intron), mobiilin tunnuskuva rajattu oikealle (`object-position`).
+
+## 11. Yhteyssivu
+Rakenne (H20): koko ensimmäinen näkymä on lupaus ("Kerro yrityksestäsi. Teemme siitä demon, ja päätät vasta kun olet nähnyt sen.") + sähköposti heti riviltä; `#lomake`: otsikko + kaksi lyhyttä tekstiä, alla viisi kenttää (nimi/sähköposti, yritys/verkkosivu pareina, palvelut koko leveydeltä), suostumus, painike "Lähetä demopyyntö" (mailto, ei ulkoista palvelua) ja selitys; `#ukk` neljä kysymystä + FAQPage JSON-LD. Havainnot: 390 kentät yhdessä sarakkeessa, otsikko 4 siistiä riviä; 1200 ja 1440 lomake kaksisarakkeinen, ei tyhjää aukkoa; kentät ≥ 18 px; ei kuvaa (kuva ei auttaisi). Lomake ei lähetä mitään ennen käyttäjän omaa sähköpostin lähetystä.
+
+## 12. Rakentajan puutteet (1200 px -kierros, säännöt ja tarkistukset jo lisätty)
+| # | puute | sääntö / tarkistus |
+|---|---|---|
+| 1 | intro ei käynnistynyt itsestään, hero saattoi jäädä piiloon | moduuli: itsestartti 1 s + varmistin; brand-flight.test |
+| 2 | jättiluku/loppuotsikko leikkautui (muste yli laatikon) | page_rules: "rendered text not cut by a clipping box or the viewport" |
+| 3 | kuvateksti osui posterin omaan tekstiin | page_rules: "text sits on a picture only if declared text-free" |
+| 4 | osiot täytettiin koristeilla | page_rules: tyhjä ala ei laske koristeita (aria-hidden, alt="", data-decor) |
+**Huomio koordinaattorille:** uusi muste-tarkistus käyttää jaettua canvas-kontekstia (`window.__inkCtx`) ja asettaa `letterSpacing = cs.letterSpacing`. Arvo "normal" on canvasille virheellinen ja jättää edellisen (esim. -0,06em) voimaan, joten pienen tekstin ink-mittaus siirtyy vasemmalle (Sirun "Varaa aika": left -1,5 px) ja antaa väärän hälytyksen jokaisen tiukkamerkkisen otsikon jälkeen. Kiersin sivulla (`letter-spacing:.001px` demojen teksteissä); tarkistus kannattaa korjata (`'normal'` → `'0px'`). En muuttanut testiä.
