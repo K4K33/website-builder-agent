@@ -286,7 +286,7 @@ for (const [w, opts] of Object.entries(sizes)) {
         const shots = [...s.querySelectorAll('img')].filter(e => effOp(e) > .1 && !decor(e) && !e.closest('[data-text-free]') && !e.hasAttribute('data-text-free')).map(e => e.getBoundingClientRect());
         // ink, not the advance box: with tight tracking a glyph's ink can stick out of its range box and be cut by overflow:hidden
         const ink = (n, q) => { const cs = getComputedStyle(n.parentElement); const c = (window.__inkCtx ||= document.createElement('canvas').getContext('2d'));
-          c.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; c.letterSpacing = cs.letterSpacing; const m = c.measureText(n.textContent.trim());
+          c.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; c.letterSpacing = cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing; /* canvas rejects 'normal' and would keep the previous tracking */ const m = c.measureText(n.textContent.trim());
           return { left: Math.min(q.left, q.left - m.actualBoundingBoxLeft), right: Math.max(q.right, q.left + m.actualBoundingBoxRight) }; };
         for (const e of texts) for (const n of e.childNodes) { if (n.nodeType !== 3 || !n.textContent.trim()) continue;
           const r = document.createRange(); r.selectNodeContents(n); const q0 = r.getBoundingClientRect(); if (!q0.width) continue;
