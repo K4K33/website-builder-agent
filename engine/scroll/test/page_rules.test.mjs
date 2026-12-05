@@ -265,8 +265,10 @@ for (const [w, opts] of Object.entries(sizes)) {
         const small = texts.filter(e => !e.closest('[data-allow-small], [aria-hidden="true"]') && parseFloat(getComputedStyle(e).fontSize) * scale(e) < 13.8).map(e => e.textContent.trim().slice(0, 24));
         const bodyMin = vw >= 1024 ? 18 : 16;
         const bodySmall = texts.filter(e => /^(P|LI)$/.test(e.tagName) && e.textContent.trim().length >= 60 && !e.closest('[data-allow-small], footer') && parseFloat(getComputedStyle(e).fontSize) * scale(e) < bodyMin - .2).map(e => e.textContent.trim().slice(0, 24));
-        const visuals = [...s.querySelectorAll('img, canvas, svg, video, iframe, picture, input, textarea, select, button, [data-visual]')].filter(e => effOp(e) > .1);
-        const bgs = [s, ...s.querySelectorAll('*')].filter(e => getComputedStyle(e).backgroundImage !== 'none' && !/gradient/.test(getComputedStyle(e).backgroundImage));
+        // decoration does not fill a section (owner 5.12.): aria-hidden / alt="" / [data-decor] visuals do not count as content
+        const decor = e => !!e.closest('[aria-hidden="true"], [data-decor]') || (e.tagName === 'IMG' && e.getAttribute('alt') === '');
+        const visuals = [...s.querySelectorAll('img, canvas, svg, video, iframe, picture, input, textarea, select, button, [data-visual]')].filter(e => effOp(e) > .1 && !decor(e));
+        const bgs = [s, ...s.querySelectorAll('*')].filter(e => getComputedStyle(e).backgroundImage !== 'none' && !/gradient/.test(getComputedStyle(e).backgroundImage) && !decor(e));
         const hasVisual = visuals.length + bgs.length > 0;
         const band = box.height < 140 && texts.length && !s.querySelector('h1, h2, h3') && !hasVisual && !s.closest('[data-allow-band]');
         // caption strips: a short small line right after a picture/frame (the 'little band after every block')
@@ -279,7 +281,20 @@ for (const [w, opts] of Object.entries(sizes)) {
         for (const e of [...visuals, ...bgs]) rects.push(e.getBoundingClientRect());
         let tot = 0, cov = 0;
         for (let y = box.top + 12; y < box.bottom; y += 24) for (let x = box.left + 12; x < box.right; x += 24) { tot++; if (rects.some(q => x >= q.left && x <= q.right && y >= q.top && y <= q.bottom)) cov++; }
-        out.push({ name, id: s.id, model: s.dataset.textModel || null, small: [...new Set(small)].slice(0, 4), bodySmall: [...new Set(bodySmall)].slice(0, 3), band, caps: [...new Set(caps)].slice(0, 3), empty: tot ? 1 - cov / tot : 0 });
+        const cut = [], overShot = [];
+        // text may sit on a picture only if the picture is declared text-free ([data-text-free]); posters/screenshots hold their own text
+        const shots = [...s.querySelectorAll('img')].filter(e => effOp(e) > .1 && !decor(e) && !e.closest('[data-text-free]') && !e.hasAttribute('data-text-free')).map(e => e.getBoundingClientRect());
+        // ink, not the advance box: with tight tracking a glyph's ink can stick out of its range box and be cut by overflow:hidden
+        const ink = (n, q) => { const cs = getComputedStyle(n.parentElement); const c = (window.__inkCtx ||= document.createElement('canvas').getContext('2d'));
+          c.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; c.letterSpacing = cs.letterSpacing; const m = c.measureText(n.textContent.trim());
+          return { left: Math.min(q.left, q.left - m.actualBoundingBoxLeft), right: Math.max(q.right, q.left + m.actualBoundingBoxRight) }; };
+        for (const e of texts) for (const n of e.childNodes) { if (n.nodeType !== 3 || !n.textContent.trim()) continue;
+          const r = document.createRange(); r.selectNodeContents(n); const q0 = r.getBoundingClientRect(); if (!q0.width) continue;
+          const q = r.getClientRects().length === 1 ? { ...ink(n, q0), top: q0.top, bottom: q0.bottom } : q0;   // multi-line: line boxes only
+          if (q.right > innerWidth + 1 || q.left < -1) cut.push(n.textContent.trim().slice(0, 20));
+          for (let a = e; a && a !== document.body; a = a.parentElement) { const cs = getComputedStyle(a); if (cs.overflowX !== 'visible' || cs.clipPath !== 'none') { const c = a.getBoundingClientRect(); if (q.right > c.right + 1 || q.left < c.left - 1) { cut.push(n.textContent.trim().slice(0, 20)); break; } } }
+          for (const im of shots) if (q.left < im.right - 2 && q.right > im.left + 2 && q.top < im.bottom - 2 && q.bottom > im.top + 2) { overShot.push(n.textContent.trim().slice(0, 20)); break; } }
+        out.push({ name, id: s.id, model: s.dataset.textModel || null, small: [...new Set(small)].slice(0, 4), bodySmall: [...new Set(bodySmall)].slice(0, 3), band, caps: [...new Set(caps)].slice(0, 3), cut: [...new Set(cut)].slice(0, 4), overShot: [...new Set(overShot)].slice(0, 4), empty: tot ? 1 - cov / tot : 0 });
       }
       scrollTo(0, 0); return out;
     });
@@ -287,6 +302,8 @@ for (const [w, opts] of Object.entries(sizes)) {
     check(!fails(x => x.small.length, x => 1).length, `${tag} no text under 14px effective outside [data-allow-small]${fails(x => x.small.length, x => ` [${x.name}: ${x.small.join(' | ')}]`).join('')}`);
     check(!fails(x => x.bodySmall.length, x => 1).length, `${tag} body text >= ${page.viewportSize().width >= 1024 ? 18 : 16}px${fails(x => x.bodySmall.length, x => ` [${x.name}: ${x.bodySmall.join(' | ')}]`).join('')}`);
     check(!fails(x => x.caps.length, x => 1).length, `${tag} no small caption strips after pictures${fails(x => x.caps.length, x => ` [${x.name}: ${x.caps.join(' | ')}]`).join('')}`);
+    check(!fails(x => x.cut.length, x => 1).length, `${tag} rendered text not cut by a clipping box or the viewport${fails(x => x.cut.length, x => ` [${x.name}: ${x.cut.join(' | ')}]`).join('')}`);
+    check(!fails(x => x.overShot.length, x => 1).length, `${tag} text sits on a picture only if it is declared text-free ([data-text-free])${fails(x => x.overShot.length, x => ` [${x.name}: ${x.overShot.join(' | ')}]`).join('')}`);
     check(!fails(x => x.band, x => 1).length, `${tag} no label bands between blocks${fails(x => x.band, x => ` [${x.name}]`).join('')}`);
     check(!fails(x => x.empty > .6, x => 1).length, `${tag} every section <= 60 % empty (text line boxes + visuals sampled on a 24px grid)${fails(x => x.empty > .6, x => ` [${x.name} ${(x.empty * 100).toFixed(0)} %]`).join('')}`);
     if (reportText) {

@@ -50,7 +50,7 @@ for (const [name, opts] of Object.entries({
   const page = await ctx.newPage(); const errors = [];
   page.on('pageerror', e => errors.push(e.message)); page.on('console', m => m.type() === 'error' && errors.push(m.text()));
   const cdp = await ctx.newCDPSession(page);
-  await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(1800);
+  await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(450);
   if (!(await page.evaluate(() => !!window.__brandFlight))) { console.log('SKIP  page does not mount brand-flight'); await browser.close(); server.close(); process.exit(0); }
   let s = await state(page);
   check(s.phase === 'idle', `${name}: waits for the first gesture (phase ${s.phase})`);
@@ -100,7 +100,7 @@ for (const [name, opts] of Object.entries({
   for (let k = 0; k < 5; k++) {
     const ctx = await browser.newContext({ ...devices['iPhone 13'], viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 }); await ctx.addInitScript(INSTR);
     const page = await ctx.newPage(); const cdp = await ctx.newCDPSession(page);
-    await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(1800); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(450); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
     const t = (type, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: 200, y }] });
     await t('touchStart', 600); for (let i = 1; i <= 5; i++) await t('touchMove', 600 - i * 30); await t('touchEnd');
     await waitPhase(page, 'landed', 20000).catch(() => {});
@@ -116,7 +116,7 @@ for (const [name, opts, maxMs] of [['desktop', { viewport: { width: 1440, height
     const g = () => { window.__g0 ||= performance.now(); }; addEventListener('wheel', g, true); addEventListener('touchmove', g, true); addEventListener('keydown', g, true);
     let lastT = -1; const f = () => { const b = window.__brandFlight; if (b) { if (b.phase === 'flying' && b.head && b.t !== lastT) { lastT = b.t; window.__samples.push([b.t, b.head[0], b.head[1]]); }
       if (b.phase === 'landed' && !window.__landedAt) window.__landedAt = performance.now(); } requestAnimationFrame(f); }; requestAnimationFrame(f); });
-  await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(1800);
+  await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(450);
   if (name === 'mobile') { const t = (type, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: 200, y }] });
     await t('touchStart', 600); for (let k = 1; k <= 5; k++) await t('touchMove', 600 - k * 30); await t('touchEnd'); }
   else { await page.mouse.move(700, 500); await page.mouse.wheel(0, 120); }
@@ -135,10 +135,27 @@ for (const [name, opts, maxMs] of [['desktop', { viewport: { width: 1440, height
   check(dev >= .08 * L, `${name}: path arcs ${dev.toFixed(0)} px = ${(100 * dev / L).toFixed(1)} % of start-end line (>= 8 %)`);
   await ctx.close();
 }
+// No input at all: the intro starts by itself (~1 s) and lands; the logo never stays and the hero is visible.
+// Keyboard: Space starts it. Desktop 1200 (owner's width) and phone.
+for (const [nm, op] of [['1200', { viewport: { width: 1200, height: 800 } }], ['phone', { ...devices['iPhone 13'] }]]) {
+  const ctx = await browser.newContext(op); const page = await ctx.newPage(); await page.goto(url, { waitUntil: 'load' });
+  if (!(await page.evaluate(() => !!window.__brandFlight && window.__brandFlight.phase !== 'skipped'))) { await ctx.close(); continue; }
+  const ok = await page.waitForFunction(() => window.__brandFlight.phase === 'landed', null, { timeout: 4500 }).then(() => true).catch(() => false);
+  await page.waitForTimeout(900);
+  const r = await page.evaluate(() => ({ layers: !!document.querySelector('.bf-logo,.bf-cv,.bf-hint'), h1: (() => { const h = document.querySelector('h1'); if (!h) return 1; let o = 1; for (let e = h; e; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o; })(), lock: document.documentElement.style.overflow }));
+  check(ok && !r.layers && r.h1 > .9 && r.lock === '', `${nm}: without any input the intro starts itself and lands within 4.5 s, logo gone, hero visible (${JSON.stringify(r)})`);
+  await ctx.close();
+}
+{
+  const ctx = await browser.newContext({ viewport: { width: 1200, height: 800 } }); const page = await ctx.newPage(); await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(300);
+  if (await page.evaluate(() => window.__brandFlight?.phase === 'idle')) { await page.keyboard.press(' '); await page.waitForTimeout(150);
+    check(await page.evaluate(() => window.__brandFlight.phase !== 'idle'), 'keyboard: Space starts the intro'); }
+  await ctx.close();
+}
 // Pressing any other control (e.g. a mobile menu button) before the flight ends the intro at once.
 {
   const ctx = await browser.newContext({ ...devices['iPhone 13'], viewport: { width: 390, height: 844 } }); const page = await ctx.newPage();
-  await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(800);
+  await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(450);
   const sel = await page.evaluate(() => { const b = [...document.querySelectorAll('button, a')].find(e => !e.classList.contains('bf-hint') && e.getBoundingClientRect().width > 0 && getComputedStyle(e).visibility !== 'hidden'); if (!b) return null; b.setAttribute('data-bf-probe', ''); return '[data-bf-probe]'; });
   if (sel) { await page.tap(sel).catch(() => {}); await page.waitForTimeout(300);
     check(await page.evaluate(() => window.__brandFlight.phase === 'landed' && !document.querySelector('.bf-logo,.bf-cv,.bf-hint')), 'pressing another control before the flight ends the intro (menu never covered)'); }
@@ -147,7 +164,7 @@ for (const [name, opts, maxMs] of [['desktop', { viewport: { width: 1440, height
 // Navigation mid-flight finishes the intro at once (never blocks the menu).
 {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }); const page = await ctx.newPage();
-  await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(800); await page.mouse.move(700, 500); await page.mouse.wheel(0, 120);
+  await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(450); await page.mouse.move(700, 500); await page.mouse.wheel(0, 120);
   await page.waitForTimeout(500); const h = await page.evaluate(() => [...document.querySelectorAll('nav a[href^="#"], a[href^="#"]')].map(a => a.getAttribute('href')).find(h => h.length > 1 && h !== '#etusivu'));
   if (h) { await page.evaluate(x => { location.hash = x; }, h); await page.waitForTimeout(300);
     check(await page.evaluate(() => window.__brandFlight.phase === 'landed' && document.documentElement.style.overflow === ''), `navigation to ${h} mid-flight ends the intro at once`); }

@@ -8,6 +8,7 @@
 //
 // State for tests: window.__brandFlight = { phase, t, head:[x,y], headSize, target:{x,y,w} }.
 const STYLE = `
+html.bf-armed,html.bf-flying{scrollbar-gutter:stable}
 .bf-logo{position:fixed;left:0;top:0;z-index:70;pointer-events:none;will-change:transform,opacity;color:var(--bf-color,#fff);transform-origin:50% 50%}
 .bf-logo svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 22px var(--bf-glow,rgba(70,90,255,.55)))}
 .bf-logo path{fill:currentColor;fill-opacity:0;stroke:currentColor;stroke-width:2.4;stroke-dasharray:1;stroke-dashoffset:1;animation:bf-draw 1.5s cubic-bezier(.6,0,.2,1) forwards,bf-fill .7s 1.2s ease forwards}
@@ -44,7 +45,7 @@ const ease = bezier(.2, .7, .45, 1);   // (.16,1,.3,1) of the guide crawls (< .3
  * @param {number} [o.arc=.25]        control point sideways from the start-end line, share of its length (0 = straight; x .72 on mobile)
  * @param {{length?:number, core?:string, glow?:string}} [o.tail]  tail share of the path (default .34, mobile .24) and rgb colours
  * @param {{label:string, ariaLabel:string}} o.hint  start button text (page language)
- * @param {number} [o.autoStartMs=10000]  start without input after this, 0 = never
+ * @param {number} [o.autoStartMs=1000]  start without input after this (the hero must never wait hidden), 0 = never
  * @param {(t:number)=>void} [o.onProgress]  per frame, t 0..1. Do NOT reveal content before t >= .9: one motion at a time
  * @param {()=>void} [o.onLandStart]  once, when the star starts landing (t >= .9) or the intro is cut short: reveal page content here
  * @param {(skipped:boolean)=>void} [o.onLand]
@@ -111,7 +112,7 @@ export function mountBrandFlight(o) {
   }
   // a click/focus on any other link or button (menu, nav; a swipe is no click) while the intro waits or flies ends it at once: it must never cover UI
   const onPress = e => { const t = e.target.closest && e.target.closest('a,button,[role=button],summary,input,select,textarea'); if (t && t !== hint) finish(); };
-  const off = () => { removeEventListener('click', onPress, true); removeEventListener('focusin', onPress, true); removeEventListener('wheel', onWheel); removeEventListener('touchmove', start); removeEventListener('keydown', onKey); removeEventListener('resize', measure); clearTimeout(auto); };
+  const off = () => { removeEventListener('click', onPress, true); removeEventListener('focusin', onPress, true); removeEventListener('wheel', onWheel); removeEventListener('scroll', start); clearTimeout(guard); removeEventListener('touchmove', start); removeEventListener('keydown', onKey); removeEventListener('resize', measure); clearTimeout(auto); };
   function finish() {   // also the escape hatch: navigation mid-flight jumps straight to the end
     if (done) return; done = true; off(); fl.remove(); cv.remove(); hint.remove(); root.style.overflow = '';
     S.t = 1; root.classList.remove('bf-flying'); land(false);
@@ -131,9 +132,11 @@ export function mountBrandFlight(o) {
   // only while waiting: scroll keys start the flight; never swallow keys after that
   const onKey = e => { if ([' ', 'PageDown', 'ArrowDown', 'End'].includes(e.key) && !started) { e.preventDefault(); start(); } };
   addEventListener('click', onPress, true); addEventListener('focusin', onPress, true);
-  addEventListener('wheel', onWheel, { passive: true }); addEventListener('touchmove', start, { passive: true });
+  addEventListener('wheel', onWheel, { passive: true }); addEventListener('scroll', start, { passive: true }); addEventListener('touchmove', start, { passive: true });
   addEventListener('keydown', onKey); addEventListener('resize', measure); hint.addEventListener('click', start);
-  const auto = o.autoStartMs === 0 ? 0 : setTimeout(start, o.autoStartMs ?? 10000);
+  const auto = o.autoStartMs === 0 ? 0 : setTimeout(start, o.autoStartMs ?? 1000);
+  // safety net: even if rAF stalls (hidden tab, throttled device) the logo never stays on screen
+  const guard = setTimeout(() => finish(), (o.autoStartMs ?? 1000) + Math.max(o.duration ?? 3600, o.durationMobile ?? 0) + 2500);
   { // head sprite: glow + four-point star, radius r = SR/5.2
     spr.width = spr.height = SR; const x = spr.getContext('2d'), c = SR / 2, r = SR / 5.2;
     const gr = x.createRadialGradient(c, c, 0, c, c, c); gr.addColorStop(0, '#fff'); gr.addColorStop(.25, `rgba(${tail.core},.8)`); gr.addColorStop(1, `rgba(${tail.glow},0)`);
