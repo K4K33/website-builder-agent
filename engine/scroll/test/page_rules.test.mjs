@@ -149,9 +149,11 @@ for (const [w, opts] of Object.entries(sizes)) {
       const base = u => (u || '').split('/').pop().split('?')[0].replace(/(-\d{3,4}w?)?(-[12]x)?(@[12]x)?\.(webp|jpe?g|png|avif)$/i, '');
       const pics = [...view.querySelectorAll('img')].filter(i => i.getBoundingClientRect().width > 40 && !i.closest('[aria-hidden="true"]')).map(i => base(i.currentSrc || i.src));
       const dupPics = [...new Set(pics.filter((p, i) => p && pics.indexOf(p) !== i))];
+      // AI-generated pictures ([data-ai]) must say they are illustrations: in their alt or in their figure/caption group
+      const aiUnlabelled = [...view.querySelectorAll('img[data-ai]')].filter(i => !/havainnekuva/i.test(i.alt + ' ' + ((i.closest('figure, [data-ai-group]') || {}).textContent || ''))).map(i => (i.currentSrc || i.src).split('/').pop());
       // CSS brace balance per stylesheet: one stray '}' silently drops every rule after it (v10 intro bug)
       const cssBad = []; for (const el of document.querySelectorAll('style')) { const c = el.textContent.replace(/\/\*[\s\S]*?\*\//g, '').replace(/"[^"]*"|'[^']*'/g, ''); let d = 0; for (const ch of c) { if (ch === '{') d++; else if (ch === '}' && --d < 0) break; } if (d !== 0) cssBad.push('inline <style> ' + (d < 0 ? 'extra }' : 'unclosed {')); }
-      return { filled: [...new Set(filled)], dup, title: document.title, desc: desc ? desc.content : '', sliders, hscroll, std: document.compatMode === 'CSS1Compat', iw: innerWidth, dupPics, cssBad };
+      return { filled: [...new Set(filled)], dup, title: document.title, desc: desc ? desc.content : '', sliders, hscroll, std: document.compatMode === 'CSS1Compat', iw: innerWidth, dupPics, cssBad, aiUnlabelled };
     });
     check(vw.filled.length <= 1, `${tag} filled-button links use one label (${vw.filled.join(' | ')})`);
     check(vw.sliders.length === 0 && vw.hscroll.length === 0, `${tag} no sliders outside a before/after comparison, no sideways-scrolling lists${vw.sliders.length + vw.hscroll.length ? ' - ' + [...vw.sliders, ...vw.hscroll].join(' | ') : ''}`);
@@ -160,6 +162,7 @@ for (const [w, opts] of Object.entries(sizes)) {
     vw.cssBad.push(...await page.evaluate(async () => { const out = []; for (const l of document.querySelectorAll('link[rel=stylesheet]')) { if (new URL(l.href).host !== location.host) continue;
       const c = (await (await fetch(l.href)).text()).replace(/\/\*[\s\S]*?\*\//g, '').replace(/"[^"]*"|'[^']*'/g, ''); let d = 0; for (const ch of c) { if (ch === '{') d++; else if (ch === '}' && --d < 0) break; } if (d !== 0) out.push(l.getAttribute('href') + (d < 0 ? ' extra }' : ' unclosed {')); } return out; }));
     check(vw.cssBad.length === 0, `${tag} stylesheets have balanced braces${vw.cssBad.length ? ' - ' + vw.cssBad.join(' | ') : ''}`);
+    check(vw.aiUnlabelled.length === 0, `${tag} AI pictures ([data-ai]) labelled as havainnekuva${vw.aiUnlabelled.length ? ' - ' + vw.aiUnlabelled.join(' | ') : ''}`);
     check(vw.dupPics.length === 0, `${tag} no picture shown twice on the page${vw.dupPics.length ? ' - ' + vw.dupPics.join(' | ') : ''}`);
     check(vw.dup.length === 0, `${tag} no repeated heading in the view${vw.dup.length ? ' - ' + vw.dup.join(' | ') : ''}`);
     check(vw.title.length >= 15 && vw.desc.length >= 50, `${tag} descriptive <title> and meta description (${vw.title.length}/${vw.desc.length} chars)`);
