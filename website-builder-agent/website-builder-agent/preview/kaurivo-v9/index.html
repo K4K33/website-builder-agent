@@ -1127,5 +1127,5 @@ addEventListener('hashchange',()=>setTimeout(()=>io.takeRecords(),100));}</scrip
 let hp='';const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 const done=()=>{root.classList.add('landed','risen');hero&&hero.style.setProperty('--hp','1')};
 {const f=mountBrandFlight({enabled:root.classList.contains('fl'),logo:document.querySelector('.top .word svg'),target:()=>document.querySelector('.pill .pk svg'),
- hint:{label:'Vieritä',ariaLabel:'Jatka etusivulle'},onProgress:t=>{const v=sm(.6,1,t).toFixed(3);if(v!==hp){hp=v;hero.style.setProperty('--hp',v)}if(t>=.6)root.classList.add('risen')},onLand:done});
+ hint:{label:'Vieritä',ariaLabel:'Jatka etusivulle'},onProgress:t=>{const v=sm(.9,1,t).toFixed(3);if(v!==hp){hp=v;hero.style.setProperty('--hp',v)}if(t>=.9)root.classList.add('risen')},onLand:done});
  window.__bfFinish=()=>f.finish&&f.finish()}</script>

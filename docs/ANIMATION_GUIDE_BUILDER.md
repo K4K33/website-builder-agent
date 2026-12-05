@@ -20,7 +20,7 @@ Lähtökohta: omistajan palaute "animaatio on yhä huono" (v9, arvio 7,5/10). T�
 ## Lait
 1. **Yksi päälaki per liikkuva elementti.** Elementti joko liikkuu (transform), paljastuu (clip-path) tai syttyy (opacity) – ei kahta yhtä aikaa. Poikkeus: lyhyt opacity 0→1 ≤ 150 ms liikkeen alussa.
 2. **Ei kahta itsenäistä liikettä yhtä aikaa samassa näkymässä.** Seuraava alkaa, kun edellinen on ≥ 80 % valmis. Lukemisen aikana mikään ei liiku (ei infinite-silmukoita, ei ajelehtimista, ei parallaksia tekstissä).
-3. **Sama easing-perhe koko sivulla:** sisääntulo `cubic-bezier(.16,1,.3,1)` (ease-out, nopea alku – ei tahmeaa lähtöä), poistuminen `cubic-bezier(.7,0,.84,0)`, vieritykseen sidottu liike lineaarinen suoraan vierityksestä (ei JS-tasoitusta, joka laahaa).
+3. **Sama easing-perhe koko sivulla:** sisääntulo `cubic-bezier(.16,1,.3,1)` (lentävä intro `cubic-bezier(.2,.7,.45,1)`: .16,1,.3,1 hiipii lopussa alle 0,3 px/ruutu = pysähdys) (ease-out, nopea alku – ei tahmeaa lähtöä), poistuminen `cubic-bezier(.7,0,.84,0)`, vieritykseen sidottu liike lineaarinen suoraan vierityksestä (ei JS-tasoitusta, joka laahaa).
 4. **Kestot:** mikroliike 150–250 ms, osion paljastus 400–600 ms, avausintro ≤ 2,0 s työpöydällä ja ≤ 1,6 s mobiilissa. Porrastus ≤ 60 ms/elementti, yhteensä ≤ 300 ms. Ei viiveitä yli 200 ms.
 5. **Liike kertoo jotain:** järjestyksen, syy-seurauksen, mistä mihin. Jos liikkeen poistaminen ei vie tietoa, poista liike.
 6. **Polku:** lentävä elementti kulkee näkyvää kaarta (kontrollipiste sivussa, ei suoralla), alkuvenytys lennon alkusuuntaan, ja se saapuu kohteen kokoisena.

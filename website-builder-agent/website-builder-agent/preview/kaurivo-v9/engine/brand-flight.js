@@ -17,30 +17,36 @@ const STYLE = `
 .bf-burst{position:fixed;left:0;top:0;z-index:73;pointer-events:none;width:0;height:0}
 .bf-burst b{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:2px solid #cfd6ff;opacity:0;box-shadow:0 0 24px var(--bf-glow,rgba(110,130,255,.8))}
 .bf-burst i{position:absolute;left:0;top:0;width:18px;height:2px;margin-top:-1px;border-radius:2px;background:linear-gradient(90deg,#fff,transparent);opacity:0;transform-origin:0 50%}
-.bf-burst.go b{animation:bf-ring .75s cubic-bezier(.1,.7,.2,1) forwards}.bf-burst.go i{animation:bf-spark .7s cubic-bezier(.1,.7,.2,1) forwards}
+.bf-burst.go b{animation:bf-ring .45s cubic-bezier(.1,.7,.2,1) forwards}.bf-burst.go i{animation:bf-spark .45s cubic-bezier(.1,.7,.2,1) forwards}
 @keyframes bf-ring{0%{transform:scale(.2);opacity:1}100%{transform:scale(3.4);opacity:0}}
 @keyframes bf-spark{0%{transform:rotate(var(--a)) translateX(6px) scaleX(.3);opacity:1}100%{transform:rotate(var(--a)) translateX(var(--d)) scaleX(1.6);opacity:0}}
 .bf-hint{position:fixed;z-index:71;left:50%;bottom:max(26px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);font:500 13px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:inherit;background:none;border:0;cursor:pointer;opacity:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px;animation:bf-in .8s 1.7s ease forwards}
 .bf-hint i{width:1px;height:34px;background:linear-gradient(currentColor,transparent);animation:bf-line 1.8s ease-in-out infinite}
 @keyframes bf-in{to{opacity:1}}@keyframes bf-line{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .bf-flying [data-bf-target],.bf-armed [data-bf-target]{opacity:0}
-.bf-pop{animation:bf-pop .8s cubic-bezier(.2,.9,.2,1) both}
+.bf-pop{animation:bf-pop .4s cubic-bezier(.2,.9,.2,1) both}
 @keyframes bf-pop{0%{transform:scale(.2);opacity:0}40%{transform:scale(1.45);opacity:1}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.bf-logo,.bf-cv,.bf-burst,.bf-hint{display:none}}`;
 
 const sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
-const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+// cubic-bezier(a,b,c,d) as a JS function (bisection on x); ease-out family of the guide: fast start, soft arrival
+const bezier = (a, b, c, d) => x => { if (x <= 0) return 0; if (x >= 1) return 1; let lo = 0, hi = 1, t = x;
+  for (let i = 0; i < 28; i++) { t = (lo + hi) / 2; const v = 3 * (1 - t) * (1 - t) * t * a + 3 * (1 - t) * t * t * c + t * t * t; v < x ? lo = t : hi = t; }
+  return 3 * (1 - t) * (1 - t) * t * b + 3 * (1 - t) * t * t * d + t * t * t; };
+const ease = bezier(.2, .7, .45, 1);   // (.16,1,.3,1) of the guide crawls (< .3 px/frame) over the last 15 %, so slightly softer
 
 /**
  * @param {object} o
  * @param {SVGSVGElement} o.logo      source logo; its <path>s are redrawn big
  * @param {() => Element} o.target    where the star lands (measured live, survives resize)
- * @param {number} [o.duration=3600]  flight time, ms
- * @param {number} [o.curve=.9]       0 = straight line, 1 = control point straight below/above target
- * @param {{length?:number, core?:string, glow?:string}} [o.tail]  tail share of the path and rgb colours
+ * @param {number} [o.duration=1800]  gesture to landing, ms, desktop (guide: intro <= 2.0 s)
+ * @param {number} [o.durationMobile=1400]  same for innerWidth < 700 (guide: <= 1.6 s)
+ * @param {number} [o.arc=.25]        control point sideways from the start-end line, share of its length (0 = straight; x .72 on mobile)
+ * @param {{length?:number, core?:string, glow?:string}} [o.tail]  tail share of the path (default .34, mobile .24) and rgb colours
  * @param {{label:string, ariaLabel:string}} o.hint  start button text (page language)
  * @param {number} [o.autoStartMs=10000]  start without input after this, 0 = never
- * @param {(t:number)=>void} [o.onProgress]  per frame, t 0..1 (reveal page content from here)
+ * @param {(t:number)=>void} [o.onProgress]  per frame, t 0..1. Do NOT reveal content before t >= .9: one motion at a time
+ * @param {()=>void} [o.onLandStart]  once, when the star starts landing (t >= .9) or the intro is cut short: reveal page content here
  * @param {(skipped:boolean)=>void} [o.onLand]
  */
 export function mountBrandFlight(o) {
@@ -61,16 +67,19 @@ export function mountBrandFlight(o) {
   const burst = mk('div', 'bf-burst', '<b></b>' + Array.from({ length: 14 }, (_, k) => `<i style="--a:${k * 360 / 14 + (k % 2 ? 6 : 0)}deg;--d:${40 + (k % 3) * 16}px"></i>`).join(''));
   const hint = document.createElement('button'); hint.type = 'button'; hint.className = 'bf-hint'; hint.setAttribute('aria-label', o.hint.ariaLabel);
   hint.innerHTML = `${o.hint.label}<i aria-hidden="true"></i>`; document.body.appendChild(hint);
-  const tail = { length: .34, core: '235,240,255', glow: '110,130,255', ...o.tail }, curve = o.curve ?? .9, D = o.duration ?? 3600;
+  const tail = { core: '235,240,255', glow: '110,130,255', ...o.tail }, arc0 = o.arc ?? .25;
 
-  let W, H, cx, cy, tx, ty, tw, bw, bh, px, py, ang, r0, bx, by, started = false, done = false;
+  let W, H, D, landStarted = false, cx, cy, tx, ty, tw, bw, bh, px, py, ang, r0, bx, by, started = false, done = false;
   const M = 60, spr = document.createElement('canvas'), SR = 64;   // pre-rendered head glow, drawn scaled per frame
   const measure = () => {
     W = innerWidth; H = innerHeight; cx = W / 2; cy = H / 2;
     const r = tgt.getBoundingClientRect(); tw = r.width || 26; tx = r.left + r.width / 2; ty = r.top + r.height / 2;
     S.target = { x: tx, y: ty, w: tw };
     bw = Math.min(W * (W < 700 ? .6 : .42), 340); bh = bw * AR; if (!started) fl.style.width = bw + 'px';
-    px = tx + (cx - tx) * curve; py = ty; ang = Math.atan2(py - cy, px - cx); r0 = W < 700 ? 16 : 22;
+    const dx = tx - cx, dy = ty - cy, len = Math.hypot(dx, dy) || 1, off = arc0 * (W < 700 ? .72 : 1) * len;
+    let nx = -dy / len, ny = dx / len; if (ny < 0 || (ny === 0 && nx > 0)) { nx = -nx; ny = -ny; }   // bulge to the lower side
+    px = Math.min(W - M, Math.max(M, (cx + tx) / 2 + nx * off)); py = Math.min(H - M, Math.max(M, (cy + ty) / 2 + ny * off));
+    ang = Math.atan2(py - cy, px - cx); r0 = W < 700 ? 12 : 22;   // ang = start tangent: the streak points where the star leaves
     // canvas only covers the curve's hull (start, control, end) + glow margin: far fewer pixels per frame
     bx = Math.max(0, Math.min(cx, px, tx) - M); by = Math.max(0, Math.min(cy, py, ty) - M);
     const cw = Math.min(W, Math.max(cx, px, tx) + M) - bx, ch = Math.min(H, Math.max(cy, py, ty) + M) - by;
@@ -80,13 +89,13 @@ export function mountBrandFlight(o) {
   };
   const P = u => { const v = 1 - u; return [v * v * cx + 2 * v * u * px + u * u * tx, v * v * cy + 2 * v * u * py + u * u * ty]; };
   function setK(t) {   // logo stretches along the flight direction into a streak, then hands over to the star
-    const e = sm(0, .2, t);
-    fl.style.transform = `translate3d(${cx - bw / 2}px,${cy - bh / 2}px,0) rotate(${ang}rad) scale(${1 + 3 * e},${1 - .96 * e}) rotate(${-ang}rad)`;
-    fl.style.opacity = String(1 - sm(.1, .22, t));
+    const e = sm(0, .1, t);   // ~0.18 s, max 2.2x along the start tangent
+    fl.style.transform = `translate3d(${cx - bw / 2}px,${cy - bh / 2}px,0) rotate(${ang}rad) scale(${1 + 1.2 * e},${1 - .5 * e}) rotate(${-ang}rad)`;
+    fl.style.opacity = String(1 - sm(.05, .11, t));
   }
   function draw(t) {
-    g.clearRect(bx, by, W, H); const k = sm(.04, .2, t); if (k <= 0) return;
-    const u = ease(Math.min(1, Math.max(0, (t - .06) / .94))), L = tail.length * (1 - .5 * u * u * u), N = 22;
+    g.clearRect(bx, by, W, H); const k = sm(.04, .1, t); if (k <= 0) return;
+    const u = ease(Math.min(1, Math.max(0, (t - .04) / .96))), L = (o.tail?.length ?? (W < 700 ? .24 : .34)) * (1 - .5 * u * u * u), N = 22;
     g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
     for (let i = 0; i < N; i++) {
       const a = Math.max(0, u - L + L * i / N), b = Math.max(0, u - L + L * (i + 1) / N); if (b <= 0) continue;
@@ -106,15 +115,17 @@ export function mountBrandFlight(o) {
   function finish() {   // also the escape hatch: navigation mid-flight jumps straight to the end
     if (done) return; done = true; off(); fl.remove(); cv.remove(); hint.remove(); root.style.overflow = '';
     S.t = 1; root.classList.remove('bf-flying'); land(false);
-    tgt.classList.add('bf-pop'); burst.classList.add('go'); setTimeout(() => burst.remove(), 1200);
+    tgt.classList.add('bf-pop'); burst.classList.add('go'); setTimeout(() => burst.remove(), 600);
+    if (!landStarted) { landStarted = true; o.onLandStart && o.onLandStart(); }
     o.onProgress && o.onProgress(1);
   }
   function start() {
     if (started) return; started = true; S.phase = 'flying'; root.classList.replace('bf-armed', 'bf-flying');
     hint.remove();
     if (document.activeElement === hint) tgt.closest('a,button')?.focus({ preventScroll: true });
+    D = innerWidth < 700 ? (o.durationMobile ?? 1400) : (o.duration ?? 1800);
     const t0 = performance.now();
-    (function f(now) { if (done) return; const t = Math.min(1, (now - t0) / D); S.t = t; setK(t); draw(t); o.onProgress && o.onProgress(t); if (t < 1) requestAnimationFrame(f); else finish(); })(t0);
+    (function f(now) { if (done) return; const t = Math.min(1, (now - t0) / D); S.t = t; setK(t); draw(t); if (t >= .9 && !landStarted) { landStarted = true; o.onLandStart && o.onLandStart(); } o.onProgress && o.onProgress(t); if (t < 1) requestAnimationFrame(f); else finish(); })(t0);
   }
   const onWheel = e => { if (e.deltaY > 0) start(); };
   // only while waiting: scroll keys start the flight; never swallow keys after that

@@ -109,6 +109,32 @@ for (const [name, opts] of Object.entries({
   const med = [...runs].sort((a, b) => a - b)[2];
   check(med < 0.10, `mobile 4x CPU: long frames median ${(med * 100).toFixed(1)} % (runs ${runs.map(r => (r * 100).toFixed(0)).join('/')} %)`);
 }
+// Animation guide (5.12.2026): duration, velocity profile and arc, measured with a rAF sampler (no resize, own run per device).
+for (const [name, opts, maxMs] of [['desktop', { viewport: { width: 1440, height: 900 } }, 2100], ['mobile', { ...devices['iPhone 13'], viewport: { width: 390, height: 844 } }, 1700]]) {
+  const ctx = await browser.newContext(opts); const page = await ctx.newPage(); const cdp = await ctx.newCDPSession(page);
+  await page.addInitScript(() => { window.__g0 = 0; window.__samples = []; window.__landedAt = 0;
+    const g = () => { window.__g0 ||= performance.now(); }; addEventListener('wheel', g, true); addEventListener('touchmove', g, true); addEventListener('keydown', g, true);
+    let lastT = -1; const f = () => { const b = window.__brandFlight; if (b) { if (b.phase === 'flying' && b.head && b.t !== lastT) { lastT = b.t; window.__samples.push([b.t, b.head[0], b.head[1]]); }
+      if (b.phase === 'landed' && !window.__landedAt) window.__landedAt = performance.now(); } requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(1800);
+  if (name === 'mobile') { const t = (type, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: 200, y }] });
+    await t('touchStart', 600); for (let k = 1; k <= 5; k++) await t('touchMove', 600 - k * 30); await t('touchEnd'); }
+  else { await page.mouse.move(700, 500); await page.mouse.wheel(0, 120); }
+  await waitPhase(page, 'landed', 6000).catch(() => {}); await page.waitForTimeout(100);
+  const m = await page.evaluate(() => ({ ms: window.__landedAt - window.__g0, s: window.__samples, W: innerWidth, H: innerHeight, tg: window.__brandFlight.target }));
+  check(m.ms > 0 && m.ms <= maxMs, `${name}: gesture to landed ${m.ms.toFixed(0)} ms (<= ${maxMs})`);
+  const S = m.s, sp = []; for (let i = 1; i < S.length; i++) sp.push([S[i][0], Math.hypot(S[i][1] - S[i - 1][1], S[i][2] - S[i - 1][2])]);
+  const peak = sp.reduce((a, b) => b[1] > a[1] ? b : a, [0, 0]), mid = sp.filter(([t]) => t >= .1 && t <= .85);
+  check(peak[0] <= .4, `${name}: peak head speed ${peak[1].toFixed(1)} px/frame at t=${peak[0].toFixed(2)} (first 40 % of the flight)`);
+  const slow = mid.filter(([, v]) => v < .3);
+  check(mid.length > 10 && slow.length === 0, `${name}: no standstill t .1-.85 (min ${Math.min(...mid.map(x => x[1])).toFixed(2)} px/frame, ${mid.length} samples)`);
+  const jumps = sp.filter(([, v], i) => i > 1 && v > 3 * sp[i - 1][1] && v > 8);
+  check(jumps.length === 0, `${name}: no velocity jumps (${jumps.length})`);
+  const x0 = m.W / 2, y0 = m.H / 2, dx = m.tg.x - x0, dy = m.tg.y - y0, L = Math.hypot(dx, dy);
+  const dev = Math.max(...S.map(([, x, y]) => Math.abs((x - x0) * dy - (y - y0) * dx) / L));
+  check(dev >= .08 * L, `${name}: path arcs ${dev.toFixed(0)} px = ${(100 * dev / L).toFixed(1)} % of start-end line (>= 8 %)`);
+  await ctx.close();
+}
 // Pressing any other control (e.g. a mobile menu button) before the flight ends the intro at once.
 {
   const ctx = await browser.newContext({ ...devices['iPhone 13'], viewport: { width: 390, height: 844 } }); const page = await ctx.newPage();
