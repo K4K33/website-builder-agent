@@ -228,6 +228,8 @@ for (const [w, opts] of Object.entries(sizes)) {
       const vis = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && effOp(el) > .1; };
       const texts = [...view.querySelectorAll('*')].filter(el => hasText(el) && vis(el));
       const clipped = texts.filter(el => { const cs = getComputedStyle(el); return cs.overflowX !== 'visible' && el.scrollWidth > el.clientWidth + 1; }).map(el => el.textContent.trim().slice(0, 30));
+      // 5.12. kaurivo-uusi: a word wider than its own grid cell spills out (and is cut off by a clip-path / neighbour); text must stay inside its own box
+      const spill = texts.filter(el => { const b = el.getBoundingClientRect(); return [...el.childNodes].some(n => { if (n.nodeType !== 3 || !n.textContent.trim()) return false; const r = document.createRange(); r.selectNodeContents(n); const q = r.getBoundingClientRect(); return q.width > 0 && (q.right > b.right + 2 || q.left < b.left - 2); }); }).map(el => el.textContent.trim().slice(0, 30));
       const scaleOf = el => el.offsetHeight ? el.getBoundingClientRect().height / el.offsetHeight : 1;
       const small = []; for (const el of texts) { const eff = parseFloat(getComputedStyle(el).fontSize) * scaleOf(el), floor = el.closest('[data-demo-frame]') ? 14 : 12; if (eff < floor - .2) small.push(`${el.textContent.trim().slice(0, 20)} ${eff.toFixed(1)}px`); }
       // page screenshots inside demo frames ([data-shot]): shown at >= .85 of their pixels (a readable crop, not a whole page shrunk)
@@ -244,7 +246,7 @@ for (const [w, opts] of Object.entries(sizes)) {
       const faq = [...view.querySelectorAll('details > summary')].filter(vis).map(s => s.textContent.trim());
       const ld = [...view.querySelectorAll('script[type="application/ld+json"]')].map(s => { try { return JSON.parse(s.textContent); } catch { return null; } }).filter(j => j && j['@type'] === 'FAQPage');
       const ldQ = ld.flatMap(j => (j.mainEntity || []).map(q => q.name));
-      return { gap: Math.round(gap), gapAt: Math.round(gapAt), worst: worst / H, worstAt: Math.round(worstAt), clipped: [...new Set(clipped)], small: [...new Set(small)].slice(0, 6), tagHits, hero: hero ? hero.dataset.hero : null, faq, ldQ };
+      return { gap: Math.round(gap), gapAt: Math.round(gapAt), worst: worst / H, worstAt: Math.round(worstAt), clipped: [...new Set(clipped)], spill: [...new Set(spill)], small: [...new Set(small)].slice(0, 6), tagHits, hero: hero ? hero.dataset.hero : null, faq, ldQ };
     });
     // --- 5.12. V10 rules: small text, bands, body size, empty area <= 60 %, text model per section ---
     const sec = await page.evaluate(async () => {
@@ -295,6 +297,9 @@ for (const [w, opts] of Object.entries(sizes)) {
     { const lim = innerW => innerW < 700 ? 110 : 160; const W = page.viewportSize().width;
       check(lay.gap <= lim(W), `${tag} largest empty gap between content blocks <= ${lim(W)}px (${lay.gap}px at ${lay.gapAt}px)`); }
     check(lay.clipped.length === 0, `${tag} no clipped text${lay.clipped.length ? ' - ' + lay.clipped.join(' | ') : ''}`);
+    check(lay.spill.length === 0, `${tag} no text spills out of its own box (word wider than its column)${lay.spill.length ? ' - ' + lay.spill.join(' | ') : ''}`);
+    // 5.12. placeholder pictures must be named in the build report (data-pending-photo = temporary, replaced by the owner's real picture)
+    if (reportText) { const pend = await page.evaluate(() => [...document.querySelectorAll('[data-pending-photo]')].map(e => e.dataset.pendingPhoto)); check(pend.every(n => reportText.includes(n) && /väliaikai/i.test(reportText)), `${tag} every data-pending-photo is listed as temporary in the report${pend.filter(n => !reportText.includes(n)).length ? ' - ' + pend.filter(n => !reportText.includes(n)).join(' | ') : ''}`); }
     check(lay.small.length === 0, `${tag} effective text size >= 14px in demo frames, >= 12px elsewhere${lay.small.length ? ' - ' + lay.small.join(' | ') : ''}`);
     check(lay.tagHits.length === 0, `${tag} demo tags sit outside the demo frame${lay.tagHits.length ? ' - ' + lay.tagHits.join(' | ') : ''}`);
     check(!!lay.hero, `${tag} first section declares its hero type (data-hero)`);

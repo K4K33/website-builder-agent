@@ -1,0 +1,109 @@
+# Kaurivo · oma sivu alusta (kaurivo-uusi) · rakennusraportti
+
+Päivämäärä 5.12.2026. Tila: **HOLD** (ei demo_origin_gate-, release_safety-, riippumatonta visuaaliarviota eikä live-selaintarkistusta tälle versiolle; ei julkaistu). Vanhat sivut (v9, v10) vain faktalähteenä, ei pohjana: ei kopioitu rakennetta, koodia, CSS:ää, kuvia eikä osioita. Poikkeus: Kaurivon oma K-merkki ja OFL-fontit (kuten ohjeessa).
+
+## 1. Putken vaiheet
+1. **Tutkimus** → `research.md` (väiteluettelo 23 riviä, hinnat omistajan toimeksiannosta, HOLD-kohdat).
+2. **Konseptit** → `concepts/A.html, B.html, C.html` renderöity 390 ja 1440 (`A-390.png`, `A-1440.png` …, yhteenveto `sheet-1440.png`, `sheet-390.png`). Jokaisessa etusivu + palvelupolku.
+   - **A Kohtaukset**: tumma näyttämö + esine (H5), väriä vaihtavat kohtaukset, teksti ankkuroitu kuvaan/esineeseen, palvelupolku jaettuna kuvaan ja tekstiin.
+   - **B Hinta edellä**: vaalea paperi, jättihinta (H12), pelkkä typografia ja rivit, ei kuvia; palvelupolku pitkänä toimituksellisena tekstinä.
+   - **C Reitti**: yksi pystysuora reittiviiva kaikkien osioiden läpi, asemina tähdet; palvelupolku reitin pysäkkeinä.
+   - **Valinta: A:n rakenne, B:n ja C:n parhaat osat sivukohtaisesti.** A, koska Kaurivon omaperäinen aihe (kobolttipallo + tähti, K-merkki) on kuvattava esine, jota ei ole kenelläkään muulla, ja osiot erottuvat taustavärillä (Squarespace-opit). B hylättiin kokonaisuutena: ilman yhtään kuvaa sivusto ei näytä, mitä Kaurivo tekee (esimerkkisivut), eikä sivusto eroaisi kolmesta aiemmasta; sen hintalähtöisyys otettiin hinnat-sivun herona (H12). C hylättiin kokonaisuutena: yksi viiva joka osiossa on saman kaavan toisto ja karsii kuvat; sen reitti otettiin vain prosessi-sivun herona (H6), jossa se kertoo järjestyksen.
+3. **Rakenne** (alla taulukko).
+4. **Kuvasuunnitelma** → `image-plan.md` (7 valokuvaa, kehotteet), `KUVALISTA.md` omistajalle.
+5. **Esimerkkisivut** `site/demot/kuura.html` (H16), `siru.html` (H11), `ahven.html` (H6): kullakin oma ilme, merkitty kuvitteelliseksi, ei keksittyjä faktoja (ei vuosia, osoitteita, asiakasmääriä, ei yhteystietoja). Esimerkkihinnat (Siru 59/95/45 €, Ahven 79/95/120 €) merkitty "esimerkkihinta".
+6. **Toteutus**: ks. kohta 3.
+7. **Portit**: kohta 5.
+
+## 2. Rakenne: sivu / osio / hero / tekstimalli / perustelu
+Päätöspuun valintajärjestys: tavoite → toimiala (luova studio / verkkosivustudio) → aineisto → sävy. Kaurivon tavoite: näyttää ennen kuin asiakas päättää (show_the_work, trust_and_clarity). Aineisto: oma tunnusesine (pallo + tähti), kolme omaa esimerkkisivua, ei asiakaskuvia. Sävy: premium minimal, tekninen.
+
+| sivu | osio (id) | hero | tekstimalli | perustelu |
+|---|---|---|---|---|
+| etusivu | tunnus | H5 esine näyttämöllä (käytä) | T4 (teksti esineen vieressä) | tavoite one_product_or_signature_item; aineisto signature_object; sävy premium_minimal → H5. Esine on Kaurivon pallo + tähti. T4 vain sommitteluna, esine ei pyöri (ei liikettä lukiessa). Intro: brand-flight (iso K → viiru → tähti → yläpalkin K), vain kerran per istunto |
+| etusivu | lupaus | – | T3 (lause rakentuu sana sanalta) | lause on koko osio; sana syttyy vierityksen mukaan (suora kytkentä, ei tasoitusta); reduced: koko lause heti |
+| etusivu | palvelut | – | T7 (lista rakentuu rivi riviltä) | service_with_3_5_parts: neljä palvelua; rivit paljastuvat clip-path-maskilla |
+| etusivu | esimerkit | – | T2 (kuvat nousevat lauseen alta paikoilleen) | own_work_photos: omat esimerkkisivut kuvina; T2 yksinkertaistettu (ei peitä lausetta, koska lause on luettava ensin) |
+| etusivu | hinta | – | T5-kevyt: jättiluku paljastuu maskista | price_or_numbers; hinta on aihe; ei värillistä pyyhkäisyä (liikaa yhdelle sivulle), vain maskinousu |
+| etusivu | ukk | – | staattinen | yksi päämalli per näkymä (T3); UKK luettava, ei liikettä |
+| etusivu | loppu | – | staattinen | sama peruste; sulkeva kohtaus: otsikko + iso tähti |
+| etusivu | alatunniste | – | staattinen | – |
+| palvelut | alku | H11 jättityyppi + oma kuvanauha (käytä) | staattinen | tavoite show_the_work; aineisto several_work_photos (kolmen esimerkkiyrityksen kuvat); ei saman kaavan toistoa etusivun kanssa: etusivun esimerkit ovat kolme erikokoista julistetta, tässä yksi iso + kaksi pinottua kuvaa |
+| palvelut | uudet-sivut | – | staattinen | yksi tehtävä: palvelu 1 + sen esimerkki |
+| palvelut | uudistus | – | staattinen | palvelu 2 + esimerkki (ennen/jälkeen-vertailua ei rakennettu: ei oikeaa "ennen"-kuvaa, ei keksitä) |
+| palvelut | liike | – | T7 (rivit syttyvät vaiheittain) | palvelu 3 on liike; osio todistaa itse: pohjapiirros rakentuu neljässä vaiheessa vierittäessä (yksi kiinnitetty kohtaus, 2,6 ruutua) |
+| palvelut | muokattavat | – | staattinen | palvelu 4: hinnat muokattavissa kokeillen (oma vuorovaikutus riittää) |
+| palvelut | ukk | – | staattinen | – |
+| palvelut | loppu | – | staattinen | – |
+| palvelut | alatunniste | – | staattinen | – |
+| prosessi | alku | H6 jättityyppi + piirtyvä viiva (käytä) | staattinen | tavoite trust_and_clarity/technical; aineisto no_own_photos → H6; viiva kertoo järjestyksen (neljä vaihetta) |
+| prosessi | vaiheet | – | T7 | price_list_or_steps: neljä vaihetta rakentuu rivi riviltä, pystyviiva täyttyy vierityksen mukana |
+| prosessi | tarjous | – | staattinen | – |
+| prosessi | ukk | – | staattinen | – |
+| prosessi | alatunniste | – | staattinen | – |
+| hinnat | alku | H12 pelkkä jättityyppi (käytä) | staattinen | price_or_numbers → H12: "990 €" on aihe; ei kuvaa, koska kuva viivästyttäisi hintaa |
+| hinnat | portaat | – | T7 | hintaportaat riveinä (ei korttirivinä) |
+| hinnat | ehdot | – | T7 | ehdot riveinä, isot luvut |
+| hinnat | loppu | – | staattinen | – |
+| hinnat | alatunniste | – | staattinen | – |
+| yhteys | alku | H20 tekstivetoinen toteamus (käytä) | staattinen | tavoite trust_and_clarity; lupaus on koko ensimmäinen näkymä; yhteys heti (sähköposti rivillä) |
+| yhteys | lomake | – | staattinen | – |
+| yhteys | ukk | – | staattinen | – |
+| yhteys | alatunniste | – | staattinen | – |
+
+Hero-tyypit eri sivuilla: H5, H11, H6, H12, H20 (kaikki "käytä"-luokkaa, ei "vältä oletuksena" -tyyppejä, joten ei poikkeusperusteluja). Esimerkkisivut: Kuura H16, Siru H11, Ahven H6.
+
+## 3. Toteutus ja väliaikaiset kuvat
+Staattinen HTML/CSS/JS, ei ulkoisia hosteja (fontit `site/fonts/`, vain Bricolage Grotesque + Inter, OFL). Sivut: `index.html`, `palvelut.html`, `prosessi.html`, `hinnat.html`, `yhteys.html`, esimerkit `demot/kuura.html`, `siru.html`, `ahven.html`. Rakennuskoodi: `tools/build_pages.py`, `tools/build_demos.py` (generoivat HTML:n), `site/site.css`, `site/site.js`, `site/engine/brand-flight.js` (kopio moduulista).
+Liike (ANIMATION_GUIDE_BUILDER): tunnusintro brand-flight (iso K piirtyy → viiru → tähti kaarella yläpalkin K:hon → pop; 1,8 s / 1,4 s mobiili; vain kerran per istunto (sessionStorage); hero paljastuu vasta laskeutuessa: kuva pyyhkäisee alhaalta, sitten otsikkorivit, lead ja painike maskista); T3 etusivun lause vierityksen mukana; T7 listat (rivit/vaiheet paljastuvat clip-path-maskilla); T2-kevyt esimerkkijulisteet; palvelut-sivun kiinnitetty kohtaus (pohjapiirros rakentuu 4 vaiheessa); prosessi-sivun viiva piirtyy kerran ja pystyviiva täyttyy vierityksellä. Ei silmukoita, ei tekstiparallaksia, ei ristihäivytystä; reduced-motion = lopputila heti.
+
+**Väliaikaiset kuvat (väliaikainen = rakentajan oma visuaali, korvataan Canva-kuvilla muuttamattomina; kaikilla `data-pending-photo`):**
+| tiedostonimi (lopullinen) | paikanpitäjä | tila |
+|---|---|---|
+| kaurivo-lava.jpg | `img/pending/kaurivo-lava.jpg`, Blender Cycles -renderöinti (tools/lava.py), 16:9 | väliaikainen |
+| kuura-sali.jpg | `img/pending/kuura-sali.svg`, SVG 16:9 | väliaikainen |
+| kuura-kattaus.jpg | `img/pending/kuura-kattaus.svg`, SVG 1:1 | väliaikainen |
+| siru-tila.jpg | `img/pending/siru-tila.svg`, SVG 16:9 | väliaikainen |
+| siru-tuoli.jpg | `img/pending/siru-tuoli.svg`, SVG 4:5 | väliaikainen |
+| ahven-kylpyhuone.jpg | `img/pending/ahven-kylpyhuone.svg`, SVG 16:9 | väliaikainen |
+| ahven-laatat.jpg | `img/pending/ahven-laatat.svg`, SVG 1:1 | väliaikainen |
+Julisteet `img/poster-*.jpg` ovat Kaurivon omia kuvakaappauksia demoista (tools/posters.cjs); ne kuvataan uudelleen, kun oikeat kuvat on vaihdettu.
+
+## 4. Portit (repon juuresta, viimeisin versio, kaikki läpi 5.12.)
+| komento | tulos |
+|---|---|
+| `node engine/scroll/test/page_rules.test.mjs build/kaurivo-uusi/site/index.html index.html palvelut.html prosessi.html hinnat.html yhteys.html --widths 821,1024 --report build/kaurivo-uusi/report.md` | **ALL PASS** (784 tarkistusta; leveydet 390, 821, 1024, 1440; sisältää data-text-model + id raportissa, UKK ↔ FAQPage JSON-LD, uudet tarkistukset spill + data-pending-photo) |
+| sama esimerkkisivuille `site/demot/kuura.html kuura.html siru.html ahven.html --widths 821,1024` (ilman --report) | **ALL PASS** (383; hero H16 / H11 / H6 eri) |
+| `node engine/scroll/test/brand-flight.test.mjs build/kaurivo-uusi/site/index.html` | **all checks passed** (työpöytä: 1825 ms eleestä laskeutumiseen, kaari 15 %; mobiili 1429 ms, 4× CPU pitkät ruudut mediaani 1 %; navigointi/valikko kesken lennon, reduced motion) |
+| `node engine/scroll/test/topic_words.test.mjs` | PASS |
+| `utils/kaurivo_site_quality_gate.py` `lint_site_directory(site)` | pass: True, ei toistuvia kappaleita, vastakohtakaavoja 0 |
+Toistuvat välikierrokset (kaikki korjattu ja ajettu uudelleen): ensimmäisessä ajossa 41 vikaa, toisessa 3, kolmannessa 1, neljännessä 0.
+
+## 5. Kuvasarjat ja itsearviointi (katsottu itse; kuvat `shots/`)
+- Liikkeet: `shots/frames/` ja `shots/sheet-{intro,lupaus,esimerkit,liike,vaiheet}-{d,m}.png` (12–15 kuvaa per liike, 1440 ja iPhone 13). Katsottu: intro (K piirtyy → viiru → tähti kaarella → pop → hero pyyhkäisee ja rivit nousevat), lause rakentuu vierityksellä, pohjapiirros piirtyy 4 vaiheessa ja lista syttyy, vaiheiden pystyviiva täyttyy. Havainto: kuvasarjan ajastus on hidas, koska ruutukaappaus hidastaa (mittaus on brand-flight.test:ssä).
+- Tuoreet täyskuvat viimeisestä versiosta: `shots/{index,palvelut,prosessi,hinnat,yhteys}-{390,1024,1440}.png`, `shots/demo-{kuura,siru,ahven}-{390,1440}.png`.
+- Vierityssidonnaiset tilat (lause harmaana, julisteet alhaalla) näkyvät täyskuvissa alkutilassa: se on kuvaustekniikan, ei sivun virhe (sivu toimii vieritettäessä, reduced-motion näyttää lopputilan).
+- **Oma esiarvio, ei hyväksyntä:** vahvaa: tunnusintro ja heron paljastus, hintasivu, prosessin viiva ja vaiheet, esimerkkisivujen erilaisuus. Heikkoa: kuvat ovat väliaikaisia (SVG-paikanpitäjät näyttävät piirroksilta, ei valokuvilta, ja kuvat ratkaisevat sivun uskottavuuden); iso tähti/K-grafiikka toistuu useassa osiossa (osittain peitto-säännön vuoksi, ks. puutteet); T2 vain kevyenä; ei ennen/jälkeen-vertailua (ei oikeaa "ennen"-kuvaa). Kokonaisarvosanaa ei anneta: vaatii riippumattoman arvion.
+
+## 6. Rakentajan puutteet (käsin tehdyt korjaukset)
+| # | puute | yleinen sääntö | konetarkistus |
+|---|---|---|---|
+| 1 | iso otsikko ylitti oman sarakkeensa, clip-path leikkasi ("Karto"); mikään portti ei huomannut, löytyi kuvasta | teksti pysyy oman laatikkonsa sisällä | **uusi** page_rules "no text spills out of its own box"; todistettu: `tools/badtest/spill.html` kaatuu ("Kartoitus"), korjattu sivu menee läpi. Samalla löysi kaksi oikeaa vikaa hinnat-sivulta (Arvonlisävero, Verkkotunnus, Hinta sovitaan yksilöllisesti) ja yhden esimerkkisivulta (Tarjouspyyntö) |
+| 2 | väliaikaisia kuvia ei ollut kirjattu mihinkään | jokainen `data-pending-photo` nimetään raportissa "väliaikainen" | **uusi** page_rules "every data-pending-photo is listed as temporary in the report" (--report) |
+| 3 | ohituslinkki laskettiin toiseksi täytetyksi painikkeeksi | läpinäkyvä kunnes fokus | olemassa (kaatui ennen korjausta) |
+| 4 | jättiluku ylitti mobiilin leveyden (layout 435 px) | jättiluku ≤ 27vw mobiilissa | olemassa |
+| 5 | mobiilin lennon kaari 7,7 % | arc .38 | olemassa (brand-flight.test) |
+| 6 | hash-navigointi kesken lennon ei lopettanut introa | sivu liittää hashchange → finish() | olemassa (brand-flight.test); moduulin oma puute |
+| 7 | listaosiot, UKK, päätös ja alatunniste 62–92 % tyhjiä | suunnittele peittoon heti: iso otsikko + ankkuroitu grafiikka/kuva | olemassa (page_rules, kaatui monta kertaa). **Varoitus:** tarkistus mittaa laatikoita, ei merkitystä: se hyväksyy myös koristegrafiikan. Käytin tähteä/K:ta/esimerkkisivujen omia aihegrafiikoita ankkureina; se on rehellisesti peittosäännön täyttämistä, ei sisällön parantamista |
+| 8 | heron lead ja painike ilmestyivät ennen otsikkoa | otsikko → lead → painike samalla maskilla | ei konetarkistusta (ajoituksen järjestys; kirjattu oppilokiin ja animaatio-oppaan lakiin 7) |
+| 9 | mobiilin koristegrafiikan marginaali ja `.edit`-paneelin alapadding ylittivät tyhjän välin rajan (118–168 px) | koristeilla ei omaa marginaalia; osioiden väli yksi arvo | olemassa |
+Kaikki rivit ovat `docs/BUILDER_LEARNINGS.md`:n lopussa. Uudet tarkistukset on lisätty `engine/scroll/test/page_rules.test.mjs`:iin (vain lisäyksiä).
+
+## 7. Ei tehty / puuttuu / tarvittava hyväksyntä
+- **Ei tehty:** ennen/jälkeen-vertailu (ei oikeaa "ennen"-sivua; ei keksitä); riippumaton visuaaliarvio; oikeat valokuvat (Canvan kiintiö); fyysinen puhelinmittaus; live-selaintarkistus; kokonaisarvosana x/10.
+- **HOLD:** `demo_origin_gate.py`, `release_safety.py` ja riippumaton arvio puuttuvat tälle versiolle: ei asiakkaalle näytettävää linkkiä. Ei julkaistu, ei git-operaatioita, ei maksullisia kutsuja, ei asennuksia, ei viestejä.
+- **Omistajalta:** (1) Canva-kuvat `KUVALISTA.md`:n mukaan, vaihto `image-plan.md`:n ohjeella; (2) päätös lomakepalvelusta (nyt mailto); (3) lupa julkaisuun vasta riippumattoman arvion jälkeen.
+- Sivu on `noindex`. Kaurivon K-merkki on oma tavaramerkki (v10:n favicon-polku); muita logoja ei ole.
+
+## 8. Suositus
+Odota oikeat kuvat ennen arviota: nykyiset paikanpitäjät rajoittavat vaikutelmaa eniten (etusivun tunnuskuva on kohtuullinen Blender-renderöinti, esimerkkisivujen kuvat ovat piirroksia). Kun kuvat on vaihdettu ja julisteet kuvattu uudelleen, aja kaikki portit ja anna riippumattoman arvioijan katsoa 390/1440-kuvat ja liikesarjat. Harkitse peitto-säännön tarkennusta (ankkuroiva kuva tai teksti, ei pelkkä koristegrafiikka) omistajan päätöksellä.
