@@ -25,6 +25,8 @@ const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 // --widths 821,900,1024 adds in-between desktop widths (all rules run at each); default 390 + 1440
 const argv = process.argv.slice(2), wi = argv.indexOf('--widths');
 const extraWidths = wi >= 0 ? argv.splice(wi, 2)[1].split(',').map(Number) : [];
+// --require-faq: the source site has an FAQ, so every view must carry one (>= 3); otherwise an FAQ is optional but must match its JSON-LD
+const fi = argv.indexOf('--require-faq'), requireFaq = fi >= 0; if (requireFaq) argv.splice(fi, 1);
 const [pagePath, ...hashes] = argv;
 if (!pagePath || !hashes.length) { console.error('usage: node page_rules.test.mjs <page.html> <hash1> [hash2 ...]'); process.exit(2); }
 const MIME = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.woff': 'font/woff', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.svg': 'image/svg+xml' };
@@ -37,6 +39,8 @@ const server = createServer(async (req, res) => {
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const host = `127.0.0.1:${server.address().port}`;
 const base = `http://${host}/${pagePath}`;
+// a view ending in .html is a separate page next to <page> (multi-page sites); anything else is a #hash view
+const urlFor = v => v.endsWith('.html') ? new URL(v, base).href : `${base}#${v}`;
 
 let failures = 0;
 const check = (ok, msg) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${msg}`); if (!ok) failures++; };
@@ -106,7 +110,7 @@ for (const [w, opts] of Object.entries(sizes)) {
     page.on('request', r => { const u = new URL(r.url()); if (/^https?:$/.test(u.protocol) && u.host !== host) foreign.push(u.host); });
     page.on('requestfailed', r => bad.push(`${r.url()} ${r.failure()?.errorText}`));
     page.on('response', r => { if (r.status() >= 400) bad.push(`${r.url()} ${r.status()}`); });
-    await page.goto(`${base}#${hash}`, { waitUntil: 'load' });
+    await page.goto(urlFor(hash), { waitUntil: 'load' });
     await page.waitForTimeout(600);
     // a brand-flight intro (module G) hides the hero until it lands: play it out, then judge the page
     if (await page.evaluate(() => ['idle', 'flying'].includes(window.__brandFlight?.phase))) {
@@ -235,7 +239,8 @@ for (const [w, opts] of Object.entries(sizes)) {
     check(lay.tagHits.length === 0, `${tag} demo tags sit outside the demo frame${lay.tagHits.length ? ' - ' + lay.tagHits.join(' | ') : ''}`);
     check(!!lay.hero, `${tag} first section declares its hero type (data-hero)`);
     heroTypes[hash] = lay.hero;
-    check(lay.faq.length >= 3 && lay.faq.every(q => lay.ldQ.includes(q)), `${tag} own FAQ (>= 3 questions) mirrored in FAQPage JSON-LD (${lay.faq.length} visible, ${lay.ldQ.length} in JSON-LD)`);
+    if (requireFaq) check(lay.faq.length >= 3 && lay.faq.every(q => lay.ldQ.includes(q)), `${tag} own FAQ (>= 3 questions) mirrored in FAQPage JSON-LD (${lay.faq.length} visible, ${lay.ldQ.length} in JSON-LD)`);
+    else if (lay.faq.length) check(lay.faq.every(q => lay.ldQ.includes(q)), `${tag} FAQ mirrored in FAQPage JSON-LD (${lay.faq.length} visible, ${lay.ldQ.length} in JSON-LD)`);
 
     check(errors.length === 0, `${tag} no console/page errors${errors.length ? ' - ' + errors.slice(0, 3).join(' | ') : ''}`);
     check(bad.length === 0, `${tag} no failed requests${bad.length ? ' - ' + bad.slice(0, 3).join(' | ') : ''}`);
@@ -251,7 +256,7 @@ check(hits.length <= 1, `at most one "ei ... vaan" contrast over all views (${hi
 for (const hash of hashes) {
   const ctx = await browser.newContext({ ...sizes['390'], reducedMotion: 'reduce' });
   const page = await ctx.newPage();
-  await page.goto(`${base}#${hash}`, { waitUntil: 'load' });
+  await page.goto(urlFor(hash), { waitUntil: 'load' });
   await page.waitForTimeout(500);
   const h1 = await page.evaluate(inPage.h1State);
   const ovf = await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth);
