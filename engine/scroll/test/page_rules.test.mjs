@@ -27,6 +27,8 @@ const argv = process.argv.slice(2), wi = argv.indexOf('--widths');
 const extraWidths = wi >= 0 ? argv.splice(wi, 2)[1].split(',').map(Number) : [];
 // --require-faq: the source site has an FAQ, so every view must carry one (>= 3); otherwise an FAQ is optional but must match its JSON-LD
 const fi = argv.indexOf('--require-faq'), requireFaq = fi >= 0; if (requireFaq) argv.splice(fi, 1);
+// --report build/report.md: every top-level section must have an id that the build report names (hero type + text model reasoning)
+const ri = argv.indexOf('--report'), reportText = ri >= 0 ? (await import('node:fs')).readFileSync(argv.splice(ri, 2)[1], 'utf8') : null;
 const [pagePath, ...hashes] = argv;
 if (!pagePath || !hashes.length) { console.error('usage: node page_rules.test.mjs <page.html> <hash1> [hash2 ...]'); process.exit(2); }
 const MIME = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.woff': 'font/woff', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.svg': 'image/svg+xml' };
@@ -231,6 +233,51 @@ for (const [w, opts] of Object.entries(sizes)) {
       const ldQ = ld.flatMap(j => (j.mainEntity || []).map(q => q.name));
       return { gap: Math.round(gap), gapAt: Math.round(gapAt), worst: worst / H, worstAt: Math.round(worstAt), clipped: [...new Set(clipped)], small: [...new Set(small)].slice(0, 6), tagHits, hero: hero ? hero.dataset.hero : null, faq, ldQ };
     });
+    // --- 5.12. V10 rules: small text, bands, body size, empty area <= 60 %, text model per section ---
+    const sec = await page.evaluate(async () => {
+      const view = document.querySelector('[data-view].on') || document.querySelector('main') || document.body, vw = innerWidth;
+      const effOp = el => { let o = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') return 0; o *= +cs.opacity; } return o; };
+      const ownText = el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 1);
+      const scale = el => el.offsetHeight ? el.getBoundingClientRect().height / el.offsetHeight : 1;
+      const tops = [...view.querySelectorAll('section, header, footer, [data-section]')].filter(e => !e.parentElement.closest('section, [data-section]') && !e.closest('nav, .pill, .sheet'));
+      const out = [];
+      for (const s of tops) {
+        s.scrollIntoView({ block: 'start' }); await new Promise(r => setTimeout(r, 450));
+        const sticky = [...s.querySelectorAll('*')].find(e => getComputedStyle(e).position === 'sticky');
+        const box = (sticky || s).getBoundingClientRect(); if (box.height < 4 || effOp(s) < .1) continue;
+        const name = s.id || s.className.toString().split(' ')[0] || s.tagName.toLowerCase();
+        const texts = [...s.querySelectorAll('*')].filter(e => ownText(e) && effOp(e) > .1 && e.getBoundingClientRect().width > 0);
+        const small = texts.filter(e => !e.closest('[data-allow-small], [aria-hidden="true"]') && parseFloat(getComputedStyle(e).fontSize) * scale(e) < 13.8).map(e => e.textContent.trim().slice(0, 24));
+        const bodyMin = vw >= 1024 ? 18 : 16;
+        const bodySmall = texts.filter(e => /^(P|LI)$/.test(e.tagName) && e.textContent.trim().length >= 60 && !e.closest('[data-allow-small], footer') && parseFloat(getComputedStyle(e).fontSize) * scale(e) < bodyMin - .2).map(e => e.textContent.trim().slice(0, 24));
+        const visuals = [...s.querySelectorAll('img, canvas, svg, video, iframe, picture, input, textarea, select, button, [data-visual]')].filter(e => effOp(e) > .1);
+        const bgs = [s, ...s.querySelectorAll('*')].filter(e => getComputedStyle(e).backgroundImage !== 'none' && !/gradient/.test(getComputedStyle(e).backgroundImage));
+        const hasVisual = visuals.length + bgs.length > 0;
+        const band = box.height < 140 && texts.length && !s.querySelector('h1, h2, h3') && !hasVisual && !s.closest('[data-allow-band]');
+        // caption strips: a short small line right after a picture/frame (the 'little band after every block')
+        const vis = el => el.matches('img, picture, iframe, canvas, video, svg, figure, [data-demo-frame]') || !!el.querySelector('img, picture, iframe, canvas, video, [data-demo-frame]');
+        const caps = [...s.querySelectorAll('figcaption, p, small, span, div')].filter(e => e.textContent.trim().length > 1 && effOp(e) > .1 && !e.closest('[data-allow-small], [data-allow-band]') && e.textContent.trim().length < 220
+          && parseFloat(getComputedStyle(e).fontSize) * scale(e) < 16 && e.previousElementSibling && vis(e.previousElementSibling)).map(e => e.textContent.trim().slice(0, 24));
+        // covered area: tight text line boxes (Range client rects) + visual boxes, sampled on a 24 px grid inside the section box
+        const rects = [];
+        for (const e of texts) for (const n of e.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { const r = document.createRange(); r.selectNodeContents(n); for (const q of r.getClientRects()) rects.push(q); }
+        for (const e of [...visuals, ...bgs]) rects.push(e.getBoundingClientRect());
+        let tot = 0, cov = 0;
+        for (let y = box.top + 12; y < box.bottom; y += 24) for (let x = box.left + 12; x < box.right; x += 24) { tot++; if (rects.some(q => x >= q.left && x <= q.right && y >= q.top && y <= q.bottom)) cov++; }
+        out.push({ name, id: s.id, model: s.dataset.textModel || null, small: [...new Set(small)].slice(0, 4), bodySmall: [...new Set(bodySmall)].slice(0, 3), band, caps: [...new Set(caps)].slice(0, 3), empty: tot ? 1 - cov / tot : 0 });
+      }
+      scrollTo(0, 0); return out;
+    });
+    const fails = (f, fmt) => sec.filter(f).map(fmt);
+    check(!fails(x => x.small.length, x => 1).length, `${tag} no text under 14px effective outside [data-allow-small]${fails(x => x.small.length, x => ` [${x.name}: ${x.small.join(' | ')}]`).join('')}`);
+    check(!fails(x => x.bodySmall.length, x => 1).length, `${tag} body text >= ${page.viewportSize().width >= 1024 ? 18 : 16}px${fails(x => x.bodySmall.length, x => ` [${x.name}: ${x.bodySmall.join(' | ')}]`).join('')}`);
+    check(!fails(x => x.caps.length, x => 1).length, `${tag} no small caption strips after pictures${fails(x => x.caps.length, x => ` [${x.name}: ${x.caps.join(' | ')}]`).join('')}`);
+    check(!fails(x => x.band, x => 1).length, `${tag} no label bands between blocks${fails(x => x.band, x => ` [${x.name}]`).join('')}`);
+    check(!fails(x => x.empty > .6, x => 1).length, `${tag} every section <= 60 % empty (text line boxes + visuals sampled on a 24px grid)${fails(x => x.empty > .6, x => ` [${x.name} ${(x.empty * 100).toFixed(0)} %]`).join('')}`);
+    if (reportText) {
+      check(sec.every(x => x.model), `${tag} every section declares data-text-model${fails(x => !x.model, x => ` [${x.name}]`).join('')}`);
+      check(sec.every(x => x.id && reportText.includes(x.id)), `${tag} build report names every section id (hero + text model reasoning)${fails(x => !(x.id && reportText.includes(x.id)), x => ` [${x.name}]`).join('')}`);
+    }
     check(lay.worst <= 1.2, `${tag} no empty stretch over 1.2 x viewport height while scrolling (worst ${lay.worst.toFixed(2)} at ${lay.worstAt}px)`);
     { const lim = innerW => innerW < 700 ? 110 : 160; const W = page.viewportSize().width;
       check(lay.gap <= lim(W), `${tag} largest empty gap between content blocks <= ${lim(W)}px (${lay.gap}px at ${lay.gapAt}px)`); }
