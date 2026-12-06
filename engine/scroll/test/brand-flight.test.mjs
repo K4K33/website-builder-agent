@@ -152,6 +152,30 @@ for (const [nm, op] of [['1200', { viewport: { width: 1200, height: 800 } }], ['
     check(await page.evaluate(() => window.__brandFlight.phase !== 'idle'), 'keyboard: Space starts the intro'); }
   await ctx.close();
 }
+// 6.12. owner: no replay in the same session; full K before the flight; content early; no crawling landing.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1200, height: 800 } }); await ctx.addInitScript(() => {
+    window.__t0 = performance.now(); window.__h1At = null; window.__tail = [];
+    const tick = () => { const h = document.querySelector('h1'); if (h && window.__h1At === null) { let o = 1; for (let e = h; e; e = e.parentElement) o *= +getComputedStyle(e).opacity; const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); let n = tw.nextNode(); while (n && !n.textContent.trim()) n = tw.nextNode(); if (n && o > .9) { const rg = document.createRange(); rg.selectNodeContents(n); const q = rg.getClientRects()[0]; if (q && q.bottom > 0 && q.top < innerHeight) { const hit = document.elementFromPoint(q.left + Math.min(q.width / 2, 40), q.top + q.height / 2); if (hit && h.contains(hit) && !document.querySelector('.bf-logo,.bf-cv')) window.__h1At = performance.now() - window.__t0; } } }
+      const S = window.__brandFlight; if (S && S.phase === 'flying' && S.head && S.target) window.__tail.push([performance.now(), Math.hypot(S.head[0] - S.target.x, S.head[1] - S.target.y)]); requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+  const page = await ctx.newPage(); await page.goto(url, { waitUntil: 'load' });
+  if (await page.evaluate(() => window.__brandFlight?.phase === 'idle')) {
+    await page.waitForTimeout(900);
+    const fill = await page.evaluate(() => Math.min(...[...document.querySelectorAll('.bf-logo path')].map(p => +getComputedStyle(p).fillOpacity)));
+    check(fill >= .95, `1200: logo fully drawn and filled before the automatic flight (fill-opacity ${fill.toFixed(2)} at 0.9 s)`);
+    await page.waitForFunction(() => window.__brandFlight.phase === 'landed', null, { timeout: 6000 }).catch(() => {}); await page.waitForTimeout(1200);
+    const h1At = await page.evaluate(() => window.__h1At);
+    check(h1At !== null && h1At <= 2600, `1200: without input the heading is readable by 2.6 s (${h1At === null ? 'never' : Math.round(h1At) + ' ms'})`);
+    const tail = await page.evaluate(() => { const T = window.__tail; if (T.length < 3) return null; const d0 = Math.max(...T.map(x => x[1])), end = T[T.length - 1][0]; const enter = T.find(x => x[1] <= d0 * .03); return enter ? end - enter[0] : 0; });
+    check(tail !== null && tail <= 250, `1200: landing does not crawl (final 3 % of the path in ${tail === null ? '?' : Math.round(tail)} ms, limit 250)`);
+    // same session, back to the page: no replay, header logo and heading at once
+    const links = await page.evaluate(() => [...document.querySelectorAll('a[href]')].map(a => a.href).filter(h => h.startsWith(location.origin) && !h.includes('#')));
+    const here = page.url(); await page.goto(links.find(h => h.split('#')[0] !== here.split('#')[0]) || url, { waitUntil: 'load' }); await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(500);
+    const r = await page.evaluate(() => ({ ph: window.__brandFlight?.phase, layers: !!document.querySelector('.bf-logo,.bf-cv,.bf-hint'), tgt: (() => { const e = document.querySelector('[data-bf-target]'); return e ? +getComputedStyle(e).opacity : 1; })(), h1: window.__h1At }));
+    check(r.ph !== 'idle' && r.ph !== 'flying' && !r.layers && r.tgt === 1 && r.h1 !== null && r.h1 <= 800, `1200: revisit in the same session does not replay the intro (${JSON.stringify(r)})`);
+  }
+  await ctx.close();
+}
 // Pressing any other control (e.g. a mobile menu button) before the flight ends the intro at once.
 {
   const ctx = await browser.newContext({ ...devices['iPhone 13'], viewport: { width: 390, height: 844 } }); const page = await ctx.newPage();
