@@ -147,13 +147,20 @@ for (const [w, opts] of Object.entries(sizes)) {
       const hscroll = [...view.querySelectorAll('*')].filter(e => shown(e) && /(auto|scroll)/.test(getComputedStyle(e).overflowX) && e.scrollWidth > e.clientWidth + 2).map(e => e.tagName.toLowerCase() + '.' + e.className);
       // the same picture twice on one page (size/density variants of one file count as one picture)
       const base = u => (u || '').split('/').pop().split('?')[0].replace(/(-\d{3,4}w?)?(-[12]x)?(@[12]x)?\.(webp|jpe?g|png|avif)$/i, '');
-      const pics = [...view.querySelectorAll('img')].filter(i => i.getBoundingClientRect().width > 40 && !i.closest('[aria-hidden="true"]')).map(i => base(i.currentSrc || i.src));
+      // a poster/screenshot declares the pictures inside it with data-contains="a.png b.png"; those count as shown too
+      const pics = [...view.querySelectorAll('img')].filter(i => i.getBoundingClientRect().width > 40 && !i.closest('[aria-hidden="true"]')).flatMap(i => [base(i.currentSrc || i.src), ...(i.dataset.contains || '').split(/\s+/).filter(Boolean).map(base)]);
       const dupPics = [...new Set(pics.filter((p, i) => p && pics.indexOf(p) !== i))];
       // AI-generated pictures ([data-ai]) must say they are illustrations: in their alt or in their figure/caption group
-      const aiUnlabelled = [...view.querySelectorAll('img[data-ai]')].filter(i => !/havainnekuva/i.test(i.alt + ' ' + ((i.closest('figure, [data-ai-group]') || {}).textContent || ''))).map(i => (i.currentSrc || i.src).split('/').pop());
+      // the label must be visible text next to the picture (figure / [data-ai-group] / two levels up), not only alt (owner 6.12.)
+      const shownText = el => !!el && el.getBoundingClientRect().height > 0 && getComputedStyle(el).visibility !== 'hidden';
+      const aiUnlabelled = [...view.querySelectorAll('img[data-ai]')].filter(i => { if (i.getBoundingClientRect().width < 40) return false;
+        const box = i.closest('figure, [data-ai-group]') || i.parentElement?.parentElement || i.parentElement;
+        return ![...box.querySelectorAll('*')].some(e => e !== i && shownText(e) && [...e.childNodes].some(n => n.nodeType === 3 && /havainnekuva/i.test(n.textContent))); }).map(i => (i.currentSrc || i.src).split('/').pop());
       // CSS brace balance per stylesheet: one stray '}' silently drops every rule after it (v10 intro bug)
       const cssBad = []; for (const el of document.querySelectorAll('style')) { const c = el.textContent.replace(/\/\*[\s\S]*?\*\//g, '').replace(/"[^"]*"|'[^']*'/g, ''); let d = 0; for (const ch of c) { if (ch === '{') d++; else if (ch === '}' && --d < 0) break; } if (d !== 0) cssBad.push('inline <style> ' + (d < 0 ? 'extra }' : 'unclosed {')); }
-      return { filled: [...new Set(filled)], dup, title: document.title, desc: desc ? desc.content : '', sliders, hscroll, std: document.compatMode === 'CSS1Compat', iw: innerWidth, dupPics, cssBad, aiUnlabelled };
+      const sents = (view.innerText || '').split(/(?<=[.!?])\s+|\n+/).map(x => x.trim().toLowerCase().replace(/\s+/g, ' ')).filter(x => x.split(' ').length >= 6);
+      const repeated = [...new Set(sents.filter((x, i) => sents.indexOf(x) !== i))].map(x => x.slice(0, 50));
+      return { filled: [...new Set(filled)], dup, repeated, viewText: (view.innerText || '').toLowerCase(), title: document.title, desc: desc ? desc.content : '', sliders, hscroll, std: document.compatMode === 'CSS1Compat', iw: innerWidth, dupPics, cssBad, aiUnlabelled };
     });
     check(vw.filled.length <= 1, `${tag} filled-button links use one label (${vw.filled.join(' | ')})`);
     check(vw.sliders.length === 0 && vw.hscroll.length === 0, `${tag} no sliders outside a before/after comparison, no sideways-scrolling lists${vw.sliders.length + vw.hscroll.length ? ' - ' + [...vw.sliders, ...vw.hscroll].join(' | ') : ''}`);
@@ -162,8 +169,11 @@ for (const [w, opts] of Object.entries(sizes)) {
     vw.cssBad.push(...await page.evaluate(async () => { const out = []; for (const l of document.querySelectorAll('link[rel=stylesheet]')) { if (new URL(l.href).host !== location.host) continue;
       const c = (await (await fetch(l.href)).text()).replace(/\/\*[\s\S]*?\*\//g, '').replace(/"[^"]*"|'[^']*'/g, ''); let d = 0; for (const ch of c) { if (ch === '{') d++; else if (ch === '}' && --d < 0) break; } if (d !== 0) out.push(l.getAttribute('href') + (d < 0 ? ' extra }' : ' unclosed {')); } return out; }));
     check(vw.cssBad.length === 0, `${tag} stylesheets have balanced braces${vw.cssBad.length ? ' - ' + vw.cssBad.join(' | ') : ''}`);
-    check(vw.aiUnlabelled.length === 0, `${tag} AI pictures ([data-ai]) labelled as havainnekuva${vw.aiUnlabelled.length ? ' - ' + vw.aiUnlabelled.join(' | ') : ''}`);
+    check(vw.aiUnlabelled.length === 0, `${tag} AI pictures ([data-ai]) carry a visible havainnekuva label (not only alt)${vw.aiUnlabelled.length ? ' - ' + vw.aiUnlabelled.join(' | ') : ''}`);
     check(vw.dupPics.length === 0, `${tag} no picture shown twice on the page${vw.dupPics.length ? ' - ' + vw.dupPics.join(' | ') : ''}`);
+    check(vw.repeated.length === 0, `${tag} no sentence repeated on the page${vw.repeated.length ? ' - ' + vw.repeated.join(' | ') : ''}`);
+    { const fi = JSON.parse((await import('node:fs')).readFileSync(new URL('../../../docs/fi-kielenhuolto.json', import.meta.url), 'utf8')).patterns.filter(p => vw.viewText.includes(p.re.toLowerCase()));
+      check(fi.length === 0, `${tag} no known clumsy Finnish (docs/fi-kielenhuolto.json)${fi.length ? ' - ' + fi.map(p => `"${p.re}": ${p.why}`).join(' | ') : ''}`); }
     check(vw.dup.length === 0, `${tag} no repeated heading in the view${vw.dup.length ? ' - ' + vw.dup.join(' | ') : ''}`);
     check(vw.title.length >= 15 && vw.desc.length >= 50, `${tag} descriptive <title> and meta description (${vw.title.length}/${vw.desc.length} chars)`);
 

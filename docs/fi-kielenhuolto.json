@@ -1,0 +1,9 @@
+{
+  "doc": "Tunnetut kömpelöt tai konekäännösmäiset ilmaukset Kaurivon sivuilla (page_rules hakee näkyvästä tekstistä, kirjainkoko ei ratkaise). Osittainen tarkistus: lisää aina uusi löydös tähän; varsinainen kielentarkistus tehdään lukemalla.",
+  "patterns": [
+    { "re": "sisältää tarpeen mukaan", "why": "jäykkä; kerro mitä sisältyy" },
+    { "re": "täytät lomakkeen, siihen menee", "why": "pilkkuliitos; esim. 'Lomakkeen täyttämiseen menee pari minuuttia.'" },
+    { "re": ", siihen menee", "why": "pilkkuliitos" },
+    { "re": "laajemman sivuston sisällön", "why": "toistava ja epämääräinen" }
+  ]
+}
