@@ -153,3 +153,18 @@ Julisteet (poster-*.jpg) kuvattu uudelleen uusilla kuvilla (tools/posters.cjs) j
 - kuura-sali: valopisteet lumessa ikkunan takana = sisäkynttilöiden ja kattovalojen heijastus ikkunalasissa → fysikaalisesti uskottava, ei virhe.
 - Tarkkuus: kuura-sali täysleveänä herona 1440 px:llä: 1× näytöllä skaala 1,05 (1376→1440), ei häiritse; **2× (Retina) näytöllä ~2,2× ylösskaalaus, puiden ja oksien yksityiskohdat selvästi pehmeitä**. Ehdotus: generoi kuura-sali 2K-kokoisena (≥ 2560 px leveä, 16:9). Kuvia ei skaalattu eikä pakattu.
 - Rakentajan puute (6.12.): Sirun hintalistan rivipäällekkäisyys 390/1440 löytyi vasta kuvasta → uusi yleinen sääntö + tarkistus "no two text lines overlap" (BUILDER_LEARNINGS 6.12.), korjattu flex-wrap-rivillä, portit uudelleen.
+
+### 13c. Kuvien paino (6.12.2026, omistajan sääntö)
+Alkuperäiset muuttamattomina kansiossa `originals/` (repossa `preview/kaurivo-uusi-alkuperaiset/`, ei tarjoilla sivulla) + MANIFEST.md (tiiviste, koko, C2PA-tila). Sivulla kevennetty webp natiivikoossa: 32–98 kt/kuva (oli 1,4–1,8 Mt PNG). Sivukansio 9,6 Mt → 1,1 Mt. Sivuversioon alkuperätiedot eivät siirry; ne säilyvät alkuperäisessä.
+Avoimet: kaurivo-lava ei toimitettu → väliaikainen Blender-hero (avoin). Korjatut siru-tila, ahven-kylpyhuone ja C2PA-kuura-sali ilmoitettu toimitetuiksi 6.12., mutta tiedostoja ei tullut sessioon → odotetaan.
+
+### 13d. Korjatut kuvat (6.12.2026, kaurivo-korjatut-kuvat.zip, SHA-256 tarkistettu TIIVISTEET.txt:tä vastaan: kaikki täsmäävät)
+| kuva | lähde | C2PA | sha256 |
+|---|---|---|---|
+| kuura-sali.jpg | Gemini-alkuperäinen (Nano Banana), omistaja | **mukana** (Google C2PA Media Services; c2pa/jumb-lohko löytyy) | 7f766e97d5161713d07740ed2bcc02d3… |
+| siru-tila.png | Nano Banana, omistaja, korjattu (peilimäinen paneeli poistettu) – alkuperämerkintä ei mukana | ei (tuli chatin kautta) | d124a6e11ff838c6c4cc6465817d91d8… |
+| ahven-kylpyhuone.png | Nano Banana, omistaja, korjattu (WC:n logo poistettu) – alkuperämerkintä ei mukana | ei (tuli chatin kautta) | 62ca663a2269d8b3bc2a1284207164b8… |
+Tarkistettu katsomalla: WC:n logo poistunut, peilipaneeli poistunut (vasemmalla nyt ikkunan karmi), kuura-sali ok.
+**Poikkeus minimikokoon:** kuura-sali 1376×768 (alle 1600 px), koska 2K-generointi ei onnistunut (token-raja AI Studiossa); omistaja hyväksyi 6.12. **Avoin huomio:** täysleveänä herona 1440 px:llä 1×-näytöllä skaala ~1,05 (ei häiritse); 2×-näytöllä ~2,1× ylösskaalaus, puiden yksityiskohdat pehmeitä (näkyy).
+Päätös (omistaja 6.12.): alkuperäiset repon omaan kansioon sellaisinaan (preview/kaurivo-uusi-alkuperaiset/), sivulle kevyt webp painorajan mukaan (50–78 kt); C2PA säilyy vain alkuperäisessä, sivun tekoälymerkintä (Havainnekuva, kuvitteellinen yritys, data-ai) kertoo yleisölle. Vanhat versiot (kuura-sali.png, siru-tila.png, ahven-kylpyhuone.png) korvattu; ne säilyvät git-historiassa.
+Avoin: kaurivo-lava ei toimitettu → väliaikainen Blender-hero (data-pending-photo).
