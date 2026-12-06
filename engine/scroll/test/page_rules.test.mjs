@@ -322,6 +322,10 @@ for (const [w, opts] of Object.entries(sizes)) {
       check(sec.every(x => x.model), `${tag} every section declares data-text-model${fails(x => !x.model, x => ` [${x.name}]`).join('')}`);
       check(sec.every(x => x.id && reportText.includes(x.id)), `${tag} build report names every section id (hero + text model reasoning)${fails(x => !(x.id && reportText.includes(x.id)), x => ` [${x.name}]`).join('')}`);
     }
+    // picture weight on the page (owner 6.12.): each loaded picture <= 300 kB, all pictures of the page <= 1.5 MB (read after the scroll walk, so lazy ones count)
+    const wt = await page.evaluate(() => performance.getEntriesByType('resource').filter(r => /\.(png|jpe?g|webp|avif|gif)(\?|$)/i.test(r.name)).map(r => [r.name.split('/').pop(), r.encodedBodySize || r.transferSize || 0]));
+    const heavy = wt.filter(([, b]) => b > 300 * 1024).map(([n, b]) => `${n} ${Math.round(b / 1024)} kB`), total = wt.reduce((a, [, b]) => a + b, 0);
+    check(heavy.length === 0 && total <= 1.5 * 1024 * 1024, `${tag} picture weight: each <= 300 kB, page total <= 1.5 MB (total ${Math.round(total / 1024)} kB${heavy.length ? '; heavy: ' + heavy.join(' | ') : ''})`);
     check(lay.worst <= 1.2, `${tag} no empty stretch over 1.2 x viewport height while scrolling (worst ${lay.worst.toFixed(2)} at ${lay.worstAt}px)`);
     { const lim = innerW => innerW < 700 ? 110 : 160; const W = page.viewportSize().width;
       check(lay.gap <= lim(W), `${tag} largest empty gap between content blocks <= ${lim(W)}px (${lay.gap}px at ${lay.gapAt}px)`); }
