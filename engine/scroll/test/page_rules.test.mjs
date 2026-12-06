@@ -294,7 +294,17 @@ for (const [w, opts] of Object.entries(sizes)) {
           if (q.right > innerWidth + 1 || q.left < -1) cut.push(n.textContent.trim().slice(0, 20));
           for (let a = e; a && a !== document.body; a = a.parentElement) { const cs = getComputedStyle(a); if (cs.overflowX !== 'visible' || cs.clipPath !== 'none') { const c = a.getBoundingClientRect(); if (q.right > c.right + 1 || q.left < c.left - 1) { cut.push(n.textContent.trim().slice(0, 20)); break; } } }
           for (const im of shots) if (q.left < im.right - 2 && q.right > im.left + 2 && q.top < im.bottom - 2 && q.bottom > im.top + 2) { overShot.push(n.textContent.trim().slice(0, 20)); break; } }
-        out.push({ name, id: s.id, model: s.dataset.textModel || null, small: [...new Set(small)].slice(0, 4), bodySmall: [...new Set(bodySmall)].slice(0, 3), band, caps: [...new Set(caps)].slice(0, 3), cut: [...new Set(cut)].slice(0, 4), overShot: [...new Set(overShot)].slice(0, 4), empty: tot ? 1 - cov / tot : 0 });
+        // two different text elements whose rendered lines overlap (e.g. a long label running into a price on a phone)
+        // per text node (a label and a price nested in it can collide too); vertical extent = glyph ink, not the tall line box of giant type
+        const lines = []; for (const e of texts) for (const n of e.childNodes) if (n.nodeType === 3 && n.textContent.trim()) {
+          const cs = getComputedStyle(e), c = (window.__inkCtx ||= document.createElement('canvas').getContext('2d')); c.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; c.letterSpacing = '0px';
+          const m = c.measureText(n.textContent.trim()), pad = m.fontBoundingBoxAscent - m.actualBoundingBoxAscent, inkH = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+          const r = document.createRange(); r.selectNodeContents(n);
+          for (const q of r.getClientRects()) if (q.width > 2) { const top = q.top + (q.height - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + pad; lines.push([n, { left: q.left, right: q.right, top, bottom: top + inkH, height: inkH }, n.textContent.trim().slice(0, 18)]); } }
+        const overlap = [];
+        for (let i = 0; i < lines.length; i++) for (let j = i + 1; j < lines.length; j++) { const [ea, a, ta] = lines[i], [eb, b, tb] = lines[j]; if (ea === eb) continue;
+          const w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); if (w > 3 && h > Math.min(a.height, b.height) * .35) overlap.push(ta + ' / ' + tb); }
+        out.push({ name, id: s.id, model: s.dataset.textModel || null, small: [...new Set(small)].slice(0, 4), bodySmall: [...new Set(bodySmall)].slice(0, 3), band, caps: [...new Set(caps)].slice(0, 3), cut: [...new Set(cut)].slice(0, 4), overlap: [...new Set(overlap)].slice(0, 4), overShot: [...new Set(overShot)].slice(0, 4), empty: tot ? 1 - cov / tot : 0 });
       }
       scrollTo(0, 0); return out;
     });
@@ -303,6 +313,7 @@ for (const [w, opts] of Object.entries(sizes)) {
     check(!fails(x => x.bodySmall.length, x => 1).length, `${tag} body text >= ${page.viewportSize().width >= 1024 ? 18 : 16}px${fails(x => x.bodySmall.length, x => ` [${x.name}: ${x.bodySmall.join(' | ')}]`).join('')}`);
     check(!fails(x => x.caps.length, x => 1).length, `${tag} no small caption strips after pictures${fails(x => x.caps.length, x => ` [${x.name}: ${x.caps.join(' | ')}]`).join('')}`);
     check(!fails(x => x.cut.length, x => 1).length, `${tag} rendered text not cut by a clipping box or the viewport${fails(x => x.cut.length, x => ` [${x.name}: ${x.cut.join(' | ')}]`).join('')}`);
+    check(!fails(x => x.overlap.length, x => 1).length, `${tag} no two text lines overlap${fails(x => x.overlap.length, x => ` [${x.name}: ${x.overlap.join(' | ')}]`).join('')}`);
     check(!fails(x => x.overShot.length, x => 1).length, `${tag} text sits on a picture only if it is declared text-free ([data-text-free])${fails(x => x.overShot.length, x => ` [${x.name}: ${x.overShot.join(' | ')}]`).join('')}`);
     check(!fails(x => x.band, x => 1).length, `${tag} no label bands between blocks${fails(x => x.band, x => ` [${x.name}]`).join('')}`);
     check(!fails(x => x.empty > .6, x => 1).length, `${tag} every section <= 60 % empty (text line boxes + visuals sampled on a 24px grid)${fails(x => x.empty > .6, x => ` [${x.name} ${(x.empty * 100).toFixed(0)} %]`).join('')}`);
