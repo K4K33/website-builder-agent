@@ -296,7 +296,8 @@ for (const [w, opts] of Object.entries(sizes)) {
           for (const im of shots) if (q.left < im.right - 2 && q.right > im.left + 2 && q.top < im.bottom - 2 && q.bottom > im.top + 2) { overShot.push(n.textContent.trim().slice(0, 20)); break; } }
         // two different text elements whose rendered lines overlap (e.g. a long label running into a price on a phone)
         // per text node (a label and a price nested in it can collide too); vertical extent = glyph ink, not the tall line box of giant type
-        const lines = []; for (const e of texts) for (const n of e.childNodes) if (n.nodeType === 3 && n.textContent.trim()) {
+        // closed <details> content is hidden by the UA (content-visibility), not by opacity/display: skip it
+        const lines = []; for (const e of texts.filter(x => !(x.closest('details:not([open])') && !x.closest('summary')))) for (const n of e.childNodes) if (n.nodeType === 3 && n.textContent.trim()) {
           const cs = getComputedStyle(e), c = (window.__inkCtx ||= document.createElement('canvas').getContext('2d')); c.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; c.letterSpacing = '0px';
           const m = c.measureText(n.textContent.trim()), pad = m.fontBoundingBoxAscent - m.actualBoundingBoxAscent, inkH = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
           const r = document.createRange(); r.selectNodeContents(n);

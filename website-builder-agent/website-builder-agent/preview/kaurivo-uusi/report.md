@@ -130,3 +130,26 @@ Rakenne (H20): koko ensimmäinen näkymä on lupaus ("Kerro yrityksestäsi. Teem
 | 3 | kuvateksti osui posterin omaan tekstiin | page_rules: "text sits on a picture only if declared text-free" |
 | 4 | osiot täytettiin koristeilla | page_rules: tyhjä ala ei laske koristeita (aria-hidden, alt="", data-decor) |
 **Huomio koordinaattorille:** uusi muste-tarkistus käyttää jaettua canvas-kontekstia (`window.__inkCtx`) ja asettaa `letterSpacing = cs.letterSpacing`. Arvo "normal" on canvasille virheellinen ja jättää edellisen (esim. -0,06em) voimaan, joten pienen tekstin ink-mittaus siirtyy vasemmalle (Sirun "Varaa aika": left -1,5 px) ja antaa väärän hälytyksen jokaisen tiukkamerkkisen otsikon jälkeen. Kiersin sivulla (`letter-spacing:.001px` demojen teksteissä); tarkistus kannattaa korjata (`'normal'` → `'0px'`). En muuttanut testiä.
+
+## 13. Valokuvat vaihdettu (6.12.2026)
+**Lähde:** Nano Banana (Googlen Gemini), omistaja generoi, kaupallinen käyttö Googlen ehtojen ja Generative AI Prohibited Use Policy -käytännön mukaan. **Täysi ehtojen tarkistus tekemättä.** Ehtoja ei ole varmistettu; omistajan tiedot perustuvat hakutuloksiin (Google ei väitä omistavansa tuotettua sisältöä; SynthID ja C2PA säilyvät Geminin kuvissa). Canvan ehdot eivät koske näitä kuvia.
+**C2PA:** ei C2PA-tietoa toimitetussa tiedostossa (kuvat saapuivat keskustelun kautta; tarkistettu: ei c2pa/jumb-lohkoa). Mitään ei ole lisätty eikä poistettu. Jos omistaja toimittaa myöhemmin alkuperäiset Geminin lataukset, ne vaihdetaan muuttamattomina. SynthID-vesileimaa ei voi todentaa tiedostosta.
+Kuvat käytetty muuttamattomina (sha256 ennen = jälkeen), merkitty `data-ai` ja "Havainnekuva, kuvitteellinen yritys". Ei skaalattu eikä pakattu.
+
+| tiedosto | koko | sha256 (16) | käyttö | tarkistus |
+|---|---|---|---|---|
+| ahven-kylpyhuone.png | 1376×768 | 47f9ec94b73816a9 | palvelut #alku, demot/ahven | WC, allas, laatat, suihku ✓, suorat linjat ✓, ei peiliä ✓; **huomio: WC-istuimen reunassa pieni merkkiteksti (mahdollinen haamulogo)** |
+| ahven-laatat.png | 1024×1024 | 36721c9365dba67d | demot/ahven | ✓ |
+| kuura-kattaus.png | 1024×1024 | b1e72e234c5f5704 | demot/kuura | ✓ |
+| kuura-sali.png | 1376×768 | b8ff45d2062915a6 | palvelut #alku, demot/kuura | ✓ (kynttilöiden heijastus ikkunassa uskottava) |
+| siru-tila.png | 1376×768 | 0332df14c5286e64 | palvelut #alku, demot/siru | **huomiot: vasemmassa reunassa kapea mahdollinen peilipinta; kahdessa pumppupullossa pienet tarrat; tuolina nojatuoli eikä kampaamotuoli** |
+| siru-tuoli.png | 928×1152 | b1398bdeba4ae9bc | demot/siru | ✓ |
+Puuttuu: kaurivo-lava (etusivun hero) → väliaikainen kuva jää (`data-pending-photo`). Kuvat ovat pyydettyä (≥ 1600 px) pienempiä; 1440 px -leveydellä täysleveä Kuura-hero skaalautuu hieman ylös.
+Julisteet (poster-*.jpg) kuvattu uudelleen uusilla kuvilla (tools/posters.cjs) ja merkitty `data-ai` + "havainnekuva".
+
+### 13b. Täysikokoinen tarkistus ja tarkkuus (6.12.2026)
+- ahven-kylpyhuone: WC-istuimen kyljessä pieni lukukelvoton **logomainen merkintä (haamulogo)** → selvä sääntörikkomus (ei logoja/haamutekstiä) → **pyydetty omistajalta korjattu kuva** (sama kehote + "plain toilet without any marks or logos"). Väliaikaisesti käytössä.
+- siru-tila: vasemman reunan seinälevyn alakulmassa heijastuu kasvin lehti → pinta on **peili**; heijastus vähäinen ja uskottava, mutta sääntö "ei peilejä" → lievä; korjattu kuva suositeltava (kehotteeseen "no mirror, plain wooden wall on the left").
+- kuura-sali: valopisteet lumessa ikkunan takana = sisäkynttilöiden ja kattovalojen heijastus ikkunalasissa → fysikaalisesti uskottava, ei virhe.
+- Tarkkuus: kuura-sali täysleveänä herona 1440 px:llä: 1× näytöllä skaala 1,05 (1376→1440), ei häiritse; **2× (Retina) näytöllä ~2,2× ylösskaalaus, puiden ja oksien yksityiskohdat selvästi pehmeitä**. Ehdotus: generoi kuura-sali 2K-kokoisena (≥ 2560 px leveä, 16:9). Kuvia ei skaalattu eikä pakattu.
+- Rakentajan puute (6.12.): Sirun hintalistan rivipäällekkäisyys 390/1440 löytyi vasta kuvasta → uusi yleinen sääntö + tarkistus "no two text lines overlap" (BUILDER_LEARNINGS 6.12.), korjattu flex-wrap-rivillä, portit uudelleen.
