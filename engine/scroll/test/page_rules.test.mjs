@@ -182,6 +182,64 @@ for (const [w, opts] of Object.entries(sizes)) {
     check(vw.needless.length === 0, `${tag} form/FAQ/price-list sections record why the business needs them (data-need, >= 20 chars)${vw.needless.length ? ' - ' + vw.needless.join(' | ') : ''}`);
     check(vw.shotCrop.length === 0, `${tag} page screenshots are not cropped sideways (object-fit:cover vs height attribute)${vw.shotCrop.length ? ' - ' + vw.shotCrop.join(' | ') : ''}`);
     check(vw.dupPics.length === 0, `${tag} no picture shown twice on the page${vw.dupPics.length ? ' - ' + vw.dupPics.join(' | ') : ''}`);
+    // --- 8.12. owner rules: frames never cover each other or page content; screenshots whole and declared; heading clear of the next rule; example frames example-sized ---
+    const fr = await page.evaluate(async () => {
+      const shown = e => { const q = e.getBoundingClientRect(); if (q.width < 2 || q.height < 2) return false; for (let a = e; a && a.nodeType === 1; a = a.parentElement) { const cs = getComputedStyle(a); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < .05) return false; } return true; };
+      const hit = (a, b, m = 1) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > m && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > m;
+      const frames = [...document.querySelectorAll('[data-demo-frame]')].filter(shown);
+      const cover = new Set();
+      // parallax moves frames while scrolling: test with the page at the top and with each frame's centre in the viewport centre
+      const stops = [0, ...frames.map(f => Math.max(0, f.getBoundingClientRect().top + scrollY + f.offsetHeight / 2 - innerHeight / 2))];
+      for (const y of [...new Set(stops.map(Math.round))]) { scrollTo(0, y); await new Promise(r => setTimeout(r, 120));
+        const fr = frames.map(f => [f, f.getBoundingClientRect()]);
+        for (let i = 0; i < fr.length; i++) for (let k = i + 1; k < fr.length; k++) if (hit(fr[i][1], fr[k][1])) cover.add(`frame over frame (${fr[i][0].dataset.relates || i} / ${fr[k][0].dataset.relates || k})`);
+        // content outside the frame: text lines, buttons/links, inputs, the havainnekuva label
+        const own = [];
+        for (const e of document.querySelectorAll('main *')) { if (!shown(e) || e.closest('[data-demo-frame]')) continue;
+          if (e.matches('a, button, input, select, textarea, [data-cta]')) own.push([e, e.getBoundingClientRect(), (e.textContent || e.tagName).trim().slice(0, 24)]);
+          for (const n of e.childNodes) if (n.nodeType === 3 && n.textContent.trim().length > 1) { const r = document.createRange(); r.selectNodeContents(n); for (const q of r.getClientRects()) if (q.width > 2) own.push([e, q, n.textContent.trim().slice(0, 24)]); } }
+        for (const [f, q] of fr) for (const [e, r, t] of own) if (!f.contains(e) && hit(q, r, 2)) cover.add(`frame over "${t}"`); }
+      scrollTo(0, 0);
+      // screenshots: whole (no crop of their own height or width), declared capture bounds
+      const shots = [...document.querySelectorAll('img')].filter(i => (i.hasAttribute('data-shot') || /\/shots\//.test(i.currentSrc || i.src) || i.closest('[data-compare]')) && shown(i) && i.naturalWidth);
+      const cutH = [], undeclared = [];
+      for (const i of shots) { const r = i.getBoundingClientRect(), fit = getComputedStyle(i).objectFit, name = (i.currentSrc || i.src).split('/').pop();
+        let vis = fit === 'cover' ? Math.min(1, (r.height / r.width) / (i.naturalHeight / i.naturalWidth)) : fit === 'none' ? Math.min(1, r.height / i.naturalHeight) : 1;
+        let top = r.top, bot = r.bottom; for (let a = i.parentElement; a && a !== document.body; a = a.parentElement) { const cs = getComputedStyle(a); if (cs.overflowY !== 'visible' || cs.clipPath !== 'none') { const c = a.getBoundingClientRect(); top = Math.max(top, c.top); bot = Math.min(bot, c.bottom); } }
+        vis *= Math.max(0, bot - top) / r.height;
+        if (vis < .98) cutH.push(`${name} shows ${(vis * 100).toFixed(0)} % of its height`);
+        // capture bounds: 'element' = a whole element of the demo; 'screen' = a device screen, only inside a frame that shows that screen
+        const src = i.parentElement.tagName === 'PICTURE' ? [...i.parentElement.querySelectorAll('source')].find(x => (i.currentSrc || '').endsWith(x.srcset.trim().split(/\s+/)[0].split('/').pop())) : null;
+        const clip = (src && src.dataset.shotClip) || i.dataset.shotClip;
+        if ((i.hasAttribute('data-shot') || /\/shots\//.test(i.currentSrc || i.src)) && !(clip === 'element' || (clip === 'screen' && i.closest('[data-demo-frame]')))) undeclared.push(`${name} (${clip || 'none'})`); }
+      // a before/after pair ([data-compare]) is shown at one size
+      const pairs = [];
+      for (const c of document.querySelectorAll('[data-compare]')) { const r = [...c.querySelectorAll('img')].filter(shown).map(i => i.getBoundingClientRect());
+        if (r.length > 1 && r.some(q => Math.abs(q.width - r[0].width) > r[0].width * .02 || Math.abs(q.height - r[0].height) > r[0].height * .02)) pairs.push(r.map(q => `${Math.round(q.width)}x${Math.round(q.height)}`).join(' vs ')); }
+      // heading ink (descenders included) clear of the next hairline rule below it
+      const tight = [], ctx = document.createElement('canvas').getContext('2d');
+      for (const h of [...document.querySelectorAll('main h1, main h2, main h3')].filter(shown)) {
+        let nx = h.nextElementSibling; if (!nx) continue;
+        h.scrollIntoView({ block: 'center' }); await new Promise(r => setTimeout(r, 900));   // reveal transforms settle before measuring
+        const ruled = [nx, ...nx.querySelectorAll('*')].find(e => shown(e) && (parseFloat(getComputedStyle(e).borderTopWidth) > 0 || e.tagName === 'HR') && e.getBoundingClientRect().top >= h.getBoundingClientRect().top);
+        if (!ruled) continue;
+        const cs = getComputedStyle(h); ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+        const tn = [...h.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).pop(); if (!tn) continue;
+        const rg = document.createRange(); rg.selectNodeContents(tn); const rs = [...rg.getClientRects()]; const last = rs[rs.length - 1]; if (!last) continue;
+        const m = ctx.measureText(h.textContent.trim()), fA = m.fontBoundingBoxAscent, fD = m.fontBoundingBoxDescent;
+        const base = last.top + (last.height - (fA + fD)) / 2 + fA, ink = base + m.actualBoundingBoxDescent;
+        const gap = ruled.getBoundingClientRect().top - ink, need = Math.max(16, parseFloat(cs.fontSize) * .2);
+        if (gap < need) tight.push(`"${h.textContent.trim().slice(0, 24)}" ${gap.toFixed(0)}px < ${need.toFixed(0)}px`); }
+      // an example frame outside the hero is example-sized: at most 70 % of the viewport height
+      const big = [...document.querySelectorAll('[data-demo-frame]')].filter(f => shown(f) && !f.closest('[data-hero]') && f.getBoundingClientRect().height > innerHeight * .7).map(f => `${f.dataset.relates || 'frame'} ${Math.round(f.getBoundingClientRect().height)}px`);
+      return { cover: [...cover].slice(0, 6), cutH, undeclared, pairs, tight, big };
+    });
+    check(fr.cover.length === 0, `${tag} demo frames cover no other frame, text, button or havainnekuva label (scrolled to top and to each frame)${fr.cover.length ? ' - ' + fr.cover.join(' | ') : ''}`);
+    check(fr.cutH.length === 0, `${tag} screenshots and compared pictures show their whole height (no bottom crop)${fr.cutH.length ? ' - ' + fr.cutH.join(' | ') : ''}`);
+    check(fr.undeclared.length === 0, `${tag} screenshots declare capture bounds (data-shot-clip="element", or "screen" inside a device frame)${fr.undeclared.length ? ' - ' + fr.undeclared.join(' | ') : ''}`);
+    check(fr.pairs.length === 0, `${tag} before/after pictures ([data-compare]) are the same size${fr.pairs.length ? ' - ' + fr.pairs.join(' | ') : ''}`);
+    check(fr.tight.length === 0, `${tag} heading ink clears the next rule by >= max(16px, .2em)${fr.tight.length ? ' - ' + fr.tight.join(' | ') : ''}`);
+    check(fr.big.length === 0, `${tag} example frames outside the hero are <= 70 % of the viewport height${fr.big.length ? ' - ' + fr.big.join(' | ') : ''}`);
     check(vw.repeated.length === 0, `${tag} no sentence repeated on the page${vw.repeated.length ? ' - ' + vw.repeated.join(' | ') : ''}`);
     { const fi = JSON.parse((await import('node:fs')).readFileSync(new URL('../../../docs/fi-kielenhuolto.json', import.meta.url), 'utf8')).patterns.filter(p => vw.viewText.includes(p.re.toLowerCase()));
       check(fi.length === 0, `${tag} no known clumsy Finnish (docs/fi-kielenhuolto.json)${fi.length ? ' - ' + fi.map(p => `"${p.re}": ${p.why}`).join(' | ') : ''}`); }

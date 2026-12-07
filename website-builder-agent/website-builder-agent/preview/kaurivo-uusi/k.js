@@ -13,7 +13,8 @@
   $('[data-rv], .h12').forEach(el => io ? io.observe(el) : el.classList.add('on'));
   // H8: selain ja puhelin liikkuvat eri nopeuksilla heron poistuessa (ero <= 60 px)
   const stage = $('.stage')[0];
-  if (stage && !rm) {
+  // 8.12. vain kun kehykset ovat otsikon vieressä (>= 1400): pinottuna nousu veisi kehyksen tekstin tai toisen kehyksen päälle
+  if (stage && !rm && matchMedia('(min-width:1400px)').matches) {
     const br = stage.querySelector('.br'), ph = stage.querySelector('.ph'); let t = false;
     const f = () => { t = false; const p = Math.min(1, Math.max(0, scrollY / innerHeight)); br.style.transform = `translateY(${(-p * 18).toFixed(1)}px)`; ph.style.transform = `translateY(${(-p * 72).toFixed(1)}px)`; };
     addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(f); } }, { passive: true });

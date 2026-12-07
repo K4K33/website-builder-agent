@@ -28,11 +28,11 @@
   "H8": {
     "name": "tuote-UI sankarina",
     "kaurivo_use": "Etusivu: aidot Kuura-, Siru- ja Ahven-esimerkkisivut selain- ja puhelinkehyksissä porrastettuina. Tuote (verkkosivu) on itse kuva.",
-    "grid": "12 saraketta, sisältö max 1280 px. Otsikkopalsta 5/12 vasemmalla ylhäällä, laitteet 7/12 oikealla ja porrastettuna sarakerajan yli (selain taakse, puhelin eteen ja alemmas). Epäsymmetrinen; laitteiden alareuna ei ole otsikon alareunan tasossa.",
+    "grid": "12 saraketta, sisältö max 1280–1640 px. Otsikkopalsta vähintään ~460 px vasemmalla, laitteet oikealla VIEREKKÄIN (selain + puhelin), alareunat samassa tasossa; korkeudet sovitetaan laskemalla (puhelimen leveys = 24 px + 0,557 × selaimen leveys). Kehys ei koskaan peitä toista kehystä, tekstiä, painiketta eikä havainnekuvamerkintää (omistaja 8.12.; page_rules). Alle 1400 px otsikko ja teksti yläpuolella kahdessa palstassa, laitteet alla; puhelin 390 px:llä selaimen alla kokonaisena.",
     "type": "Otsikko 64–88 px / leipä 18–20 px (suhde 3,5–5). Osioissa otsikko 2,2–4,5 × leipä. Kehysten sisällä oikea sivu omalla typografiallaan; Kaurivon oma teksti ei mene kehyksen päälle.",
     "rhythm": "Väljä: osioiden pystyväli 120–180 px työpöydällä. Vuorottelu artefakti (kehys tai kuvakaappauksen lähikuva) → lyhyt selittävä teksti. Joka toinen osio alkaa artefaktilla.",
     "color": "Pohja rauhallinen (base tai ink), väri tulee esimerkkisivujen kuvakaappauksista. Korostusväri vain painikkeeseen, linkkeihin ja pieniin merkintöihin (≤ 5 % pinta-alasta). Ei kylläistä pohjaväriä.",
-    "motion": "Laitteet nousevat eri nopeuksilla natiivin vierityksen mukana (selain hitaammin, puhelin nopeammin, ero ≤ 60 px). Kuvakaappaus vierii kehyksen sisällä hitaasti, jotta näkyy, että sivu on oikea. Reduced motion: laitteet paikallaan, kuvakaappaus ylhäältä.",
+    "motion": "Laitteet nousevat eri nopeuksilla natiivin vierityksen mukana vain kun ne ovat otsikon vieressä (≥ 1400 px), ero ≤ 54 px eikä nousu vie kehystä toisen päälle. Reduced motion: paikallaan.",
     "families": [
       "S01",
       "S02",

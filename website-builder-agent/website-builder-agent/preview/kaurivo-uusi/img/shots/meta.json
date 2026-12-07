@@ -1,16 +1,18 @@
 {
  "kuura-hero": {
-  "w": 600,
-  "h": 328,
-  "keep": "30,52,245,148;281,12,303,35",
+  "w": 520,
+  "h": 579,
+  "clip": "element",
+  "keep": "26,310,159,69;211,19,283,20",
   "contains": [
    "kuura-sali.webp"
   ]
  },
  "kuura-hero-s": {
   "w": 358,
-  "h": 300,
-  "keep": "20,40,318,61;39,12,303,35",
+  "h": 548,
+  "clip": "element",
+  "keep": "20,281,153,66;49,19,283,20",
   "contains": [
    "kuura-sali.webp"
   ]
@@ -21,24 +23,28 @@
   "keep": "20,24,280,82",
   "contains": [
    "ahven-kylpyhuone.webp"
-  ]
+  ],
+  "clip": "screen"
  },
  "kuura-varaus": {
-  "w": 1100,
-  "h": 488,
+  "w": 575,
+  "h": 487,
+  "clip": "element",
   "keep": "",
   "contains": []
  },
  "kuura-varaus-s": {
-  "w": 358,
-  "h": 587,
+  "w": 318,
+  "h": 497,
+  "clip": "element",
   "keep": "",
   "contains": []
  },
  "kuura-ruoka": {
   "w": 1280,
-  "h": 750,
-  "keep": "",
+  "h": 1045,
+  "clip": "element",
+  "keep": "672,990,283,20",
   "contains": [
    "kuura-kattaus.webp"
   ]
@@ -49,7 +55,8 @@
   "keep": "743,682,473,31",
   "contains": [
    "siru-tuoli.webp"
-  ]
+  ],
+  "clip": "element"
  },
  "ahven-jalki": {
   "w": 1280,
@@ -57,14 +64,22 @@
   "keep": "727,554,489,31",
   "contains": [
    "ahven-laatat.webp"
-  ]
+  ],
+  "clip": "element"
  },
  "siru-uusi": {
-  "w": 1280,
-  "h": 800,
-  "keep": "64,64,1152,246",
-  "contains": [
-   "siru-tila.webp"
-  ]
+  "w": 966,
+  "h": 434,
+  "clip": "element",
+  "keep": "",
+  "contains": []
+ },
+ "siru-vanha": {
+  "w": 966,
+  "h": 434,
+  "clip": "element",
+  "keep": "",
+  "contains": [],
+  "source": "v10 siru-old-d.webp, rajattu vanhan sivun laatikkoon + sivun taustaa"
  }
 }

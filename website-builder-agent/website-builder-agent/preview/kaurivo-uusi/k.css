@@ -48,22 +48,21 @@ section,footer{padding:var(--s1) var(--gut)}
 .ph img{border-radius:29px}
 .cap{font-size:15px;color:var(--soft)}
 
-/* H8 hero: tuote on hero */
+/* H8 hero: tuote on hero. 8.12.: kehykset vierekkäin, alareunat samassa tasossa, ei päällekkäisyyttä.
+   Korkeudet: selain 28 + bw * 579/520, puhelin 2 * pw - 20 → pw = 24 + .5567 * bw; bw + pw + 24 = leveys */
 .h8{padding-top:clamp(48px,6vw,96px);padding-bottom:clamp(56px,6vw,96px)}
 .h8 .wrap{display:grid;gap:clamp(40px,4vw,64px)}
 .h8 h1{font-size:clamp(44px,5.9vw,96px);line-height:.98;letter-spacing:-.025em;max-width:11ch}
-@media(min-width:761px) and (max-width:1279px){.h8 .copy{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 48px;align-items:end}.h8 .copy h1{grid-row:1/4;max-width:none;font-size:7vw}.h8 .lead{margin-top:0}}
 .h8 .lead{color:var(--soft);font-size:22px;margin:28px 0 36px;max-width:32ch}
-.stage{position:relative;width:calc(var(--bw) + var(--pw) * .55);height:calc((28px + var(--bw) * .5467) * .3 + var(--pw) * 2 - 20px);--bw:clamp(540px,66vw,780px);--pw:clamp(300px,28vw,360px)}
-@media(min-width:1280px){.stage{--bw:clamp(540px,50vw,960px);--pw:clamp(300px,23vw,440px)}}
-.stage .br{width:var(--bw)}
-.stage .ph{position:absolute;right:0;top:calc((28px + var(--bw) * .5467) * .3);width:var(--pw)}
 .hero-cap{margin-top:44px;max-width:36ch;border-top:1px solid var(--line);padding-top:14px}
-@media(min-width:1280px){.h8 .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:start}.h8 .copy{padding-top:40px}}
-@media(max-width:760px){
-  .stage{--bw:100%;--pw:340px;width:100%;height:auto}
-  .stage .ph{position:relative;top:auto;right:auto;margin:-40px 0 0 auto;max-width:100%}
-}
+.stage{container-type:inline-size;width:min(100%,1160px);margin-inline:auto}
+.stage-in{display:flex;gap:24px;align-items:flex-end}
+.stage .br{flex:none;width:calc((100cqi - 48px) / 1.5567)}
+.stage .ph{flex:none;width:calc(24px + (100cqi - 48px) / 1.5567 * .5567)}
+@media(min-width:761px) and (max-width:1399px){.h8 .copy{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 48px;align-items:end}.h8 .copy h1{grid-row:1/4;max-width:none;font-size:7vw}.h8 .lead{margin-top:0}}
+@media(min-width:1400px){.h8 .wrap{grid-template-columns:minmax(460px,1fr) minmax(0,2fr);align-items:end}.h8 h1{max-width:none;font-size:clamp(56px,5.4vw,96px)}.stage{width:100%}}
+@media(min-width:1700px){.h8{padding-top:64px;padding-bottom:64px}.h8 .lead{font-size:24px;max-width:34ch}.h8 h1{font-size:90px}.h8 .wrap{grid-template-columns:minmax(480px,1fr) minmax(0,1116px)}}
+@media(max-width:760px){.stage-in{display:block}.stage .br{width:100%}.stage .ph{width:300px;margin:24px auto 0}}
 
 /* osiot */
 .sec-h{font-size:clamp(34px,3.9vw,60px);line-height:1.04;max-width:16ch}
@@ -73,14 +72,12 @@ section,footer{padding:var(--s1) var(--gut)}
 .s-ink .sec-p,.s-ink .cap{color:rgba(17,19,21,.72)}
 
 /* S14 lähikuva */
-.closeup .wrap{display:grid;gap:40px}
-@media(min-width:1700px){.closeup .wrap{grid-template-columns:minmax(0,1fr) 1100px}}
-.closeup .br{width:100%}
-@media(min-width:1024px){.closeup .wrap>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;align-items:end}.closeup .wrap>div:first-child .sec-p{margin:0}}
-@media(min-width:1700px){.closeup .wrap>div:first-child{display:block}.closeup .wrap>div:first-child .sec-p{margin-top:22px}}
-@media(min-width:1700px){.closeup .br{width:1100px}}
+.closeup .wrap{display:grid;gap:40px;align-items:center}
+@media(min-width:1024px){.closeup .wrap{grid-template-columns:minmax(0,1fr) 520px;gap:56px}}
+.closeup .br{width:min(100%,520px)}
+@media(min-width:1700px){.closeup .wrap{grid-template-columns:minmax(0,1fr) 680px}.closeup .br{width:680px}.closeup .sec-h{font-size:clamp(60px,4.4vw,84px)}.closeup .sec-p{font-size:24px}}
+@media(max-width:760px){.closeup .br{width:min(100%,340px)}}
 .closeup .sec-p{font-size:20px}
-@media(max-width:760px){.closeup .br{width:100%}}
 .closeup figcaption{padding:12px 14px;background:var(--frame)}
 
 /* S05 työnauha: koskettavat kuvat, ei korttireunoja */
@@ -95,7 +92,7 @@ section,footer{padding:var(--s1) var(--gut)}
 /* S02 ennen ja jälkeen */
 .ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:48px}
 .ba figure{margin:0}
-.ba img{display:block;width:100%;height:auto;aspect-ratio:966/400;object-fit:cover;object-position:top;border:1px solid var(--line)}
+.ba img{display:block;width:100%;height:auto;border:1px solid var(--line)}
 .ba figcaption{margin-top:14px;font-size:18px;color:var(--soft)}
 .ba figcaption b{color:var(--role-ink);font-weight:600}
 @media(max-width:760px){.ba{grid-template-columns:1fr}}
@@ -201,13 +198,8 @@ footer p{grid-column:1/-1;font-size:14px;color:var(--soft);max-width:70ch}
 #ukk .sec-h{font-size:clamp(44px,8.4vw,168px);line-height:.92}
 @media(max-width:760px){#laajempi .num{font-size:21vw}}
 @media(min-width:1024px){.faq details p{font-size:clamp(20px,1.95vw,40px)}.faq summary{font-size:clamp(26px,2.6vw,52px)}}
-/* H8 >= 1280: otsikkopalsta vähintään ~460 px, ettei otsikko hajoa sanapinoksi (7.12.) */
-@media(min-width:1280px){.h8 .wrap{grid-template-columns:minmax(460px,1fr) auto}.stage{--bw:clamp(540px,44vw,900px);--pw:clamp(280px,20vw,400px)}.h8 h1{max-width:none;font-size:clamp(56px,5.4vw,104px)}}
-.strip img,.ba img{aspect-ratio:auto;object-fit:fill}
+.strip img{aspect-ratio:auto;object-fit:fill}
 .strip{align-items:start}
-@media(min-width:1280px){.stage{--pw:clamp(300px,22vw,420px)}}
-@media(min-width:1700px){.stage{--bw:900px}.h8{padding-top:64px;padding-bottom:64px}.h8 .lead{font-size:24px;max-width:34ch}}
-@media(min-width:1700px){.stage{--bw:840px;--pw:390px}.h8 h1{font-size:90px}}
 /* 7.12. yksisanaiset nowrap-tekstit (osoite, hinnat, ehtoluvut) mitoitetaan säiliön leveyteen (cqi), ei vw:hen: vierityspalkki ei syö tilaa */
 .h12 .wrap,#laajempi .wrap,#kysy .wrap,#ehdot .ledger>div{container-type:inline-size}
 .h12 .giant{font-size:clamp(110px,22.5cqi,420px)}
@@ -216,3 +208,7 @@ footer p{grid-column:1/-1;font-size:14px;color:var(--soft);max-width:70ch}
 
 #kysy .mail{font-size:clamp(28px,9.6cqi,156px)}
 #ehdot .ledger dt{font-size:clamp(44px,16cqi,140px)}
+/* 8.12. otsikon jalat eivät kosketa viivaa: väli >= max(16px, .2em) mustesta mitattuna */
+#ehdot .sec-h,#ukk .sec-h{margin-bottom:.42em}
+#ehdot .ledger,#ukk .faq{margin-top:0}
+@media(min-width:1024px) and (max-width:1699px){.closeup .sec-h{font-size:clamp(40px,4.4vw,72px)}.closeup .sec-p{font-size:22px}}
