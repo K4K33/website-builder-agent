@@ -93,13 +93,16 @@ const inPage = {
   },
 };
 
-const browser = await chromium.launch();
+// 7.12. owner: Windows shows a 15-17 px scrollbar; headless Chromium hides it, so vw-sized text that wrapped there passed here
+const browser = await chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] });
 const allText = [];
 const heroTypes = {};
 const sizes = {
   '390': { ...devices['iPhone 13'], viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 },
   '1440': { viewport: { width: 1440, height: 900 } },
 };
+// 7.12. desktop range 1100-1920 with 1366 (common Windows width) always checked, scrollbar on
+for (const w of [1100, 1366, 1920]) sizes[String(w)] = { viewport: { width: w, height: Math.round(w * .62) } };
 for (const w of extraWidths) sizes[String(w)] = { viewport: { width: w, height: Math.round(w * .62) } };
 for (const [w, opts] of Object.entries(sizes)) {
   for (const hash of hashes) {
@@ -240,6 +243,8 @@ for (const [w, opts] of Object.entries(sizes)) {
       const clipped = texts.filter(el => { const cs = getComputedStyle(el); return cs.overflowX !== 'visible' && el.scrollWidth > el.clientWidth + 1; }).map(el => el.textContent.trim().slice(0, 30));
       // 5.12. kaurivo-uusi: a word wider than its own grid cell spills out (and is cut off by a clip-path / neighbour); text must stay inside its own box
       const spill = texts.filter(el => { const b = el.getBoundingClientRect(); return [...el.childNodes].some(n => { if (n.nodeType !== 3 || !n.textContent.trim()) return false; const r = document.createRange(); r.selectNodeContents(n); const q = r.getBoundingClientRect(); return q.width > 0 && (q.right > b.right + 2 || q.left < b.left - 2); }); }).map(el => el.textContent.trim().slice(0, 30));
+      // 7.12. a single token (word, e-mail, URL, price) must not break across lines ("hello@kaurivo.co / m"); Finnish hyphens:auto may split plain words only
+      const broken = []; for (const el of texts) { const hy = getComputedStyle(el).hyphens === 'auto'; for (const n of el.childNodes) { if (n.nodeType !== 3) continue; const re = /\S+/g; let m; while ((m = re.exec(n.textContent))) { const tok = m[0]; if (tok.length < 2 || (hy && /^[\p{L}-]+[.,:;!?]?$/u.test(tok))) continue; const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + tok.length); const tops = new Set([...r.getClientRects()].filter(q => q.width > 0).map(q => Math.round(q.top))); if (tops.size > 1) broken.push(tok.slice(0, 30)); } } }
       const scaleOf = el => el.offsetHeight ? el.getBoundingClientRect().height / el.offsetHeight : 1;
       const small = []; for (const el of texts) { const eff = parseFloat(getComputedStyle(el).fontSize) * scaleOf(el), floor = el.closest('[data-demo-frame]') ? 14 : 12; if (eff < floor - .2) small.push(`${el.textContent.trim().slice(0, 20)} ${eff.toFixed(1)}px`); }
       // page screenshots inside demo frames ([data-shot]): shown at >= .85 of their pixels (a readable crop, not a whole page shrunk)
@@ -256,7 +261,7 @@ for (const [w, opts] of Object.entries(sizes)) {
       const faq = [...view.querySelectorAll('details > summary')].filter(vis).map(s => s.textContent.trim());
       const ld = [...view.querySelectorAll('script[type="application/ld+json"]')].map(s => { try { return JSON.parse(s.textContent); } catch { return null; } }).filter(j => j && j['@type'] === 'FAQPage');
       const ldQ = ld.flatMap(j => (j.mainEntity || []).map(q => q.name));
-      return { gap: Math.round(gap), gapAt: Math.round(gapAt), worst: worst / H, worstAt: Math.round(worstAt), clipped: [...new Set(clipped)], spill: [...new Set(spill)], small: [...new Set(small)].slice(0, 6), tagHits, hero: hero ? hero.dataset.hero : null, faq, ldQ };
+      return { gap: Math.round(gap), gapAt: Math.round(gapAt), worst: worst / H, worstAt: Math.round(worstAt), clipped: [...new Set(clipped)], spill: [...new Set(spill)], broken: [...new Set(broken)], small: [...new Set(small)].slice(0, 6), tagHits, hero: hero ? hero.dataset.hero : null, faq, ldQ };
     });
     // --- 5.12. V10 rules: small text, bands, body size, empty area <= 60 %, text model per section ---
     const sec = await page.evaluate(async () => {
@@ -340,6 +345,7 @@ for (const [w, opts] of Object.entries(sizes)) {
     { const lim = innerW => innerW < 700 ? 110 : 160; const W = page.viewportSize().width;
       check(lay.gap <= lim(W), `${tag} largest empty gap between content blocks <= ${lim(W)}px (${lay.gap}px at ${lay.gapAt}px)`); }
     check(lay.clipped.length === 0, `${tag} no clipped text${lay.clipped.length ? ' - ' + lay.clipped.join(' | ') : ''}`);
+    check(lay.broken.length === 0, `${tag} no word, e-mail or URL broken across two lines (scrollbar visible)${lay.broken.length ? ' - ' + lay.broken.join(' | ') : ''}`);
     check(lay.spill.length === 0, `${tag} no text spills out of its own box (word wider than its column)${lay.spill.length ? ' - ' + lay.spill.join(' | ') : ''}`);
     // 5.12. placeholder pictures must be named in the build report (data-pending-photo = temporary, replaced by the owner's real picture)
     if (reportText) { const pend = await page.evaluate(() => [...document.querySelectorAll('[data-pending-photo]')].map(e => e.dataset.pendingPhoto)); check(pend.every(n => reportText.includes(n) && /väliaikai/i.test(reportText)), `${tag} every data-pending-photo is listed as temporary in the report${pend.filter(n => !reportText.includes(n)).length ? ' - ' + pend.filter(n => !reportText.includes(n)).join(' | ') : ''}`); }

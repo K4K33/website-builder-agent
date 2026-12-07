@@ -3,6 +3,22 @@
 Yksi rivi per käsin tehty korjaus: vika → yleinen sääntö → koneellinen tarkistus → mihin kirjattu.
 Testi `page_rules` = `node engine/scroll/test/page_rules.test.mjs <sivu> <näkymät…>`.
 
+## Pakollinen järjestys (omistaja 7.12.2026)
+Aineisto → hero aineiston perusteella → heron DNA → osiot heron perheestä → sivun osiokartta → koodi → portit. Yksityiskohdat: `.claude/skills/kaurivo-build/SKILL.md` kohta 1b; DNA `docs/animation-references/hero/dna.json`; osiot `docs/section-library/`; portti `engine/scroll/test/hero_dna.test.mjs`.
+
+## Miltä hyvä näyttää
+Esimerkit ja syy, miksi ne toimivat. Kiellot ovat alempana; tämä osa kertoo, mitä tavoitellaan.
+
+| malli | missä nähty | miksi toimii | toista näin |
+|---|---|---|---|
+| Tuote heroina: oikeat esimerkkisivut selaimessa ja puhelimessa porrastettuina | `preview/kaurivo-vanha-v10/img/demo-kuura.webp`; ehdotus `build/kaurivo-uusi/paletit/paletti-*.png` | kävijä näkee 2 sekunnissa, mitä Kaurivo tekee; kuva on itse tuote, ei vertauskuva | kuvakaappaus kehyksen koossa 1:1, selain taakse, puhelin eteen ja alemmas, rauhallinen pohja, merkintä kehysten alle |
+| Aikajana, jonka viiva täyttyy vierityksen mukana | kaurivo-uusi `prosessi.html` (S03) | liike kertoo etenemisen, ei koristele; natiivi vieritys säilyy | yksi viiva selkärankana, vaiheet viivan vieressä tiiviinä |
+| Pohjapiirros, joka piirtyy vaiheittain ja lista syttyy rinnalla | kaurivo-uusi `palvelut.html` (S04) | näyttää sivun rakenteen kuvana; sopii palveluun, joka on rakenne | piirros ja teksti samassa tahdissa, reduced motion: valmis piirros |
+| Jättiluku hintana | kaurivo-uusi `hinnat.html` (990 €, S06) | luku on viesti; typografia kantaa ilman kuvaa | yksi luku per osio, selite alareunaan tasattuna, esimerkkihinta merkitty |
+| Lomake ensimmäisessä näkymässä | kaurivo-uusi `yhteys.html` (S09) | yhteyssivun tehtävä tehdään heti | lause vasemmalla, lomake oikealla, ei kuvaa |
+| Koko sivu heron DNA:sta | (tavoite, ei vielä toteutettu) | sivut eroavat toisistaan rakenteeltaan, eivät vain heroltaan | osiot heron perheestä, `data-inherits` + mitatut tyylit |
+
+## Mitä ei tehdä (vika → sääntö → tarkistus)
 | Päivä | Vika | Yleinen sääntö | Tarkistus | Kirjattu |
 |---|---|---|---|---|
 | 2.12. | Sama kehotus otsikkorivillä ja herossa yhtä aikaa | Ensimmäisessä näkymässä enintään yksi kehotuspainike | page_rules: ≤ 1 `.btn`/`[data-cta]` näkyvissä | rubric.json, playbook §b7 |
@@ -84,3 +100,5 @@ Testi `page_rules` = `node engine/scroll/test/page_rules.test.mjs <sivu> <näkym
 | 7.12. | kaurivo-uusi: sticky-kohtaus (aikajana) kasvoi korkeammaksi kuin ruutu (4 × 240 px), alimmat vaiheet jäivät ruudun alle | Kiinnitetyn kohtauksen sisältö mitoitetaan ruudun korkeuteen (vh-pohjaiset fonttirajat), ja sen korkeus mitataan 821×900 ja 1440×900 | page_rules: tyhjyys + leikkaus (osittain); ei suoraa "sticky ≤ ruutu" -tarkistusta | tämä loki |
 | 7.12. | kaurivo-uusi: sticky-aikajanan otsikko ylitti kapean sarakkeen 768–821 px:ssä, koska kaksisarakeinen ruudukkosääntö koski kaikkia `.pin-in`-lohkoja | Tablettisäännöt kohdistetaan id:llä (#liike), ei yleisluokalle | page_rules: "no text spills out of its own box" (todistettu 768/821) | tämä loki |
 | 7.12. | kaurivo-uusi: rakentajan raportissa demot "ALL PASS", mutta commitoitava kopio kaatui (Kuuran alatunniste 821 px 60 %: nimi rivittyi 1 px:n takia, oikea puolisko tyhjä). Ensimmäinen korjaus (nimi omaan `auto`-sarakkeeseen) levitti sivun vaakasuunnassa | Portit ajetaan juuri sille kopiolle, joka commitoidaan, samoilla leveyksillä; jättinimi joko tarkoituksella yhdelle riville (`nowrap` + vw-koko, joka mahtuu) tai tarkoituksella kahdelle, ei rajalle; `auto`-sarake + `nowrap` ei kutistu | page_rules: tyhjyys ≤ 60 % + vaakaylivuoto + leikkautuminen (kaikki kolme kaatoivat väärän korjauksen) |
+| 7.12. | kaurivo-uusi: "hello@kaurivo.com" rivittyi Windowsissa (vierityspalkki vie 15–17 px, vw-koko ei huomioi sitä); testiselain piilotti palkin, joten portti ei nähnyt | Portit ajetaan palkki näkyvissä 1100–1920 px ja 1366; yksi sana tai osoite ei saa katketa | page_rules: Chromium ilman `--hide-scrollbars`, uusi "no word, e-mail or URL broken across two lines"; todistettu `fixtures/broken-token.html` ja nykyinen yhteys.html@1100 |
+| 7.12. | kaurivo-uusi: hero vaihtui sivuittain, mutta loppusivu oli aina sama palikkasarja; etusivun pallo ei liittynyt yritykseen | Aineisto → hero → DNA → osiot heron perheestä; kuva kirjaa yhteytensä toimintaan; kylläinen väri ei pohjana | hero_dna.test.mjs (lasketut tyylit vs DNA, perhe, data-relates, järjestys, kylläisyys); todistettu `fixtures/dna-bad` (18 FAIL) ja `dna-good` (ALL PASS) |

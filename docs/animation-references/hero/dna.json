@@ -1,0 +1,71 @@
+{
+  "_doc": "Hero-DNA (7.12.2026). Syvä DNA vain käytetyille herotyypeille; muilla on lyhyt kortti README.md:ssä. 'sections' = mitä heron perheen osiot perivät; portti engine/scroll/test/hero_dna.test.mjs vertaa näitä sivun laskettuihin tyyleihin 1440 px:llä. typeRatio = osion suurimman otsikon fonttikoko / leipätekstin yleisin fonttikoko. columns = rinnakkaisten sisältöpalstojen määrä (mitattu geometrisesti). backgrounds = sallitut värirooliit osion taustalle; roolien värit sivu julistaa :root-muuttujina --role-<nimi>. Lähde: herokirjaston staattiset ruudut + Kaurivon omat toteutukset; liike on suunniteltu, ei havaittu, ellei toisin mainita.",
+  "deep": ["H8", "H6", "H11", "H12", "H20", "H16"],
+  "short": ["H1", "H2", "H3", "H4", "H5", "H7", "H9", "H10", "H13", "H14", "H15", "H17", "H18", "H19", "H21"],
+  "H8": {
+    "name": "tuote-UI sankarina",
+    "kaurivo_use": "Etusivu: aidot Kuura-, Siru- ja Ahven-esimerkkisivut selain- ja puhelinkehyksissä porrastettuina. Tuote (verkkosivu) on itse kuva.",
+    "grid": "12 saraketta, sisältö max 1280 px. Otsikkopalsta 5/12 vasemmalla ylhäällä, laitteet 7/12 oikealla ja porrastettuna sarakerajan yli (selain taakse, puhelin eteen ja alemmas). Epäsymmetrinen; laitteiden alareuna ei ole otsikon alareunan tasossa.",
+    "type": "Otsikko 64–88 px / leipä 18–20 px (suhde 3,5–5). Osioissa otsikko 2,2–4,5 × leipä. Kehysten sisällä oikea sivu omalla typografiallaan; Kaurivon oma teksti ei mene kehyksen päälle.",
+    "rhythm": "Väljä: osioiden pystyväli 120–180 px työpöydällä. Vuorottelu artefakti (kehys tai kuvakaappauksen lähikuva) → lyhyt selittävä teksti. Joka toinen osio alkaa artefaktilla.",
+    "color": "Pohja rauhallinen (base tai ink), väri tulee esimerkkisivujen kuvakaappauksista. Korostusväri vain painikkeeseen, linkkeihin ja pieniin merkintöihin (≤ 5 % pinta-alasta). Ei kylläistä pohjaväriä.",
+    "motion": "Laitteet nousevat eri nopeuksilla natiivin vierityksen mukana (selain hitaammin, puhelin nopeammin, ero ≤ 60 px). Kuvakaappaus vierii kehyksen sisällä hitaasti, jotta näkyy, että sivu on oikea. Reduced motion: laitteet paikallaan, kuvakaappaus ylhäältä.",
+    "families": ["S01", "S02", "S03", "S05", "S08", "S09", "S14", "S15"],
+    "sections": { "typeRatio": [2.2, 4.5], "columns": [1, 2], "backgrounds": ["base", "surface", "ink"] }
+  },
+  "H6": {
+    "name": "jättityyppi + viivapiirros",
+    "kaurivo_use": "Prosessi: suuri otsikko ja viivapiirros, joka jatkuu aikajanan pystyviivaksi.",
+    "grid": "12 saraketta, ohuet hiusviivat (1 px) jakavat alueen. Otsikko levittäytyy 8–12 sarakkeelle; piirros ankkuroituu viivoihin, ei kellu.",
+    "type": "Otsikko 96–160 px / leipä 18 px (suhde 6–9). Osioissa 3–6 × leipä; väliotsikot tiiviillä rivivälillä.",
+    "rhythm": "Viiva jatkuu osiosta toiseen (aikajanan selkäranka). Tiheä–väljä-vuorottelu: tiivis lista viivan vieressä, sitten yksi väljä iso sana.",
+    "color": "Kaksi sävyä: ink-viiva ja -teksti base-pohjalla; yksi korostusväri vain piirroksen etenemiselle (täyttyvä viiva).",
+    "motion": "Viiva piirtyy vierityksen tahdissa (stroke-dashoffset), ei ajastettuna. Reduced motion: viiva valmiina.",
+    "families": ["S03", "S04", "S06", "S07", "S08", "S11", "S13", "S15"],
+    "sections": { "typeRatio": [3, 6.5], "columns": [1, 2], "backgrounds": ["base", "surface"] }
+  },
+  "H11": {
+    "name": "jättityyppi + oma kuvanauha/mosaiikki",
+    "kaurivo_use": "Palvelut: iso otsikko ja nauha esimerkkisivujen kuvakaappauksista; pohjapiirroskohtaus säilyy.",
+    "grid": "Otsikko 12 sarakkeella; kuvanauha täysleveä (reunasta reunaan), kuvat eri korkuisia mutta yhteinen yläreuna tai alareuna.",
+    "type": "Otsikko 88–140 px / leipä 18 px (suhde 5–8). Osioissa 2,5–5 × leipä; kuvatekstit 14–15 px.",
+    "rhythm": "Nauha ↔ typografia vuorottelee tiiviisti (pystyväli 64–112 px). Kuvat koskettavat toisiaan tai väli ≤ 16 px; ei korttireunoja.",
+    "color": "Neutraali pohja, väri kuvista. Ink-teksti; korostus vain linkeissä.",
+    "motion": "Nauha liukuu vaakasuunnassa hitaasti pystyvierityksen mukana (ei vaakavieritystä käyttäjälle). Reduced motion: nauha paikallaan.",
+    "families": ["S01", "S04", "S05", "S12", "S13", "S14", "S15"],
+    "sections": { "typeRatio": [2.5, 5.5], "columns": [1, 2, 3], "backgrounds": ["base", "surface", "ink"] }
+  },
+  "H12": {
+    "name": "pelkkä jättityyppi",
+    "kaurivo_use": "Hinnat: 990 € -jättityyppi on hero; 'Hinta sovitaan yksilöllisesti' ja muokattava hinnasto säilyvät.",
+    "grid": "Luku 8–12 sarakkeella, selite 4 sarakkeella luvun alla tai vieressä alareunasta tasattuna. Laajat tyhjät alueet ovat tarkoituksellisia mutta ankkuroituja lukuun.",
+    "type": "Luku 160–320 px / leipä 18 px (suhde 9–16). Osioissa luvut ja hinnat 3–8 × leipä; taulukot tabular-nums.",
+    "rhythm": "Iso luku → tiivis ehtolista hiusviivoilla → iso luku. Ei kuvia; typografia on kuva.",
+    "color": "Kaksi sävyä (base + ink tai käänteinen). Korostus yhdessä luvussa tai sanassa per osio.",
+    "motion": "Luku asettuu kerran näkyviin tullessa (koko/paino, ei laskuria). Reduced motion: staattinen.",
+    "families": ["S06", "S07", "S08", "S10", "S11", "S15", "S17"],
+    "sections": { "typeRatio": [3, 9], "columns": [1, 2], "backgrounds": ["base", "ink"] }
+  },
+  "H20": {
+    "name": "tekstivetoinen toteamus",
+    "kaurivo_use": "Yhteys: kappaleen mittainen lause ja lomake heti ensimmäisessä näkymässä.",
+    "grid": "Teksti 6–7 sarakkeella (rivin pituus 28–45 merkkiä otsikossa), lomake 5 sarakkeella vieressä. Ei kuvaa.",
+    "type": "Otsikkokappale 40–60 px / leipä 18 px (suhde 2–3,5). Osioissa 1,6–3 × leipä; rauhallinen asteikko.",
+    "rhythm": "Tiivis ja hiljainen: pystyväli 64–96 px. Lyhyitä osioita, jokainen yksi asia.",
+    "color": "Base-pohja, ink-teksti, korostus vain lähetä-painikkeessa ja fokuksessa.",
+    "motion": "Rivit tulevat näkyviin kerran, lyhyesti (≤ 400 ms). Lomake ei liiku. Reduced motion: ei liikettä.",
+    "families": ["S03", "S07", "S08", "S09", "S10", "S11", "S15"],
+    "sections": { "typeRatio": [1.6, 3.2], "columns": [1, 2], "backgrounds": ["base", "surface"] }
+  },
+  "H16": {
+    "name": "täysleveä kuva tai video + teksti",
+    "kaurivo_use": "Varalla (ei tämän sivuston sivuilla nyt). Sopii asiakasdemoihin, joilla on oma vahva kuva.",
+    "grid": "Kuva reunasta reunaan; teksti 5–6 sarakkeella kuvan tekstivapaalla alueella ([data-text-free]).",
+    "type": "Otsikko 56–96 px / leipä 18–20 px (suhde 3–5). Osioissa 2–4 × leipä.",
+    "rhythm": "Täysleveä kuva ↔ kapea tekstipalsta vuorottelee; kuvaosio vähintään 80 vh.",
+    "color": "Väri kuvasta; tekstipohja kuvan tumma tai vaalea alue, ei valohaloja. Korostus kuvan omasta sävystä.",
+    "motion": "Hidas skaalaus 1,00 → 1,06 tai parallaksi ≤ 40 px vierityksen mukana. Reduced motion: staattinen.",
+    "families": ["S02", "S05", "S08", "S12", "S14", "S15"],
+    "sections": { "typeRatio": [2, 4.5], "columns": [1, 2], "backgrounds": ["base", "ink", "image"] }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "_doc": "Osiokirjasto (7.12.2026) herokirjaston rinnalle. Sivun osiot valitaan valitun heron perheestä (dna.json 'families'). Jokainen osio merkitään data-section=\"Sxx\" ja data-inherits=\"type,columns,color\" (mitkä heron DNA:n osat se perii); portti hero_dna.test.mjs tarkistaa merkinnän lisäksi lasketut tyylit. 'restricted' = palikkasarjan osat: sallittu vain data-reason-perustelulla. Hero-osio (data-hero) ja alatunniste (S16) eivät peri, ne ovat vapautettuja.",
+  "S01": { "name": "laite-esittely", "what": "Oikea sivu selain- ja puhelinkehyksessä porrastettuna; kuvakaappaus Playwrightilla, näkyvä havainnekuvamerkintä.", "heroes": ["H8", "H11"], "good": "v10 demo-kuura.webp: selain taakse, puhelin eteen ja alemmas, tausta rauhallinen" },
+  "S02": { "name": "ennen ja jälkeen", "what": "Saman yrityksen vanha ja uusi sivu rinnakkain tai vetäjällä (näppäimistö + kosketus). Keksitty vanha sivu merkitään havainnekuvaksi.", "heroes": ["H8", "H16"], "good": "sama rajaus ja mittakaava molemmissa, ero näkyy heti" },
+  "S03": { "name": "aikajana", "what": "Pystyviiva täyttyy vierityksen mukana, vaiheet viivan vieressä. ('Näin uusi sivusi syntyy', säilytetään.)", "heroes": ["H6", "H8", "H20"], "good": "kaurivo-uusi prosessi: viiva ja kuvakkeet, vaiheet tiiviinä" },
+  "S04": { "name": "pohjapiirroskohtaus", "what": "Sivun rakenne piirtyy pohjapiirroksena vaiheittain, lista syttyy rinnalla. (Säilytetään.)", "heroes": ["H6", "H11"], "good": "kaurivo-uusi palvelut: piirros 4 vaiheessa" },
+  "S05": { "name": "työnauha", "what": "Täysleveä nauha omia töitä (esimerkkisivujen kuvakaappauksia), ei korttireunoja, kuvat koskettavat toisiaan.", "heroes": ["H11", "H16", "H8"], "good": "yhteinen yläreuna, eri korkeudet, kuvateksti pienenä alla" },
+  "S06": { "name": "jättiluku", "what": "Yksi luku (hinta, kesto) koko leveydellä, selite luvun alla tai vieressä alareunasta tasattuna.", "heroes": ["H12", "H6"], "good": "kaurivo-uusi hinnat 990 € alkaen" },
+  "S07": { "name": "ehtolista", "what": "Tiivis lista hiusviivoilla (nimi vasemmalla, arvo oikealla), ei kortteja.", "heroes": ["H12", "H6", "H20"], "good": "kirjanpitomainen, tabular-nums" },
+  "S08": { "name": "toteamuskappale", "what": "Yksi kappaleen mittainen lause yrityksen äänellä; korostus yhdessä sanassa.", "heroes": ["H20", "H12", "H6", "H8", "H16"], "good": "rivin pituus 28–45 merkkiä, ei serif-italic-paria" },
+  "S09": { "name": "lomake ensin", "what": "Lomake ensimmäisessä näkymässä tai osion pääosassa, lyhyt selite vieressä.", "heroes": ["H20", "H8"], "good": "kaurivo-uusi yhteys: lomake heti näkyvissä" },
+  "S10": { "name": "yhteystiedot", "what": "Sähköposti, puhelin ja vastausaika luettelona; osoite ei rivity (portti).", "heroes": ["H20", "H12"], "good": "osoite omalla rivillään, koko ei vw-pohjainen" },
+  "S11": { "name": "UKK-lista", "what": "details/summary-lista, FAQPage JSON-LD vastaa näkyvää.", "heroes": ["H12", "H20", "H6"], "good": "kaurivo-uusi hinnat: referenssivastaus säilyy" },
+  "S12": { "name": "täysleveä kuva + teksti", "what": "Kuva reunasta reunaan, teksti vain [data-text-free]-alueella.", "heroes": ["H16", "H11"], "good": "teksti kuvan rauhallisella alueella, ei haloja" },
+  "S13": { "name": "palvelurivistö", "what": "Palvelut riveinä hiusviivoilla: nimi isona, kuvaus ja hinta-alue samalla rivillä. Ei kortteja.", "heroes": ["H6", "H11", "H12"], "good": "luettelo, jonka rivit ovat eri korkuisia sisällön mukaan" },
+  "S14": { "name": "lähikuva", "what": "Yksi kohta esimerkkisivusta suurennettuna ja selitettynä (mitä tehtiin ja miksi).", "heroes": ["H8", "H11", "H16"], "good": "rajaus lukukelpoisena (≥ 0,85 pikseleistä), selitys vieressä" },
+  "S15": { "name": "loppukehotus", "what": "Yksi lause ja yksi painike; ei toistoa ylempää.", "heroes": ["H8", "H6", "H11", "H12", "H20", "H16"], "good": "lause, jota ei ole sanottu sivulla aiemmin" },
+  "S16": { "name": "alatunniste", "what": "Yhteystieto, navigaatio. Vapautettu perinnästä.", "heroes": ["*"], "exempt": true },
+  "S17": { "name": "muokattava hinnasto", "what": "Hintataulukko, jonka rivit omistaja voi muokata yhdestä paikasta; esimerkkihinnat merkitty.", "heroes": ["H12"], "good": "kaurivo-uusi hinnat" },
+  "S90": { "name": "korttirivi", "what": "Kolme tai useampi samanlaista korttia rivissä.", "heroes": [], "restricted": true },
+  "S91": { "name": "otsikko + kaksi saraketta", "what": "Otsikko ja kaksi tekstisaraketta ilman artefaktia.", "heroes": [], "restricted": true }
+}
