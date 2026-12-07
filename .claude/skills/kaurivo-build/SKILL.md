@@ -25,6 +25,14 @@ Lue `CLAUDE.md`, `AGENTS.md` ja `website-builder-agent/website-builder-agent/doc
 6. **Portti:** `node engine/scroll/test/hero_dna.test.mjs <site/index.html> <sivut…>` vertaa DNA:ta laskettuihin tyyleihin (otsikko/leipä-suhde, palstamäärä, taustan värirooli); kaatuu myös, jos osio ei peri mitään tai kaksi sivua on samalla osiojärjestyksellä.
 7. Esimerkkisivut näytetään oikeina sivuina selain- ja puhelinkehyksissä: kuvakaappaus Playwrightilla **kehyksen koossa 1:1** (sivun oma responsiivinen asettelu, teksti luettava), näkyvä "Havainnekuva, kuvitteellinen yritys".
 
+## 1c. Variaatioakselit, tarpeen mukaiset ominaisuudet ja portfolioportti (omistaja 7.12.2026)
+- **Variaatioakselit** (päätä jokaiselle demolle erikseen ja kirjaa `research.md`:hen): heron tyyppi; osiojärjestys ja -määrä; otsikon fontti, kirjainkoko ja välimerkit; painikkeen muoto; lomakkeen tai varaustavan tyyppi; listojen ilme; alatunniste; kuvan käsittely; navigaatio; värirooli; liike.
+- **Ominaisuus vain tarpeeseen.** Varauslomake (S09), UKK (S11) ja hinnasto (S17) tulevat sivulle vain, jos yritys tarvitsee ne. Päätös ja perustelu kirjataan osioon: `data-need="…"` (vähintään 20 merkkiä). page_rules kaatuu, jos se puuttuu.
+- **Varaus- tai yhteystapa yrityksen mukaan:** ravintola = päivä + henkilömäärä (+ aika); salonki = palvelu + aika; remontti = huone, koko, aikataulu tai pelkkä yhteydenotto. Ei samaa lomakepohjaa eri väreillä.
+- **Portfolioportti** eri yritysten demoille: `node engine/scroll/test/portfolio.test.mjs demot/a.html demot/b.html …`. Se laskee sormenjäljen 11 akselilta (osiojärjestys, osiomäärä, otsikkofontti, kirjainkoko/välimerkki, painikemuoto, lomake (kenttäluku + korkeus), listat, alatunniste, kuvateksti, navigaatio, pohja). Kaksi demoa saa olla samat korkeintaan puolella akseleista. Todistettu: rikottu pari 10/11 = FAIL, hyvä pari 0/11, nykyiset Kuura ja Siru 8/11 = FAIL (uudelleensuunnittelu odottaa). Saman sivuston sivut jakavat tarkoituksella fontin, navigaation, alatunnisteen ja pohjan, joten niiden erilaisuus mitataan `hero_dna`-portilla: hero, osiojärjestys, loppuosio.
+- **Lopetus vaihtelee:** sama loppuosio korkeintaan puolella sivuista eikä kahta identtistä loppua (hero_dna). Ei geneerisiä isoin kirjaimin kirjoitettuja yläotsikoita ("VERKKOSIVUT PIENILLE YRITYKSILLE").
+- **Kuvakaappaukset:** `data-shot-width` = CSS-leveys, jolla kaappaus otettiin (2x-tiedoston naturalWidth valehtelee). `data-keep="x,y,w,h;…"` merkitsee vain oikean tekstin (otsikko, havainnekuvamerkintä), ei tyhjää. Kaappaus rajataan elementin rajaan, ei puolikkaaseen tekstiriviin. Kaappauksia ei rajata sivuilta (`object-fit:cover` + `height`-attribuutti = FAIL).
+
 ## 2. Suunnittelu: 3 konseptia
 Tee A/B/C, jotka eroavat rakenteeltaan (ei vain väreiltä), kukin yrityksen omasta aineistosta perusteltuna. Renderöi kullekin etusivu + yksi palvelupolku, mobiili 390 ja työpöytä 1440 (`build/<slug>/concepts/`). Valitse yksi ja kirjaa perustelu sekä hylkäysten syyt.
 

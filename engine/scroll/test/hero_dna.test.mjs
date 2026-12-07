@@ -74,13 +74,13 @@ const measure = () => {
     const bg = bgOf(s), role = roleOf(bg), hsl = bg.rgb ? sat(bg.rgb) : null;
     // pictures that must state their link to the company's own work
     const pics = [...s.querySelectorAll('img,video,canvas,svg[role="img"]')].filter(e => shown(e) && !decor(e) && !e.closest('[data-relates]')).map(e => (e.getAttribute('src') || e.getAttribute('aria-label') || e.tagName).split('/').pop());
-    out.push({ id: s.id || s.tagName.toLowerCase(), hero: s.dataset.hero || null, code: s.dataset.section || null, inherits: (s.dataset.inherits || '').split(/[\s,]+/).filter(Boolean), reason: s.dataset.reason || '', head, body, cols, role, saturated: !!(hsl && hsl.s > .55 && hsl.l > .2 && hsl.l < .7), bgrgb: bg.rgb, pics });
+    out.push({ id: s.id || s.tagName.toLowerCase(), hero: s.dataset.hero || null, code: s.dataset.section || null, inherits: (s.dataset.inherits || '').split(/[\s,]+/).filter(Boolean), reason: s.dataset.reason || '', head, body, cols, role, saturated: !!(hsl && hsl.s > .55 && hsl.l > .2 && hsl.l < .7), bgrgb: bg.rgb, pics, text: s.textContent.replace(/\s+/g, ' ').trim().slice(0, 300) });
   }
   return { roles: Object.keys(roles), secs: out };
 };
 
 const browser = await chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] });
-const orders = {};
+const orders = {}, endings = {};
 for (const pg of pages) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
@@ -111,10 +111,16 @@ for (const pg of pages) {
     if (known.includes('color')) check(S.backgrounds.includes(s.role), `${tag} inherits color: background role ${s.role || 'none (not a declared role)'} within ${H} [${S.backgrounds}]`);
   }
   orders[pg] = seq.join(' ');
+  const last = [...secs].reverse().find(s => s !== heroSec && s.code && LIB[s.code] && !LIB[s.code].exempt);
+  if (last) endings[pg] = { code: last.code, text: last.text };
   await ctx.close();
 }
 const seen = {};
 for (const [pg, o] of Object.entries(orders)) { if (!o) continue; check(!seen[o], `${pg} section order differs from other pages (${o})${seen[o] ? ' - same as ' + seen[o] : ''}`); seen[o] ||= pg; }
+// 7.12. owner: the closing section varies across the site - one code ends at most half of the pages, never the same closing twice
+{ const E = Object.entries(endings), by = {}; for (const [pg, e] of E) (by[e.code] ||= []).push(pg);
+  for (const [code, pgs] of Object.entries(by)) check(pgs.length <= Math.max(1, Math.floor(E.length / 2)), `closing section ${code} (${LIB[code].name}) ends at most half of the pages (${pgs.join(', ')})`);
+  for (let i = 0; i < E.length; i++) for (let j = i + 1; j < E.length; j++) check(!(E[i][1].code === E[j][1].code && E[i][1].text === E[j][1].text), `${E[i][0]} and ${E[j][0]} do not end with the identical section`); }
 await browser.close(); server.close();
 console.log(failures ? `\n${failures} FAILED` : '\nALL PASS');
 process.exit(failures ? 1 : 0);

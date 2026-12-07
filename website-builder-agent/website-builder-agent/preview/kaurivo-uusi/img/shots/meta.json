@@ -1,0 +1,70 @@
+{
+ "kuura-hero": {
+  "w": 600,
+  "h": 328,
+  "keep": "30,52,245,148;281,12,303,35",
+  "contains": [
+   "kuura-sali.webp"
+  ]
+ },
+ "kuura-hero-s": {
+  "w": 358,
+  "h": 300,
+  "keep": "20,40,318,61;39,12,303,35",
+  "contains": [
+   "kuura-sali.webp"
+  ]
+ },
+ "ahven-phone": {
+  "w": 320,
+  "h": 640,
+  "keep": "20,24,280,82",
+  "contains": [
+   "ahven-kylpyhuone.webp"
+  ]
+ },
+ "kuura-varaus": {
+  "w": 1100,
+  "h": 488,
+  "keep": "",
+  "contains": []
+ },
+ "kuura-varaus-s": {
+  "w": 358,
+  "h": 587,
+  "keep": "",
+  "contains": []
+ },
+ "kuura-ruoka": {
+  "w": 1280,
+  "h": 750,
+  "keep": "",
+  "contains": [
+   "kuura-kattaus.webp"
+  ]
+ },
+ "siru-palvelut": {
+  "w": 1280,
+  "h": 746,
+  "keep": "743,682,473,31",
+  "contains": [
+   "siru-tuoli.webp"
+  ]
+ },
+ "ahven-jalki": {
+  "w": 1280,
+  "h": 587,
+  "keep": "727,554,489,31",
+  "contains": [
+   "ahven-laatat.webp"
+  ]
+ },
+ "siru-uusi": {
+  "w": 1280,
+  "h": 800,
+  "keep": "64,64,1152,246",
+  "contains": [
+   "siru-tila.webp"
+  ]
+ }
+}
