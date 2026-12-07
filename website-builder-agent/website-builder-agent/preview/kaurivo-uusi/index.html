@@ -26,7 +26,7 @@
 </section>
 <section id="lupaus" class="s-paper" data-text-model="T3">
 <div class="wrap"><p class="stmt wide" data-words>Jokainen yritys tekee jotain, mikä kannattaa näyttää. Me teemme sivut, jotka näyttävät sen.</p>
-<p class="lead" style="margin-top:clamp(24px,3vw,44px)">Sivusi rakentuvat yrityksesi palveluista, väreistä ja kuvista. Valmiista pohjasta emme aloita.</p></div>
+<p class="lead" style="margin-top:clamp(24px,3vw,44px)">Sivusi rakentuvat yrityksesi palveluista, väreistä ja kuvista. Emme käytä valmista pohjaa.</p></div>
 </section>
 <section id="palvelut" class="s-cb" data-text-model="T7">
 <div class="wrap"><h2>Neljä asiaa, joita teemme.</h2>
@@ -42,9 +42,9 @@
 <div class="wrap"><h2 style="max-width:14ch">Kolme esimerkkiä, kolme eri sivua.</h2>
 <p class="lead" style="margin-top:20px">Kuura, Siru ja Ahven ovat kuvitteellisia yrityksiä. Jokaisella on oma rakenne, omat värit ja omat kuvat.</p>
 <div class="ex-grid">
-<a class="e1" href="demot/kuura.html" style="--lift:0px"><span class="im"><img src="img/poster-kuura.jpg" width="1200" height="1000" data-ai alt="Esimerkkisivu, havainnekuva: ravintola Kuura, kuvitteellinen yritys"></span><b>Ravintola Kuura, kuvitteellinen yritys</b></a>
-<a class="e2" href="demot/siru.html" style="--lift:200px"><span class="im"><img src="img/poster-siru.jpg" width="1000" height="1250" data-ai alt="Esimerkkisivu, havainnekuva: salonki Siru, kuvitteellinen yritys"></span><b>Salonki Siru, kuvitteellinen yritys</b></a>
-<a class="e3" href="demot/ahven.html" style="--lift:320px"><span class="im"><img src="img/poster-ahven.jpg" width="800" height="1100" data-ai alt="Esimerkkisivu, havainnekuva: remonttiyritys Ahven, kuvitteellinen yritys"></span><b>Remonttiyritys Ahven, kuvitteellinen yritys</b></a>
+<a class="e1" href="demot/kuura.html" style="--lift:0px"><span class="im"><img src="img/poster-kuura.jpg" data-contains="kuura-sali.webp kuura-kattaus.webp" width="1200" height="1000" data-ai alt="Esimerkkisivu, havainnekuva: ravintola Kuura, kuvitteellinen yritys"></span><b>Ravintola Kuura<br><span class="hk">Havainnekuva, kuvitteellinen yritys</span></b></a>
+<a class="e2" href="demot/siru.html" style="--lift:200px"><span class="im"><img src="img/poster-siru.jpg" data-contains="siru-tila.webp siru-tuoli.webp" width="1000" height="1250" data-ai alt="Esimerkkisivu, havainnekuva: salonki Siru, kuvitteellinen yritys"></span><b>Salonki Siru<br><span class="hk">Havainnekuva, kuvitteellinen yritys</span></b></a>
+<a class="e3" href="demot/ahven.html" style="--lift:320px"><span class="im"><img src="img/poster-ahven.jpg" data-contains="ahven-kylpyhuone.webp ahven-laatat.webp" width="800" height="1100" data-ai alt="Esimerkkisivu, havainnekuva: remonttiyritys Ahven, kuvitteellinen yritys"></span><b>Remonttiyritys Ahven<br><span class="hk">Havainnekuva, kuvitteellinen yritys</span></b></a>
 </div></div>
 </section>
 <section id="hinta" class="s-paper" data-text-model="T5">
@@ -70,7 +70,7 @@
 import {mountBrandFlight} from './engine/brand-flight.js';
 const root=document.documentElement,media=document.querySelector('#tunnus .hero-media');let shown=false;
 const reveal=()=>{if(shown)return;shown=true;media.classList.add('go');root.classList.remove('fl');setTimeout(()=>window.kvRevealHero(),480)};
-const bf=mountBrandFlight({logo:document.getElementById('bf-src'),target:()=>document.querySelector('.logo svg'),duration:1800,durationMobile:1400,arc:.38,
+const bf=mountBrandFlight({logo:document.getElementById('bf-src'),target:()=>document.querySelector('.logo svg'),arc:.38,
  hint:{label:'Vieritä',ariaLabel:'Aloita vierittämällä'},onLandStart:reveal,onLand:()=>{try{sessionStorage.bf=1}catch(e){}if(!shown){shown=true;root.classList.remove('fl');window.kvRevealHero()}}});
 addEventListener('hashchange',()=>bf.finish&&bf.finish());
 </script>

@@ -35,6 +35,7 @@
     ex.forEach(el => { const r = el.getBoundingClientRect(); el.style.setProperty('--p', rm ? 1 : clamp((vh * .98 - r.top) / (vh * .62)).toFixed(3)); });
     steps.forEach(el => { const r = el.getBoundingClientRect(); el.style.setProperty('--p', rm ? 1 : clamp((vh * .62 - r.top) / r.height).toFixed(3)); });
     pin.forEach(el => { const r = el.getBoundingClientRect(), p = rm ? 1 : clamp(-(r.top - 0) / Math.max(1, r.height - vh)), N = 4;
+      el.style.setProperty('--p', p.toFixed(3));
       $('[data-stage]', el).forEach(s => s.style.setProperty('--q', clamp(p * N * 1.0 - (+s.dataset.stage)).toFixed(3)));
       const idx = rm ? N - 1 : Math.min(N - 1, Math.floor(p * N + .0001)); $('.pin-list li', el).forEach((li, i) => li.classList.toggle('on', i <= idx)); });
   };

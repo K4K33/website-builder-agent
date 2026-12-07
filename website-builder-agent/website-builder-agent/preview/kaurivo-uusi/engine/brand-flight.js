@@ -11,8 +11,8 @@ const STYLE = `
 html.bf-armed,html.bf-flying{scrollbar-gutter:stable}
 .bf-logo{position:fixed;left:0;top:0;z-index:70;pointer-events:none;will-change:transform,opacity;color:var(--bf-color,#fff);transform-origin:50% 50%}
 .bf-logo svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 22px var(--bf-glow,rgba(70,90,255,.55)))}
-.bf-logo path{fill:currentColor;fill-opacity:0;stroke:currentColor;stroke-width:2.4;stroke-dasharray:1;stroke-dashoffset:1;animation:bf-draw 1.5s cubic-bezier(.6,0,.2,1) forwards,bf-fill .7s 1.2s ease forwards}
-.bf-logo path:nth-child(2){animation-delay:.15s,1.3s}.bf-logo path:nth-child(3){animation-delay:.3s,1.4s}
+.bf-logo path{fill:currentColor;fill-opacity:0;stroke:currentColor;stroke-width:2.4;stroke-dasharray:1;stroke-dashoffset:1;animation:bf-draw .6s cubic-bezier(.6,0,.2,1) forwards,bf-fill .3s .45s ease forwards}
+.bf-logo path:nth-child(2){animation-delay:.05s,.5s}.bf-logo path:nth-child(3){animation-delay:.1s,.55s}
 @keyframes bf-draw{to{stroke-dashoffset:0}}@keyframes bf-fill{to{fill-opacity:1;stroke-opacity:0}}
 .bf-cv{position:fixed;left:0;top:0;z-index:72;pointer-events:none}
 .bf-burst{position:fixed;left:0;top:0;z-index:73;pointer-events:none;width:0;height:0}
@@ -34,14 +34,14 @@ const sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); retur
 const bezier = (a, b, c, d) => x => { if (x <= 0) return 0; if (x >= 1) return 1; let lo = 0, hi = 1, t = x;
   for (let i = 0; i < 28; i++) { t = (lo + hi) / 2; const v = 3 * (1 - t) * (1 - t) * t * a + 3 * (1 - t) * t * t * c + t * t * t; v < x ? lo = t : hi = t; }
   return 3 * (1 - t) * (1 - t) * t * b + 3 * (1 - t) * t * t * d + t * t * t; };
-const ease = bezier(.2, .7, .45, 1);   // (.16,1,.3,1) of the guide crawls (< .3 px/frame) over the last 15 %, so slightly softer
+const ease = bezier(.4, .4, .5, 1);   // short landing tail (final 3 % of the path <= ~0.24 s desktop) without a stall; peak speed in the first third   // (.16,1,.3,1) of the guide crawls (< .3 px/frame) over the last 15 %, so slightly softer
 
 /**
  * @param {object} o
  * @param {SVGSVGElement} o.logo      source logo; its <path>s are redrawn big
  * @param {() => Element} o.target    where the star lands (measured live, survives resize)
- * @param {number} [o.duration=1800]  gesture to landing, ms, desktop (guide: intro <= 2.0 s)
- * @param {number} [o.durationMobile=1400]  same for innerWidth < 700 (guide: <= 1.6 s)
+ * @param {number} [o.duration=1300]  gesture to landing, ms, desktop (guide: intro <= 2.0 s)
+ * @param {number} [o.durationMobile=1000]  same for innerWidth < 700 (guide: <= 1.6 s)
  * @param {number} [o.arc=.25]        control point sideways from the start-end line, share of its length (0 = straight; x .72 on mobile)
  * @param {{length?:number, core?:string, glow?:string}} [o.tail]  tail share of the path (default .34, mobile .24) and rgb colours
  * @param {{label:string, ariaLabel:string}} o.hint  start button text (page language)
@@ -54,11 +54,13 @@ export function mountBrandFlight(o) {
   // o.enabled === false: page decided not to play (e.g. deep link); behaves like a skip
   const root = document.documentElement, S = (window.__brandFlight = { phase: 'idle', t: 0, head: null, headSize: 0, target: null });
   const tgt = o.target(), rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const land = skipped => { root.classList.remove('bf-armed', 'bf-flying'); root.classList.add('bf-landed'); S.phase = skipped ? 'skipped' : 'landed'; o.onLand && o.onLand(skipped); };
+  const land = skipped => { root.classList.remove('bf-armed', 'bf-flying'); root.classList.add('bf-landed'); S.phase = skipped ? 'skipped' : 'landed'; if (!skipped) { try { once && sessionStorage.setItem(once, '1'); } catch (e) {} } o.onLand && o.onLand(skipped); };
   if (!document.getElementById('bf-style')) document.head.insertAdjacentHTML('beforeend', `<style id="bf-style">${STYLE}</style>`);
   if (!tgt || !o.logo) { land(true); return { skipped: true }; }
   tgt.setAttribute('data-bf-target', '');
-  if (rm || scrollY > 40 || o.enabled === false) { land(true); return { skipped: true }; }
+  // once per session, decided here so no page can replay it (o.onceKey: sessionStorage key, null = every load)
+  const once = o.onceKey === undefined ? 'bf-seen' : o.onceKey; let seen = false; try { seen = !!(once && sessionStorage.getItem(once)); } catch (e) {}
+  if (rm || scrollY > 40 || o.enabled === false || seen) { land(true); return { skipped: true }; }
 
   root.classList.add('bf-armed'); root.style.overflow = 'hidden';
   const vb = o.logo.getAttribute('viewBox') || '0 0 100 100', [, , vw, vh] = vb.split(/[\s,]+/).map(Number), AR = vh / vw;
@@ -124,7 +126,7 @@ export function mountBrandFlight(o) {
     if (started) return; started = true; S.phase = 'flying'; root.classList.replace('bf-armed', 'bf-flying');
     hint.remove();
     if (document.activeElement === hint) tgt.closest('a,button')?.focus({ preventScroll: true });
-    D = innerWidth < 700 ? (o.durationMobile ?? 1400) : (o.duration ?? 1800);
+    D = innerWidth < 700 ? (o.durationMobile ?? 1000) : (o.duration ?? 1300);
     const t0 = performance.now();
     (function f(now) { if (done) return; const t = Math.min(1, (now - t0) / D); S.t = t; setK(t); draw(t); if (t >= .9 && !landStarted) { landStarted = true; o.onLandStart && o.onLandStart(); } o.onProgress && o.onProgress(t); if (t < 1) requestAnimationFrame(f); else finish(); })(t0);
   }
@@ -136,7 +138,7 @@ export function mountBrandFlight(o) {
   addEventListener('keydown', onKey); addEventListener('resize', measure); hint.addEventListener('click', start);
   const auto = o.autoStartMs === 0 ? 0 : setTimeout(start, o.autoStartMs ?? 1000);
   // safety net: even if rAF stalls (hidden tab, throttled device) the logo never stays on screen
-  const guard = setTimeout(() => finish(), (o.autoStartMs ?? 1000) + Math.max(o.duration ?? 3600, o.durationMobile ?? 0) + 2500);
+  const guard = setTimeout(() => finish(), (o.autoStartMs ?? 1000) + Math.max(o.duration ?? 1300, o.durationMobile ?? 0) + 2500);
   { // head sprite: glow + four-point star, radius r = SR/5.2
     spr.width = spr.height = SR; const x = spr.getContext('2d'), c = SR / 2, r = SR / 5.2;
     const gr = x.createRadialGradient(c, c, 0, c, c, c); gr.addColorStop(0, '#fff'); gr.addColorStop(.25, `rgba(${tail.core},.8)`); gr.addColorStop(1, `rgba(${tail.glow},0)`);
