@@ -4,44 +4,80 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pyydä oma demo · Kaurivo verkkosivustudio</title>
-<meta name="description" content="Pyydä ilmainen demo yrityksesi sivuista. Kerro yrityksestäsi, niin teemme siitä demon, ja päätät vasta kun olet nähnyt sen. Voit myös kirjoittaa osoitteeseen hello@kaurivo.com.">
+<meta name="description" content="Pyydä ilmainen demo yrityksesi sivuista. Kerro yrityksestäsi, niin teemme siitä demon, ja päätät vasta kun olet nähnyt sen.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b0b0d">
+<meta name="theme-color" content="#111315">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="k.css">
 <script>document.documentElement.classList.add('js')</script>
-</head><body>
+</head>
+<body>
 <a class="skip" href="#sisalto">Siirry sisältöön</a>
 <div class="bar" role="banner">
 <a class="logo" href="index.html" data-logo aria-label="Kaurivo, etusivu"><svg viewBox="28 22 428 300" aria-hidden="true" focusable="false"><path fill="currentColor" d="M106 27H211V107L106 216Z"/><path fill="currentColor" d="M30 314L324 24L454 25Z"/><path fill="currentColor" d="M208 222L293 170L452 319H296Z"/></svg><span>KAURIVO</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="valikko">Valikko</button>
-<nav id="valikko" aria-label="Päävalikko"><a href="palvelut.html">Palvelut</a><a href="prosessi.html">Työprosessi</a><a href="hinnat.html">Hinnat</a><a class="nav-demo" href="yhteys.html" aria-current="page">Pyydä demo</a></nav>
+<nav id="valikko" aria-label="Päävalikko"><a href="palvelut.html">Palvelut</a><a href="prosessi.html">Työprosessi</a><a href="hinnat.html">Hinnat</a><a href="yhteys.html" aria-current="page">Pyydä demo</a></nav>
 </div>
 <main id="sisalto">
-<section id="alku" class="h20 s-paper yh" data-hero="H20" data-hero-note="Tekstivetoinen toteamus ja lomake samassa ensimmäisessä näkymässä" data-text-model="staattinen">
-<div class="wrap yh-in"><div class="yh-t"><h1><span class="ln" style="--i:0"><span>Kerro yrityksestäsi. Teemme siitä demon, ja päätät vasta kun olet nähnyt sen.</span></span></h1>
-<p class="lead">Lomakkeen täyttämiseen menee pari minuuttia. Voit kirjoittaa myös osoitteeseen <a class="tlink" href="mailto:hello@kaurivo.com">hello@kaurivo.com</a>.</p></div>
-<form class="form" action="mailto:hello@kaurivo.com" method="post">
-<label>Nimi<input name="nimi" autocomplete="name" required></label>
-<label>Sähköposti<input name="sposti" type="email" autocomplete="email" required></label>
-<label>Yritys<input name="yritys" autocomplete="organization" required></label>
-<label>Nykyinen verkkosivu (jos on)<input name="sivu" inputmode="url" autocomplete="url"></label>
-<label>Kolme tärkeintä palveluasi<textarea name="palvelut" required></textarea></label>
-<label class="chk"><input type="checkbox" required><span>Ymmärrän, että tietoja käytetään vain pyyntööni vastaamiseen.</span></label>
-<button class="btn" type="submit">Lähetä demopyyntö<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M5 19L19 5M8 5h11v11"/></svg></button>
-<p class="hint">Painike avaa sähköpostiohjelmasi valmiiksi täytetyllä viestillä osoitteeseen hello@kaurivo.com.</p>
-</form></div>
+
+<section id="alku" class="h20" data-hero="H20" data-hero-note="Kappaleen mittainen toteamus ja lomake samassa ensimmäisessä näkymässä">
+<div class="wrap h20-in">
+  <div class="h20-t">
+    <h1>Kerro yrityksestäsi. Teemme siitä demon, ja päätät vasta kun olet nähnyt sen.</h1>
+    <p class="lead">Lomakkeen täyttämiseen menee pari minuuttia. Voit kirjoittaa myös suoraan osoitteeseen <a href="mailto:hello@kaurivo.com">hello@kaurivo.com</a>.</p>
+  </div>
+  <form class="ask" action="mailto:hello@kaurivo.com" method="post">
+    <label>Nimi<input name="nimi" autocomplete="name" required></label>
+    <label>Sähköposti<input name="sposti" type="email" autocomplete="email" required></label>
+    <label>Yritys<input name="yritys" autocomplete="organization" required></label>
+    <label>Nykyinen verkkosivu, jos on<input name="sivu" inputmode="url" autocomplete="url"></label>
+    <label class="wide">Kolme tärkeintä palveluasi<textarea name="palvelut" rows="3" required></textarea></label>
+    <label class="chk wide"><input type="checkbox" required><span>Ymmärrän, että tietoja käytetään vain pyyntööni vastaamiseen.</span></label>
+    <button class="btn wide" type="submit">Lähetä demopyyntö <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <p class="hint wide">Painike avaa sähköpostiohjelmasi valmiiksi täytetyllä viestillä. Viesti lähtee vasta, kun lähetät sen itse.</p>
+  </form>
+</div>
 </section>
-<section id="ukk" class="s-white" data-text-model="staattinen">
-<div class="wrap faq-wrap"><h2>Kysyttyä demosta.</h2><div class="faq"><details open><summary>Mitä lomakkeeseen kannattaa kirjoittaa?</summary><p>Lyhyt kuvaus yrityksestäsi, nykyisestä sivustostasi ja tavoitteistasi riittää aluksi.</p></details><details><summary>Mitä lomakkeen jälkeen tapahtuu?</summary><p>Teemme etusivustasi demon nykyisen sivusi pohjalta ja otamme sinuun yhteyttä, kun se on valmis.</p></details><details><summary>Miten lähetettyjä tietoja käsitellään?</summary><p>Käytämme yhteydenottotietoja vain pyyntöösi vastaamiseen. Lomake avaa sähköpostiohjelmasi valmiiksi täytetyllä viestillä, ja viesti lähtee vasta kun lähetät sen itse.</p></details><details><summary>Voinko kirjoittaa myös sähköpostilla?</summary><p>Voit kirjoittaa osoitteeseen hello@kaurivo.com.</p></details></div>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Mitä lomakkeeseen kannattaa kirjoittaa?", "acceptedAnswer": {"@type": "Answer", "text": "Lyhyt kuvaus yrityksestäsi, nykyisestä sivustostasi ja tavoitteistasi riittää aluksi."}}, {"@type": "Question", "name": "Mitä lomakkeen jälkeen tapahtuu?", "acceptedAnswer": {"@type": "Answer", "text": "Teemme etusivustasi demon nykyisen sivusi pohjalta ja otamme sinuun yhteyttä, kun se on valmis."}}, {"@type": "Question", "name": "Miten lähetettyjä tietoja käsitellään?", "acceptedAnswer": {"@type": "Answer", "text": "Käytämme yhteydenottotietoja vain pyyntöösi vastaamiseen. Lomake avaa sähköpostiohjelmasi valmiiksi täytetyllä viestillä, ja viesti lähtee vasta kun lähetät sen itse."}}, {"@type": "Question", "name": "Voinko kirjoittaa myös sähköpostilla?", "acceptedAnswer": {"@type": "Answer", "text": "Voit kirjoittaa osoitteeseen hello@kaurivo.com."}}]}</script></div>
+
+<section id="yhteystiedot" class="s-surface" data-section="S10" data-inherits="type,color">
+<div class="wrap">
+  <h2 class="sec-h" data-rv>Suoraan sähköpostilla: <a class="addr" href="mailto:hello@kaurivo.com">hello@kaurivo.com</a></h2>
+  <dl class="contact">
+    <div><dt>Kuka vastaa</dt> <dd>Kaurivo, suomalainen itsenäinen verkkosivustudio. Lomakkeen ja sähköpostin viestit tulevat samaan osoitteeseen.</dd></div>
+  </dl>
+</div>
 </section>
+
+<section id="lahetyksen-jalkeen" data-section="S07" data-inherits="type,columns,color">
+<div class="wrap">
+  <h2 class="sec-h" data-rv>Kun viesti on lähtenyt.</h2>
+  <dl class="need">
+    <div><dt>Luemme</dt><dd>Katsomme kertomasi ja nykyisen sivusi, jos sellainen on.</dd></div>
+    <div><dt>Teemme demon</dt><dd>Rakennamme etusivustasi demon nykyisen sivusi pohjalta.</dd></div>
+    <div><dt>Näytämme</dt><dd>Otamme sinuun yhteyttä, kun demo on valmis.</dd></div>
+    <div><dt>Päätät</dt><dd>Kiinteä tarjous tulee vasta, kun olet nähnyt demon. Demo ei sido mihinkään.</dd></div>
+  </dl>
+</div>
+</section>
+
+<section id="kysyttya" class="s-surface" data-section="S11" data-inherits="type,color" data-need="Demoa pyytävä haluaa tietää ennen lähettämistä, mitä lomakkeeseen kirjoitetaan ja miten tietoja käsitellään">
+<div class="wrap">
+  <h2 class="sec-h" data-rv>Kysyttyä lomakkeesta.</h2>
+  <div class="faq faq-s"><details open><summary>Mitä lomakkeeseen kannattaa kirjoittaa?</summary><p>Lyhyt kuvaus yrityksestäsi, nykyisestä sivustostasi ja tavoitteistasi riittää aluksi.</p></details><details open><summary>Miten lähetettyjä tietoja käsitellään?</summary><p>Käytämme yhteydenottotietoja vain pyyntöösi vastaamiseen. Lomake avaa sähköpostiohjelmasi valmiiksi täytetyllä viestillä, ja viesti lähtee vasta kun lähetät sen itse.</p></details><details open><summary>Voinko kysyä ensin hinnasta?</summary><p>Voit. Kerro, millaista sivua mietit, niin vastaamme ennen demoakin.</p></details><details open><summary>Voinko kirjoittaa myös sähköpostilla?</summary><p>Voit kirjoittaa osoitteeseen hello@kaurivo.com.</p></details></div>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Mitä lomakkeeseen kannattaa kirjoittaa?", "acceptedAnswer": {"@type": "Answer", "text": "Lyhyt kuvaus yrityksestäsi, nykyisestä sivustostasi ja tavoitteistasi riittää aluksi."}}, {"@type": "Question", "name": "Miten lähetettyjä tietoja käsitellään?", "acceptedAnswer": {"@type": "Answer", "text": "Käytämme yhteydenottotietoja vain pyyntöösi vastaamiseen. Lomake avaa sähköpostiohjelmasi valmiiksi täytetyllä viestillä, ja viesti lähtee vasta kun lähetät sen itse."}}, {"@type": "Question", "name": "Voinko kysyä ensin hinnasta?", "acceptedAnswer": {"@type": "Answer", "text": "Voit. Kerro, millaista sivua mietit, niin vastaamme ennen demoakin."}}, {"@type": "Question", "name": "Voinko kirjoittaa myös sähköpostilla?", "acceptedAnswer": {"@type": "Answer", "text": "Voit kirjoittaa osoitteeseen hello@kaurivo.com."}}]}</script>
+</section>
+
 </main>
-<footer id="alatunniste" data-text-model="staattinen">
-<a class="mail" href="mailto:hello@kaurivo.com">hello@kaurivo.com</a>
-<div class="fr"><nav aria-label="Alatunniste"><a href="index.html">Etusivu</a><a href="palvelut.html">Palvelut</a><a href="prosessi.html">Työprosessi</a><a href="hinnat.html">Hinnat</a><a href="yhteys.html">Pyydä demo</a></nav>
-<p>Kaurivo on suomalainen itsenäinen verkkosivustudio. Esimerkkiyritykset Kuura, Siru ja Ahven ovat kuvitteellisia, ja niiden kuvat ovat havainnekuvia.</p></div>
+
+<footer data-section="S16">
+<div class="wrap">
+  <a class="logo" href="index.html" aria-label="Kaurivo, etusivu"><span>KAURIVO</span></a>
+  <nav aria-label="Alatunniste"><a href="palvelut.html">Palvelut</a><a href="prosessi.html">Työprosessi</a><a href="hinnat.html">Hinnat</a><a href="yhteys.html">Pyydä demo</a><a href="mailto:hello@kaurivo.com">hello@kaurivo.com</a></nav>
+  <p>Kaurivo on suomalainen itsenäinen verkkosivustudio. Esimerkkiyritykset Kuura, Siru ja Ahven ovat kuvitteellisia, ja niiden kuvat ovat havainnekuvia.</p>
+</div>
 </footer>
-<script src="site.js"></script>
-</body></html>
+<script src="k.js" defer></script>
+</body>
+</html>

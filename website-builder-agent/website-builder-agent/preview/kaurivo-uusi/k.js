@@ -20,3 +20,23 @@
     addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(f); } }, { passive: true });
   }
 })();
+// 8.12. vierityssidonnainen eteneminen, natiivi vieritys: [data-scrub] saa --p 0..1 ("pin" = kiinnitetty kohtaus, "line" = heron viiva)
+(() => {
+  const sc = [...document.querySelectorAll('[data-scrub]')]; if (!sc.length) return;
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches, cl = x => Math.min(1, Math.max(0, x));
+  let t = false;
+  const f = () => { t = false; const vh = innerHeight;
+    sc.forEach(el => { const r = el.getBoundingClientRect(), m = el.dataset.scrub;
+      const p = rm ? 1 : cl(m === 'pin' ? -r.top / Math.max(1, r.height - vh) : m === 'line' ? (vh - r.top) / (vh * .5) : m === 'pass' ? (vh * .9 - r.top) / (vh * .75) : (vh * .75 - r.top) / Math.max(1, r.height));
+      el.style.setProperty('--p', p.toFixed(3));
+      el.querySelectorAll('[data-stage]').forEach(s => s.style.setProperty('--q', cl(p * 3.4 + 1 - +s.dataset.stage).toFixed(3)));
+      const st = el.querySelectorAll('[data-step]'); st.forEach((li, i) => li.classList.toggle('on', rm || p >= i / st.length - .001)); }); };
+  addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(f); } }, { passive: true }); addEventListener('resize', f); f();
+})();
+(() => {
+  // yhteyslomake: avaa sähköpostiohjelman valmiiksi täytettynä, ei ulkoista palvelua
+  const form = document.querySelector('form.ask');
+  if (form) form.addEventListener('submit', e => { e.preventDefault(); const d = new FormData(form), g = k => (d.get(k) || '').toString().trim();
+    const body = `Nimi: ${g('nimi')}\nSähköposti: ${g('sposti')}\nYritys: ${g('yritys')}\nNykyinen verkkosivu: ${g('sivu') || '-'}\nKolme tärkeintä palvelua:\n${g('palvelut')}`;
+    location.href = 'mailto:hello@kaurivo.com?subject=' + encodeURIComponent('Demopyyntö: ' + g('yritys')) + '&body=' + encodeURIComponent(body); });
+})();

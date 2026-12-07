@@ -81,5 +81,49 @@
   "keep": "",
   "contains": [],
   "source": "v10 siru-old-d.webp, rajattu vanhan sivun laatikkoon + sivun taustaa"
+ },
+ "ahven-alku": {
+  "w": 1280,
+  "h": 617,
+  "clip": "element",
+  "keep": "64,12,1059,380",
+  "contains": []
+ },
+ "siru-varaus": {
+  "w": 1280,
+  "h": 546,
+  "clip": "element",
+  "keep": "",
+  "contains": []
+ },
+ "kuura-tila": {
+  "w": 1280,
+  "h": 314,
+  "clip": "element",
+  "keep": "",
+  "contains": []
+ },
+ "ahven-tarjous": {
+  "w": 810,
+  "h": 394,
+  "clip": "element",
+  "keep": "",
+  "contains": []
+ },
+ "ahven-tarjous-s": {
+  "w": 300,
+  "h": 529,
+  "clip": "element",
+  "keep": "",
+  "contains": []
+ },
+ "siru-alku": {
+  "w": 1152,
+  "h": 674,
+  "clip": "element",
+  "keep": "0,652,283,20",
+  "contains": [
+   "siru-tila.webp"
+  ]
  }
 }
