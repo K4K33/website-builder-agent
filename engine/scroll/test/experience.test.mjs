@@ -11,6 +11,14 @@
 //  f  a demo frame ([data-demo-frame]) covers no text, button or other frame at any scroll stop
 //  g  logo intro ([data-intro] holding [data-intro-mark] paths): ends on the bar logo ([data-logo] svg paths, every
 //     edge < 2 px off), is over within 4 s of navigation, does not replay in the same session, is skipped with reduced motion
+// Owner 8.12.2026, second round:
+//  h  top bar: nothing shows through a fixed/sticky bar (opaque background, no gradient) and no text sits on top of it, at every scroll stop
+//  i  no separate caption under 18 px right under a picture or heading (only the "Havainnekuva..." label)
+//  j  home page (the first path): the section(s) holding demo frames or thumbnails take <= 25 % of the page height,
+//     and the row of demos is <= 55 % of the viewport height
+//  k  every animation says what it shows: data-depicts="kuva|sivu|muutos|teksti|logo: <what>" on the moving element or an
+//     ancestor, and the moving element holds that thing (text, a picture, a page shot, the logo); "ei mitään" fails
+//  l  each e-mail address is shown at most once across the pages given (the whole site when the runner passes every page)
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
@@ -22,9 +30,9 @@ const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 const argv = process.argv.slice(2);
 const opt = k => { const i = argv.indexOf(k); return i >= 0 ? argv.splice(i, 2)[1] : null; };
 const widths = (opt('--widths') || '390,1100,1366,1440,1920').split(',').map(Number);
-const only = new Set((opt('--only') || 'a,b,c,d,e,f,g').split(','));
+const only = new Set((opt('--only') || 'a,b,c,d,e,f,g,h,i,j,k,l').split(','));
 const shots = opt('--shots');
-const [pagePath, ...pages] = argv;
+const [pagePath, ...pages] = argv, home = (pagePath || '').split('/').pop();
 if (!pagePath || !pages.length) { console.error('usage: node experience.test.mjs <dir/first.html> <page.html> [...] [--widths ...] [--only a,b] [--shots dir]'); process.exit(2); }
 if (shots) await mkdir(shots, { recursive: true });
 
@@ -56,6 +64,21 @@ const INIT = () => {
   };
   requestAnimationFrame(loop);
   X.shown = shown; X.effOp = effOp; X.union = union;
+  // k: elements moved by script (inline style changes), and what each moving element declares it shows
+  X.styled = new Set();
+  new MutationObserver(ms => ms.forEach(m => { const t = m.target; if (t !== document.documentElement && t !== document.body) X.styled.add(t); }))
+    .observe(document, { subtree: true, attributes: true, attributeFilter: ['style'] });
+  X.depicts = (t, pseudo) => {
+    const d = t.closest?.('[data-depicts]'), v = (d?.getAttribute('data-depicts') || '').trim(), m = v.match(/^(kuva|sivu|muutos|teksti|logo):\s*(\S.{2,})$/i);
+    const name = `${t.tagName.toLowerCase()}.${(t.className?.baseVal ?? t.className ?? '').toString().split(' ')[0]}${pseudo ? pseudo : ''}`;
+    if (!m || /ei mit/i.test(m[2])) return `${name} ${v ? `"${v.slice(0, 30)}"` : 'declares nothing'}`;
+    if (pseudo) return `${name} is a pseudo-element: it holds no ${m[1]}`;
+    const has = s => t.matches(s) || !!t.querySelector(s), k = m[1].toLowerCase();
+    const ok = k === 'teksti' ? t.textContent.trim().length > 0 : k === 'kuva' ? has('img,picture,video,canvas,svg[role="img"]')
+      : k === 'sivu' ? has('img[data-shot],iframe,[data-demo-frame],[data-demo-thumb]') || !!t.closest('[data-demo-frame],[data-demo-thumb]')
+      : k === 'logo' ? !!t.closest('[data-intro],[data-logo]') : has('img,picture,video,canvas,svg');
+    return ok ? null : `${name} declares "${v.slice(0, 30)}" but holds no ${k}`;
+  };
 };
 
 // in-page: content elements (text leaves and pictures), tagged once
@@ -99,7 +122,16 @@ const VIEW = () => {
       const rs = frame || !isText(e) ? [e.getBoundingClientRect()] : (() => { const rg = document.createRange(); rg.selectNodeContents(e); return [...rg.getClientRects()]; })();
       for (const q of rs) { const l = Math.max(q.left, fr.left), r = Math.min(q.right, fr.right), t = Math.max(q.top, fr.top, 0), b = Math.min(q.bottom, fr.bottom, vh); if (r - l < 3 || b - t < 3) continue;
         const top = document.elementFromPoint((l + r) / 2, (t + b) / 2); if (top && f.contains(top) && !e.contains(top)) { cover.push(`frame "${(f.getAttribute('data-relates') || f.className).slice(0, 30)}" covers ${frame ? 'frame' : e.tagName.toLowerCase()} "${(e.textContent || '').trim().slice(0, 24)}"`); break; } } } }
-  return { empty: tot ? 1 - cov / tot : 0, cover };
+  // h: the top bar hides what passes under it, and no text is drawn over it
+  const bar = document.querySelector('[role="banner"]'), barBad = [];
+  if (bar && X.shown(bar)) { const cs = getComputedStyle(bar), br = bar.getBoundingClientRect();
+    if (/fixed|sticky/.test(cs.position) && br.top < 5) {
+      const m = cs.backgroundColor.match(/[\d.]+/g), opaque = !!m && (m[3] === undefined || +m[3] >= .99) && cs.backgroundImage === 'none' && X.effOp(bar) >= .99;
+      for (const e of live) { const rs = isText(e) ? (() => { const rg = document.createRange(); rg.selectNodeContents(e); return [...rg.getClientRects()]; })() : [e.getBoundingClientRect()];
+        for (const q of rs) { const l = Math.max(q.left, br.left), r = Math.min(q.right, br.right), t = Math.max(q.top, br.top), b = Math.min(q.bottom, br.bottom); if (r - l < 2 || b - t < 2) continue;
+          if (!opaque) { barBad.push(`${e.tagName.toLowerCase()} "${(e.getAttribute('alt') || e.textContent || '').trim().slice(0, 24)}" shows through the bar (${cs.backgroundImage !== 'none' ? 'gradient' : cs.backgroundColor})`); break; }
+          const top = document.elementFromPoint((l + r) / 2, (t + b) / 2); if (isText(e) && top && !bar.contains(top)) { barBad.push(`${e.tagName.toLowerCase()} "${e.textContent.trim().slice(0, 24)}" over the bar`); break; } } } } }
+  return { empty: tot ? 1 - cov / tot : 0, cover, barBad };
 };
 const ONCE = () => {
   const X = window.__xp, A = vw => vw;
@@ -114,16 +146,27 @@ const ONCE = () => {
     const cs = getComputedStyle(e), m = cs.backgroundColor.match(/[\d.]+/g); if (!m || (m[3] !== undefined && +m[3] < .5)) continue;
     const r = e.getBoundingClientRect(); if (Math.min(r.width, innerWidth) * Math.min(r.height, innerHeight) < area * .05) continue;
     const c = m.slice(0, 3).map(Number); if (!tones.some(t => Math.hypot(...t.map((v, i) => v - c[i])) <= 12)) bad.add(`${e.tagName.toLowerCase()}${e.id ? '#' + e.id : ''} rgb(${c})`); }
-  return { small: [...new Set(small)].slice(0, 5), tones: [...bad].slice(0, 5) };
+  // i: small captions right under a picture or heading
+  const isText = e => !e.matches('img,svg,video,canvas,[data-demo-frame],input,textarea,select,button,[data-visual]');
+  const anchors = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6,summary,dt,img,picture,video,canvas,svg[role="img"],figure,[data-demo-frame],[data-demo-thumb]')].filter(X.shown).map(e => e.getBoundingClientRect());
+  const caps = X.els.filter(e => X.shown(e) && isText(e) && !e.closest('[role="banner"],label,form,button,a.btn,[data-cta],[data-demo-frame]') && !/^Havainnekuva/i.test(e.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 17.8)
+    .filter(e => { const r = e.getBoundingClientRect(); return anchors.some(a => r.top >= a.bottom - 4 && r.top - a.bottom <= 56 && Math.min(r.right, a.right) - Math.max(r.left, a.left) > 8); })
+    .map(e => `"${e.textContent.trim().slice(0, 28)}" ${getComputedStyle(e).fontSize}`);
+  // j: demo sections and the row of demos
+  const secs = new Set([...document.querySelectorAll('[data-demos],[data-demo-frame],[data-demo-thumb]')].map(e => e.hasAttribute('data-demos') ? e : e.closest('section')).filter(Boolean));
+  const demos = [...secs].map(s => { const u = X.union([...s.querySelectorAll('[data-demo-frame],[data-demo-thumb]')]); return { id: s.id || s.className, h: s.getBoundingClientRect().height, row: u ? u.b - u.t : 0 }; });
+  return { small: [...new Set(small)].slice(0, 5), tones: [...bad].slice(0, 5), caps: [...new Set(caps)].slice(0, 5), demos, H: document.documentElement.scrollHeight, vh: innerHeight };
 };
 const ANIMS = () => {
-  const out = []; let running = 0;
+  const out = [], undecl = []; let running = 0;
   for (const a of document.getAnimations()) { const t = a.effect?.getTiming?.(); if (!t || t.iterations === Infinity) continue;
     if (a.playState === 'running' || a.playState === 'pending') running++;
     const tg = a.effect.target, prop = a.transitionProperty || (a.animationName ? '@' + a.animationName : 'script');
+    if (tg && /^(opacity|transform|translate|scale|rotate|clip-path|stroke-dashoffset|height|width|background-color|script)$/.test(prop) || prop.startsWith('@')) { const u = tg && window.__xp.depicts(tg, a.effect.pseudoElement); if (u) undecl.push(u); }
     if (tg?.closest?.('[data-motion-exception],[data-intro]')) continue;
     if (/^(opacity|transform|translate|scale|clip-path|script)$/.test(prop) || prop.startsWith('@')) out.push(`${t.duration}ms ${t.easing}|${prop} on ${tg?.tagName?.toLowerCase()}.${(tg?.className?.baseVal ?? tg?.className ?? '').toString().split(' ')[0]}`); }
-  return { running, out };
+  for (const t of window.__xp.styled) { if (!t.isConnected || t.closest('[role="banner"]')) continue; const u = window.__xp.depicts(t, null); if (u) undecl.push(u + ' (moved by script)'); }
+  return { running, out, undecl };
 };
 
 const browser = await chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] });
@@ -151,8 +194,8 @@ for (const pg of pages) {
     }
     await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, 0); });
     await page.evaluate(TAG);
-    const timings = new Set();
-    const settle = async () => { await page.waitForTimeout(60); const t0 = Date.now(); for (;;) { const a = await page.evaluate(ANIMS); a.out.forEach(x => timings.add(x)); if (!a.running || Date.now() - t0 > 5000) break; await page.waitForTimeout(90); } await page.waitForTimeout(60); };
+    const timings = new Set(), undecl = new Set(), barBad = [];
+    const settle = async () => { await page.waitForTimeout(60); const t0 = Date.now(); for (;;) { const a = await page.evaluate(ANIMS); a.out.forEach(x => timings.add(x)); a.undecl.forEach(x => undecl.add(x)); if (!a.running || Date.now() - t0 > 5000) break; await page.waitForTimeout(90); } await page.waitForTimeout(60); };
     await settle();
     const H = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight), vh = sizeFor(W).viewport.height;
     const stops = []; for (let y = 0; y < H; y += Math.round(vh * .5)) stops.push(y); stops.push(H);
@@ -165,7 +208,7 @@ for (const pg of pages) {
         if (s.inView >= .5) { if ((s.op > .05 && s.op < .95) || (s.mk > .05 && s.mk < .95)) half.push(`@${y} ${s.label} op ${s.op} mask ${s.mk}`);
           else if (s.op <= .05 || s.cl || s.mk <= .05) unrev.push(`@${y} ${s.label}${s.cl ? ' clip ' + s.cl : ''} op ${s.op}`); } }
       if (v.empty > .7) empty.push(`@${y} ${(v.empty * 100).toFixed(0)} %`);
-      cover.push(...v.cover.map(c => `@${y} ${c}`));
+      cover.push(...v.cover.map(c => `@${y} ${c}`)); barBad.push(...v.barBad.map(c => `@${y} ${c}`));
       if (shots && (k === Math.round(stops.length / 3) || k === Math.round(stops.length * 2 / 3))) await page.screenshot({ path: `${shots}/${pg.replace(/\W+/g, '-')}-${W}-${y}.png` });
     }
     // a: scroll back up; anything revealed must stay revealed and in place
@@ -186,6 +229,11 @@ for (const pg of pages) {
     if (only.has('d')) { const keys = new Set([...timings].map(x => x.split('|')[0])); check(keys.size <= 1, `${tag} d: one reveal duration and easing (${keys.size ? [...keys].join(' ; ') : 'no reveal motion'})${keys.size > 1 ? ' - ' + [...timings].slice(0, 4).join(' | ') : ''}`); }
     if (only.has('e')) check(once.tones.length === 0, `${tag} e: large backgrounds only in the two tones (base, ink)${once.tones.length ? ' - ' + once.tones.join(' | ') : ''}`);
     if (only.has('f')) check(cover.length === 0, `${tag} f: demo frames cover no text, button or other frame${cover.length ? ' - ' + [...new Set(cover)].slice(0, 3).join(' | ') : ''}`);
+    if (only.has('h')) check(barBad.length === 0, `${tag} h: nothing shows through or sits on the top bar${barBad.length ? ' - ' + [...new Set(barBad)].slice(0, 3).join(' | ') : ''}`);
+    if (only.has('i')) check(once.caps.length === 0, `${tag} i: no caption under 18 px below a picture or heading${once.caps.length ? ' - ' + once.caps.join(' | ') : ''}`);
+    if (only.has('j') && pg === home) { const badJ = once.demos.filter(d => d.h > once.H * .25 || d.row > once.vh * .55);
+      check(badJ.length === 0, `${tag} j: demos take <= 25 % of the home page and one row <= 55 % of the screen (${once.demos.map(d => `${d.id} ${(d.h / once.H * 100).toFixed(0)} %, row ${(d.row / once.vh * 100).toFixed(0)} % vh`).join('; ') || 'no demos'})`); }
+    if (only.has('k')) check(undecl.size === 0, `${tag} k: every animation says what it shows (data-depicts)${undecl.size ? ' - ' + [...undecl].slice(0, 4).join(' | ') : ''}`);
     check(errors.length === 0, `${tag} no page errors${errors.length ? ' - ' + errors.slice(0, 2).join(' | ') : ''}`);
     // g: same session again, then reduced motion (once per page, at the widest run's first width)
     if (hasIntro && only.has('g') && W === widths[0]) {
@@ -200,6 +248,13 @@ for (const pg of pages) {
     await ctx.close();
   }
 }
+// l: each e-mail address at most once across the pages given (text after scripts, styles and tags are removed)
+if (only.has('l')) { const seen = new Map(), dir = pagePath.replace(/[^/]*$/, '');
+  for (const pg of new Set([home, ...pages])) { const html = await readFile(join(ROOT, dir, pg), 'utf8').catch(() => '');
+    const txt = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ');
+    for (const m of txt.matchAll(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g)) seen.set(m[0], [...(seen.get(m[0]) || []), pg]); }
+  const many = [...seen].filter(([, v]) => v.length > 1);
+  check(many.length === 0, `site l: each e-mail address shown at most once across ${new Set([home, ...pages]).size} pages${many.length ? ' - ' + many.map(([k, v]) => `${k} ${v.length}x (${v.join(', ')})`).join(' | ') : ''}`); }
 await browser.close(); server.close();
 console.log(failures ? `\n${failures} FAILED` : '\nALL PASS');
 process.exit(failures ? 1 : 0);

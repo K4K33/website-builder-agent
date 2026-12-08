@@ -213,9 +213,10 @@ for (const [w, opts] of Object.entries(sizes)) {
         vis *= Math.max(0, bot - top) / r.height;
         if (vis < .98) cutH.push(`${name} shows ${(vis * 100).toFixed(0)} % of its height`);
         // capture bounds: 'element' = a whole element of the demo; 'screen' = a device screen, only inside a frame that shows that screen
+        // 8.12. or inside a small link to the demo ([data-demo-thumb]): a preview, read by opening the demo, so the .85 scale rule (frames only) does not apply
         const src = i.parentElement.tagName === 'PICTURE' ? [...i.parentElement.querySelectorAll('source')].find(x => (i.currentSrc || '').endsWith(x.srcset.trim().split(/\s+/)[0].split('/').pop())) : null;
         const clip = (src && src.dataset.shotClip) || i.dataset.shotClip;
-        if ((i.hasAttribute('data-shot') || /\/shots\//.test(i.currentSrc || i.src)) && !(clip === 'element' || (clip === 'screen' && i.closest('[data-demo-frame]')))) undeclared.push(`${name} (${clip || 'none'})`); }
+        if ((i.hasAttribute('data-shot') || /\/shots\//.test(i.currentSrc || i.src)) && !(clip === 'element' || (clip === 'screen' && i.closest('[data-demo-frame],[data-demo-thumb]')))) undeclared.push(`${name} (${clip || 'none'})`); }
       // a before/after pair ([data-compare]) is shown at one size
       const pairs = [];
       for (const c of document.querySelectorAll('[data-compare]')) { const r = [...c.querySelectorAll('img')].filter(shown).map(i => i.getBoundingClientRect());

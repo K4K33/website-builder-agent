@@ -33,7 +33,7 @@ section{padding:88px var(--g) 40px}
 @media(min-width:800px){.tl{grid-template-columns:5fr 7fr}.tl h2{position:sticky;top:96px}}
 .tl h2{font-size:clamp(56px,9.4vw,170px);align-self:start}
 .steps{padding-left:44px}
-.steps .xp-fill{left:6px}
+.steps{position:relative}
 .steps::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:#f1e9dc33}
 .st{padding:8px 0 24px}
 .st h3{font-size:clamp(48px,7vw,120px)}
@@ -47,28 +47,28 @@ footer{padding:40px var(--g);font-size:clamp(20px,2.4vw,40px);font-weight:700;le
 </style>
 </head>
 <body data-bar-flip>
-<div data-intro aria-hidden="true"><svg viewBox="0 0 100 100"><path data-intro-mark d="M10 90V40Q10 10 50 10Q90 10 90 40V90Z M30 90V55H70V90Z"/></svg></div>
+<div data-intro aria-hidden="true" data-depicts="logo: leipomon oma logo asettuu yläpalkkiin"><svg viewBox="0 0 100 100"><path data-intro-mark d="M10 90V40Q10 10 50 10Q90 10 90 40V90Z M30 90V55H70V90Z"/></svg></div>
 <div class="bar" role="banner"><a class="logo" href="#" data-logo><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M10 90V40Q10 10 50 10Q90 10 90 40V90Z M30 90V55H70V90Z"/></svg>RUIS</a><a href="#tilaa">Tilaa</a></div>
 <main>
-<section class="hero">
+<section class="hero" data-depicts="teksti: otsikko, lause ja painike">
   <h1 data-xp="lines"><span><i>Leipä,</i></span><span><i>joka ehtii</i></span><span><i>aamuksi.</i></span></h1>
   <p data-xp="rise" style="--d:2">Kuvitteellinen leipomo portin testiä varten. Taikina nousee yön yli.</p>
   <a class="btn" data-xp="rise" style="--d:3" href="#tilaa">Tilaa huomiseksi</a>
-  <svg class="loaf" data-xp="rise" style="--d:2" data-visual role="img" aria-label="Piirros leivästä" viewBox="0 0 400 260"><ellipse cx="200" cy="150" rx="180" ry="96" fill="#d39b4a"/><path d="M90 120q40-40 80 0M170 110q40-40 80 0M250 120q40-40 80 0" stroke="#16120e" stroke-width="10" fill="none"/></svg>
+  <svg class="loaf" data-depicts="kuva: piirros leipomon leivästä" data-xp="rise" style="--d:2" data-visual role="img" aria-label="Piirros leivästä" viewBox="0 0 400 260"><ellipse cx="200" cy="150" rx="180" ry="96" fill="#d39b4a"/><path d="M90 120q40-40 80 0M170 110q40-40 80 0M250 120q40-40 80 0" stroke="#16120e" stroke-width="10" fill="none"/></svg>
 </section>
-<section class="two">
+<section class="two" data-depicts="teksti: leivän ainekset">
   <h2 data-xp="rise">Ruis, vesi, suola ja yksi yö aikaa.</h2>
   <p data-xp="rise" style="--d:1">Muuta ei tarvita. Yksi taikina ja yksi uuni, joka lämpenee kello kolme.</p>
 </section>
-<section class="tl">
+<section class="tl" data-depicts="teksti: yön työvaiheet">
   <h2 data-xp="rise">Yö leipomossa.</h2>
-  <div class="steps" data-xp-line><span class="xp-fill"></span>
-    <div class="st" data-xp-step><h3 data-xp="rise">Juuri</h3><p data-xp="rise" style="--d:1">Hapanjuuri herätetään illalla.</p></div>
-    <div class="st" data-xp-step><h3 data-xp="rise">Taikina</h3><p data-xp="rise" style="--d:1">Taikina sekoitetaan keskiyöllä.</p></div>
-    <div class="st" data-xp-step><h3 data-xp="rise">Uuni</h3><p data-xp="rise" style="--d:1">Leivät paistetaan aamuneljältä.</p></div>
+  <div class="steps">
+    <div class="st"><h3 data-xp="rise">Juuri</h3><p data-xp="rise" style="--d:1">Hapanjuuri herätetään illalla.</p></div>
+    <div class="st"><h3 data-xp="rise">Taikina</h3><p data-xp="rise" style="--d:1">Taikina sekoitetaan keskiyöllä.</p></div>
+    <div class="st"><h3 data-xp="rise">Uuni</h3><p data-xp="rise" style="--d:1">Leivät paistetaan aamuneljältä.</p></div>
   </div>
 </section>
-<section class="end" id="tilaa" data-tone="light">
+<section class="end" id="tilaa" data-tone="light" data-depicts="teksti: hinta, lause ja painike">
   <div class="big" data-xp="rise"><span data-count-from="1">4</span>&nbsp;€</div>
   <p data-xp="rise" style="--d:1">Ruisleipä. Tilaa illalla, hae aamulla.</p>
   <a class="btn" data-xp="rise" style="--d:2" href="#">Tilaa huomiseksi</a>

@@ -199,23 +199,23 @@
     "restricted": true
   },
   "S20": {
-    "name": "kuva + mobiilidemo",
-    "what": "Esimerkkiyritys yhdellä ajatuksella: iso tunnelmakuva vasemmalla, oikean esimerkkisivun mobiilikaappaus puhelinkehyksessä oikealla samalla korkeudella; alla nimi ja yksi lause. Kuva paljastuu maskista, puhelin ja teksti perässä (yksi liike, kerran). Mobiilissa puhelin pienempänä kuvan päällä, ei merkinnän päällä. Sama lohko toistuu samanlaisena; vain kuvat ja lause vaihtuvat.",
+    "name": "demorivi (pienet mobiilidemot)",
+    "what": "Otsikko ja yksi rivi, jossa kolme pientä oikean esimerkkisivun puhelinnäkymää (yläosa, ei kuvaa jonka merkintä leikkautuisi) ja yrityksen nimi; koko kuva on linkki demoon (a[data-demo-thumb]). Rivi enintään puolet ruudun korkeudesta, osio enintään 25 % etusivusta. Ei selitelauseita kuvien alla. Rivi paljastuu kerran (data-depicts=\"sivu: …\").",
     "heroes": [
       "H8",
       "H16"
     ],
-    "good": "kolme yritystä samalla lohkolla: ero näkyy kuvissa ja mobiilisivussa, ei asettelussa"
+    "good": "kolme puhelinnäkymää vierekkäin, nimi alla, klikkaus avaa demon; ero näkyy itse sivuissa"
   },
   "S21": {
     "name": "pystyaikajana",
-    "what": "Otsikko kiinnitettynä (sticky) vasemmalla, vaiheet pystyviivan vieressä oikealla. Viiva ja vaiheen piste syttyvät kerran, kun vaihe tulee näkyviin, ja jäävät valmiiksi; ylös vieritys ei sammuta niitä. Ei numeroita. Kiinnitys vain, jos otsikkorivi ei ole sticky.",
+    "what": "Otsikko kiinnitettynä (sticky) vasemmalla, vaiheet pystyviivan vieressä oikealla. Kisko ja pisteet ovat paikallaan (ei täyttyvää viivaa: se ei kuvaa mitään); vain vaiheiden tekstit paljastuvat kerran. Ei numeroita. Kiinnitys vain, jos otsikkorivi ei ole sticky.",
     "heroes": [
       "H8",
       "H6",
       "H20"
     ],
-    "good": "neljä vaihetta, yksi lause kukin, viiva täyttyy vaihe kerrallaan"
+    "good": "neljä vaihetta, yksi lause kukin, kiinteä kisko"
   },
   "S22": {
     "name": "iso hinta",

@@ -36,12 +36,12 @@
 </div>
 </section>
 
-<section id="liike" class="scene4" data-section="S04" data-inherits="color" data-scrub="pass">
+<section id="liike" class="scene4" data-section="S04" data-inherits="color">
 <div class="in">
   <div>
     <h2 class="sec-h">Liike, joka näyttää työn.</h2>
     <p class="sec-p">Työvaiheet rakentuvat näkyviin, kun vierität. Liikkeen määrän mitoitamme yrityksesi tarpeen mukaan.</p>
-    <ol class="steps4"><li data-step>Tila puretaan</li><li data-step>Pohja tehdään</li><li data-step>Pinnat rakentuvat</li><li data-step>Valmis</li></ol>
+    <ol class="steps4"><li class="on">Tila puretaan</li><li class="on">Pohja tehdään</li><li class="on">Pinnat rakentuvat</li><li class="on">Valmis</li></ol>
   </div>
   <figure data-relates="palvelu: vierityksen tahdissa etenevä liike, Kaurivon tekemä havainnekuva">
     <svg class="plan" viewBox="0 0 800 560" role="img" aria-label="Havainnekuva: kuvitteellisen yrityksen tilan pohjapiirros, joka rakentuu neljässä vaiheessa">
@@ -57,8 +57,8 @@
 
 <section id="palvelurivit" class="s-surface" data-section="S13" data-inherits="type,columns,color">
 <div class="wrap">
-  <h2 class="sec-h" data-rv>Valitse, mitä sivusi tarvitsee.</h2>
-  <dl class="svc">
+  <h2 class="sec-h" data-rv data-depicts="teksti: osion otsikko">Valitse, mitä sivusi tarvitsee.</h2>
+  <dl data-depicts="teksti: palvelut ja hinnat" class="svc">
     <div data-rv><dt>Yrityssivu</dt><dd>Etusivu, palvelut ja yhteystiedot yhdellä tai muutamalla sivulla. Rakenne ja ilme lähtevät yrityksesi palveluista. <span class="pr">990&nbsp;€ alkaen</span></dd></div>
     <div data-rv><dt>Laajempi sivusto</dt><dd>4–8 sivua, työnäytteet ja sisällönhallinta, jolla päivität tekstit ja kuvat itse. <span class="pr nw">1&nbsp;900–3&nbsp;500&nbsp;€</span></dd></div>
     <div data-rv><dt>Vanhan sivun uudistus</dt><dd>Nimesi ja värisi säilyvät, joten asiakkaasi tunnistavat sivun. Rakenne ja mobiilisivu tehdään uusiksi. <span class="pr">Kiinteä tarjous demon jälkeen</span></dd></div>
@@ -69,18 +69,18 @@
 
 <section id="tarjouspyynto" class="closeup cu-rev" data-section="S14" data-inherits="type,columns,color">
 <div class="wrap">
-  <div data-rv>
+  <div data-rv data-depicts="teksti: tarjouspyynnön kuvaus">
     <h2 class="sec-h">Remontista kerrotaan omin sanoin.</h2>
     <p class="sec-p">Ahvenen tarjouspyynnössä on nimi, sähköposti ja yksi vapaa kenttä: Kerro remontista. Kylpyhuoneen kunnon ja toiveet kertoo helpommin omin sanoin kuin valikoista. Ahven on kuvitteellinen yritys, ja lomake on esimerkki, joka ei lähetä mitään.</p>
   </div>
-  <div class="br" data-demo-frame data-relates="esimerkkisivu: Remonttiyritys Ahvenen tarjouspyyntö, Kaurivon tekemä" data-rv><div class="tb" aria-hidden="true"><i></i><i></i><i></i><span>ahven · tarjouspyyntö</span></div>
+  <div class="br" data-depicts="sivu: esimerkkisivun tarjouspyyntö" data-demo-frame data-relates="esimerkkisivu: Remonttiyritys Ahvenen tarjouspyyntö, Kaurivon tekemä" data-rv><div class="tb" aria-hidden="true"><i></i><i></i><i></i><span>ahven · tarjouspyyntö</span></div>
     <picture><source media="(max-width:760px)" srcset="img/shots/ahven-tarjous-s.webp 2x" data-shot-width="300" data-shot-clip="element"><img data-shot data-shot-width="810" data-shot-clip="element" src="img/shots/ahven-tarjous.webp" srcset="img/shots/ahven-tarjous.webp 2x" width="810" height="394" loading="lazy" alt="Remonttiyritys Ahvenen esimerkkisivun tarjouspyyntölomake: nimi, sähköposti ja Kerro remontista"></picture></div>
 </div>
 </section>
 
 <section id="muokattavat" class="s-surface" data-section="S17" data-inherits="type,columns,color" data-need="Palveluja vertaileva kysyy, voiko hintoja ja tekstejä päivittää itse; sisällönhallinta kuuluu laajempaan sivustoon">
 <div class="wrap edit-wrap">
-  <div data-rv>
+  <div data-rv data-depicts="teksti: sisällönhallinnan kuvaus">
     <h2 class="sec-h">Hinnat ja tekstit päivität itse.</h2>
     <p class="sec-p">Laajempaan sivustoon kuuluu sisällönhallinta, jolla vaihdat hinnat, tekstit ja kuvat ilman meitä. Kokeile: napauta hintaa ja kirjoita uusi.</p>
   </div>
@@ -96,7 +96,7 @@
 </section>
 
 <section id="loppu" class="s-ink end" data-section="S15" data-inherits="type,color">
-<div class="wrap" data-rv>
+<div class="wrap" data-rv data-depicts="teksti: lopun kehotus ja painike">
   <h2>Mikä näistä sopii yrityksellesi? Selvitetään se demolla.</h2>
   <a class="btn btn-dark" href="yhteys.html" data-cta>Pyydä oma demo <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
 </div>
@@ -107,7 +107,7 @@
 <footer data-section="S16">
 <div class="wrap">
   <a class="logo" href="index.html" aria-label="Kaurivo, etusivu"><span>KAURIVO</span></a>
-  <nav aria-label="Alatunniste"><a href="palvelut.html">Palvelut</a><a href="prosessi.html">Työprosessi</a><a href="hinnat.html">Hinnat</a><a href="yhteys.html">Pyydä demo</a><a href="mailto:hello@kaurivo.com">hello@kaurivo.com</a></nav>
+  <nav aria-label="Alatunniste"><a href="palvelut.html">Palvelut</a><a href="prosessi.html">Työprosessi</a><a href="hinnat.html">Hinnat</a><a href="yhteys.html">Pyydä demo</a></nav>
   <p>Kaurivo on suomalainen itsenäinen verkkosivustudio. Esimerkkiyritykset Kuura, Siru ja Ahven ovat kuvitteellisia, ja niiden kuvat ovat havainnekuvia.</p>
 </div>
 </footer>
