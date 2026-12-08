@@ -12,9 +12,9 @@
 <link rel="stylesheet" href="k.css">
 <link rel="stylesheet" href="engine/experience/xp.css">
 <link rel="stylesheet" href="x.css">
-<script>document.documentElement.classList.add('js');(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('xp-js');try{if(!sessionStorage.getItem('xp-intro'))d.classList.add('xp-intro')}catch(e){d.classList.add('xp-intro')}}})(document.documentElement)</script>
+<script>document.documentElement.classList.add('js');(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('xp-js');var own=!1,n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];try{own=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}if(/[?&]intro=1/.test(location.search)||!own||(n&&n.type==='reload'))d.classList.add('xp-intro')}})(document.documentElement)</script>
 </head>
-<body class="xp xp-home" data-bar-flip>
+<body class="xp xp-home">
 <a class="skip" href="#sisalto">Siirry sisältöön</a>
 <div data-intro aria-hidden="true" data-depicts="logo: Kaurivon oma logo piirtyy ja asettuu yläpalkin logoksi"><svg viewBox="28 22 428 300"><path data-intro-mark d="M106 27H211V107L106 216Z"/><path data-intro-mark d="M30 314L324 24L454 25Z"/><path data-intro-mark d="M208 222L293 170L452 319H296Z"/></svg></div>
 <div class="bar" role="banner">
@@ -24,41 +24,50 @@
 </div>
 <main id="sisalto">
 
-<section id="alku" class="xh" data-hero="H8" data-hero-note="Koko ruudun kuva kuvitteellisen ravintolan salista, otsikko riveittäin; oikeat esimerkkisivut seuraavassa osiossa puhelimissa">
+<section id="alku" class="xh" data-hero="H16" data-composition="taysikuva" data-hero-note="Koko ruudun kuva kuvitteellisen asiakkaan salista, otsikko riveittäin kuvan rauhalliselle alareunalle">
   <figure class="bg" data-xp="mask" data-depicts="kuva: kuvitteellisen ravintolan sali, jolle esimerkkisivu tehtiin" data-relates="havainnekuva: Ravintola Kuuran sali, kuvitteellinen yritys, jolle Kaurivo teki esimerkkisivun"><img data-ai data-text-free src="img/ai/kuura-sali.webp" width="1376" height="768" fetchpriority="high" alt="Ravintolan sali talvi-iltana, kynttilät pöydillä ja lumi ikkunan takana"><span class="chip" data-allow-small>Havainnekuva, kuvitteellinen yritys</span></figure>
   <div class="wrap">
-    <h1 data-xp="lines" data-depicts="teksti: sivun otsikko"><span><i>Näe uudet</i></span><span><i>sivusi ennen</i></span><span><i>kuin päätät.</i></span></h1>
+    <h1 data-xp="lines" data-depicts="teksti: sivun otsikko"><span><i>Näe uudet</i></span> <span><i>sivusi ennen</i></span> <span><i>kuin päätät.</i></span></h1>
     <div class="row" data-xp="rise" style="--d:3" data-depicts="teksti: lupaus ja painike"><p>Teemme demon yrityksesi omista palveluista, väreistä ja kuvista. Ilmaiseksi, ilman sitoumusta.</p><a class="btn" href="yhteys.html#alku" data-cta>Pyydä oma demo</a></div>
   </div>
 </section>
 
-<section id="esimerkit" data-section="S20" data-inherits="type,color" data-demos>
+<section id="esimerkit" data-section="S20" data-composition="porras" data-inherits="type,color" data-demos>
 <div class="wrap">
   <h2 class="sec-h" data-xp="rise" data-depicts="teksti: osion otsikko">Kolme yritystä, kolme eri sivua.</h2>
-  <ul class="dm" data-xp="rise" style="--d:1" data-depicts="sivu: kolmen esimerkkisivun puhelinnäkymät">
-    <li><a href="demot/kuura.html" data-demo-thumb data-relates="esimerkkisivu puhelimessa: Ravintola Kuura, Kaurivon tekemä"><img data-shot data-shot-width="320" data-shot-clip="screen" src="img/shots/kuura-ruoka-t.webp" width="320" height="316" loading="lazy" alt="Ravintola Kuuran esimerkkisivu puhelimessa: Ruoka vuodenajan mukaan"><span>Ravintola Kuura</span></a></li>
-    <li><a href="demot/siru.html" data-demo-thumb data-relates="esimerkkisivu puhelimessa: Salonki Siru, Kaurivon tekemä"><img data-shot data-shot-width="320" data-shot-clip="screen" src="img/shots/siru-alku-t.webp" width="320" height="316" loading="lazy" alt="Salonki Sirun esimerkkisivu puhelimessa: Siru, rauhallinen kampaamo"><span>Salonki Siru</span></a></li>
-    <li><a href="demot/ahven.html" data-demo-thumb data-relates="esimerkkisivu puhelimessa: Remonttiyritys Ahven, Kaurivon tekemä"><img data-shot data-shot-width="320" data-shot-clip="screen" src="img/shots/ahven-alku-t.webp" width="320" height="316" loading="lazy" alt="Remonttiyritys Ahvenen esimerkkisivu puhelimessa: Kylpyhuoneremontit"><span>Remontti&shy;yritys Ahven</span></a></li>
+  <ul class="dm" data-xp="rise" style="--d:1" data-depicts="sivu: kolmen esimerkkisivun puhelinnäkymät ja mitä kullekin ratkaistiin">
+    <li><a href="demot/kuura.html" data-demo-thumb aria-describedby="fx-kuura" data-relates="esimerkkisivu puhelimessa: Ravintola Kuura, Kaurivon tekemä"><span class="pv"><img data-shot data-shot-width="320" data-shot-clip="screen" src="img/shots/kuura-ruoka-t.webp" width="320" height="316" loading="lazy" alt="Ravintola Kuuran esimerkkisivu puhelimessa: Ruoka vuodenajan mukaan"><span class="fx" aria-hidden="true">Pöydän voi varata suoraan sivulta: päivä, aika ja henkilömäärä.</span></span><span class="nm">Ravintola Kuura</span><span class="fx2" id="fx-kuura">Pöydän voi varata suoraan sivulta: päivä, aika ja henkilömäärä.</span></a></li>
+    <li><a href="demot/siru.html" data-demo-thumb aria-describedby="fx-siru" data-relates="esimerkkisivu puhelimessa: Salonki Siru, Kaurivon tekemä"><span class="pv"><img data-shot data-shot-width="320" data-shot-clip="screen" src="img/shots/siru-alku-t.webp" width="320" height="316" loading="lazy" alt="Salonki Sirun esimerkkisivu puhelimessa: Siru, rauhallinen kampaamo"><span class="fx" aria-hidden="true">Asiakas varaa ajan palvelu kerrallaan soittamatta.</span></span><span class="nm">Salonki Siru</span><span class="fx2" id="fx-siru">Asiakas varaa ajan palvelu kerrallaan soittamatta.</span></a></li>
+    <li><a href="demot/ahven.html" data-demo-thumb aria-describedby="fx-ahven" data-relates="esimerkkisivu puhelimessa: Remonttiyritys Ahven, Kaurivon tekemä"><span class="pv"><img data-shot data-shot-width="320" data-shot-clip="screen" src="img/shots/ahven-alku-t.webp" width="320" height="316" loading="lazy" alt="Remonttiyritys Ahvenen esimerkkisivu puhelimessa: Kylpyhuoneremontit"><span class="fx" aria-hidden="true">Tarjouspyyntöön kerrotaan remontista omin sanoin yhteen kenttään.</span></span><span class="nm">Remontti&shy;yritys Ahven</span><span class="fx2" id="fx-ahven">Tarjouspyyntöön kerrotaan remontista omin sanoin yhteen kenttään.</span></a></li>
   </ul>
 </div>
 </section>
 
-<section id="prosessi" data-section="S21" data-inherits="type,columns,color">
+<section id="prosessi" data-section="S21" data-composition="polku" data-inherits="type,columns,color">
 <div class="wrap">
   <h2 class="sec-h" data-xp="rise" data-depicts="teksti: osion otsikko">Näin uusi sivusi syntyy.</h2>
-  <div class="vt" aria-label="Vaiheet" data-depicts="teksti: työn vaiheet">
-    <div class="st"><h3 data-xp="rise">Kartoitus</h3><p data-xp="rise" style="--d:1">Käymme läpi nykyisen sivusi ja sen, mitä asiakkaasi etsivät.</p></div>
-    <div class="st"><h3 data-xp="rise">Demo</h3><p data-xp="rise" style="--d:1">Rakennamme etusivustasi demon. Ilmainen, ei sitoumusta.</p></div>
-    <div class="st"><h3 data-xp="rise">Toteutus</h3><p data-xp="rise" style="--d:1">Jos demo miellyttää, saat kirjallisen tarjouksen.</p></div>
-    <div class="st"><h3 data-xp="rise">Julkaisu</h3><p data-xp="rise" style="--d:1">Sivusto julkaistaan omassa verkkotunnuksessasi.</p></div>
+  <div class="vt" data-xp-line aria-label="Vaiheet" data-depicts="teksti: työn vaiheet"><span class="xp-fill" aria-hidden="true" data-depicts="eteneminen: viiva täyttyy vaihe vaiheelta sitä mukaa kuin vaiheet tulevat näkyviin"></span>
+    <div class="st" data-xp-step><span class="tn" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="48" cy="48" r="30"/><path d="M70 70L106 106"/><path d="M34 40h28M34 54h20"/></svg></span><h3 data-xp="rise">Kartoitus</h3><p data-xp="rise" style="--d:1">Käymme läpi nykyisen sivusi ja sen, mitä asiakkaasi etsivät.</p></div>
+    <div class="st" data-xp-step><span class="tn" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="10" y="20" width="100" height="80" rx="7"/><path d="M10 42H110"/><path d="M30 60h40M30 76h60"/></svg></span><h3 data-xp="rise">Demo</h3><p data-xp="rise" style="--d:1">Rakennamme etusivustasi demon. Ilmainen, ei sitoumusta.</p></div>
+    <div class="st" data-xp-step><span class="tn" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M18 104L26 74L80 20L100 40L46 94Z"/><path d="M68 32L88 52"/><path d="M18 104L40 98"/></svg></span><h3 data-xp="rise">Toteutus</h3><p data-xp="rise" style="--d:1">Jos demo miellyttää, saat kirjallisen tarjouksen.</p></div>
+    <div class="st" data-xp-step><span class="tn" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M60 102V28M34 54L60 28L86 54"/><path d="M20 108H100"/></svg></span><h3 data-xp="rise">Julkaisu</h3><p data-xp="rise" style="--d:1">Sivusto julkaistaan omassa verkkotunnuksessasi.</p></div>
   </div>
 </div>
 </section>
 
-<section id="aloita" class="s-ink end" data-tone="light" data-section="S15" data-inherits="type,color">
+<section id="aloita" class="end" data-section="S15" data-composition="kollaasi" data-inherits="type,color">
 <div class="wrap">
-  <h2 class="sec-h" data-xp="rise" data-depicts="teksti: osion otsikko">Näe demo ensin, päätä sitten.</h2>
-  <div class="row" data-xp="rise" style="--d:1" data-depicts="teksti: lause ja painike"><p>Kiinteä tarjous tulee vasta, kun olet nähnyt oman demosi.</p><a class="btn btn-dark" href="yhteys.html#alku" data-cta>Pyydä oma demo</a></div>
+  <div class="tx">
+    <h2 class="sec-h" data-xp="rise" data-depicts="teksti: osion otsikko">Näe demo ensin, päätä sitten.</h2>
+    <p data-xp="rise" style="--d:1" data-depicts="teksti: lupaus">Kiinteä tarjous tulee vasta, kun olet nähnyt oman demosi.</p>
+    <a class="btn" href="yhteys.html#alku" data-cta>Pyydä oma demo</a>
+  </div>
+  <div class="co" data-ai-group>
+    <div class="c1" data-xp="mask" data-depicts="kuva: kuvitteellisen remonttiyrityksen valmis kylpyhuone" data-relates="havainnekuva: Remonttiyritys Ahvenen kylpyhuone, kuvitteellinen yritys, jolle Kaurivo teki esimerkkisivun"><img data-ai src="img/ai/ahven-kylpyhuone.webp" width="1376" height="768" loading="lazy" alt="Valmis kylpyhuone: vaaleat laatat, puinen allaskaappi ja pyyhekuivain"></div>
+    <div class="c2" data-xp="mask" style="--d:2" data-depicts="kuva: kuvitteellisen kampaamon tila" data-relates="havainnekuva: Salonki Sirun kampaamotuoli, kuvitteellinen yritys, jolle Kaurivo teki esimerkkisivun"><img data-ai src="img/ai/siru-tuoli.webp" width="928" height="1152" loading="lazy" alt="Tuoli valoisassa kampaamotilassa ikkunan vieressä"></div>
+    <div class="c3" data-xp="mask" style="--d:4" data-depicts="kuva: kuvitteellisen ravintolan kattaus" data-relates="havainnekuva: Ravintola Kuuran kattaus, kuvitteellinen yritys, jolle Kaurivo teki esimerkkisivun"><img data-ai src="img/ai/kuura-kattaus.webp" width="1024" height="1024" loading="lazy" alt="Katettu puupöytä: lautanen, pellavaliina, havunoksa ja kynttilä"></div>
+    <span class="chip" data-allow-small>Havainnekuva, kuvitteelliset yritykset</span>
+  </div>
 </div>
 </section>
 

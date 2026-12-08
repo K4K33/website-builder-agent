@@ -1,4 +1,4 @@
-/* Vierityskokemus 8.12.2026: etusivu (H8) ja hinnat (H12). Yksi liike (engine/experience/xp.css), kaksi sävyä (base + ink).
+/* Vierityskokemus 8.12.2026: etusivu (H16) ja hinnat (H12). Yksi liike (engine/experience/xp.css), kaksi sävyä (base + ink).
    Vain sivuilla, joiden body on .xp; muut sivut eivät lataa tätä tiedostoa. */
 .xp{--xp-accent:var(--role-accent);--xp-intro-bg:var(--role-base);--xp-intro-ink:var(--role-ink);font-size:clamp(18px,1.25vw,22px)}
 /* yläpalkki kiinteänä, umpinainen tausta: sisältö ei näy logon tai valikon läpi; ainoa sticky-elementti on aikajanan otsikko */
@@ -7,7 +7,8 @@ html.xp-bar-light .xp .bar{background:var(--role-ink);color:var(--role-base)}
 html.xp-bar-light .xp .bar nav a[aria-current]{box-shadow:inset 0 -2px currentColor}
 .xp main{padding-top:var(--bar)}
 .xp-home section{padding:clamp(56px,6vw,96px) var(--gut)}
-.xp footer p{font-size:18px}
+.xp footer p{font-size:18px;color:var(--role-ink)}
+.xp footer .logo span{font-size:18px}
 .xp .chip{position:absolute;right:14px;top:14px;z-index:3;background:rgba(17,19,21,.78);color:var(--role-ink);padding:6px 12px;border-radius:2px;font-size:15px;line-height:1.3}
 .xp figure{margin:0}
 .xp img{display:block}
@@ -22,41 +23,60 @@ html.xp-bar-light .xp .bar nav a[aria-current]{box-shadow:inset 0 -2px currentCo
 .xh .row{display:flex;justify-content:space-between;align-items:end;gap:24px 48px;flex-wrap:wrap;margin-top:clamp(20px,3vh,36px)}
 .xh .row p{max-width:32ch;font-size:clamp(20px,1.7vw,28px);line-height:1.4}
 
-/* S20 demorivi: kolme pientä puhelinnäkymää, koko rivi alle puolet ruudusta; klikkaus avaa demon */
+/* S20 porras (9.12.): kolme puhelinnäkymää täyttää sisällön leveyden, keskimmäinen ylempänä; osoitin tai kohdistus
+   liu'uttaa kuvan päälle, mitä kullekin ratkaistiin. Mobiilissa kuva vasemmalla ja ratkaisu näkyvissä vieressä. */
 #esimerkit .wrap{display:grid;gap:clamp(20px,3vh,36px)}
 #esimerkit .sec-h{font-size:clamp(40px,5.6vw,96px);max-width:none}
-.dm{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,clamp(96px,22vw,380px)));gap:clamp(10px,2.4vw,40px)}
-.dm a{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;text-decoration:none;color:inherit}
-.dm img{width:100%;height:auto;border:clamp(4px,.6vw,8px) solid #2a2d33;border-bottom:0;border-radius:clamp(14px,2vw,26px) clamp(14px,2vw,26px) 0 0}
-.dm span{font:600 clamp(18px,1.6vw,26px)/1.15 Bricolage,sans-serif;hyphens:auto;overflow-wrap:break-word}
-/* S21 pystyaikajana: otsikko kiinni vasemmalla, kiinteä kisko; vain tekstit paljastuvat */
-#prosessi .wrap{display:grid;gap:clamp(24px,5vw,80px);align-items:start}
-@media(min-width:900px){#prosessi .wrap{grid-template-columns:5fr 7fr}#prosessi .sec-h{position:sticky;top:calc(var(--bar) + 6vh)}}
-#prosessi .sec-h{font-size:clamp(44px,7.6vw,140px);max-width:9ch;line-height:.98}
-.vt{position:relative;padding-left:clamp(30px,4vw,56px)}
-.vt::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--line)}
-.st{position:relative;padding-block:clamp(12px,2.2vh,28px)}
-.st::before{content:"";position:absolute;left:calc(-1 * clamp(30px,4vw,56px) + 1px);top:calc(clamp(12px,2.2vh,28px) + .6em);width:12px;height:12px;border-radius:50%;background:var(--role-accent);border:2px solid var(--role-accent)}
-.st h3{font-size:clamp(38px,5.4vw,100px);line-height:1}
-.st p{color:var(--soft);max-width:26ch;font-size:clamp(22px,2.4vw,42px);line-height:1.25;margin-top:10px}
+.dm{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.dm a{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 16px;align-items:start;text-decoration:none;color:inherit}
+.dm .pv{position:relative;display:block;grid-row:1/3;overflow:hidden;border:4px solid #2a2d33;border-bottom:0;border-radius:16px 16px 0 0}
+.dm img{width:100%;height:auto}
+.dm .nm{font:600 22px/1.15 Bricolage,sans-serif;hyphens:auto;overflow-wrap:break-word}
+.dm .fx2{font-size:18px;line-height:1.35}
+.dm .pv .fx{display:none}
+@media(min-width:761px){
+  .dm{grid-template-columns:repeat(3,minmax(0,min(30%,38vh)));justify-content:space-between;gap:0;padding-top:clamp(24px,4vh,48px)}
+  .dm li:nth-child(2){margin-top:calc(-1 * clamp(24px,4vh,48px))}
+  .dm a{grid-template-columns:minmax(0,1fr);gap:12px}
+  .dm .pv{grid-row:auto;border-width:clamp(4px,.6vw,8px);border-radius:clamp(14px,2vw,26px) clamp(14px,2vw,26px) 0 0}
+  .dm .nm{font-size:clamp(20px,1.6vw,28px)}
+  .dm .fx2{display:none}
+  .dm .pv .fx{display:block;position:absolute;left:0;right:0;bottom:0;padding:16px 18px 18px;background:var(--role-base);color:var(--role-ink);font-size:clamp(18px,1.3vw,22px);line-height:1.3;transform:translateY(101%);visibility:hidden;transition:transform .45s var(--xp-ease),visibility 0s .45s}
+  .dm a:hover .pv .fx,.dm a:focus-visible .pv .fx{transform:none;visibility:visible;transition:transform .45s var(--xp-ease),visibility 0s}
+}
+@media(min-width:761px) and (hover:none){.dm .pv .fx{display:none}.dm .fx2{display:block}}
 
-/* loppu: kerma ja yksi painike */
-.end .wrap{display:grid;gap:28px;justify-items:start}
-.end .row{display:flex;justify-content:space-between;align-items:center;gap:24px 48px;flex-wrap:wrap;width:100%}
-.xp .end{padding-block:clamp(48px,5vw,80px)}
-.xp footer{padding-top:40px;padding-bottom:40px}
-.end .sec-h{font-size:clamp(46px,9.6vw,180px);max-width:none;line-height:.94}
-.end p{font-size:clamp(22px,2.2vw,40px);line-height:1.3;color:rgba(17,19,21,.78);max-width:30ch}
-.xp footer nav a{opacity:1}
-.xp #prosessi{padding-top:clamp(24px,3vw,48px)}
-@media(max-width:760px){.st h3{font-size:42px}.st p{font-size:23px}.vt{padding-left:30px}}
-.xp #prosessi{padding-bottom:clamp(24px,3vw,48px)}
-.end .row p{font-size:clamp(22px,2.6vw,48px);line-height:1.25;max-width:24ch}
-@media(max-width:760px){.st p{max-width:none}#prosessi .sec-h{margin-bottom:8px}}
-@media(max-width:760px){.st{padding-block:10px}.st h3{font-size:46px}.st p{font-size:25px;line-height:1.22}.st::before{top:calc(10px + .6em)}.xp .end{padding-block:40px}}
-.end .row p{max-width:32ch}
-.xp .end{padding-block:clamp(32px,3.4vw,60px)}.end .wrap{gap:clamp(16px,2vw,28px)}
-@media(max-width:760px){.end .sec-h{font-size:56px}.end .row p{font-size:24px}}
+/* S21 polku: otsikko kiinni vasemmalla, viiva täyttyy kerran (moduuli H), kuvake jokaisen vaiheen kohdalla; viiva jatkuu loppuun */
+.xp-home{--rail:clamp(46px,5vw,72px)}
+#prosessi .wrap,#aloita .wrap{display:grid;gap:clamp(24px,5vw,80px);align-items:start}
+@media(min-width:900px){#prosessi .wrap,#aloita .wrap{grid-template-columns:5fr 7fr}#prosessi .sec-h{position:sticky;top:calc(var(--bar) + 6vh)}}
+#prosessi .sec-h{font-size:clamp(44px,7.6vw,140px);max-width:9ch;line-height:.98}
+.vt{--xp-rail:calc(var(--rail) / 2 - 1px);padding-left:calc(var(--rail) + clamp(14px,1.6vw,24px))}
+.vt::before{content:"";position:absolute;left:calc(var(--rail) / 2 - 1px);top:0;bottom:0;width:2px;background:var(--line)}
+.st{position:relative;padding-block:clamp(14px,2.4vh,30px)}
+.st .tn{position:absolute;left:calc(-1 * (var(--rail) + clamp(14px,1.6vw,24px)));top:clamp(14px,2.4vh,30px);width:var(--rail);height:var(--rail);display:grid;place-items:center;background:var(--role-base);border:2px solid var(--line);border-radius:50%;z-index:1;transition:border-color .6s var(--xp-ease)}
+.st.xp-in .tn{border-color:var(--role-accent)}
+.st .tn svg{width:58%;height:58%;fill:none;stroke:var(--role-accent);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.st h3{font-size:clamp(38px,5.4vw,100px);line-height:1}
+.st p{color:var(--role-ink);max-width:26ch;font-size:clamp(22px,2.4vw,42px);line-height:1.25;margin-top:10px}
+.xp #prosessi{padding-top:clamp(24px,3vw,48px);padding-bottom:0}
+
+/* S15 kollaasi: sama kuvakieli kuin herossa, ei kermapalkkia; aikajanan viiva jatkuu kuviin */
+.xp #aloita{padding-top:0;padding-bottom:clamp(48px,6vw,104px)}
+#aloita .tx{display:grid;gap:clamp(18px,2.4vw,32px);justify-items:start;align-self:end;padding-bottom:clamp(8px,2vw,32px)}
+#aloita .sec-h{font-size:clamp(48px,6.4vw,120px);line-height:.96;max-width:9ch}
+#aloita .tx p{font-size:clamp(22px,1.9vw,34px);line-height:1.3;max-width:22ch;margin:0}
+#aloita .co{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(12,minmax(0,clamp(26px,3.4vw,52px)));padding-top:clamp(40px,6vw,96px)}
+#aloita .co::before{content:"";position:absolute;left:calc(var(--rail) / 2 - 1px);top:0;height:clamp(40px,6vw,96px);width:2px;background:var(--line)}
+#aloita .co>div{position:relative;overflow:hidden}
+#aloita .co>div img{width:100%;height:100%;object-fit:cover}
+#aloita .c1{grid-column:1/10;grid-row:1/8}
+#aloita .c2{grid-column:8/13;grid-row:4/12;z-index:1;outline:clamp(6px,.8vw,12px) solid var(--role-base)}
+#aloita .c3{grid-column:2/7;grid-row:8/13;z-index:2;outline:clamp(6px,.8vw,12px) solid var(--role-base)}
+#aloita .co .chip{position:static;grid-column:1/-1;grid-row:13;justify-self:end;margin-top:12px}
+@media(max-width:899px){#aloita .co{order:-1}#aloita .tx{align-self:start}}
+@media(max-width:760px){.st h3{font-size:44px}.st p{font-size:24px;line-height:1.22;max-width:none}.xp-home{--rail:44px}#prosessi .sec-h{margin-bottom:8px}#aloita .sec-h{font-size:54px}#aloita .tx p{font-size:24px}#aloita .co{grid-template-rows:repeat(12,minmax(0,24px))}}
+
 /* hinnat (H12): luku laskee kerran (engine/experience), ei toista siirtymää */
 .xp .h12 .giant{transform:none!important;transition:none!important}
 /* hinnat: hinta täyttää rivin, ingressi sen alle (tyhjyys ≤60 %) */
@@ -74,3 +94,7 @@ html.xp-bar-light .xp .bar nav a[aria-current]{box-shadow:inset 0 -2px currentCo
 .xp #kysy{padding-block:clamp(32px,3.4vw,60px)}
 @media(max-width:760px){.xp #kysy .sec-h{white-space:normal;font-size:16.4vw;line-height:.96}.xp #kysy .sec-p{font-size:26px}}
 .xp #esimerkit{padding-bottom:clamp(32px,3vw,56px)}
+/* alatunniste: täysi kontrasti, ei haalennettuja linkkejä */
+.xp footer{padding-top:40px;padding-bottom:40px}
+.xp footer nav a{opacity:1}
+@media(max-width:760px){.st{padding-block:10px}.st .tn{top:10px}.st h3{font-size:46px}.st p{font-size:25px}#prosessi .wrap{gap:20px}}

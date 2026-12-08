@@ -24,10 +24,11 @@ if (process.argv[2] === '--stop-hook') {
     const stamp = existsSync(stampOf(site)) ? JSON.parse(readFileSync(stampOf(site), 'utf8')) : null;
     // shortcut: a site without any run counts only if touched in the last 12 h, so old builds made before this gate do not block; drop once every build has a stamp
     if (!stamp && Date.now() - Math.max(...walk(site).map(f => statSync(f).mtimeMs)) > 12 * 3600e3) continue;
-    if (!stamp || stamp.pass !== true || stamp.site_sha256 !== siteSha(site)) todo.push(relative(ROOT, site));
+    const why = !stamp ? 'porttiajoa ei ole tehty' : stamp.site_sha256 !== siteSha(site) ? 'sivusto muuttui viimeisen porttiajon jälkeen' : stamp.pass !== true ? `viimeisin porttiajo epäonnistui (${stamp.runs.filter(r => r.exit).map(r => r.gate).join(', ')})` : '';
+    if (why) todo.push(`${relative(ROOT, site)}: ${why}`);
   }
-  if (todo.length && !input.stop_hook_active) console.log(JSON.stringify({ decision: 'block', reason: `Sivusto muuttui ilman hyväksyttyä porttiajoa: ${todo.join(', ')}. Aja: node engine/scroll/test/run_gates.mjs ${todo[0]} ja korjaa FAIL-rivit ennen raporttia (tulos build/<slug>/gates.json).` }));
-  else if (todo.length) console.log(JSON.stringify({ systemMessage: `Portit ajamatta tai FAIL: ${todo.join(', ')} (run_gates.mjs). Älä raportoi sivustoa valmiiksi.` }));
+  if (todo.length && !input.stop_hook_active) console.log(JSON.stringify({ decision: 'block', reason: `Ei hyväksyttyä porttiajoa: ${todo.join('; ')}. Aja: node engine/scroll/test/run_gates.mjs ${todo[0].split(':')[0]} ja korjaa FAIL-rivit ennen raporttia (tulos build/<slug>/gates.json).` }));
+  else if (todo.length) console.log(JSON.stringify({ systemMessage: `Ei hyväksyttyä porttiajoa: ${todo.join('; ')} (run_gates.mjs). Älä raportoi sivustoa valmiiksi.` }));
   process.exit(0);
 }
 

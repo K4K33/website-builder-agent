@@ -10,14 +10,16 @@
 //  e  two tones: large backgrounds (>= 5 % of the viewport, outside demo frames) are --role-base or --role-ink
 //  f  a demo frame ([data-demo-frame]) covers no text, button or other frame at any scroll stop
 //  g  logo intro ([data-intro] holding [data-intro-mark] paths): ends on the bar logo ([data-logo] svg paths, every
-//     edge < 2 px off), is over within 4 s of navigation, does not replay in the same session, is skipped with reduced motion
+//     edge < 2 px off), is over within 4 s of navigation, plays again on a fresh load (owner 9.12.: every first load), does not
+//     replay when the visitor comes back from another page of the same site, is skipped with reduced motion
 // Owner 8.12.2026, second round:
 //  h  top bar: nothing shows through a fixed/sticky bar (opaque background, no gradient) and no text sits on top of it, at every scroll stop
 //  i  no separate caption under 18 px right under a picture or heading (only the "Havainnekuva..." label)
 //  j  home page (the first path): the section(s) holding demo frames or thumbnails take <= 25 % of the page height,
 //     and the row of demos is <= 55 % of the viewport height
-//  k  every animation says what it shows: data-depicts="kuva|sivu|muutos|teksti|logo: <what>" on the moving element or an
-//     ancestor, and the moving element holds that thing (text, a picture, a page shot, the logo); "ei mitään" fails
+//  k  every animation says what it shows: data-depicts="kuva|sivu|muutos|teksti|logo|eteneminen: <what>" on the moving element
+//     or an ancestor, and the moving element holds that thing (text, a picture, a page shot, the logo; eteneminen = a timeline
+//     fill inside [data-xp-line] that holds [data-xp-step] steps, owner 9.12.); "ei mitään" fails
 //  l  each e-mail address is shown at most once across the pages given (the whole site when the runner passes every page)
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
@@ -69,14 +71,14 @@ const INIT = () => {
   new MutationObserver(ms => ms.forEach(m => { const t = m.target; if (t !== document.documentElement && t !== document.body) X.styled.add(t); }))
     .observe(document, { subtree: true, attributes: true, attributeFilter: ['style'] });
   X.depicts = (t, pseudo) => {
-    const d = t.closest?.('[data-depicts]'), v = (d?.getAttribute('data-depicts') || '').trim(), m = v.match(/^(kuva|sivu|muutos|teksti|logo):\s*(\S.{2,})$/i);
+    const d = t.closest?.('[data-depicts]'), v = (d?.getAttribute('data-depicts') || '').trim(), m = v.match(/^(kuva|sivu|muutos|teksti|logo|eteneminen):\s*(\S.{2,})$/i);
     const name = `${t.tagName.toLowerCase()}.${(t.className?.baseVal ?? t.className ?? '').toString().split(' ')[0]}${pseudo ? pseudo : ''}`;
     if (!m || /ei mit/i.test(m[2])) return `${name} ${v ? `"${v.slice(0, 30)}"` : 'declares nothing'}`;
     if (pseudo) return `${name} is a pseudo-element: it holds no ${m[1]}`;
     const has = s => t.matches(s) || !!t.querySelector(s), k = m[1].toLowerCase();
     const ok = k === 'teksti' ? t.textContent.trim().length > 0 : k === 'kuva' ? has('img,picture,video,canvas,svg[role="img"]')
       : k === 'sivu' ? has('img[data-shot],iframe,[data-demo-frame],[data-demo-thumb]') || !!t.closest('[data-demo-frame],[data-demo-thumb]')
-      : k === 'logo' ? !!t.closest('[data-intro],[data-logo]') : has('img,picture,video,canvas,svg');
+      : k === 'logo' ? !!t.closest('[data-intro],[data-logo]') : k === 'eteneminen' ? !!t.closest('[data-xp-line]')?.querySelector('[data-xp-step]') : has('img,picture,video,canvas,svg');
     return ok ? null : `${name} declares "${v.slice(0, 30)}" but holds no ${k}`;
   };
 };
@@ -238,8 +240,9 @@ for (const pg of pages) {
     // g: same session again, then reduced motion (once per page, at the widest run's first width)
     if (hasIntro && only.has('g') && W === widths[0]) {
       await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(400);
-      const replay = await page.evaluate(() => window.__xp.frames.some(x => x.vis));
-      check(!replay, `${pg} g: intro does not replay in the same session`);
+      check(await page.evaluate(() => window.__xp.frames.some(x => x.vis)), `${pg} g: intro plays again on a fresh load`);
+      await page.goto(url, { waitUntil: 'load', referer: new URL('toinen-sivu.html', url).href }); await page.waitForTimeout(400);
+      check(!(await page.evaluate(() => window.__xp.frames.some(x => x.vis))), `${pg} g: intro does not replay when coming back from another page of the site`);
       const rctx = await browser.newContext({ ...sizeFor(W), reducedMotion: 'reduce' }); await rctx.addInitScript(INIT);
       const rp = await rctx.newPage(); await rp.goto(url, { waitUntil: 'load' }); await rp.waitForTimeout(400);
       check(!(await rp.evaluate(() => window.__xp.frames.some(x => x.vis))), `${pg} g: reduced motion skips the intro`);

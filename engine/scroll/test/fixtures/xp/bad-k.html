@@ -6,7 +6,7 @@
 <title>Leipomo Ruis (rikottu k: koristeviiva ilman kuvausta) · testiprojekti vierityskokemuksen portille</title>
 <meta name="description" content="Kuvitteellinen leipomo, jolla experience.test.mjs todistetaan läpäiseväksi. Ei oikea yritys.">
 <link rel="stylesheet" href="../../../experience/xp.css">
-<script>(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('xp-js');try{if(!sessionStorage.getItem('xp-intro'))d.classList.add('xp-intro')}catch(e){d.classList.add('xp-intro')}}})(document.documentElement)</script>
+<script>(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('xp-js');var own=!1,n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];try{own=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}if(/[?&]intro=1/.test(location.search)||!own||(n&&n.type==='reload'))d.classList.add('xp-intro')}})(document.documentElement)</script>
 <style>
 :root{--role-base:#16120e;--role-ink:#f1e9dc;--xp-accent:#d39b4a;--xp-intro-bg:#16120e;--xp-intro-ink:#f1e9dc;--g:max(20px,5vw)}
 *{box-sizing:border-box;margin:0}

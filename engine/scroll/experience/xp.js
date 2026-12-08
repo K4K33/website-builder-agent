@@ -1,18 +1,24 @@
 // Vierityskokemus (moduuli H, 8.12.2026). Klassinen skripti, ei riippuvuuksia, ei brändin sanoja.
 // Merkinnät sivulla:
 //   [data-xp="rise|mask|lines"]  paljastuu kerran, kun se tulee näkyviin, ja jää valmiiksi (luokka xp-in, ei poisteta koskaan)
+//   [data-xp-line] > .xp-fill + [data-xp-step]  pystyaikajana: viiva täyttyy kerran vaiheiden mukana eikä tyhjene
+//     (merkintä data-depicts="eteneminen: …" viivassa; omistaja 9.12.: täyttyvä viiva kertoo, missä vaiheessa kävijä on)
 //   [data-count-from="300"]  luku laskee kerran (2 s) HTML:ssä olevaan lopulliseen arvoon
-//   [data-intro] svg [data-intro-mark] + [data-logo] svg  logo piirtyy, täyttyy, lentää yläpalkin logoon ja vaihtuu siihen
+//   [data-intro] svg [data-intro-mark] + [data-logo] svg  logo piirtyy, täyttyy, lentää yläpalkin logoon ja vaihtuu siihen;
+//     laskeutumiskohtaan kultainen rengas ja kipinät (logon K tiivistyy yläpalkkiin)
 //   Jokainen liike kuvaa jotain: data-depicts="kuva|sivu|muutos|teksti|logo: mitä" elementissä tai sen esivanhemmassa (experience.test k).
 //   body[data-bar-flip] + [data-tone=light]  html.xp-bar-light, kun vaalea osio on yläpalkin kohdalla
-// <head>-skripti lisää html.xp-js (ei reduced motionilla) ja html.xp-intro (vain jos intro ei ole vielä näkynyt tässä istunnossa).
+// <head>-skripti lisää html.xp-js (ei reduced motionilla) ja html.xp-intro: aina kun sivu ladataan sivuston ulkopuolelta tai
+// uudelleen (ei, kun kävijä palaa etusivulle sivuston sisältä); ?intro=1 pakottaa introon testiä varten.
 (() => {
   const H = document.documentElement, rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const els = [...document.querySelectorAll('[data-xp]')];
+  const steps = [...document.querySelectorAll('[data-xp-step]')];
+  const lines = [...document.querySelectorAll('[data-xp-line]')].map(l => ({ l, fill: l.querySelector('.xp-fill'), max: 0 }));
   const counts = [...document.querySelectorAll('[data-count-from]')];
   let started = false;
   const show = e => e.classList.add('xp-in');
-  if (rm || !H.classList.contains('xp-js')) { els.forEach(show); }
+  if (rm || !H.classList.contains('xp-js')) { els.forEach(show); steps.forEach(show); }
   // luku lähtöarvoon vain, jos se lasketaan
   const finals = counts.map(c => c.textContent);
   if (!rm && H.classList.contains('xp-js')) counts.forEach(c => { c.textContent = c.dataset.countFrom; });
@@ -23,6 +29,9 @@
   const tick = () => {
     if (!started) return; const vh = innerHeight;
     for (const e of els) if (!e.classList.contains('xp-in')) { const r = e.getBoundingClientRect(); if (r.top < vh && (r.bottom > 0 || r.top < 0)) show(e); }
+    for (const L of lines) { const lr = L.l.getBoundingClientRect(), still = rm || !H.classList.contains('xp-js');
+      for (const s of L.l.querySelectorAll('[data-xp-step]')) { const r = s.getBoundingClientRect(); if (still || r.top < vh * .8) { show(s); L.max = Math.max(L.max, r.top - lr.top + r.height * .5); } }
+      if (L.fill) L.fill.style.setProperty('--xp-h', Math.min(L.max, lr.height) + 'px'); }
     counts.forEach((c, i) => { const r = c.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) { if (rm || !H.classList.contains('xp-js')) return; count(c, i); } });
   };
   let q = false; const onScroll = () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; tick(); flip(); }); } };
@@ -37,8 +46,17 @@
   const it = document.querySelector('[data-intro]'), k = it && it.querySelector('svg'), marks = it ? [...it.querySelectorAll('[data-intro-mark]')] : [];
   const logo = document.querySelector('[data-logo] svg');
   if (!it || !H.classList.contains('xp-intro') || rm || !k || !logo || !k.animate) { begin(); return; }
-  try { sessionStorage.setItem('xp-intro', '1'); } catch (e) { /* yksityinen tila: intro voi toistua, ei haittaa */ }
   window.__intro = { phase: 'running' };
+  // laskeutuminen: kultainen rengas ja kipinät yläpalkin logon kohdalla (omistaja 9.12.); data-depicts kertoo, mitä ne kuvaavat
+  const burst = b => { const host = logo.closest('[data-logo]'), hr = host.getBoundingClientRect(), B = 700, box = document.createElement('span');
+    box.className = 'xp-burst'; box.setAttribute('aria-hidden', 'true'); box.setAttribute('data-motion-exception', 'intro'); box.setAttribute('data-depicts', 'logo: logon K tiivistyy yläpalkkiin');
+    box.style.left = (b.cx - hr.left) + 'px'; box.style.top = (b.cy - hr.top) + 'px'; host.append(box);
+    const ring = document.createElement('i'); ring.className = 'xp-ring'; box.append(ring);
+    ring.animate([{ transform: 'scale(1)', opacity: .9 }, { transform: 'scale(7)', opacity: 0 }], { duration: B, easing: 'cubic-bezier(.1,.7,.2,1)' });
+    for (let i = 0; i < 14; i++) { const sp = document.createElement('i'); sp.className = 'xp-spark'; box.append(sp);
+      const rot = i / 14 * 360 + Math.random() * 12, dist = 26 + Math.random() * 40;
+      sp.animate([{ transform: `rotate(${rot}deg) translateY(0)`, opacity: 1 }, { transform: `rotate(${rot}deg) translateY(-${dist}px) scaleY(.2)`, opacity: 0 }], { duration: B - 60, easing: 'cubic-bezier(.1,.7,.2,1)', fill: 'forwards' }); }
+    setTimeout(() => box.remove(), B + 50); };
   const D = +it.dataset.draw || 1400, F = +it.dataset.fly || 800;
   const box = list => { const rs = list.map(e => e.getBoundingClientRect()); const l = Math.min(...rs.map(r => r.left)), t = Math.min(...rs.map(r => r.top)), r = Math.max(...rs.map(r => r.right)), b = Math.max(...rs.map(r => r.bottom)); return { l, t, w: r - l, h: b - t, cx: (l + r) / 2, cy: (t + b) / 2 }; };
   const ink = getComputedStyle(marks[0]).stroke;
@@ -50,8 +68,9 @@
     const tx = b.cx - a.cx, ty = b.cy - a.cy;
     it.animate([{ backgroundColor: getComputedStyle(it).backgroundColor }, { backgroundColor: 'transparent' }], { duration: F * .9, easing: 'ease-in-out', fill: 'forwards' });
     const fl = k.animate([{ transform: 'none' }, { transform: `translate(${tx * .9}px,${ty * .9}px) scale(${s * 1.35})`, offset: .8 }, { transform: `translate(${tx}px,${ty}px) scale(${s})` }], { duration: F, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
-    fl.onfinish = () => requestAnimationFrame(() => { // yksi ruutu loppuasennossa, sitten vaihto oikeaan logoon (8.12.: ei koristekipinöitä, ne eivät kuvaa mitään)
+    fl.onfinish = () => requestAnimationFrame(() => { // yksi ruutu loppuasennossa, sitten vaihto oikeaan logoon
       H.classList.remove('xp-intro'); it.style.display = 'none';
+      burst(b);
       begin();
     });
   }, D + 500);

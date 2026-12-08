@@ -489,7 +489,7 @@
  },
  "S21": {
   "name": "pystyaikajana",
-  "what": "Otsikko kiinnitettynä (sticky) vasemmalla, vaiheet pystyviivan vieressä oikealla. Kisko ja pisteet ovat paikallaan (ei täyttyvää viivaa: se ei kuvaa mitään); vain vaiheiden tekstit paljastuvat kerran. Ei numeroita. Kiinnitys vain, jos otsikkorivi ei ole sticky.",
+  "what": "Otsikko kiinnitettynä (sticky) vasemmalla, vaiheet pystyviivan vieressä oikealla, pieni kuvake jokaisen vaiheen kohdalla. Viiva täyttyy kerran vaiheiden mukana eikä tyhjene (data-depicts=\"eteneminen: …\"); vaiheiden tekstit paljastuvat kerran. Ei numeroita. Kiinnitys vain, jos otsikkorivi ei ole sticky.",
   "heroes": [
    "H8",
    "H6",
