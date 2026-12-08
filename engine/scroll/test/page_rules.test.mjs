@@ -122,6 +122,10 @@ for (const [w, opts] of Object.entries(sizes)) {
       await page.mouse.move(100, 300); await page.mouse.wheel(0, 120);
       await page.waitForFunction(() => window.__brandFlight.phase === 'landed', null, { timeout: 15000 }); await page.waitForTimeout(1000);
     }
+    // 8.12. a self-playing logo intro (module H, engine/scroll/experience) covers the page until it lands; its own < 4 s limit is checked by experience.test.mjs
+    if (await page.evaluate(() => window.__intro?.phase === 'running')) {
+      await page.waitForFunction(() => window.__intro.phase === 'done', null, { timeout: 8000 }); await page.waitForTimeout(1300);
+    }
     await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300);
 
     const fv = await page.evaluate(inPage.firstViewport);
@@ -304,6 +308,8 @@ for (const [w, opts] of Object.entries(sizes)) {
         if (any) run = 0; else { run += step; if (run > worst) { worst = run; worstAt = y; } }
       }
       scrollTo(0, 0);
+      // 8.12. reveals started by the walk are still at opacity ~0: let finite animations end before judging static layout
+      await Promise.all(document.getAnimations().filter(a => a.effect?.getTiming?.().iterations !== Infinity).map(a => a.finished.catch(() => {})));
       const vis = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && effOp(el) > .1; };
       const texts = [...view.querySelectorAll('*')].filter(el => hasText(el) && vis(el));
       const clipped = texts.filter(el => { const cs = getComputedStyle(el); return cs.overflowX !== 'visible' && el.scrollWidth > el.clientWidth + 1; }).map(el => el.textContent.trim().slice(0, 30));

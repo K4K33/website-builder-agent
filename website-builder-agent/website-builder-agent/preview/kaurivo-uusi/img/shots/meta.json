@@ -125,5 +125,27 @@
   "contains": [
    "siru-tila.webp"
   ]
+ },
+ "kuura-ruoka-s": {
+  "w": 320,
+  "h": 520,
+  "clip": "screen",
+  "contains": []
+ },
+ "siru-alku-s": {
+  "w": 320,
+  "h": 520,
+  "clip": "screen",
+  "contains": [
+   "siru-tila.webp"
+  ]
+ },
+ "ahven-alku-s": {
+  "w": 320,
+  "h": 520,
+  "clip": "screen",
+  "contains": [
+   "ahven-kylpyhuone.webp"
+  ]
  }
 }

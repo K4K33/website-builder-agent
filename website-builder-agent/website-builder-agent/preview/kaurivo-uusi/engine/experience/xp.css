@@ -1,0 +1,28 @@
+/* Vierityskokemus (moduuli H, 8.12.2026): yksi liike, kerran, valmis näkymä. Ei brändin sanoja eikä värejä; sivu antaa muuttujat.
+   Piiloon vain kun skripti on ajossa (html.xp-js) eikä käyttäjä ole pyytänyt vähemmän liikettä. */
+:root{--xp-dur:1.1s;--xp-ease:cubic-bezier(.2,.7,.1,1);--xp-step:.12s}
+.xp-js [data-xp]{transition-duration:var(--xp-dur);transition-timing-function:var(--xp-ease);transition-delay:calc(var(--d,0) * var(--xp-step))}
+.xp-js [data-xp=rise]{opacity:0;transform:translateY(34px);transition-property:opacity,transform}
+.xp-js [data-xp=mask]{clip-path:inset(0 0 100% 0);transition-property:clip-path}
+.xp-js [data-xp=mask] img{transform:scale(1.12);transition:transform var(--xp-dur) var(--xp-ease)}
+.xp-js [data-xp=lines]>span{display:block;overflow:hidden}
+.xp-js [data-xp=lines]>span>i{display:block;font-style:normal;transform:translateY(106%);transition:transform var(--xp-dur) var(--xp-ease)}
+.xp-js [data-xp=lines]>span:nth-child(2)>i{transition-delay:var(--xp-step)}
+.xp-js [data-xp=lines]>span:nth-child(3)>i{transition-delay:calc(2 * var(--xp-step))}
+.xp-js [data-xp].xp-in{opacity:1;transform:none}
+.xp-js [data-xp=mask].xp-in{clip-path:inset(0)}
+.xp-js [data-xp=mask].xp-in img,.xp-js [data-xp=lines].xp-in>span>i{transform:none}
+[data-xp=lines]>span>i{font-style:normal}
+/* pystyaikajana: viiva täyttyy vaihe kerrallaan eikä tyhjene */
+[data-xp-line]{position:relative}
+[data-xp-line]>.xp-fill{position:absolute;left:var(--xp-rail,6px);top:8px;width:2px;height:var(--xp-h,0);background:var(--xp-accent,currentColor);transition:height var(--xp-dur) var(--xp-ease)}
+/* intro: logo piirtyy, täyttyy, lentää yläpalkin logoon ja vaihtuu siihen */
+[data-intro]{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--xp-intro-bg,#000)}
+[data-intro] svg{width:min(34vw,150px);overflow:visible}
+[data-intro] [data-intro-mark]{fill:transparent;stroke:var(--xp-intro-ink,#fff);stroke-width:5;stroke-linejoin:round;stroke-dasharray:1900;stroke-dashoffset:1900}
+.xp-spark,.xp-ring{position:fixed;z-index:95;pointer-events:none}
+.xp-spark{width:3px;height:14px;border-radius:2px;background:var(--xp-accent,#fc0)}
+.xp-ring{border:2px solid var(--xp-accent,#fc0);border-radius:50%}
+html.xp-intro [data-logo] svg{opacity:0}
+html:not(.xp-intro) [data-intro]{display:none}
+@media (prefers-reduced-motion:reduce){[data-intro]{display:none}}

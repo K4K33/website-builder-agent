@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rikottu a: paljastus kelautuu takaisin</title>
+<meta name="description" content="Kuvitteellinen leipomo, jolla experience.test.mjs todistetaan läpäiseväksi. Ei oikea yritys.">
+<link rel="stylesheet" href="../../../experience/xp.css">
+<script>(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('xp-js');try{if(!sessionStorage.getItem('xp-intro'))d.classList.add('xp-intro')}catch(e){d.classList.add('xp-intro')}}})(document.documentElement)</script>
+<style>
+:root{--role-base:#16120e;--role-ink:#f1e9dc;--xp-accent:#d39b4a;--xp-intro-bg:#16120e;--xp-intro-ink:#f1e9dc;--g:max(20px,5vw)}
+*{box-sizing:border-box;margin:0}
+html{scrollbar-gutter:stable}
+body{background:var(--role-base);color:var(--role-ink);font:400 clamp(18px,1.3vw,22px)/1.5 system-ui,sans-serif}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1}
+.bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;height:64px;padding:0 var(--g);background:var(--role-base)}
+.bar a{color:inherit;text-decoration:none;font-size:16px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.12em}
+.logo svg{width:28px;height:28px}
+.xp-bar-light .bar{background:var(--role-ink);color:var(--role-base)}
+section{padding:88px var(--g) 40px}
+.hero{min-height:100svh;display:grid;align-content:center;gap:28px;justify-items:start}
+.hero h1{font-size:clamp(64px,13vw,220px);max-width:9ch}
+.hero p{font-size:clamp(22px,2.4vw,40px);max-width:24ch}
+@media(min-width:800px){.hero{grid-template-columns:7fr 5fr;column-gap:4vw}.hero h1{grid-column:1/-1}.hero .loaf{grid-column:2;grid-row:2/4}}
+.btn{display:inline-block;background:var(--xp-accent);color:var(--role-base);padding:16px 24px;font-weight:700;text-decoration:none;font-size:18px}
+.loaf{width:100%;height:auto;display:block}
+.two{display:grid;gap:32px;align-items:center}
+@media(min-width:800px){.two{grid-template-columns:1fr 1fr}}
+.two h2{font-size:clamp(48px,8vw,140px)}
+.two p{font-size:clamp(20px,2vw,32px);margin-top:20px}
+.tl{display:grid;gap:24px}
+@media(min-width:800px){.tl{grid-template-columns:5fr 7fr}.tl h2{position:sticky;top:96px}}
+.tl h2{font-size:clamp(56px,9.4vw,170px);align-self:start}
+.steps{padding-left:44px}
+.steps .xp-fill{left:6px}
+.steps::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:#f1e9dc33}
+.st{padding:8px 0 24px}
+.st h3{font-size:clamp(48px,7vw,120px)}
+.st p{font-size:clamp(24px,3vw,48px);margin-top:10px;max-width:22ch;line-height:1.25}
+.end{background:var(--role-ink);color:var(--role-base);display:grid;gap:28px;padding-block:56px}
+.end .big{font-size:clamp(150px,24vw,400px);font-weight:800;line-height:.9;letter-spacing:-.04em}
+.end p{font-size:clamp(26px,3vw,48px);max-width:22ch;line-height:1.2}
+.end .btn{background:var(--role-base);color:var(--role-ink);justify-self:start}
+@media(min-width:800px){.end{grid-template-columns:auto 1fr;column-gap:5vw;align-items:end}.end .big{grid-row:1/3}.end p{font-size:clamp(28px,3.4vw,60px)}}
+footer{padding:40px var(--g);font-size:clamp(20px,2.4vw,40px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+</style>
+</head>
+<body data-bar-flip>
+<div data-intro aria-hidden="true"><svg viewBox="0 0 100 100"><path data-intro-mark d="M10 90V40Q10 10 50 10Q90 10 90 40V90Z M30 90V55H70V90Z"/></svg></div>
+<div class="bar" role="banner"><a class="logo" href="#" data-logo><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M10 90V40Q10 10 50 10Q90 10 90 40V90Z M30 90V55H70V90Z"/></svg>RUIS</a><a href="#tilaa">Tilaa</a></div>
+<main>
+<section class="hero">
+  <h1 data-xp="lines"><span><i>Leipä,</i></span><span><i>joka ehtii</i></span><span><i>aamuksi.</i></span></h1>
+  <p data-xp="rise" style="--d:2">Kuvitteellinen leipomo portin testiä varten. Taikina nousee yön yli.</p>
+  <a class="btn" data-xp="rise" style="--d:3" href="#tilaa">Tilaa huomiseksi</a>
+  <svg class="loaf" data-xp="rise" style="--d:2" data-visual role="img" aria-label="Piirros leivästä" viewBox="0 0 400 260"><ellipse cx="200" cy="150" rx="180" ry="96" fill="#d39b4a"/><path d="M90 120q40-40 80 0M170 110q40-40 80 0M250 120q40-40 80 0" stroke="#16120e" stroke-width="10" fill="none"/></svg>
+</section>
+<section class="two">
+  <h2 data-xp="rise">Ruis, vesi, suola ja yksi yö aikaa.</h2>
+  <p data-xp="rise" style="--d:1">Muuta ei tarvita. Yksi taikina ja yksi uuni, joka lämpenee kello kolme.</p>
+</section>
+<section class="tl">
+  <h2 data-xp="rise">Yö leipomossa.</h2>
+  <div class="steps" data-xp-line><span class="xp-fill"></span>
+    <div class="st" data-xp-step><h3 data-xp="rise">Juuri</h3><p data-xp="rise" style="--d:1">Hapanjuuri herätetään illalla.</p></div>
+    <div class="st" data-xp-step><h3 data-xp="rise">Taikina</h3><p data-xp="rise" style="--d:1">Taikina sekoitetaan keskiyöllä.</p></div>
+    <div class="st" data-xp-step><h3 data-xp="rise">Uuni</h3><p data-xp="rise" style="--d:1">Leivät paistetaan aamuneljältä.</p></div>
+  </div>
+</section>
+<section class="end" id="tilaa" data-tone="light">
+  <div class="big" data-xp="rise"><span data-count-from="1">4</span>&nbsp;€</div>
+  <p data-xp="rise" style="--d:1">Ruisleipä. Tilaa illalla, hae aamulla.</p>
+  <a class="btn" data-xp="rise" style="--d:2" href="#">Tilaa huomiseksi</a>
+</section>
+</main>
+<footer>Leipomo Ruis on kuvitteellinen testiprojekti.</footer>
+<script src="../../../experience/xp.js"></script>
+<script>addEventListener("scroll",()=>document.querySelectorAll("[data-xp].xp-in").forEach(e=>{if(e.getBoundingClientRect().top>innerHeight)e.classList.remove("xp-in")}),{passive:true})</script>
+</body>
+</html>

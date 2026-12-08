@@ -197,5 +197,33 @@
     "what": "Otsikko ja kaksi tekstisaraketta ilman artefaktia.",
     "heroes": [],
     "restricted": true
+  },
+  "S20": {
+    "name": "kuva + mobiilidemo",
+    "what": "Esimerkkiyritys yhdellä ajatuksella: iso tunnelmakuva vasemmalla, oikean esimerkkisivun mobiilikaappaus puhelinkehyksessä oikealla samalla korkeudella; alla nimi ja yksi lause. Kuva paljastuu maskista, puhelin ja teksti perässä (yksi liike, kerran). Mobiilissa puhelin pienempänä kuvan päällä, ei merkinnän päällä. Sama lohko toistuu samanlaisena; vain kuvat ja lause vaihtuvat.",
+    "heroes": [
+      "H8",
+      "H16"
+    ],
+    "good": "kolme yritystä samalla lohkolla: ero näkyy kuvissa ja mobiilisivussa, ei asettelussa"
+  },
+  "S21": {
+    "name": "pystyaikajana",
+    "what": "Otsikko kiinnitettynä (sticky) vasemmalla, vaiheet pystyviivan vieressä oikealla. Viiva ja vaiheen piste syttyvät kerran, kun vaihe tulee näkyviin, ja jäävät valmiiksi; ylös vieritys ei sammuta niitä. Ei numeroita. Kiinnitys vain, jos otsikkorivi ei ole sticky.",
+    "heroes": [
+      "H8",
+      "H6",
+      "H20"
+    ],
+    "good": "neljä vaihetta, yksi lause kukin, viiva täyttyy vaihe kerrallaan"
+  },
+  "S22": {
+    "name": "iso hinta",
+    "what": "Yksi hinta koko leveydellä kermapohjalla, luku laskee kerran (≤ 2 s) lopulliseen arvoonsa ja jää; alla yksi lause ja yksi painike. Yläpalkki kääntyy tummaksi tekstiksi kermaosion kohdalla. Luku on oikeassa HTML:ssä lopullisena (ilman skriptiä ja reduced motionilla näkyy heti oikea hinta).",
+    "heroes": [
+      "H12",
+      "H8"
+    ],
+    "good": "lopullinen hinta tekstinä, laskuri vain kerran, ei toistu ylös vieritettäessä"
   }
 }
