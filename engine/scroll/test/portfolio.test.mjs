@@ -13,6 +13,7 @@
 //   caption    where picture captions sit (below / over / none)
 //   nav        header navigation (links / menu button / none)
 //   ground     base background (dark / light)
+//   compose    section compositions in order (data-composition, see docs/section-library); counted only when both pages mark them
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -59,6 +60,7 @@ const print = () => {
   const nav = !hd ? 'none' : hd.querySelector('button[aria-expanded],[aria-controls]') && ![...hd.querySelectorAll('nav a')].some(shown) ? 'menu' : `links${[...hd.querySelectorAll('a')].filter(shown).length}`;
   return {
     order: secs.map(kind).join(' '), count: String(secs.length),
+    compose: secs.some(s => s.dataset.composition) ? secs.map(s => s.dataset.composition || '-').join(' ') : '',
     hfont: h1 ? getComputedStyle(h1).fontFamily.split(',')[0].replace(/["']/g, '').trim() : 'none',
     hcase: `${h1 ? getComputedStyle(h1).textTransform : 'none'}/${dots > heads.length / 2 ? 'dot' : 'nodot'}`,
     button, form, lists, footer, caption, nav,
@@ -78,7 +80,7 @@ await browser.close(); server.close();
 let failures = 0;
 const names = Object.keys(prints);
 for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) {
-  const a = prints[names[i]], b = prints[names[j]], axes = Object.keys(a), same = axes.filter(k => a[k] === b[k]);
+  const a = prints[names[i]], b = prints[names[j]], axes = Object.keys(a).filter(k => k !== 'compose' || (a.compose && b.compose)), same = axes.filter(k => a[k] === b[k]);
   const ok = same.length <= axes.length / 2;
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${names[i].split('/').pop()} vs ${names[j].split('/').pop()}: same on ${same.length}/${axes.length} axes (max ${Math.floor(axes.length / 2)})${same.length ? ' - ' + same.join(', ') : ''}`);
   if (!ok) failures++;

@@ -1,229 +1,529 @@
 {
-  "_doc": "Osiokirjasto (7.12.2026) herokirjaston rinnalle. Sivun osiot valitaan valitun heron perheestä (dna.json 'families'). Jokainen osio merkitään data-section=\"Sxx\" ja data-inherits=\"type,columns,color\" (mitkä heron DNA:n osat se perii); portti hero_dna.test.mjs tarkistaa merkinnän lisäksi lasketut tyylit. 'restricted' = palikkasarjan osat: sallittu vain data-reason-perustelulla. Hero-osio (data-hero) ja alatunniste (S16) eivät peri, ne ovat vapautettuja. Loppuosio = viimeinen ei-vapautettu osio: sama koodi enintään puolella sivustosta, ja kaksi sivua ei saa päättyä samaan koodiin samalla tekstillä (omistaja 7.12.).",
-  "S01": {
-    "name": "laite-esittely",
-    "what": "Oikea sivu selain- ja puhelinkehyksessä porrastettuna; kuvakaappaus Playwrightilla, näkyvä havainnekuvamerkintä.",
-    "heroes": [
-      "H8",
-      "H11"
-    ],
-    "good": "v10 demo-kuura.webp: selain taakse, puhelin eteen ja alemmas, tausta rauhallinen"
+ "_doc": "Osiokirjasto. Osio on PERIAATE (principle: mitä se tekee katsojalle; moods), ei kopioitava asettelu. Jokaiselle osiolle valitaan vähintään 3 inspiraatiota kirjastosta (myös muiden alojen herot ja osiot), valitaan yksi ja kirjataan sovitus build/<slug>/design-notes.md:hen (portti design_notes.test.mjs). 'compositions' = sommittelut, joihin osio taipuu (_compositions-sanasto); sivulla data-composition=\"<id>\". row=true-sommittelut (rivit, haitari, lomake) vain käytännön osioissa (practical: UKK, lomake). 'heroes' = toteutuksia, joissa osio on toiminut (suositus, ei raja). 'restricted' = palikkasarjan osat: vain data-reason-perustelulla. Hero-osio ja alatunniste (S16) eivät peri. Loppuosio = viimeinen ei-vapautettu osio: sama koodi enintään puolella sivustosta, kaksi sivua ei pääty samaan koodiin samalla tekstillä.",
+ "_compositions": {
+  "nayttamo": {
+   "what": "Yksi kohde väljässä tilassa, paljon tyhjää ympärillä; teksti pienenä kohteen reunalla.",
+   "row": false
   },
-  "S02": {
-    "name": "ennen ja jälkeen",
-    "what": "Saman yrityksen vanha ja uusi sivu rinnakkain tai vetäjällä (näppäimistö + kosketus). Keksitty vanha sivu merkitään havainnekuvaksi.",
-    "heroes": [
-      "H8",
-      "H16"
-    ],
-    "good": "sama rajaus ja mittakaava molemmissa, ero näkyy heti"
+  "porras": {
+   "what": "Eri kokoiset kuvat tai kohteet limittäin ja eri korkeuksilla; ei yhteistä riviä.",
+   "row": false
   },
-  "S03": {
-    "name": "aikajana",
-    "what": "Pystyviiva täyttyy vierityksen mukana, vaiheet viivan vieressä. ('Näin uusi sivusi syntyy', säilytetään.)",
-    "heroes": [
-      "H6",
-      "H8",
-      "H20"
-    ],
-    "good": "kaurivo-uusi prosessi: viiva ja kuvakkeet, vaiheet tiiviinä"
+  "kollaasi": {
+   "what": "Kohteet hajallaan keskiön ympärillä, eri kokoisina ja kulmissa.",
+   "row": false
   },
-  "S04": {
-    "name": "pohjapiirroskohtaus",
-    "what": "Sivun rakenne piirtyy pohjapiirroksena vaiheittain, lista syttyy rinnalla. (Säilytetään.)",
-    "heroes": [
-      "H6",
-      "H11"
-    ],
-    "good": "kaurivo-uusi palvelut: piirros 4 vaiheessa"
+  "taysikuva": {
+   "what": "Kuva reunasta reunaan, teksti kuvan rauhallisella alueella.",
+   "row": false
   },
-  "S05": {
-    "name": "työnauha",
-    "what": "Täysleveä nauha omia töitä (esimerkkisivujen kuvakaappauksia), ei korttireunoja, kuvat koskettavat toisiaan.",
-    "heroes": [
-      "H11",
-      "H16",
-      "H8"
-    ],
-    "good": "yhteinen yläreuna, eri korkeudet, kuvateksti pienenä alla"
+  "jattisana": {
+   "what": "Typografia kantaa: yksi iso sana tai luku, muu sisältö sen ympärillä.",
+   "row": false
   },
-  "S06": {
-    "name": "jättiluku",
-    "what": "Yksi LUKU (hinta, kesto) koko leveydellä, selite luvun alla tai vieressä alareunasta tasattuna. Teksti ilman lukua ei ole S06 (käytä S08).",
-    "heroes": [
-      "H12",
-      "H6"
-    ],
-    "good": "kaurivo-uusi hinnat 990 € alkaen"
+  "kerros": {
+   "what": "Teksti ja kuva päällekkäin (kohde sanan edessä tai teksti kuvan päällä), syvyys.",
+   "row": false
   },
-  "S07": {
-    "name": "ehtolista",
-    "what": "Tiivis lista hiusviivoilla (nimi vasemmalla, arvo oikealla), ei kortteja.",
-    "heroes": [
-      "H12",
-      "H6",
-      "H20"
-    ],
-    "good": "kirjanpitomainen, tabular-nums"
+  "polku": {
+   "what": "Vaiheet kulkevat kaarta tai vinoa polkua pitkin kuvan tai viivan ympärillä; ei suoria rivejä.",
+   "row": false
   },
-  "S08": {
-    "name": "toteamuskappale",
-    "what": "Yksi kappaleen mittainen lause yrityksen äänellä; korostus yhdessä sanassa.",
-    "heroes": [
-      "H20",
-      "H12",
-      "H6",
-      "H8",
-      "H16"
-    ],
-    "good": "rivin pituus 28–45 merkkiä, ei serif-italic-paria"
+  "lahikuva": {
+   "what": "Rajattu yksityiskohta suurena, selitys sen vieressä tai päällä.",
+   "row": false
   },
-  "S09": {
-    "name": "lomake ensin",
-    "what": "Lomake ensimmäisessä näkymässä tai osion pääosassa, lyhyt selite vieressä.",
-    "heroes": [
-      "H20",
-      "H8"
-    ],
-    "good": "kaurivo-uusi yhteys: lomake heti näkyvissä"
+  "vertailu": {
+   "what": "Kaksi tilaa samassa kehyksessä (vetäjä, vaihto, kosketus).",
+   "row": false
   },
-  "S10": {
-    "name": "yhteystiedot",
-    "what": "Sähköposti, puhelin ja vastausaika luettelona; osoite ei rivity (portti).",
-    "heroes": [
-      "H20",
-      "H12"
-    ],
-    "good": "osoite omalla rivillään, koko ei vw-pohjainen"
+  "kehys": {
+   "what": "Oikea sivu laitteen kehyksessä osana sommitelmaa.",
+   "row": false
   },
-  "S11": {
-    "name": "UKK-lista",
-    "what": "details/summary-lista, FAQPage JSON-LD vastaa näkyvää.",
-    "heroes": [
-      "H12",
-      "H20",
-      "H6"
-    ],
-    "good": "kaurivo-uusi hinnat: referenssivastaus säilyy"
+  "lause": {
+   "what": "Yksi kappaleen mittainen lause, vähän tai ei kuvaa.",
+   "row": false
   },
-  "S12": {
-    "name": "täysleveä kuva + teksti",
-    "what": "Kuva reunasta reunaan, teksti vain [data-text-free]-alueella.",
-    "heroes": [
-      "H16",
-      "H11"
-    ],
-    "good": "teksti kuvan rauhallisella alueella, ei haloja"
+  "nauha": {
+   "what": "Vaakanauha, joka liukuu pystyvierityksen mukana; kuvat koskettavat toisiaan.",
+   "row": false
   },
-  "S13": {
-    "name": "palvelurivistö",
-    "what": "Palvelut riveinä hiusviivoilla: nimi isona, kuvaus ja hinta-alue samalla rivillä. Ei kortteja.",
-    "heroes": [
-      "H6",
-      "H11",
-      "H12"
-    ],
-    "good": "luettelo, jonka rivit ovat eri korkuisia sisällön mukaan"
+  "hajautettu": {
+   "what": "Asiat eri kokoisina vapaasti tilassa, painotus tärkeimmällä; ei ruudukkoa eikä viivarivejä.",
+   "row": false
   },
-  "S14": {
-    "name": "lähikuva",
-    "what": "Yksi kohta esimerkkisivusta suurennettuna ja selitettynä (mitä tehtiin ja miksi). Kuvaa vain ominaisuutta, joka on oikeasti esimerkkisivulla (tarkista sivun koodista ennen kuin kirjoitat).",
-    "heroes": [
-      "H8",
-      "H11",
-      "H16"
-    ],
-    "good": "rajaus lukukelpoisena (≥ 0,85 pikseleistä), selitys vieressä"
+  "rivit": {
+   "what": "Peräkkäiset rivit hiusviivoin eroteltuina. Vain käytännön kohdissa (UKK, lomake).",
+   "row": true
   },
-  "S15": {
-    "name": "loppukehotus",
-    "what": "Yksi lause ja yksi painike; ei toistoa ylempää.",
-    "heroes": [
-      "H8",
-      "H6",
-      "H11",
-      "H12",
-      "H20",
-      "H16"
-    ],
-    "good": "lause, jota ei ole sanottu sivulla aiemmin"
+  "haitari": {
+   "what": "details/summary-lista. Vain UKK.",
+   "row": true
   },
-  "S16": {
-    "name": "alatunniste",
-    "what": "Yhteystieto, navigaatio. Vapautettu perinnästä.",
-    "heroes": [
-      "*"
-    ],
-    "exempt": true
-  },
-  "S17": {
-    "name": "muokattava hinnasto",
-    "what": "Hintataulukko, jonka rivit omistaja voi muokata yhdestä paikasta; esimerkkihinnat merkitty.",
-    "heroes": [
-      "H11",
-      "H12"
-    ],
-    "good": "kaurivo-uusi palvelut: muokattavat hinnat"
-  },
-  "S18": {
-    "name": "yhteystietoloppu",
-    "what": "Sivu päättyy yhteen kysymykseen ja sähköpostiin (ei painiketta, osoite ei rivity).",
-    "heroes": [
-      "H12",
-      "H20",
-      "H6"
-    ],
-    "good": "lyhyt, osoite omalla rivillään; koko säiliön leveydestä (cqi), ei vw:stä"
-  },
-  "S19": {
-    "name": "seuraava askel",
-    "what": "Sivu päättyy linkkiin polun seuraavalle sivulle ja yhteen lauseeseen siitä, mitä siellä on.",
-    "heroes": [
-      "H8",
-      "H11",
-      "H6",
-      "H12"
-    ],
-    "good": "linkki kertoo kohteen, ei 'Lue lisää'"
-  },
-  "S90": {
-    "name": "korttirivi",
-    "what": "Kolme tai useampi samanlaista korttia rivissä.",
-    "heroes": [],
-    "restricted": true
-  },
-  "S91": {
-    "name": "otsikko + kaksi saraketta",
-    "what": "Otsikko ja kaksi tekstisaraketta ilman artefaktia.",
-    "heroes": [],
-    "restricted": true
-  },
-  "S20": {
-    "name": "demorivi (pienet mobiilidemot)",
-    "what": "Otsikko ja yksi rivi, jossa kolme pientä oikean esimerkkisivun puhelinnäkymää (yläosa, ei kuvaa jonka merkintä leikkautuisi) ja yrityksen nimi; koko kuva on linkki demoon (a[data-demo-thumb]). Rivi enintään puolet ruudun korkeudesta, osio enintään 25 % etusivusta. Ei selitelauseita kuvien alla. Rivi paljastuu kerran (data-depicts=\"sivu: …\").",
-    "heroes": [
-      "H8",
-      "H16"
-    ],
-    "good": "kolme puhelinnäkymää vierekkäin, nimi alla, klikkaus avaa demon; ero näkyy itse sivuissa"
-  },
-  "S21": {
-    "name": "pystyaikajana",
-    "what": "Otsikko kiinnitettynä (sticky) vasemmalla, vaiheet pystyviivan vieressä oikealla. Kisko ja pisteet ovat paikallaan (ei täyttyvää viivaa: se ei kuvaa mitään); vain vaiheiden tekstit paljastuvat kerran. Ei numeroita. Kiinnitys vain, jos otsikkorivi ei ole sticky.",
-    "heroes": [
-      "H8",
-      "H6",
-      "H20"
-    ],
-    "good": "neljä vaihetta, yksi lause kukin, kiinteä kisko"
-  },
-  "S22": {
-    "name": "iso hinta",
-    "what": "Yksi hinta koko leveydellä kermapohjalla, luku laskee kerran (≤ 2 s) lopulliseen arvoonsa ja jää; alla yksi lause ja yksi painike. Yläpalkki kääntyy tummaksi tekstiksi kermaosion kohdalla. Luku on oikeassa HTML:ssä lopullisena (ilman skriptiä ja reduced motionilla näkyy heti oikea hinta).",
-    "heroes": [
-      "H12",
-      "H8"
-    ],
-    "good": "lopullinen hinta tekstinä, laskuri vain kerran, ei toistu ylös vieritettäessä"
+  "lomake": {
+   "what": "Lomakkeen kentät allekkain. Vain lomake.",
+   "row": true
   }
+ },
+ "S01": {
+  "name": "laite-esittely",
+  "what": "Oikea sivu selain- ja puhelinkehyksessä porrastettuna; kuvakaappaus Playwrightilla, näkyvä havainnekuvamerkintä.",
+  "heroes": [
+   "H8",
+   "H11"
+  ],
+  "good": "kehys ei peitä toista kehystä eikä tekstiä; havainnekuvamerkintä näkyy",
+  "principle": "Näyttää lopputuloksen oikeana: katsoja näkee työn ennen kuin lukee siitä.",
+  "moods": [
+   "todistava",
+   "moderni"
+  ],
+  "compositions": [
+   "kehys",
+   "porras",
+   "nayttamo",
+   "kerros"
+  ]
+ },
+ "S02": {
+  "name": "ennen ja jälkeen",
+  "what": "Saman yrityksen vanha ja uusi sivu rinnakkain tai vetäjällä (näppäimistö + kosketus). Keksitty vanha sivu merkitään havainnekuvaksi.",
+  "heroes": [
+   "H8",
+   "H16"
+  ],
+  "good": "sama rajaus ja mittakaava molemmissa",
+  "principle": "Muutos näkyy heti ja katsoja voi itse verrata.",
+  "moods": [
+   "todistava",
+   "leikkisä"
+  ],
+  "compositions": [
+   "vertailu",
+   "porras",
+   "taysikuva"
+  ]
+ },
+ "S03": {
+  "name": "aikajana",
+  "what": "Vaiheet järjestyksessä kuvan, viivan tai polun varrella; viiva saa täyttyä, jos se kuvaa etenemistä.",
+  "heroes": [
+   "H6",
+   "H8",
+   "H20"
+  ],
+  "good": "vaiheet seuraavat kuvaa tai viivaa, eivät pinoudu riveiksi",
+  "principle": "Kertoo, mitä tapahtuu ja missä järjestyksessä; vähentää epävarmuutta.",
+  "moods": [
+   "rauhallinen",
+   "luotettava"
+  ],
+  "compositions": [
+   "polku",
+   "kerros",
+   "hajautettu",
+   "porras"
+  ]
+ },
+ "S04": {
+  "name": "pohjapiirroskohtaus",
+  "what": "Sivun rakenne piirtyy pohjapiirroksena vaiheittain, lista syttyy rinnalla. (Säilytetään.)",
+  "heroes": [
+   "H6",
+   "H11"
+  ],
+  "good": "piirros kuvaa oikeaa rakennetta, ei koristetta",
+  "principle": "Rakenne syntyy silmien edessä; suunnitelmallisuus näkyy.",
+  "moods": [
+   "tarkka",
+   "tekninen"
+  ],
+  "compositions": [
+   "kehys",
+   "kerros",
+   "nayttamo"
+  ]
+ },
+ "S05": {
+  "name": "työnauha",
+  "what": "Täysleveä nauha omia töitä (esimerkkisivujen kuvakaappauksia), ei korttireunoja, kuvat koskettavat toisiaan.",
+  "heroes": [
+   "H11",
+   "H16",
+   "H8"
+  ],
+  "good": "kuvat koskettavat toisiaan, ei korttireunoja",
+  "principle": "Määrä ja jatkuvuus: paljon tehtyä työtä yhdellä silmäyksellä.",
+  "moods": [
+   "runsas",
+   "ahkera"
+  ],
+  "compositions": [
+   "nauha",
+   "porras",
+   "kollaasi"
+  ]
+ },
+ "S06": {
+  "name": "jättiluku",
+  "what": "Yksi LUKU (hinta, kesto) koko leveydellä, selite luvun alla tai vieressä alareunasta tasattuna. Teksti ilman lukua ei ole S06 (käytä S08).",
+  "heroes": [
+   "H12",
+   "H6"
+  ],
+  "good": "luku on oikea ja lopullinen HTML:ssä",
+  "principle": "Yksi luku, jota ei voi ohittaa; selkeys.",
+  "moods": [
+   "suora",
+   "varma"
+  ],
+  "compositions": [
+   "jattisana",
+   "kerros",
+   "nayttamo"
+  ]
+ },
+ "S07": {
+  "name": "ehtolista",
+  "what": "Ehdot (hinta, kesto, mitä sisältyy) luettavina: tärkein isona, muut sen ympärillä. Ei hiusviivarivejä.",
+  "heroes": [
+   "H12",
+   "H6",
+   "H20"
+  ],
+  "good": "tärkein ehto isona, muut sen ympärillä; ei kirjanpitorivejä",
+  "principle": "Ehdot selviksi ilman pientä präntättyä tekstiä.",
+  "moods": [
+   "selkeä",
+   "rehellinen"
+  ],
+  "compositions": [
+   "hajautettu",
+   "jattisana",
+   "lause"
+  ]
+ },
+ "S08": {
+  "name": "toteamuskappale",
+  "what": "Yksi kappaleen mittainen lause yrityksen äänellä; korostus yhdessä sanassa.",
+  "heroes": [
+   "H20",
+   "H12",
+   "H6",
+   "H8",
+   "H16"
+  ],
+  "good": "rivin pituus 28–45 merkkiä, ei serif-italic-paria",
+  "principle": "Yrityksen ääni ja asenne yhdessä lauseessa.",
+  "moods": [
+   "rauhallinen",
+   "suora"
+  ],
+  "compositions": [
+   "lause",
+   "kerros",
+   "jattisana"
+  ]
+ },
+ "S09": {
+  "name": "lomake ensin",
+  "what": "Lomake ensimmäisessä näkymässä tai osion pääosassa, lyhyt selite vieressä.",
+  "heroes": [
+   "H20",
+   "H8"
+  ],
+  "good": "lomake näkyy heti, selite lyhyt",
+  "principle": "Yhteydenotto on helppoa heti.",
+  "moods": [
+   "selkeä",
+   "palveleva"
+  ],
+  "compositions": [
+   "lomake",
+   "lause",
+   "nayttamo"
+  ],
+  "practical": true
+ },
+ "S10": {
+  "name": "yhteystiedot",
+  "what": "Sähköposti, puhelin ja vastausaika luettavina; osoite ei rivity (portti). Ei luettelorivejä.",
+  "heroes": [
+   "H20",
+   "H12"
+  ],
+  "good": "osoite ei rivity, ei luettelorivejä",
+  "principle": "Miten ja milloin yritykseen saa yhteyden.",
+  "moods": [
+   "selkeä",
+   "lämmin"
+  ],
+  "compositions": [
+   "lause",
+   "jattisana",
+   "hajautettu"
+  ]
+ },
+ "S11": {
+  "name": "UKK-lista",
+  "what": "details/summary-lista, FAQPage JSON-LD vastaa näkyvää.",
+  "heroes": [
+   "H12",
+   "H20",
+   "H6"
+  ],
+  "good": "FAQPage JSON-LD vastaa näkyvää",
+  "principle": "Vastaa kysymyksiin ennen kuin niitä kysytään.",
+  "moods": [
+   "palveleva",
+   "rehellinen"
+  ],
+  "compositions": [
+   "haitari",
+   "rivit",
+   "lause"
+  ],
+  "practical": true
+ },
+ "S12": {
+  "name": "täysleveä kuva + teksti",
+  "what": "Kuva reunasta reunaan, teksti vain [data-text-free]-alueella.",
+  "heroes": [
+   "H16",
+   "H11"
+  ],
+  "good": "teksti kuvan rauhallisella alueella, ei haloja",
+  "principle": "Paikka tai tunne ennen tietoa.",
+  "moods": [
+   "eläytyvä",
+   "avara"
+  ],
+  "compositions": [
+   "taysikuva",
+   "kerros",
+   "lahikuva"
+  ]
+ },
+ "S13": {
+  "name": "palvelurivistö",
+  "what": "Palvelut yrityksen omin sanoin, painotettuna: tärkein suurimpana. Ei samankokoisia rivejä eikä kortteja.",
+  "heroes": [
+   "H6",
+   "H11",
+   "H12"
+  ],
+  "good": "tärkein palvelu suurimpana, muut sen ympärillä; ei samankokoisia rivejä",
+  "principle": "Mitä yritys tekee, sen omin sanoin ja painotuksin.",
+  "moods": [
+   "selkeä",
+   "asiantunteva"
+  ],
+  "compositions": [
+   "hajautettu",
+   "porras",
+   "nayttamo",
+   "kollaasi"
+  ]
+ },
+ "S14": {
+  "name": "lähikuva",
+  "what": "Yksi kohta esimerkkisivusta suurennettuna ja selitettynä (mitä tehtiin ja miksi). Kuvaa vain ominaisuutta, joka on oikeasti esimerkkisivulla (tarkista sivun koodista ennen kuin kirjoitat).",
+  "heroes": [
+   "H8",
+   "H11",
+   "H16"
+  ],
+  "good": "rajaus lukukelpoisena, selitys vieressä",
+  "principle": "Yksi yksityiskohta todisteena: mitä tehtiin ja miksi.",
+  "moods": [
+   "tarkka",
+   "todistava"
+  ],
+  "compositions": [
+   "lahikuva",
+   "kerros",
+   "nayttamo"
+  ]
+ },
+ "S15": {
+  "name": "loppukehotus",
+  "what": "Yksi lause ja yksi painike; ei toistoa ylempää.",
+  "heroes": [
+   "H8",
+   "H6",
+   "H11",
+   "H12",
+   "H20",
+   "H16"
+  ],
+  "good": "lause, jota ei ole sanottu sivulla aiemmin",
+  "principle": "Yksi selvä seuraava teko.",
+  "moods": [
+   "suora",
+   "kutsuva"
+  ],
+  "compositions": [
+   "taysikuva",
+   "jattisana",
+   "lause",
+   "kollaasi"
+  ]
+ },
+ "S16": {
+  "name": "alatunniste",
+  "what": "Yhteystieto, navigaatio. Vapautettu perinnästä.",
+  "heroes": [
+   "*"
+  ],
+  "exempt": true,
+  "principle": "Yhteystieto ja navigaatio.",
+  "moods": [
+   "selkeä"
+  ],
+  "compositions": [
+   "lause",
+   "hajautettu",
+   "jattisana"
+  ],
+  "good": ""
+ },
+ "S17": {
+  "name": "muokattava hinnasto",
+  "what": "Hintataulukko, jonka rivit omistaja voi muokata yhdestä paikasta; esimerkkihinnat merkitty.",
+  "heroes": [
+   "H11",
+   "H12"
+  ],
+  "good": "esimerkkihinnat merkitty; ei kirjanpitorivejä",
+  "principle": "Hinnat näkyviin ja muokattaviksi yhdestä paikasta.",
+  "moods": [
+   "rehellinen",
+   "selkeä"
+  ],
+  "compositions": [
+   "hajautettu",
+   "jattisana",
+   "porras"
+  ]
+ },
+ "S18": {
+  "name": "yhteystietoloppu",
+  "what": "Sivu päättyy yhteen kysymykseen ja sähköpostiin (ei painiketta, osoite ei rivity).",
+  "heroes": [
+   "H12",
+   "H20",
+   "H6"
+  ],
+  "good": "osoite omalla rivillään",
+  "principle": "Sivu päättyy kysymykseen ja tapaan vastata.",
+  "moods": [
+   "lämmin",
+   "suora"
+  ],
+  "compositions": [
+   "jattisana",
+   "lause",
+   "taysikuva"
+  ]
+ },
+ "S19": {
+  "name": "seuraava askel",
+  "what": "Sivu päättyy linkkiin polun seuraavalle sivulle ja yhteen lauseeseen siitä, mitä siellä on.",
+  "heroes": [
+   "H8",
+   "H11",
+   "H6",
+   "H12"
+  ],
+  "good": "linkki kertoo kohteen",
+  "principle": "Kertoo, mihin jatketaan ja mitä siellä on.",
+  "moods": [
+   "ohjaava"
+  ],
+  "compositions": [
+   "lause",
+   "kerros",
+   "nayttamo"
+  ]
+ },
+ "S90": {
+  "name": "korttirivi",
+  "what": "Kolme tai useampi samanlaista korttia rivissä.",
+  "heroes": [],
+  "restricted": true,
+  "principle": "Palikkasarja; rajattu.",
+  "moods": [],
+  "compositions": [],
+  "good": ""
+ },
+ "S91": {
+  "name": "otsikko + kaksi saraketta",
+  "what": "Otsikko ja kaksi tekstisaraketta ilman artefaktia.",
+  "heroes": [],
+  "restricted": true,
+  "principle": "Palikkasarja; rajattu.",
+  "moods": [],
+  "compositions": [],
+  "good": ""
+ },
+ "S20": {
+  "name": "demorivi (pienet mobiilidemot)",
+  "what": "Otsikko ja yksi rivi, jossa kolme pientä oikean esimerkkisivun puhelinnäkymää (yläosa, ei kuvaa jonka merkintä leikkautuisi) ja yrityksen nimi; koko kuva on linkki demoon (a[data-demo-thumb]). Rivi enintään puolet ruudun korkeudesta, osio enintään 25 % etusivusta. Ei selitelauseita kuvien alla. Rivi paljastuu kerran (data-depicts=\"sivu: …\").",
+  "heroes": [
+   "H8",
+   "H16"
+  ],
+  "good": "pieni, mutta jokainen kohde kertoo mitä ratkaistiin",
+  "principle": "Pienet oikeat työt todisteena; pieni osa sivua.",
+  "moods": [
+   "todistava",
+   "kevyt"
+  ],
+  "compositions": [
+   "porras",
+   "hajautettu",
+   "kehys",
+   "vertailu"
+  ]
+ },
+ "S21": {
+  "name": "pystyaikajana",
+  "what": "Otsikko kiinnitettynä (sticky) vasemmalla, vaiheet pystyviivan vieressä oikealla. Kisko ja pisteet ovat paikallaan (ei täyttyvää viivaa: se ei kuvaa mitään); vain vaiheiden tekstit paljastuvat kerran. Ei numeroita. Kiinnitys vain, jos otsikkorivi ei ole sticky.",
+  "heroes": [
+   "H8",
+   "H6",
+   "H20"
+  ],
+  "good": "vaiheet eivät ole viivarivejä",
+  "principle": "Vaiheet kiinnitetyn otsikon vieressä; järjestys näkyy.",
+  "moods": [
+   "rauhallinen",
+   "luotettava"
+  ],
+  "compositions": [
+   "polku",
+   "kerros",
+   "porras"
+  ]
+ },
+ "S22": {
+  "name": "iso hinta",
+  "what": "Yksi hinta koko leveydellä kermapohjalla, luku laskee kerran (≤ 2 s) lopulliseen arvoonsa ja jää; alla yksi lause ja yksi painike. Yläpalkki kääntyy tummaksi tekstiksi kermaosion kohdalla. Luku on oikeassa HTML:ssä lopullisena (ilman skriptiä ja reduced motionilla näkyy heti oikea hinta).",
+  "heroes": [
+   "H12",
+   "H8"
+  ],
+  "good": "luku lopullisena HTML:ssä",
+  "principle": "Yksi hinta, joka asettuu kerran; selkeys hinnasta.",
+  "moods": [
+   "suora",
+   "varma"
+  ],
+  "compositions": [
+   "jattisana",
+   "kerros",
+   "nayttamo"
+  ]
+ }
 }

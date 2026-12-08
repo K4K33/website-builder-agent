@@ -2,7 +2,8 @@
 //   node engine/scroll/test/hero_dna.test.mjs <dir/first.html> <page.html> [page.html ...]
 // Per page at 1440x900, scrollbar visible:
 //  - the hero (data-hero) has deep DNA in docs/animation-references/hero/dna.json
-//  - every top-level section has data-section from docs/section-library/sections.json, from the hero's family
+//  - every top-level section has data-section from docs/section-library/sections.json (any section; outside the hero's usual family
+//    it is logged as INFO and justified in design-notes.md, see design_notes.test.mjs)
 //    (restricted "block" sections only with data-reason); exempt ones (footer) skip inheritance
 //  - data-inherits names what it inherits (type, columns, color) and the COMPUTED styles must match the hero's
 //    DNA: heading/body font-size ratio, number of side-by-side content columns, background colour role
@@ -102,7 +103,8 @@ for (const pg of pages) {
     if (lib.exempt) continue;
     seq.push(s.code);
     if (lib.restricted) { check(s.reason.length >= 20, `${tag} ${s.code} (${lib.name}) is a restricted block section: needs data-reason`); continue; }
-    check(lib.heroes.includes(H) && dna.families.includes(s.code), `${tag} ${s.code} (${lib.name}) belongs to hero ${H}'s family`);
+    // 8.12. owner: the library is inspiration - any section may follow any hero; the choice is justified in design-notes (design_notes.test)
+    if (!dna.families.includes(s.code)) console.log(`INFO  ${tag} ${s.code} (${lib.name}) is outside hero ${H}'s usual family: justify it in design-notes.md`);
     const known = s.inherits.filter(k => ['type', 'columns', 'color'].includes(k));
     check(known.length > 0, `${tag} data-inherits names what it takes from the hero (type, columns, color): "${s.inherits.join(',')}"`);
     const S = dna.sections;
