@@ -10,8 +10,18 @@
 //   body[data-bar-flip] + [data-tone=light]  html.xp-bar-light, kun vaalea osio on yläpalkin kohdalla
 // <head>-skripti lisää html.xp-js (ei reduced motionilla) ja html.xp-intro: aina kun sivu ladataan sivuston ulkopuolelta tai
 // uudelleen (ei, kun kävijä palaa etusivulle sivuston sisältä); ?intro=1 pakottaa introon testiä varten.
+// Päätös 9.12., kun document.referrer puuttuu (Referrer-Policy: no-referrer, selain tyhjentää sen, osoite kirjoitettu,
+// kirjanmerkki): intro näytetään, paitsi jos tämä skripti merkitsi juuri sisäisen linkin klikkauksen (sessionStorage
+// 'xp-nav', aikaleima, kertakäyttöinen, voimassa 10 s). Muuten intro toistuisi jokaisella sisäisellä siirtymällä
+// sivustolla, jonka referrer-käytäntö on tiukka, ja se on kävijälle haitta. Head-skripti lukee ja poistaa merkin
+// jokaisella latauksella, joten myöhempi uusi saapuminen samassa välilehdessä näyttää intron taas.
 (() => {
   const H = document.documentElement, rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try { sessionStorage.removeItem('xp-nav'); } catch (_) {} // myös sivuilla ilman introa: vanha merkki ei jää odottamaan
+  // sisäinen siirtymä: tavallinen klikkaus saman sivuston toiselle sivulle (ei uutta välilehteä, ei pelkkää #-ankkuria)
+  addEventListener('click', e => { const a = e.target.closest?.('a[href]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+    const u = new URL(a.href, location.href); if (u.origin !== location.origin || (u.pathname === location.pathname && u.search === location.search)) return;
+    try { sessionStorage.setItem('xp-nav', String(Date.now())); } catch (_) {} }, true);
   const els = [...document.querySelectorAll('[data-xp]')];
   const steps = [...document.querySelectorAll('[data-xp-step]')];
   const lines = [...document.querySelectorAll('[data-xp-line]')].map(l => ({ l, fill: l.querySelector('.xp-fill'), max: 0 }));

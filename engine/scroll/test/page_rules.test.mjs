@@ -374,8 +374,12 @@ for (const [w, opts] of Object.entries(sizes)) {
         const cut = [], overShot = [];
         // text may sit on a picture only if the picture is declared text-free ([data-text-free]); posters/screenshots hold their own text
         const shots = [...s.querySelectorAll('img')].filter(e => effOp(e) > .1 && !decor(e) && !e.closest('[data-text-free]') && !e.hasAttribute('data-text-free')).map(e => Object.assign(e.getBoundingClientRect().toJSON(), { el: e }));
-        // 9.12.: text on its own opaque panel laid over the picture (e.g. a hover caption) does not sit on the picture
-        const panelOver = (e, im) => { for (let a = e; a && !a.contains(im); a = a.parentElement) { const m = getComputedStyle(a).backgroundColor.match(/[\d.]+/g); if (m && (m[3] === undefined || +m[3] >= .95)) return true; } return false; };
+        // 9.12.: text on its own opaque panel laid over the picture (e.g. a hover caption) does not sit on the picture.
+        // The panel must cover the text's box and be stacked above the picture where the text is (hit test, top first).
+        const panelOver = (e, im, q) => { for (let a = e; a && !a.contains(im); a = a.parentElement) { const m = getComputedStyle(a).backgroundColor.match(/[\d.]+/g); if (!m || (m[3] !== undefined && +m[3] < .95)) continue;
+          const p = a.getBoundingClientRect(); if (q.left < p.left - 1 || q.right > p.right + 1 || q.top < p.top - 1 || q.bottom > p.bottom + 1) continue;
+          const st = document.elementsFromPoint((q.left + q.right) / 2, (q.top + q.bottom) / 2), ia = st.findIndex(x => a.contains(x)), ii = st.indexOf(im);
+          if (ia >= 0 && (ii < 0 || ia < ii)) return true; } return false; };
         // ink, not the advance box: with tight tracking a glyph's ink can stick out of its range box and be cut by overflow:hidden
         const ink = (n, q) => { const cs = getComputedStyle(n.parentElement); const c = (window.__inkCtx ||= document.createElement('canvas').getContext('2d'));
           c.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; c.letterSpacing = cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing; /* canvas rejects 'normal' and would keep the previous tracking */ const m = c.measureText(n.textContent.trim());
@@ -385,7 +389,7 @@ for (const [w, opts] of Object.entries(sizes)) {
           const q = r.getClientRects().length === 1 ? { ...ink(n, q0), top: q0.top, bottom: q0.bottom } : q0;   // multi-line: line boxes only
           if (q.right > innerWidth + 1 || q.left < -1) cut.push(n.textContent.trim().slice(0, 20));
           for (let a = e; a && a !== document.body; a = a.parentElement) { const cs = getComputedStyle(a); if (cs.overflowX !== 'visible' || cs.clipPath !== 'none') { const c = a.getBoundingClientRect(); if (q.right > c.right + 1 || q.left < c.left - 1) { cut.push(n.textContent.trim().slice(0, 20)); break; } } }
-          for (const im of shots) if (!panelOver(e, im.el) && q.left < im.right - 2 && q.right > im.left + 2 && q.top < im.bottom - 2 && q.bottom > im.top + 2) { overShot.push(n.textContent.trim().slice(0, 20)); break; } }
+          if (getComputedStyle(e).visibility !== 'hidden') for (const im of shots) if (!panelOver(e, im.el, q) && q.left < im.right - 2 && q.right > im.left + 2 && q.top < im.bottom - 2 && q.bottom > im.top + 2) { overShot.push(n.textContent.trim().slice(0, 20)); break; } }
         // two different text elements whose rendered lines overlap (e.g. a long label running into a price on a phone)
         // per text node (a label and a price nested in it can collide too); vertical extent = glyph ink, not the tall line box of giant type
         // closed <details> content is hidden by the UA (content-visibility), not by opacity/display: skip it

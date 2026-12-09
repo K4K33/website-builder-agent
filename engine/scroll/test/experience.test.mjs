@@ -78,7 +78,7 @@ const INIT = () => {
     const has = s => t.matches(s) || !!t.querySelector(s), k = m[1].toLowerCase();
     const ok = k === 'teksti' ? t.textContent.trim().length > 0 : k === 'kuva' ? has('img,picture,video,canvas,svg[role="img"]')
       : k === 'sivu' ? has('img[data-shot],iframe,[data-demo-frame],[data-demo-thumb]') || !!t.closest('[data-demo-frame],[data-demo-thumb]')
-      : k === 'logo' ? !!t.closest('[data-intro],[data-logo]') : k === 'eteneminen' ? !!t.closest('[data-xp-line]')?.querySelector('[data-xp-step]') : has('img,picture,video,canvas,svg');
+      : k === 'logo' ? !!t.closest('[data-intro],[data-logo]') : k === 'eteneminen' ? t.matches('.xp-fill') && !!t.closest('[data-xp-line]')?.querySelector('[data-xp-step]') /* only the line's fill moves as progress */ : has('img,picture,video,canvas,svg');
     return ok ? null : `${name} declares "${v.slice(0, 30)}" but holds no ${k}`;
   };
 };
@@ -243,6 +243,13 @@ for (const pg of pages) {
       check(await page.evaluate(() => window.__xp.frames.some(x => x.vis)), `${pg} g: intro plays again on a fresh load`);
       await page.goto(url, { waitUntil: 'load', referer: new URL('toinen-sivu.html', url).href }); await page.waitForTimeout(400);
       check(!(await page.evaluate(() => window.__xp.frames.some(x => x.vis))), `${pg} g: intro does not replay when coming back from another page of the site`);
+      // no referrer at all (Referrer-Policy no-referrer): an internal link click still counts as internal, a bare load still plays
+      await page.evaluate(h => { const a = document.createElement('a'); a.href = h; a.referrerPolicy = 'no-referrer'; a.id = 'xp-noref'; a.textContent = 'x'; a.style.cssText = 'position:fixed;left:0;top:0;z-index:99999'; document.body.append(a); }, url + (url.includes('?') ? '&' : '?') + 'noref=1');
+      await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), page.click('#xp-noref')]); await page.waitForTimeout(400);
+      const nr = await page.evaluate(() => ({ ref: document.referrer, vis: window.__xp.frames.some(x => x.vis) }));
+      check(nr.ref === '' && !nr.vis, `${pg} g: intro does not replay on an internal link click without a referrer (referrer "${nr.ref}")`);
+      await page.goto(url + (url.includes('?') ? '&' : '?') + 'noref=2', { waitUntil: 'load' }); await page.waitForTimeout(400);
+      check(await page.evaluate(() => window.__xp.frames.some(x => x.vis)), `${pg} g: intro plays on an arrival without a referrer after that (one-shot marker)`);
       const rctx = await browser.newContext({ ...sizeFor(W), reducedMotion: 'reduce' }); await rctx.addInitScript(INIT);
       const rp = await rctx.newPage(); await rp.goto(url, { waitUntil: 'load' }); await rp.waitForTimeout(400);
       check(!(await rp.evaluate(() => window.__xp.frames.some(x => x.vis))), `${pg} g: reduced motion skips the intro`);

@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="k.css">
 <link rel="stylesheet" href="engine/experience/xp.css">
 <link rel="stylesheet" href="x.css">
-<script>document.documentElement.classList.add('js');(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('xp-js');var own=!1,n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];try{own=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}if(/[?&]intro=1/.test(location.search)||!own||(n&&n.type==='reload'))d.classList.add('xp-intro')}})(document.documentElement)</script>
+<script>document.documentElement.classList.add('js');(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('xp-js');var own=!1,n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];try{own=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}try{var m=+sessionStorage.getItem('xp-nav');sessionStorage.removeItem('xp-nav');if(!document.referrer)own=Date.now()-m<1e4}catch(e){}if(/[?&]intro=1/.test(location.search)||!own||(n&&n.type==='reload'))d.classList.add('xp-intro')}})(document.documentElement)</script>
 </head>
 <body class="xp xp-home">
 <a class="skip" href="#sisalto">Siirry sisältöön</a>

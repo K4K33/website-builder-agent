@@ -1,4 +1,4 @@
-// Self-test for layout_rules.test.mjs (A1-A5) and design_notes.test.mjs: good fixtures pass, each broken one fails its own check.
+// Self-test for layout_rules.test.mjs (A1-A5), design_notes.test.mjs and page_rules' text-on-picture panel rule: good fixtures pass, each broken one fails its own check.
 //   node engine/scroll/test/rules.selftest.mjs
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -18,4 +18,7 @@ for (const [k, m] of [['3 library inspirations', 'under 3 inspirations'], ['anot
   say(nb.some(l => l.includes(k)), `notes bad fails: ${m}`);
 const cp = fails(node('./design_notes.test.mjs', [N + 'copy/site/index.html', 'index.html']));
 say(cp.some(l => l.includes('Perustelu samalle')), 'notes copy (same sequence as another build, no reason) fails');
+// page_rules: an opaque panel excuses text on a picture only if it covers the text and is stacked above the picture
+const pr = node('./page_rules.test.mjs', ['engine/scroll/test/fixtures/panel-bad.html', 'a']), ov = fails(pr).find(l => l.includes('declared text-free')) || '';
+say(ov.includes('Alla jäävä') && ov.includes('Pieni tausta') && !ov.includes('Paneeli peittää'), `panel-bad: panel under the picture and too-small panel fail, covering panel passes${ov ? ': ' + ov.slice(6, 220) : ' (did not fail)'}`);
 console.log(bad ? `\n${bad} FAILED` : '\nALL PASS'); process.exit(bad ? 1 : 0);
