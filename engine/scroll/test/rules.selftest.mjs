@@ -21,4 +21,10 @@ say(cp.some(l => l.includes('Perustelu samalle')), 'notes copy (same sequence as
 // page_rules: an opaque panel excuses text on a picture only if it covers the text and is stacked above the picture
 const pr = node('./page_rules.test.mjs', ['engine/scroll/test/fixtures/panel-bad.html', 'a']), ov = fails(pr).find(l => l.includes('declared text-free')) || '';
 say(ov.includes('Alla jäävä') && ov.includes('Pieni tausta') && !ov.includes('Paneeli peittää'), `panel-bad: panel under the picture and too-small panel fail, covering panel passes${ov ? ': ' + ov.slice(6, 220) : ' (did not fail)'}`);
+// no_forms: pictures with form fields, undeclared screenshots, the Kuura booking form and fields inside a demo frame fail
+const F = 'engine/scroll/test/fixtures/forms/', fg = node('./no_forms.test.mjs', [F + 'index.html', 'index.html']);
+say(fg.status === 0, `forms good passes (live form outside frames, declared screenshot)${fg.status ? '\n' + fails(fg).join('\n') : ''}`);
+const fb = fails(node('./no_forms.test.mjs', [F + 'index.html', 'bad.html'])).join('\n');
+for (const [k, m] of [['Kuura booking', 'kuura-varaus'], ['"form": true)', 'form:true screenshot'], ['declares "form"', 'undeclared screenshot'], ['inside a demo frame', 'input in a frame']])
+  say(fb.includes(k), `forms bad fails: ${m}`);
 console.log(bad ? `\n${bad} FAILED` : '\nALL PASS'); process.exit(bad ? 1 : 0);

@@ -4,7 +4,7 @@
 // Pages: every *.html directly in the site folder (demos in subfolders are judged by portfolio.test). index.html is the home page.
 // experience.test: all gates (a-l) on pages that load module H (engine/experience/xp.js); k and l (every motion declared,
 // one e-mail address shown once) on every page. layout_rules (A1-A5: rows, colour switches, contrast, small text, repeated
-// demos) on every page; design_notes: build/<slug>/design-notes.md records 3 inspirations, choice and adaptation per section.
+// demos) on every page; no_forms: no picture or demo frame with form fields (owner 10.12.); design_notes: build/<slug>/design-notes.md records 3 inspirations, choice and adaptation per section.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, statSync, writeFileSync, existsSync } from 'node:fs';
@@ -51,6 +51,7 @@ run('hero_dna', 'hero_dna.test.mjs', pages);
 if (xp.length) run('experience a-l', 'experience.test.mjs', xp);
 run('layout_rules A1-A5', 'layout_rules.test.mjs', pages);
 run('design_notes', 'design_notes.test.mjs', pages);
+run('no_forms', 'no_forms.test.mjs', pages);
 run('experience k,l (every page)', 'experience.test.mjs', [...pages, '--only', 'k,l', '--widths', '390,1440']);
 const pass = runs.every(r => r.exit === 0);
 writeFileSync(stampOf(site), JSON.stringify({ site: rel, site_sha256: sha, pages, module_h_pages: xp, pass, at: new Date().toISOString(), runs }, null, 1));

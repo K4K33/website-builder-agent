@@ -6,7 +6,8 @@
   "keep": "26,310,159,69;211,19,283,20",
   "contains": [
    "kuura-sali.webp"
-  ]
+  ],
+  "form": false
  },
  "kuura-hero-s": {
   "w": 358,
@@ -15,7 +16,8 @@
   "keep": "20,281,153,66;49,19,283,20",
   "contains": [
    "kuura-sali.webp"
-  ]
+  ],
+  "form": false
  },
  "ahven-phone": {
   "w": 320,
@@ -24,21 +26,24 @@
   "contains": [
    "ahven-kylpyhuone.webp"
   ],
-  "clip": "screen"
+  "clip": "screen",
+  "form": false
  },
  "kuura-varaus": {
   "w": 575,
   "h": 487,
   "clip": "element",
   "keep": "",
-  "contains": []
+  "contains": [],
+  "form": true
  },
  "kuura-varaus-s": {
   "w": 318,
   "h": 497,
   "clip": "element",
   "keep": "",
-  "contains": []
+  "contains": [],
+  "form": true
  },
  "kuura-ruoka": {
   "w": 1280,
@@ -47,7 +52,8 @@
   "keep": "672,990,283,20",
   "contains": [
    "kuura-kattaus.webp"
-  ]
+  ],
+  "form": false
  },
  "siru-palvelut": {
   "w": 1280,
@@ -56,7 +62,8 @@
   "contains": [
    "siru-tuoli.webp"
   ],
-  "clip": "element"
+  "clip": "element",
+  "form": false
  },
  "ahven-jalki": {
   "w": 1280,
@@ -65,14 +72,16 @@
   "contains": [
    "ahven-laatat.webp"
   ],
-  "clip": "element"
+  "clip": "element",
+  "form": false
  },
  "siru-uusi": {
   "w": 966,
   "h": 434,
   "clip": "element",
   "keep": "",
-  "contains": []
+  "contains": [],
+  "form": false
  },
  "siru-vanha": {
   "w": 966,
@@ -80,42 +89,48 @@
   "clip": "element",
   "keep": "",
   "contains": [],
-  "source": "v10 siru-old-d.webp, rajattu vanhan sivun laatikkoon + sivun taustaa"
+  "source": "v10 siru-old-d.webp, rajattu vanhan sivun laatikkoon + sivun taustaa",
+  "form": false
  },
  "ahven-alku": {
   "w": 1280,
   "h": 617,
   "clip": "element",
   "keep": "64,12,1059,380",
-  "contains": []
+  "contains": [],
+  "form": false
  },
  "siru-varaus": {
   "w": 1280,
   "h": 546,
   "clip": "element",
   "keep": "",
-  "contains": []
+  "contains": [],
+  "form": true
  },
  "kuura-tila": {
   "w": 1280,
   "h": 314,
   "clip": "element",
   "keep": "",
-  "contains": []
+  "contains": [],
+  "form": false
  },
  "ahven-tarjous": {
   "w": 810,
   "h": 394,
   "clip": "element",
   "keep": "",
-  "contains": []
+  "contains": [],
+  "form": true
  },
  "ahven-tarjous-s": {
   "w": 300,
   "h": 529,
   "clip": "element",
   "keep": "",
-  "contains": []
+  "contains": [],
+  "form": true
  },
  "siru-alku": {
   "w": 1152,
@@ -124,25 +139,29 @@
   "keep": "0,652,283,20",
   "contains": [
    "siru-tila.webp"
-  ]
+  ],
+  "form": false
  },
  "kuura-ruoka-t": {
   "w": 320,
   "h": 316,
   "clip": "screen",
-  "contains": []
+  "contains": [],
+  "form": false
  },
  "siru-alku-t": {
   "w": 320,
   "h": 316,
   "clip": "screen",
-  "contains": []
+  "contains": [],
+  "form": false
  },
  "ahven-alku-t": {
   "w": 320,
   "h": 316,
   "clip": "screen",
-  "contains": []
+  "contains": [],
+  "form": false
  },
  "siru-vanha-t": {
   "w": 320,
@@ -150,6 +169,7 @@
   "clip": "screen",
   "keep": "",
   "contains": [],
-  "source": "siru-vanha rajattu vasemmasta reunasta 320 px leveäksi puhelinnäkymäksi"
+  "source": "siru-vanha rajattu vasemmasta reunasta 320 px leveäksi puhelinnäkymäksi",
+  "form": false
  }
 }
