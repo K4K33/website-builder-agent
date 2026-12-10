@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Palvelut · uudet yrityssivut ja vanhan sivun uudistus | Kaurivo</title>
-<meta name="description" content="Kaurivon palvelut: yrityssivu 990 € alkaen, laajempi sivusto, vanhan sivun uudistus ja ylläpito. Liike, joka näyttää työn, ja hinnat, joita päivität itse.">
+<title>Palvelut · verkkosivut pienelle yritykselle | Kaurivo</title>
+<meta name="description" content="Kaurivo suunnittelee, kirjoittaa ja rakentaa pienen yrityksen verkkosivut: yrityssivu, laajempi sivusto, vanhan sivun uudistus ja ylläpito. Ensin ilmainen demo.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#111315">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="k.css">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="engine/experience/xp.css">
+<link rel="stylesheet" href="x.css">
+<script>document.documentElement.classList.add('js');(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('xp-js')})(document.documentElement)</script>
 </head>
-<body>
+<body class="xp xp-pg xp-pal">
 <a class="skip" href="#sisalto">Siirry sisältöön</a>
 <div class="bar" role="banner">
 <a class="logo" href="index.html" data-logo aria-label="Kaurivo, etusivu"><svg viewBox="28 22 428 300" aria-hidden="true" focusable="false"><path fill="currentColor" d="M106 27H211V107L106 216Z"/><path fill="currentColor" d="M30 314L324 24L454 25Z"/><path fill="currentColor" d="M208 222L293 170L452 319H296Z"/></svg><span>KAURIVO</span></a>
@@ -21,84 +23,46 @@
 </div>
 <main id="sisalto">
 
-<section id="alku" class="h11" data-hero="H11" data-hero-note="Jättiotsikko ja oma nauha esimerkkisivujen osioista, eri rajaukset kuin etusivulla">
+<section id="alku" class="ph8" data-hero="H8" data-composition="nayttamo" data-hero-note="Valmis esimerkkisivu selainkehyksessä näyttämön keskellä, jättiotsikko yllä">
 <div class="wrap">
-  <div class="head">
-    <h1>Sivu, joka kertoo mitä teet.</h1>
-    <p class="lead">Uudet yrityssivut, vanhan sivun uudistus ja ylläpito. Jokainen sivu tehdään yrityksen omista palveluista.</p>
-  </div>
-  <div class="reel">
-    <figure data-relates="esimerkkisivu: Remonttiyritys Ahvenen alku, Kaurivon tekemä"><img data-shot data-shot-width="1280" data-shot-clip="element" data-keep="64,12,1059,380" src="img/shots/ahven-alku.webp" width="1280" height="617" alt="Remonttiyritys Ahvenen esimerkkisivun alku: otsikko Kylpyhuoneremontit ja Pyydä tarjous -painike"><figcaption><a href="demot/ahven.html">Ahven</a>, remonttiyritys. Havainnekuva, kuvitteellinen yritys.</figcaption></figure>
-    <figure data-relates="esimerkkisivu: Salonki Sirun tila, Kaurivon tekemä"><img data-shot data-shot-width="1152" data-shot-clip="element" data-ai data-contains="siru-tila.webp" data-keep="0,652,283,20" src="img/shots/siru-alku.webp" width="1152" height="674" alt="Salonki Sirun esimerkkisivun kuva vaaleasta kampaamotilasta"><figcaption><a href="demot/siru.html">Siru</a>, kampaamo. Havainnekuva, kuvitteellinen yritys.</figcaption></figure>
-    <figure data-relates="esimerkkisivu: Salonki Sirun ajanvaraus, Kaurivon tekemä"><img data-shot data-shot-width="1280" data-shot-clip="element" src="img/shots/siru-varaus.webp" width="1280" height="546" alt="Salonki Sirun esimerkkisivun ajanvaraus: palvelu, aika, nimi ja sähköposti"><figcaption>Sirun ajanvaraus. Havainnekuva, kuvitteellinen yritys.</figcaption></figure>
-    <figure data-relates="esimerkkisivu: Ravintola Kuuran tilaosio, Kaurivon tekemä"><img data-shot data-shot-width="1280" data-shot-clip="element" src="img/shots/kuura-tila.webp" width="1280" height="314" alt="Ravintola Kuuran esimerkkisivun lause: Pöytä ikkunan äärellä, kynttilä pöydällä ja lumi ulkona"><figcaption><a href="demot/kuura.html">Kuura</a>, ravintola. Havainnekuva, kuvitteellinen yritys.</figcaption></figure>
-  </div>
+  <h1 data-xp="lines" data-depicts="teksti: sivun otsikko"><span><i>Sivu, joka kertoo,</i></span> <span><i>mitä teet.</i></span></h1>
+  <div class="row" data-xp="rise" style="--d:2" data-depicts="teksti: mitä Kaurivo tekee ja painike"><p>Suunnittelemme, kirjoitamme ja rakennamme pienen yrityksen verkkosivut sen omista palveluista. Ensin näet ilmaisen demon.</p><a class="btn" href="yhteys.html#alku" data-cta>Pyydä oma demo</a></div>
+  <figure class="fr" data-xp="rise" style="--d:3" data-depicts="sivu: kuvitteellisen remonttiyrityksen valmis etusivu" data-demo-frame data-relates="esimerkkisivu: Remonttiyritys Ahvenen etusivu, Kaurivon tekemä"><div class="tb" aria-hidden="true"><i></i><i></i><i></i><span>ahven · etusivu</span></div><picture><source media="(max-width:1279px)" srcset="img/shots/ahven-alku-t.webp" data-shot-width="320" width="320" height="316"><img data-shot data-shot-width="1280" data-shot-clip="element" src="img/shots/ahven-alku.webp" width="1280" height="617" fetchpriority="high" alt="Remonttiyritys Ahvenen esimerkkisivun alku: otsikko Kylpyhuoneremontit ja Pyydä tarjous -painike"></picture></figure>
 </div>
 </section>
 
-<section id="liike" class="scene4" data-section="S04" data-inherits="color">
-<div class="in">
-  <div>
-    <h2 class="sec-h">Liike, joka näyttää työn.</h2>
-    <p class="sec-p">Työvaiheet rakentuvat näkyviin, kun vierität. Liikkeen määrän mitoitamme yrityksesi tarpeen mukaan.</p>
-    <ol class="steps4"><li class="on">Tila puretaan</li><li class="on">Pohja tehdään</li><li class="on">Pinnat rakentuvat</li><li class="on">Valmis</li></ol>
-  </div>
-  <figure data-relates="palvelu: vierityksen tahdissa etenevä liike, Kaurivon tekemä havainnekuva">
-    <svg class="plan" viewBox="0 0 800 560" role="img" aria-label="Havainnekuva: kuvitteellisen yrityksen tilan pohjapiirros, joka rakentuu neljässä vaiheessa">
-      <g data-stage="0"><path class="p" pathLength="1" d="M60 60H740V500H60Z"/><path class="p" pathLength="1" d="M60 200H240M240 200V60M60 330H180"/></g>
-      <g data-stage="1"><path class="p acc" pathLength="1" d="M90 90H710V470H90Z"/></g>
-      <g data-stage="2"><path class="p" pathLength="1" d="M90 160H710M90 230H710M90 300H710M90 370H710M90 440H710M200 90V470M340 90V470M480 90V470M620 90V470"/></g>
-      <g data-stage="3"><path class="p" pathLength="1" d="M120 120H260V210H120Z M300 120H480V160H300Z M540 330H680V440H540Z M120 380H220V440H120Z"/><circle class="p acc" pathLength="1" cx="610" cy="150" r="38"/></g>
-    </svg>
-    <figcaption class="cap">Havainnekuva: kuvitteellisen yrityksen tila.</figcaption>
-  </figure>
-</div>
-</section>
-
-<section id="palvelurivit" class="s-surface" data-section="S13" data-inherits="type,columns,color">
+<section id="uudistus" data-section="S02" data-composition="vertailu" data-inherits="color">
 <div class="wrap">
-  <h2 class="sec-h" data-rv data-depicts="teksti: osion otsikko">Valitse, mitä sivusi tarvitsee.</h2>
-  <dl data-depicts="teksti: palvelut ja hinnat" class="svc">
-    <div data-rv><dt>Yrityssivu</dt><dd>Etusivu, palvelut ja yhteystiedot yhdellä tai muutamalla sivulla. Rakenne ja ilme lähtevät yrityksesi palveluista. <span class="pr">990&nbsp;€ alkaen</span></dd></div>
-    <div data-rv><dt>Laajempi sivusto</dt><dd>4–8 sivua, työnäytteet ja sisällönhallinta, jolla päivität tekstit ja kuvat itse. <span class="pr nw">1&nbsp;900–3&nbsp;500&nbsp;€</span></dd></div>
-    <div data-rv><dt>Vanhan sivun uudistus</dt><dd>Nimesi ja värisi säilyvät, joten asiakkaasi tunnistavat sivun. Rakenne ja mobiilisivu tehdään uusiksi. <span class="pr">Kiinteä tarjous demon jälkeen</span></dd></div>
-    <div data-rv><dt>Ylläpito</dt><dd>Muutokset ja päivitykset julkaisun jälkeen. Laajuudesta sovitaan tarpeen mukaan. <span class="pr">Sovitaan erikseen</span></dd></div>
-  </dl>
+  <div class="tx">
+    <h2 data-xp="rise" data-depicts="teksti: osion otsikko">Vanha sivu uudeksi.</h2>
+    <p data-xp="rise" style="--d:1" data-depicts="teksti: mitä uudistuksessa tehdään">Sama kampaamo, kaksi sivua. Uudistuksessa nimi ja värit pysyvät, mutta asiakas löytää palvelut ja varaa ajan puhelimellakin.</p>
+    <div class="sw" role="group" aria-label="Näytä kehyksessä" data-xp="rise" style="--d:2" data-depicts="teksti: vaihto vanhan ja uuden sivun välillä"><button type="button" data-v="vanha" aria-pressed="false">Vanha sivu</button><button type="button" data-v="uusi" aria-pressed="true">Uusi sivu</button></div>
+  </div>
+  <figure class="fr cmp" data-compare data-xp="mask" data-depicts="sivu: kuvitteellisen kampaamon vanha ja uusi sivu samassa kehyksessä" data-demo-frame data-relates="esimerkkisivu: Salonki Sirun vanha sivu ja Kaurivon tekemä uusi sivu"><div class="tb" aria-hidden="true"><i></i><i></i><i></i><span>siru · etusivu</span></div><div class="sc"><picture data-v="vanha" hidden><source media="(max-width:899px)" srcset="img/shots/siru-vanha-t.webp" data-shot-width="320" width="320" height="434"><img data-shot data-shot-width="966" data-shot-clip="element" src="img/shots/siru-vanha.webp" width="966" height="434" loading="lazy" alt="Salonki Sirun vanha sivu: sininen yläpalkki, vasen valikko, kävijälaskuri ja punainen UUTTA-teksti"></picture><picture data-v="uusi"><source media="(max-width:899px)" srcset="img/shots/siru-alku-t.webp" data-shot-width="320" width="320" height="316"><img data-shot data-shot-width="966" data-shot-clip="element" src="img/shots/siru-uusi.webp" width="966" height="434" loading="lazy" alt="Salonki Sirun uusi sivu: iso nimi Siru, lause Rauhallinen kampaamo, jossa aikaa on sinulle, ja Varaa aika -painike"></picture></div></figure>
+  <span class="chip cap" data-allow-small>Havainnekuva, kuvitteellinen yritys</span>
 </div>
 </section>
 
-<section id="tarjouspyynto" class="closeup cu-rev" data-section="S14" data-inherits="type,columns,color">
+<section id="palvelut" data-section="S13" data-composition="porras" data-inherits="color">
 <div class="wrap">
-  <div data-rv data-depicts="teksti: tarjouspyynnön kuvaus">
-    <h2 class="sec-h">Remontista kerrotaan omin sanoin.</h2>
-    <p class="sec-p">Ahvenen tarjouspyynnössä on nimi, sähköposti ja yksi vapaa kenttä: Kerro remontista. Kylpyhuoneen kunnon ja toiveet kertoo helpommin omin sanoin kuin valikoista. Ahven on kuvitteellinen yritys, ja lomake on esimerkki, joka ei lähetä mitään.</p>
+  <div class="tx">
+    <h2 data-xp="rise" data-depicts="teksti: osion otsikko">Mitä teemme ja kenelle.</h2>
+    <p data-xp="rise" style="--d:1" data-depicts="teksti: kenelle ja miten">Pienille palveluyrityksille, joilla ei ole omaa markkinointiosastoa: ravintoloille, kampaamoille, remonttiyrityksille. Teemme suunnittelun, tekstit ja toteutuksen, sinä kerrot yrityksestäsi.</p>
+    <a class="go" href="hinnat.html" data-xp="rise" style="--d:2" data-depicts="teksti: linkki hintoihin">Katso hinnat ja ehdot</a>
   </div>
-  <div class="br" data-depicts="sivu: esimerkkisivun tarjouspyyntö" data-demo-frame data-relates="esimerkkisivu: Remonttiyritys Ahvenen tarjouspyyntö, Kaurivon tekemä" data-rv><div class="tb" aria-hidden="true"><i></i><i></i><i></i><span>ahven · tarjouspyyntö</span></div>
-    <picture><source media="(max-width:760px)" srcset="img/shots/ahven-tarjous-s.webp 2x" data-shot-width="300" data-shot-clip="element"><img data-shot data-shot-width="810" data-shot-clip="element" src="img/shots/ahven-tarjous.webp" srcset="img/shots/ahven-tarjous.webp 2x" width="810" height="394" loading="lazy" alt="Remonttiyritys Ahvenen esimerkkisivun tarjouspyyntölomake: nimi, sähköposti ja Kerro remontista"></picture></div>
+  <ul class="pr">
+    <li class="p1" data-xp="rise" style="--d:0" data-depicts="teksti: palvelu yrityssivu ja sen kuvake"><span class="ic" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="36" y="12" width="70" height="56" rx="6"/><rect x="14" y="42" width="70" height="66" rx="6"/><path d="M28 64h42M28 80h30"/></svg></span><h3>Yrityssivu</h3><p>Etusivu, palvelut ja yhteystiedot yhdellä tai muutamalla sivulla. Sopii yritykselle, joka tarvitsee selkeän sivun nopeasti.</p></li>
+    <li class="p2" data-xp="rise" style="--d:1" data-depicts="teksti: palvelu laajempi sivusto ja sen kuvake"><span class="ic" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="10" y="20" width="100" height="80" rx="7"/><path d="M10 42H110"/><path d="M30 60h40M30 76h60"/></svg></span><h3>Laajempi sivusto</h3><p>Neljästä kahdeksaan sivua, työnäytteet ja sisällönhallinta, jolla päivität tekstit ja kuvat itse.</p></li>
+    <li class="p3" data-xp="rise" style="--d:2" data-depicts="teksti: palvelu vanhan sivun uudistus ja sen kuvake"><span class="ic" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M98 52A40 40 0 0 0 28 34"/><path d="M26 12V36H50"/><path d="M22 68A40 40 0 0 0 92 86"/><path d="M94 108V84H70"/></svg></span><h3>Vanhan sivun uudistus</h3><p>Nimi ja värit säilyvät, joten asiakkaasi tunnistavat sivun. Rakenne, tekstit ja mobiilinäkymä tehdään uusiksi.</p></li>
+    <li class="p4" data-xp="rise" style="--d:3" data-depicts="teksti: palvelu ylläpito ja sen kuvake"><span class="ic" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M78 16a26 26 0 0 0-30 34L16 82a11 11 0 0 0 16 16l32-32a26 26 0 0 0 34-30L82 52 68 48 64 34Z"/></svg></span><h3>Ylläpito</h3><p>Muutokset ja päivitykset julkaisun jälkeen, kun palvelusi tai aukioloaikasi muuttuvat.</p></li>
+  </ul>
 </div>
 </section>
 
-<section id="muokattavat" class="s-surface" data-section="S17" data-inherits="type,columns,color" data-need="Palveluja vertaileva kysyy, voiko hintoja ja tekstejä päivittää itse; sisällönhallinta kuuluu laajempaan sivustoon">
-<div class="wrap edit-wrap">
-  <div data-rv data-depicts="teksti: sisällönhallinnan kuvaus">
-    <h2 class="sec-h">Hinnat ja tekstit päivität itse.</h2>
-    <p class="sec-p">Laajempaan sivustoon kuuluu sisällönhallinta, jolla vaihdat hinnat, tekstit ja kuvat ilman meitä. Kokeile: napauta hintaa ja kirjoita uusi.</p>
-  </div>
-  <div class="br edit" data-demo-frame data-visual data-relates="esimerkkisivu: Salonki Sirun palvelut ja esimerkkihinnat, Kaurivon tekemä"><div class="tb" aria-hidden="true"><i></i><i></i><i></i><span>siru · palvelut</span></div>
-    <div class="edit-in">
-      <div class="row"><span>Leikkaus</span><span contenteditable="true" role="textbox" aria-label="Leikkauksen esimerkkihinta, muokattava" spellcheck="false">59 €</span></div>
-      <div class="row"><span>Värjäys</span><span contenteditable="true" role="textbox" aria-label="Värjäyksen esimerkkihinta, muokattava" spellcheck="false">95 €</span></div>
-      <div class="row"><span>Hoitokäsittely</span><span contenteditable="true" role="textbox" aria-label="Hoitokäsittelyn esimerkkihinta, muokattava" spellcheck="false">45 €</span></div>
-      <p class="cap">Esimerkkihinnat kuvitteelliselta Salonki Sirulta. Muutos ei tallennu.</p>
-    </div>
-  </div>
-</div>
-</section>
-
-<section id="loppu" class="s-ink end" data-section="S15" data-inherits="type,color">
-<div class="wrap" data-rv data-depicts="teksti: lopun kehotus ja painike">
-  <h2>Mikä näistä sopii yrityksellesi? Selvitetään se demolla.</h2>
-  <a class="btn btn-dark" href="yhteys.html" data-cta>Pyydä oma demo <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+<section id="aloita" data-section="S19" data-composition="lause" data-inherits="color">
+<div class="wrap" data-xp="rise" data-depicts="teksti: kysymys ja painike">
+  <p class="say">Mikä näistä sopii yrityksellesi? Selvitetään se demolla, joka tehdään sinun palveluistasi.</p>
+  <a class="btn" href="yhteys.html#alku" data-cta>Pyydä oma demo</a>
 </div>
 </section>
 
@@ -111,6 +75,14 @@
   <p>Kaurivo on suomalainen itsenäinen verkkosivustudio. Esimerkkiyritykset Kuura, Siru ja Ahven ovat kuvitteellisia, ja niiden kuvat ovat havainnekuvia.</p>
 </div>
 </footer>
+<script>
+document.querySelectorAll('.sw button').forEach(b => b.addEventListener('click', () => {
+  const v = b.dataset.v, f = document.querySelector('.cmp');
+  f.querySelectorAll('picture[data-v]').forEach(i => { i.hidden = i.dataset.v !== v; });
+  document.querySelectorAll('.sw button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+}));
+</script>
 <script src="k.js" defer></script>
+<script src="engine/experience/xp.js" defer></script>
 </body>
 </html>

@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="x.css">
 <script>document.documentElement.classList.add('js');(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('xp-js')})(document.documentElement)</script>
 </head>
-<body class="xp" data-bar-flip>
+<body class="xp xp-pg xp-hin">
 <a class="skip" href="#sisalto">Siirry sisältöön</a>
 <div class="bar" role="banner">
 <a class="logo" href="index.html" data-logo aria-label="Kaurivo, etusivu"><svg viewBox="28 22 428 300" aria-hidden="true" focusable="false"><path fill="currentColor" d="M106 27H211V107L106 216Z"/><path fill="currentColor" d="M30 314L324 24L454 25Z"/><path fill="currentColor" d="M208 222L293 170L452 319H296Z"/></svg><span>KAURIVO</span></a>
@@ -23,55 +23,56 @@
 </div>
 <main id="sisalto">
 
-<section id="alku" class="h12" data-hero="H12" data-hero-note="Pelkkä jättityyppi: hinta on aihe">
-<div class="wrap" data-xp="rise" data-depicts="teksti: hinta, joka laskee lopulliseen lukemaansa">
-  <h1 aria-label="990 euroa alkaen"><span class="giant"><span data-count-from="300">990</span>&nbsp;€</span> alkaen.</h1>
-  <p class="lead">Etusivu, palvelut ja yhteystiedot yhdellä tai muutamalla sivulla.</p>
-</div>
-</section>
-
-<section id="laajempi" class="s-ink" data-tone="light" data-section="S06" data-inherits="type,color">
-<div class="wrap" data-xp="rise" data-depicts="teksti: laajemman sivuston hinta">
-  <p class="num"><span>1&nbsp;900–</span><span>3&nbsp;500&nbsp;€</span></p>
-  <div><p class="sec-p">Laajempi sivusto: 4–8 sivua, työnäytteet ja sisällönhallinta, jolla päivität tekstit ja kuvat itse.</p></div>
-</div>
-</section>
-
-<section id="raataloity" data-section="S08" data-inherits="type,color">
-<div class="wrap" data-xp="rise" data-depicts="teksti: yksilöllinen hinnoittelu">
-  <h2 class="sec-h">Hinta sovitaan yksilöllisesti.</h2>
-  <p class="sec-p">Ajanvaraus, verkkokauppa, integraatiot tai laajempi animaatio. Laajuudesta ja hinnasta sovimme yhdessä tarpeesi mukaan.</p>
-</div>
-</section>
-
-<section id="ehdot" data-section="S07" data-inherits="columns,color">
+<section id="alku" class="ph12" data-hero="H12" data-composition="jattisana" data-hero-note="Kaksi hintaa jättityyppinä, molemmat laskevat kerran lopulliseen lukuunsa">
 <div class="wrap">
-  <h2 class="sec-h" data-xp="rise" data-depicts="teksti: osion otsikko">Hinnan ehdot.</h2>
-  <dl class="ledger">
-    <div><dt>+&nbsp;alv</dt><dd>Hinnat ovat ilman arvonlisäveroa.</dd></div>
-    <div><dt>10–30&nbsp;€/v</dt><dd>Verkkotunnus, noin. Omissa nimissäsi.</dd></div>
-    <div><dt>5–20&nbsp;€/kk</dt><dd>Palvelintila, noin. Omissa nimissäsi.</dd></div>
-    <div><dt>Demo ensin</dt><dd>Kiinteä tarjous tulee vasta, kun olet nähnyt demon.</dd></div>
-  </dl>
+  <div class="p1" data-xp="rise" data-depicts="teksti: yrityssivun hinta, joka laskee lopulliseen lukemaansa">
+    <h1 aria-label="Yrityssivu 990 euroa alkaen"><span class="giant"><span data-count-from="300">990</span>&nbsp;€</span></h1>
+    <p><b>Yrityssivu alkaen.</b> Etusivu, palvelut ja yhteystiedot yhdellä tai muutamalla sivulla.</p>
+  </div>
+  <div class="p2" data-xp="rise" style="--d:2" data-depicts="teksti: laajemman sivuston hinta, joka laskee lopulliseen lukemaansa">
+    <p class="big" aria-label="1 900–3 500 euroa"><span data-count-from="900">1&nbsp;900</span>–<span data-count-from="1500">3&nbsp;500</span>&nbsp;€</p>
+    <p><b>Laajempi sivusto.</b> Neljästä kahdeksaan sivua, työnäytteet ja sisällönhallinta, jolla päivität tekstit ja kuvat itse.</p>
+  </div>
 </div>
 </section>
 
-<section id="ukk" data-section="S11" data-inherits="type,color" data-need="Hintaa harkitseva kysyy referensseistä, aikataulusta ja näkyvyydestä ennen yhteydenottoa; referenssivastaus on omistajan lukitsema">
+<section id="laajempi" data-section="S13" data-composition="porras" data-inherits="color">
 <div class="wrap">
-  <h2 class="sec-h" data-xp="rise" data-depicts="teksti: osion otsikko">Usein kysyttyä.</h2>
+  <div class="tx">
+    <h2 data-xp="rise" data-depicts="teksti: osion otsikko">Hinta sovitaan yksilöllisesti.</h2>
+    <p data-xp="rise" style="--d:1" data-depicts="teksti: mitä sovitaan erikseen">Kun sivulle tarvitaan jotain näistä, sovimme laajuudesta ja hinnasta yhdessä tarpeesi mukaan.</p>
+  </div>
+  <ul class="ex">
+    <li class="x1" data-xp="rise" style="--d:0" data-depicts="teksti: lisäpalvelu ajanvaraus ja sen kuvake"><span class="ic" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="14" y="24" width="92" height="82" rx="7"/><path d="M14 48H106M38 12V34M82 12V34"/><path d="M34 68h14M70 68h14M34 86h14"/></svg></span><h3>Ajanvaraus</h3><p>Asiakas varaa ajan suoraan sivulta.</p></li>
+    <li class="x2" data-xp="rise" style="--d:1" data-depicts="teksti: lisäpalvelu verkkokauppa ja sen kuvake"><span class="ic" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M22 40H98L92 106H28Z"/><path d="M42 40V32a18 18 0 0 1 36 0V40"/></svg></span><h3>Verkkokauppa</h3><p>Tuotteet, ostoskori ja maksu sivulla.</p></li>
+    <li class="x3" data-xp="rise" style="--d:2" data-depicts="teksti: lisäpalvelu integraatiot ja sen kuvake"><span class="ic" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="10" y="34" width="40" height="40" rx="6"/><rect x="70" y="46" width="40" height="40" rx="6"/><path d="M50 50H70M50 70H70"/></svg></span><h3>Integraatiot</h3><p>Yhteys esimerkiksi varausjärjestelmään tai kalenteriin.</p></li>
+    <li class="x4" data-xp="rise" style="--d:3" data-depicts="teksti: lisäpalvelu laajempi animaatio ja sen kuvake"><span class="ic" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M12 88C40 88 44 34 70 34"/><circle cx="90" cy="34" r="16"/><path d="M12 106H108"/></svg></span><h3>Laajempi animaatio</h3><p>Liike, joka näyttää työsi vaiheet.</p></li>
+  </ul>
+</div>
+</section>
+
+<section id="ehdot" data-section="S07" data-composition="hajautettu" data-inherits="color">
+<div class="wrap">
+  <h2 data-xp="rise" data-depicts="teksti: osion otsikko">Hinnan ehdot.</h2>
+  <ul class="tm">
+    <li class="t1" data-visual data-xp="rise" style="--d:0" data-depicts="teksti: hinnan ehto + alv"><b>+&nbsp;alv</b><span>Hinnat ovat ilman arvonlisäveroa.</span></li>
+    <li class="t2" data-visual data-xp="rise" style="--d:1" data-depicts="teksti: hinnan ehto 10–30 €/v"><b>10–30&nbsp;€/v</b><span>Verkkotunnus, noin. Omissa nimissäsi.</span></li>
+    <li class="t3" data-visual data-xp="rise" style="--d:2" data-depicts="teksti: hinnan ehto 5–20 €/kk"><b>5–20&nbsp;€/kk</b><span>Palvelintila, noin. Omissa nimissäsi.</span></li>
+    <li class="t4" data-visual data-xp="rise" style="--d:3" data-depicts="teksti: hinnan ehto Demo ensin"><b>Demo ensin</b><span>Kiinteä tarjous tulee vasta, kun olet nähnyt demon.</span></li>
+  </ul>
+</div>
+</section>
+
+<section id="ukk" data-section="S11" data-composition="haitari" data-inherits="color" data-need="Hintaa harkitseva kysyy referensseistä, aikataulusta ja näkyvyydestä ennen yhteydenottoa; referenssivastaus on omistajan lukitsema">
+<div class="wrap">
+  <h2 data-xp="rise" data-depicts="teksti: osion otsikko">Usein kysyttyä.</h2>
   <div class="faq">
     <details open><summary>Miksi sivuillanne ei ole asiakasreferenssejä?</summary><p>Kaurivo on suomalainen itsenäinen verkkosivustudio. Esittelemme omat konseptimme rehellisesti emmekä väitä asiakkaita tai tuloksia, joita emme voi todentaa. Esimerkit ovat demoja kuvitteellisille yrityksille.</p></details>
     <details open><summary>Kuinka kauan projekti kestää?</summary><p>Aikataulu riippuu laajuudesta, materiaalien valmiudesta, palautteesta ja teknisistä tarpeista. Sovimme aikataulusta yhdessä ennen aloitusta.</p></details>
     <details open><summary>Voinko ottaa yhteyttä, vaikka en tiedä vielä mitä tarvitsen?</summary><p>Totta kai. Lyhyt kuvaus yrityksestäsi, nykyisestä sivustostasi ja tavoitteistasi riittää aluksi.</p></details>
     <details open><summary>Näkyykö yritykseni Googlessa?</summary><p>Rakennamme sivut selkeällä rakenteella ja hakukoneiden ymmärtämällä sisällöllä. Tiettyjä sijoituksia tai kävijämääriä ei voi taata.</p></details>
   </div>
-</div>
-</section>
-
-<section id="kysy" class="s-ink" data-tone="light" data-section="S18" data-inherits="type,color">
-<div class="wrap" data-xp="rise" data-depicts="teksti: kysymys ja painike">
-  <h2 class="sec-h">Kysyttävää hinnoista?</h2>
-  <div class="row"><p class="sec-p">Hinnasta voi kysyä jo ennen demoa.</p><a class="btn btn-dark" href="yhteys.html#alku" data-cta>Pyydä oma demo</a></div>
+  <div class="q" data-xp="rise" data-depicts="teksti: kysymys ja painike"><p>Kysyttävää hinnoista? Voit kysyä jo ennen demoa.</p><a class="btn" href="yhteys.html#alku" data-cta>Pyydä oma demo</a></div>
 </div>
 </section>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -79,6 +80,7 @@
 {"@type":"Question","name":"Kuinka kauan projekti kestää?","acceptedAnswer":{"@type":"Answer","text":"Aikataulu riippuu laajuudesta, materiaalien valmiudesta, palautteesta ja teknisistä tarpeista. Sovimme aikataulusta yhdessä ennen aloitusta."}},
 {"@type":"Question","name":"Voinko ottaa yhteyttä, vaikka en tiedä vielä mitä tarvitsen?","acceptedAnswer":{"@type":"Answer","text":"Totta kai. Lyhyt kuvaus yrityksestäsi, nykyisestä sivustostasi ja tavoitteistasi riittää aluksi."}},
 {"@type":"Question","name":"Näkyykö yritykseni Googlessa?","acceptedAnswer":{"@type":"Answer","text":"Rakennamme sivut selkeällä rakenteella ja hakukoneiden ymmärtämällä sisällöllä. Tiettyjä sijoituksia tai kävijämääriä ei voi taata."}}]}</script>
+
 </main>
 
 <footer data-section="S16">

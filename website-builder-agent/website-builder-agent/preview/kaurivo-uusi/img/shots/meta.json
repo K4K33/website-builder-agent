@@ -143,5 +143,13 @@
   "h": 316,
   "clip": "screen",
   "contains": []
+ },
+ "siru-vanha-t": {
+  "w": 320,
+  "h": 434,
+  "clip": "screen",
+  "keep": "",
+  "contains": [],
+  "source": "siru-vanha rajattu vasemmasta reunasta 320 px leveäksi puhelinnäkymäksi"
  }
 }
