@@ -3,7 +3,8 @@
 // Widths 390, 1100, 1366, 1440, 1920 by default, scrollbar visible. Checks:
 //  a  once: an element that has been revealed never goes back (opacity, clip, position) when scrolling up
 //  b  finished view at every scroll stop: once motion settles, nothing in view is half-revealed or unrevealed, and
-//     the viewport is <= 70 % empty (text block boxes + pictures/frames/controls on a 24 px grid; the top bar does not count)
+//     the viewport is <= 70 % empty, <= 75 % above 1700 px wide (text block boxes + pictures/frames/controls on a 24 px grid; the top bar does not count)
+//     10.12. owner: very wide screens have more natural empty space, and decorative icons ([aria-hidden]) are not content, so they stay uncounted
 //  c  text >= 16 px everywhere (only the mandatory "Havainnekuva..." label may be smaller; demo frames are pictures)
 //  d  one motion: every reveal transition (opacity/transform/clip-path) uses one duration and one easing;
 //     an exception is marked on the element or an ancestor with data-motion-exception="<reason>"
@@ -201,6 +202,8 @@ for (const pg of pages) {
     await settle();
     const H = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight), vh = sizeFor(W).viewport.height;
     const stops = []; for (let y = 0; y < H; y += Math.round(vh * .5)) stops.push(y); stops.push(H);
+    // 10.12. owner: more natural empty space on very wide screens; decorative icons still do not count as content
+    const emptyMax = W > 1700 ? .75 : .7;
     const shown = new Map(), half = [], unrev = [], empty = [], cover = [];
     for (const [k, y] of stops.entries()) {
       await page.evaluate(y => scrollTo(0, y), y); await settle();
@@ -209,7 +212,7 @@ for (const pg of pages) {
         if (s.op > .95 && !s.cl && s.mk > .95 && !shown.has(s.i)) shown.set(s.i, s);
         if (s.inView >= .5) { if ((s.op > .05 && s.op < .95) || (s.mk > .05 && s.mk < .95)) half.push(`@${y} ${s.label} op ${s.op} mask ${s.mk}`);
           else if (s.op <= .05 || s.cl || s.mk <= .05) unrev.push(`@${y} ${s.label}${s.cl ? ' clip ' + s.cl : ''} op ${s.op}`); } }
-      if (v.empty > .7) empty.push(`@${y} ${(v.empty * 100).toFixed(0)} %`);
+      if (v.empty > emptyMax) empty.push(`@${y} ${(v.empty * 100).toFixed(0)} %`);
       cover.push(...v.cover.map(c => `@${y} ${c}`)); barBad.push(...v.barBad.map(c => `@${y} ${c}`));
       if (shots && (k === Math.round(stops.length / 3) || k === Math.round(stops.length * 2 / 3))) await page.screenshot({ path: `${shots}/${pg.replace(/\W+/g, '-')}-${W}-${y}.png` });
     }
@@ -225,7 +228,7 @@ for (const pg of pages) {
     if (only.has('a')) check(back.length === 0, `${tag} a: nothing revealed goes back when scrolling up${back.length ? ' - ' + [...new Set(back)].slice(0, 4).join(' | ') : ''}`);
     if (only.has('b')) {
       check(half.length === 0 && unrev.length === 0, `${tag} b: finished view at every scroll stop (no half-revealed or unrevealed content in view)${half.length + unrev.length ? ' - ' + [...half, ...unrev].slice(0, 4).join(' | ') : ''}`);
-      check(empty.length === 0, `${tag} b: viewport <= 70 % empty at every scroll stop (${stops.length} stops)${empty.length ? ' - ' + empty.slice(0, 4).join(' | ') : ''}`);
+      check(empty.length === 0, `${tag} b: viewport <= ${emptyMax * 100} % empty at every scroll stop (${stops.length} stops)${empty.length ? ' - ' + empty.slice(0, 4).join(' | ') : ''}`);
     }
     if (only.has('c')) check(once.small.length === 0, `${tag} c: text >= 16 px (Havainnekuva label exempt)${once.small.length ? ' - ' + once.small.join(' | ') : ''}`);
     if (only.has('d')) { const keys = new Set([...timings].map(x => x.split('|')[0])); check(keys.size <= 1, `${tag} d: one reveal duration and easing (${keys.size ? [...keys].join(' ; ') : 'no reveal motion'})${keys.size > 1 ? ' - ' + [...timings].slice(0, 4).join(' | ') : ''}`); }
