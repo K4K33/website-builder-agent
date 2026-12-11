@@ -115,22 +115,18 @@ html.xp-bar-light .xp .bar nav a[aria-current]{box-shadow:inset 0 -2px currentCo
 
 /* palvelut #alku H20 toteamus (hajautettu): iso otsikko vasemmalla, lause ja painike oikealla; ei demoa (11.12.). Oma luokka pv20, koska yhteys käyttää ph20:tä. */
 .xp-pg .pv20 h1{font-size:clamp(50px,8.4vw,176px);line-height:.96;max-width:none;margin:0}
-.xp .pv20{padding-top:clamp(24px,3vw,56px);padding-bottom:clamp(24px,3vw,56px)}
+.xp .pv20{padding-top:clamp(24px,3vw,56px);padding-bottom:clamp(8px,1vw,20px)}
+.xp-pal #palvelut{padding-top:clamp(24px,2.4vw,44px)}
 .pv20 .row{display:grid;gap:clamp(20px,2vw,32px);justify-items:start}
 .xp-pg .pv20 .row p{font-size:clamp(23px,2.1vw,42px);line-height:1.3;max-width:24ch;margin:0}
 @media(min-width:900px){.pv20 .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}}
-/* palvelut: vertailu "Vanhan sivun uudistus" -palvelun sisällä; koko vertailu (selite + kuva + painikerivi) enintään 30 % ruudun korkeudesta (11.12.) */
-.vb{margin:clamp(6px,1vw,14px) 0 0;display:grid;gap:8px;justify-items:start}
-.xp-pg .vb figcaption{font:600 clamp(18px,1.2vw,22px)/1.25 Inter,sans-serif;margin:0}
-.vb .th{display:block;position:relative;width:min(100%,calc((28vh - 120px) * 2.2258));border-radius:14px;overflow:hidden;box-shadow:0 14px 34px -16px rgb(0 0 0/.55);outline-offset:4px}
-.vb .th img{display:block;width:100%;height:auto}
-.vb .sw button{font-size:16px;padding:8px 14px}
-.vb figcaption .chip{position:static;display:inline-block;margin-left:6px;padding:2px 8px;font:400 14px/1.4 Inter,sans-serif;vertical-align:middle}
-.sw{display:flex;gap:10px;flex-wrap:wrap}
-.sw button{font:600 18px/1 Inter,sans-serif;padding:14px 20px;border-radius:999px;border:2px solid var(--role-accent);background:transparent;color:var(--role-ink);cursor:pointer}
-.sw button[aria-pressed=true]{background:var(--role-accent);color:var(--role-base)}
-.vb picture{display:block}
-.xp [data-compare] [hidden]{display:none}
+/* palvelut: vertailu "Vanhan sivun uudistus" -palvelun sisällä, vanha ja uusi sivu vierekkäin; uudistuskohta koko listan levyinen,
+   kuvat enintään (30vh - 64px) korkeita, joten selite + kuvat <= 30 % ruudusta (omistaja 11.12.) */
+.vb{margin:clamp(6px,1vw,14px) 0 0;display:grid;gap:10px;justify-items:start;width:100%}
+.xp-pg .vb figcaption{font:600 clamp(18px,1.2vw,22px)/1.3 Inter,sans-serif;margin:0}
+.vb figcaption .chip{position:static;display:inline-block;margin-left:6px;padding:2px 8px;font:400 15px/1.4 Inter,sans-serif;vertical-align:middle}
+.vb .th{display:grid;grid-template-columns:repeat(2,minmax(0,calc((30vh - 64px) * 2.2258)));justify-content:start;gap:clamp(10px,1.2vw,18px);width:100%;outline-offset:4px}
+.vb .th img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 14px 34px -16px rgb(0 0 0/.55)}
 /* palvelut #palvelut porras: neljä palvelua kuvakkeineen, parilliset askelen alempana; mobiilissa kuvake tekstin vasemmalla */
 #palvelut .tx{display:grid;gap:clamp(16px,2vw,24px)}
 #palvelut .tx p{max-width:52ch;font-size:clamp(22px,1.9vw,34px)}
@@ -142,6 +138,8 @@ html.xp-bar-light .xp .bar nav a[aria-current]{box-shadow:inset 0 -2px currentCo
 @media(min-width:760px){
   .xp-pal .pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,48px) clamp(32px,6vw,120px)}
   .xp-pal .pr li:nth-child(even){margin-top:clamp(40px,5vw,96px)}
+  /* uudistus koko listan levyisenä, jotta vanha ja uusi sivu mahtuvat vierekkäin; ylläpito jatkaa porrasta oikealla */
+  .xp-pal .pr .p3{grid-column:1/-1}.xp-pal .pr .p3 p{max-width:44ch}.xp-pal .pr li.p4{grid-column:2;margin-top:0}
   .xp-pal .pr .p1 h3{font-size:clamp(36px,3.6vw,64px)}
 }
 @media(min-width:1100px){#palvelut .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}#palvelut .tx{position:sticky;top:calc(var(--bar) + 4vh)}}
