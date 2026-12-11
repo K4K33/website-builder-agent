@@ -1,17 +1,14 @@
 /* Vierityskokemus (moduuli H, 8.12.2026): yksi liike, kerran, valmis näkymä. Ei brändin sanoja eikä värejä; sivu antaa muuttujat.
    Piiloon vain kun skripti on ajossa (html.xp-js) eikä käyttäjä ole pyytänyt vähemmän liikettä. */
-:root{--xp-dur:1.1s;--xp-ease:cubic-bezier(.2,.7,.1,1);--xp-step:.12s}
+:root{--xp-dur:1.35s;--xp-ease:cubic-bezier(.22,1,.36,1);--xp-step:.15s}
+/* 11.12.2026 (omistaja): yksi liike kaikkialla – lyhyt nousu, pieni skaalaus .96 -> 1 ja häivytys, porrastus --d * 150 ms. Ei clip-pathia.
+   mask ja lines ovat saman liikkeen nimiä (vanhat merkinnät toimivat); lines porrastaa rivit. */
 .xp-js [data-xp]{transition-duration:var(--xp-dur);transition-timing-function:var(--xp-ease);transition-delay:calc(var(--d,0) * var(--xp-step))}
-.xp-js [data-xp=rise]{opacity:0;transform:translateY(34px);transition-property:opacity,transform}
-.xp-js [data-xp=mask]{clip-path:inset(0 0 100% 0);transition-property:clip-path}
-.xp-js [data-xp=mask] img{transform:scale(1.12);transition:transform var(--xp-dur) var(--xp-ease)}
-.xp-js [data-xp=lines]>span{display:block;overflow:hidden}
-.xp-js [data-xp=lines]>span>i{display:block;font-style:normal;transform:translateY(106%);transition:transform var(--xp-dur) var(--xp-ease)}
-.xp-js [data-xp=lines]>span:nth-child(2)>i{transition-delay:var(--xp-step)}
-.xp-js [data-xp=lines]>span:nth-child(3)>i{transition-delay:calc(2 * var(--xp-step))}
-.xp-js [data-xp].xp-in{opacity:1;transform:none}
-.xp-js [data-xp=mask].xp-in{clip-path:inset(0)}
-.xp-js [data-xp=mask].xp-in img,.xp-js [data-xp=lines].xp-in>span>i{transform:none}
+.xp-js [data-xp=rise],.xp-js [data-xp=mask],.xp-js [data-xp=lines]>span>i{opacity:0;transform:translateY(32px) scale(.96);transition-property:opacity,transform}
+.xp-js [data-xp=lines]>span>i{display:block;font-style:normal;transform-origin:0 100%;transition-duration:var(--xp-dur);transition-timing-function:var(--xp-ease);transition-delay:calc(var(--d,0) * var(--xp-step))}
+.xp-js [data-xp=lines]>span:nth-child(2)>i{transition-delay:calc((var(--d,0) + 1) * var(--xp-step))}
+.xp-js [data-xp=lines]>span:nth-child(3)>i{transition-delay:calc((var(--d,0) + 2) * var(--xp-step))}
+.xp-js [data-xp].xp-in,.xp-js [data-xp=lines].xp-in>span>i{opacity:1;transform:none}
 [data-xp=lines]>span{display:block}[data-xp=lines]>span>i{font-style:normal} /* rivit omille riveilleen myös ilman skriptiä ja reduced motionilla */
 /* pystyaikajana: viiva täyttyy vaihe kerrallaan eikä tyhjene */
 [data-xp-line]{position:relative}

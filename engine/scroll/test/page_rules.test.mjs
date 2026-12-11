@@ -96,7 +96,7 @@ const inPage = {
 // 7.12. owner: Windows shows a 15-17 px scrollbar; headless Chromium hides it, so vw-sized text that wrapped there passed here
 const browser = await chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] });
 const allText = [];
-const heroTypes = {};
+const heroTypes = {}, heroComps = {};
 const sizes = {
   '390': { ...devices['iPhone 13'], viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 },
   '1440': { viewport: { width: 1440, height: 900 } },
@@ -336,7 +336,7 @@ for (const [w, opts] of Object.entries(sizes)) {
       const faq = [...view.querySelectorAll('details > summary')].filter(vis).map(s => s.textContent.trim());
       const ld = [...view.querySelectorAll('script[type="application/ld+json"]')].map(s => { try { return JSON.parse(s.textContent); } catch { return null; } }).filter(j => j && j['@type'] === 'FAQPage');
       const ldQ = ld.flatMap(j => (j.mainEntity || []).map(q => q.name));
-      return { gap: Math.round(gap), gapAt: Math.round(gapAt), worst: worst / H, worstAt: Math.round(worstAt), clipped: [...new Set(clipped)], spill: [...new Set(spill)], broken: [...new Set(broken)], small: [...new Set(small)].slice(0, 6), tagHits, hero: hero ? hero.dataset.hero : null, faq, ldQ };
+      return { gap: Math.round(gap), gapAt: Math.round(gapAt), worst: worst / H, worstAt: Math.round(worstAt), clipped: [...new Set(clipped)], spill: [...new Set(spill)], broken: [...new Set(broken)], small: [...new Set(small)].slice(0, 6), tagHits, hero: hero ? hero.dataset.hero : null, heroComp: hero ? hero.dataset.composition || '' : '', faq, ldQ };
     });
     // --- 5.12. V10 rules: small text, bands, body size, empty area <= 60 %, text model per section ---
     const sec = await page.evaluate(async () => {
@@ -439,7 +439,7 @@ for (const [w, opts] of Object.entries(sizes)) {
     check(lay.small.length === 0, `${tag} effective text size >= 14px in demo frames, >= 12px elsewhere${lay.small.length ? ' - ' + lay.small.join(' | ') : ''}`);
     check(lay.tagHits.length === 0, `${tag} demo tags sit outside the demo frame${lay.tagHits.length ? ' - ' + lay.tagHits.join(' | ') : ''}`);
     check(!!lay.hero, `${tag} first section declares its hero type (data-hero)`);
-    heroTypes[hash] = lay.hero;
+    heroTypes[hash] = lay.hero; heroComps[hash] = lay.heroComp;
     if (requireFaq) check(lay.faq.length >= 3 && lay.faq.every(q => lay.ldQ.includes(q)), `${tag} own FAQ (>= 3 questions) mirrored in FAQPage JSON-LD (${lay.faq.length} visible, ${lay.ldQ.length} in JSON-LD)`);
     else if (lay.faq.length) check(lay.faq.every(q => lay.ldQ.includes(q)), `${tag} FAQ mirrored in FAQPage JSON-LD (${lay.faq.length} visible, ${lay.ldQ.length} in JSON-LD)`);
 
@@ -450,7 +450,9 @@ for (const [w, opts] of Object.entries(sizes)) {
   }
 }
 
-{ const v = Object.values(heroTypes); check(new Set(v).size === v.length, `every view has its own hero type (${Object.entries(heroTypes).map(([k, x]) => k + '=' + x).join(', ')})`); }
+// owner 11.12.: the deep hero types are fewer than the pages, so two views may share a hero type when their compositions
+// (data-composition) differ, e.g. a text statement (hajautettu) and a statement with a form (lomake); same type + same composition fails
+{ const v = Object.entries(heroTypes).map(([k, x]) => x + '|' + (heroComps[k] || '')); check(new Set(v).size === v.length, `every view has its own hero (type + composition: ${Object.entries(heroTypes).map(([k, x]) => k + '=' + x + '/' + (heroComps[k] || '-')).join(', ')})`); }
 const hits = allText.join('\n').match(CONTRAST_RE) || [];
 check(hits.length <= 1, `at most one "ei ... vaan" contrast over all views (${hits.length}${hits.length ? ': ' + hits.join(' | ') : ''})`);
 

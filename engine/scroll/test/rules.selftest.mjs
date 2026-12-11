@@ -6,6 +6,11 @@ const ROOT = fileURLToPath(new URL('../../../', import.meta.url)), L = 'engine/s
 const node = (t, a) => spawnSync(process.execPath, [fileURLToPath(new URL(t, import.meta.url)), ...a], { encoding: 'utf8', cwd: ROOT });
 let bad = 0; const say = (ok, m) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${m}`); if (!ok) bad++; };
 const fails = r => r.stdout.split('\n').filter(l => l.startsWith('FAIL'));
+// page_rules: own hero per view (owner 11.12.: same type allowed with another composition)
+{ const H = 'engine/scroll/test/fixtures/heroes/', hl = r => r.stdout.split('\n').find(l => l.includes('its own hero')) || '';
+  const ok = node('./page_rules.test.mjs', [H + 'a.html', 'a.html', 'b.html']), dup = node('./page_rules.test.mjs', [H + 'a.html', 'a.html', 'c.html']);
+  say(hl(ok).startsWith('PASS'), `heroes a+b (H20 hajautettu, H20 lomake) pass the own-hero rule${hl(ok) ? '' : ' (no line)'}`);
+  say(hl(dup).startsWith('FAIL'), `heroes a+c (H20 hajautettu twice) fail the own-hero rule${hl(dup) ? '' : ' (no line)'}`); }
 const g = node('./layout_rules.test.mjs', [L + 'good.html', 'good.html']);
 say(g.status === 0, `layout good.html passes A1-A4 at 390 and 1440${g.status ? '\n' + fails(g).join('\n') : ''}`);
 for (const a of ['A1', 'A2', 'A3', 'A4']) { const r = node('./layout_rules.test.mjs', [L + 'good.html', `bad-${a}.html`, '--only', a]); const hit = fails(r).filter(l => l.includes(` ${a}:`)); say(r.status === 1 && hit.length > 0, `bad-${a}.html fails ${a}${hit[0] ? ': ' + hit[0].slice(6, 160) : ' (did not fail)'}`); }

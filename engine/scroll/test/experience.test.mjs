@@ -18,6 +18,8 @@
 //  i  no separate caption under 18 px right under a picture or heading (only the "Havainnekuva..." label)
 //  j  home page (the first path): the section(s) holding demo frames or thumbnails take <= 25 % of the page height,
 //     and the row of demos is <= 55 % of the viewport height
+//     owner 11.12.: on a services page (<main data-page="palvelut">) demos sit inside the service they illustrate; all demo frames/thumbnails
+//     (with their figure) take <= 10 % of the page height and each <= 30 % of the viewport height
 //  k  every animation says what it shows: data-depicts="kuva|sivu|muutos|teksti|logo|eteneminen: <what>" on the moving element
 //     or an ancestor, and the moving element holds that thing (text, a picture, a page shot, the logo; eteneminen = a timeline
 //     fill inside [data-xp-line] that holds [data-xp-step] steps, owner 9.12.); "ei mitään" fails
@@ -158,7 +160,9 @@ const ONCE = () => {
   // j: demo sections and the row of demos
   const secs = new Set([...document.querySelectorAll('[data-demos],[data-demo-frame],[data-demo-thumb]')].map(e => e.hasAttribute('data-demos') ? e : e.closest('section')).filter(Boolean));
   const demos = [...secs].map(s => { const u = X.union([...s.querySelectorAll('[data-demo-frame],[data-demo-thumb]')]); return { id: s.id || s.className, h: s.getBoundingClientRect().height, row: u ? u.b - u.t : 0 }; });
-  return { small: [...new Set(small)].slice(0, 5), tones: [...bad].slice(0, 5), caps: [...new Set(caps)].slice(0, 5), demos, H: document.documentElement.scrollHeight, vh: innerHeight };
+  // j2: a services page (<main data-page="palvelut">): every demo frame/thumbnail, with its figure, sums to <= 10 % of the page, each <= 30 % of the screen
+  const svc = !!document.querySelector('main[data-page="palvelut"]'), svcDemos = svc ? [...new Set([...document.querySelectorAll('[data-demo-frame],[data-demo-thumb]')].map(e => e.closest('figure') || e))].map(e => e.getBoundingClientRect().height) : [];
+  return { small: [...new Set(small)].slice(0, 5), tones: [...bad].slice(0, 5), caps: [...new Set(caps)].slice(0, 5), demos, svc, svcDemos, H: document.documentElement.scrollHeight, vh: innerHeight };
 };
 const ANIMS = () => {
   const out = [], undecl = []; let running = 0;
@@ -238,6 +242,8 @@ for (const pg of pages) {
     if (only.has('i')) check(once.caps.length === 0, `${tag} i: no caption under 18 px below a picture or heading${once.caps.length ? ' - ' + once.caps.join(' | ') : ''}`);
     if (only.has('j') && pg === home) { const badJ = once.demos.filter(d => d.h > once.H * .25 || d.row > once.vh * .55);
       check(badJ.length === 0, `${tag} j: demos take <= 25 % of the home page and one row <= 55 % of the screen (${once.demos.map(d => `${d.id} ${(d.h / once.H * 100).toFixed(0)} %, row ${(d.row / once.vh * 100).toFixed(0)} % vh`).join('; ') || 'no demos'})`); }
+    if (only.has('j') && once.svc) { const sum = once.svcDemos.reduce((a, h) => a + h, 0), big = once.svcDemos.filter(h => h > once.vh * .3);
+      check(sum <= once.H * .1 && big.length === 0, `${tag} j: services page - demos <= 10 % of the page (${(sum / once.H * 100).toFixed(1)} %) and each <= 30 % of the screen (${once.svcDemos.map(h => (h / once.vh * 100).toFixed(0) + ' %').join(', ') || 'no demos'})`); }
     if (only.has('k')) check(undecl.size === 0, `${tag} k: every animation says what it shows (data-depicts)${undecl.size ? ' - ' + [...undecl].slice(0, 4).join(' | ') : ''}`);
     check(errors.length === 0, `${tag} no page errors${errors.length ? ' - ' + errors.slice(0, 2).join(' | ') : ''}`);
     // g: same session again, then reduced motion (once per page, at the widest run's first width)
