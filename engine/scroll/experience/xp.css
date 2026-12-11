@@ -1,0 +1,29 @@
+/* Vierityskokemus (moduuli H, 8.12.2026): yksi liike, kerran, valmis näkymä. Ei brändin sanoja eikä värejä; sivu antaa muuttujat.
+   Piiloon vain kun skripti on ajossa (html.xp-js) eikä käyttäjä ole pyytänyt vähemmän liikettä. */
+:root{--xp-dur:1.35s;--xp-ease:cubic-bezier(.22,1,.36,1);--xp-step:.15s}
+/* 11.12.2026 (omistaja): yksi liike kaikkialla – lyhyt nousu, pieni skaalaus .96 -> 1 ja häivytys, porrastus --d * 150 ms. Ei clip-pathia.
+   mask ja lines ovat saman liikkeen nimiä (vanhat merkinnät toimivat); lines porrastaa rivit. */
+.xp-js [data-xp]{transition-duration:var(--xp-dur);transition-timing-function:var(--xp-ease);transition-delay:calc(var(--d,0) * var(--xp-step))}
+.xp-js [data-xp=rise],.xp-js [data-xp=mask],.xp-js [data-xp=lines]>span>i{opacity:0;transform:translateY(32px) scale(.96);transition-property:opacity,transform}
+.xp-js [data-xp=lines]>span>i{display:block;font-style:normal;transform-origin:0 100%;transition-duration:var(--xp-dur);transition-timing-function:var(--xp-ease);transition-delay:calc(var(--d,0) * var(--xp-step))}
+.xp-js [data-xp=lines]>span:nth-child(2)>i{transition-delay:calc((var(--d,0) + 1) * var(--xp-step))}
+.xp-js [data-xp=lines]>span:nth-child(3)>i{transition-delay:calc((var(--d,0) + 2) * var(--xp-step))}
+.xp-js [data-xp].xp-in,.xp-js [data-xp=lines].xp-in>span>i{opacity:1;transform:none}
+[data-xp=lines]>span{display:block}[data-xp=lines]>span>i{font-style:normal} /* rivit omille riveilleen myös ilman skriptiä ja reduced motionilla */
+/* pystyaikajana: viiva täyttyy vaihe kerrallaan eikä tyhjene */
+[data-xp-line]{position:relative}
+[data-xp-line]>.xp-fill{position:absolute;left:var(--xp-rail,6px);top:0;width:2px;height:var(--xp-h,0);background:var(--xp-accent,currentColor);transition:height var(--xp-dur) var(--xp-ease)}
+@media (prefers-reduced-motion:reduce){[data-xp-line]>.xp-fill{transition:none}}
+/* intro: laskeutumisen rengas ja kipinät (logo-elementin sisällä) */
+[data-logo]{position:relative}
+.xp-burst{position:absolute;width:0;height:0;pointer-events:none;z-index:2}
+.xp-burst i{position:absolute;left:0;top:0;display:block}
+.xp-ring{width:12px;height:12px;margin:-6px 0 0 -6px;border:2px solid var(--xp-accent,#fc0);border-radius:50%}
+.xp-spark{width:2px;height:10px;margin:-5px 0 0 -1px;border-radius:2px;background:var(--xp-accent,#fc0);transform-origin:50% 50%}
+/* intro: logo piirtyy, täyttyy, lentää yläpalkin logoon ja vaihtuu siihen */
+[data-intro]{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--xp-intro-bg,#000)}
+[data-intro] svg{width:min(34vw,150px);overflow:visible}
+[data-intro] [data-intro-mark]{fill:transparent;stroke:var(--xp-intro-ink,#fff);stroke-width:5;stroke-linejoin:round;stroke-dasharray:1900;stroke-dashoffset:1900}
+html.xp-intro [data-logo] svg{opacity:0}
+html:not(.xp-intro) [data-intro]{display:none}
+@media (prefers-reduced-motion:reduce){[data-intro]{display:none}}

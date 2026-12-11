@@ -1,0 +1,59 @@
+// Build pipeline gates (owner 8.12.2026): page_rules, hero_dna and experience on every page of a site, result bound to the site's hash.
+//   node engine/scroll/test/run_gates.mjs build/<slug>/site        runs all gates, writes build/<slug>/gates.json, exit 1 on any FAIL
+//   node engine/scroll/test/run_gates.mjs --stop-hook              Claude Code Stop hook: blocks the end of a turn while a changed site has no passing run
+// Pages: every *.html directly in the site folder (demos in subfolders are judged by portfolio.test). index.html is the home page.
+// experience.test: all gates (a-l) on pages that load module H (engine/experience/xp.js); k and l (every motion declared,
+// one e-mail address shown once) on every page. layout_rules (A1-A5: rows, colour switches, contrast, small text, repeated
+// demos) on every page; no_forms: no picture or demo frame with form fields (owner 10.12.); design_notes: build/<slug>/design-notes.md records 3 inspirations, choice and adaptation per section.
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync, statSync, writeFileSync, existsSync } from 'node:fs';
+import { join, relative, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = fileURLToPath(new URL('../../../', import.meta.url)), HERE = fileURLToPath(new URL('./', import.meta.url));
+const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]);
+const siteSha = site => { const h = createHash('sha256'); for (const f of walk(site).sort()) { h.update(relative(site, f)); h.update(readFileSync(f)); } return h.digest('hex'); };
+const stampOf = site => join(dirname(site), 'gates.json');
+
+if (process.argv[2] === '--stop-hook') {
+  let input = {}; try { input = JSON.parse(readFileSync(0, 'utf8') || '{}'); } catch { /* no input: still check */ }
+  const build = join(ROOT, 'build'), todo = [];
+  for (const slug of existsSync(build) ? readdirSync(build) : []) {
+    const site = join(build, slug, 'site'); if (!existsSync(join(site, 'index.html'))) continue;
+    const stamp = existsSync(stampOf(site)) ? JSON.parse(readFileSync(stampOf(site), 'utf8')) : null;
+    // shortcut: a site without any run counts only if touched in the last 12 h, so old builds made before this gate do not block; drop once every build has a stamp
+    if (!stamp && Date.now() - Math.max(...walk(site).map(f => statSync(f).mtimeMs)) > 12 * 3600e3) continue;
+    const why = !stamp ? 'porttiajoa ei ole tehty' : stamp.site_sha256 !== siteSha(site) ? 'sivusto muuttui viimeisen porttiajon jälkeen' : stamp.pass !== true ? `viimeisin porttiajo epäonnistui (${stamp.runs.filter(r => r.exit).map(r => r.gate).join(', ')})` : '';
+    if (why) todo.push(`${relative(ROOT, site)}: ${why}`);
+  }
+  if (todo.length && !input.stop_hook_active) console.log(JSON.stringify({ decision: 'block', reason: `Ei hyväksyttyä porttiajoa: ${todo.join('; ')}. Aja: node engine/scroll/test/run_gates.mjs ${todo[0].split(':')[0]} ja korjaa FAIL-rivit ennen raporttia (tulos build/<slug>/gates.json).` }));
+  else if (todo.length) console.log(JSON.stringify({ systemMessage: `Ei hyväksyttyä porttiajoa: ${todo.join('; ')} (run_gates.mjs). Älä raportoi sivustoa valmiiksi.` }));
+  process.exit(0);
+}
+
+const site = process.argv[2] && join(process.cwd(), process.argv[2]);
+if (!site || !existsSync(join(site, 'index.html'))) { console.error('usage: node engine/scroll/test/run_gates.mjs <site dir with index.html> | --stop-hook'); process.exit(2); }
+const rel = relative(ROOT, site);
+if (rel.startsWith('..')) { console.error('the site must be inside the repository (the gates serve it from the repo root)'); process.exit(2); }
+const pages = readdirSync(site).filter(f => f.endsWith('.html')).sort((a, b) => (b === 'index.html') - (a === 'index.html'));
+const xp = pages.filter(p => /engine\/experience\/xp\.js/.test(readFileSync(join(site, p), 'utf8')));
+const home = join(rel, 'index.html'), sha = siteSha(site), runs = [];
+const run = (name, file, args) => {
+  console.log(`\n== ${name}: ${args.join(' ')}`);
+  const r = spawnSync(process.execPath, [join(HERE, file), home, ...args], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64e6 });
+  const fails = (r.stdout || '').split('\n').filter(l => l.startsWith('FAIL'));
+  process.stdout.write(fails.length ? fails.join('\n') + '\n' : `ALL PASS\n`); if (r.status && !fails.length) process.stdout.write((r.stderr || '').slice(-2000));
+  runs.push({ gate: name, args, exit: r.status, fails: fails.slice(0, 40) });
+};
+run('page_rules', 'page_rules.test.mjs', pages);
+run('hero_dna', 'hero_dna.test.mjs', pages);
+if (xp.length) run('experience a-l', 'experience.test.mjs', xp);
+run('layout_rules A1-A5', 'layout_rules.test.mjs', pages);
+run('design_notes', 'design_notes.test.mjs', pages);
+run('no_forms', 'no_forms.test.mjs', pages);
+run('experience k,l (every page)', 'experience.test.mjs', [...pages, '--only', 'k,l', '--widths', '390,1440']);
+const pass = runs.every(r => r.exit === 0);
+writeFileSync(stampOf(site), JSON.stringify({ site: rel, site_sha256: sha, pages, module_h_pages: xp, pass, at: new Date().toISOString(), runs }, null, 1));
+console.log(`\n${pass ? 'GATES PASS' : 'GATES FAIL'} (${relative(ROOT, stampOf(site))})`);
+process.exit(pass ? 0 : 1);

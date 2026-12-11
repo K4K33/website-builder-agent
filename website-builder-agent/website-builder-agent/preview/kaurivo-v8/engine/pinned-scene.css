@@ -1,0 +1,71 @@
+/* Kaurivo scroll engine – pinned scene (module B). Colours come from the page:
+   --k-ink (text on the stage), --k-stage (stage background), --k-accent (markers, rail). */
+.k-pin {
+  --k-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  color: var(--k-ink, #f4f1ea);
+  background: var(--k-stage, #1b1a17);
+}
+.k-pin__stage { position: relative; }
+.k-pin__media { position: relative; }
+.k-pin__media img { display: block; width: 100%; height: auto; }
+
+/* Static / no-JS / reduced motion: image with markers, captions as readable text below. */
+.k-pin__marks { position: absolute; inset: 0; pointer-events: none; }
+.k-pin:not(.k-pin--live) .k-pin__marks { inset: 0 0 auto 0; aspect-ratio: var(--k-aspect, 1.6); }
+.k-pin__captions { padding: 1.5rem clamp(1rem, 5vw, 4rem) 2.5rem; }
+.k-pin__captions > [data-k-at] + [data-k-at] { margin-top: 1.25rem; }
+
+/* Live: the section is tall, the stage sticks for its length. */
+.k-pin--live { height: var(--k-pin-length, 300vh); }
+.k-pin--live .k-pin__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.k-pin--live .k-pin__media { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.k-pin--live .k-pin__media img { width: 100%; height: 100%; object-fit: cover; }
+.k-pin--live .k-pin__captions {
+  position: absolute; left: 0; right: 0; bottom: 0; padding-top: 6rem;
+  background: linear-gradient(to top, rgb(0 0 0 / .78), rgb(0 0 0 / .5) 55%, transparent);
+}
+.k-pin--live .k-pin__captions > [data-k-at] {
+  position: absolute; left: clamp(1rem, 5vw, 4rem); right: clamp(1rem, 5vw, 4rem); bottom: 2.5rem;
+  margin: 0; max-width: 34rem;
+  opacity: 0; transform: translateY(12px);
+  transition: opacity .32s ease, transform .5s var(--k-ease-out);
+}
+.k-pin--live .k-pin__captions > .is-active { opacity: 1; transform: none; transition-delay: .08s; }
+
+/* Markers: dot + label, text stays in the DOM. */
+.k-pin__mark { position: absolute; width: 0; height: 0; }
+.k-pin__mark::before {
+  content: ""; position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid var(--k-accent, #e2a13d); box-shadow: 0 0 0 3px rgb(0 0 0 / .35);
+}
+.k-pin__mark span {
+  position: absolute; left: 14px; top: -0.8em; white-space: nowrap;
+  font-size: .875rem; line-height: 1.6; padding: 0 .45em; color: #fff; background: rgb(20 19 17 / .82);
+}
+.k-pin__mark[data-k-side="left"] span { left: auto; right: 14px; }
+.k-pin__mark[data-k-side="above"] span { left: var(--k-shift, 0); top: -2.6em; }
+.k-pin--live .k-pin__mark { opacity: 0; transition: opacity .3s ease; }
+.k-pin--live .k-pin__mark::before { transform: scale(.6); transition: transform .45s var(--k-ease-out); }
+.k-pin--live .k-pin__mark.is-active { opacity: 1; }
+.k-pin--live .k-pin__mark.is-active::before { transform: none; }
+
+/* Honest media label (e.g. "Havainnekuva"), stays visible for the whole scene. */
+.k-pin__note {
+  position: absolute; right: .75rem; top: .75rem; z-index: 1; margin: 0;
+  font-size: .75rem; line-height: 1.5; padding: .1em .5em; color: #fff; background: rgb(20 19 17 / .72);
+}
+@media (max-width: 719px) {
+  .k-pin:not(.k-pin--live) .k-pin__marks { display: none; } /* small static image: unlabeled dots mean nothing; captions carry the text */
+}
+/* Skip link: first focusable thing before a pinned section, visible on focus. */
+.k-pin__skip {
+  position: absolute; left: 1rem; top: 1rem; z-index: 3; padding: .5rem .8rem; color: #fff; background: #1b1a17;
+  outline: 2px solid var(--k-accent, #e2a13d); outline-offset: 2px;
+}
+.k-pin__skip:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; outline: 0; }
+.k-pin__rail {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: var(--k-accent, #e2a13d); transform-origin: 0 50%; transform: scaleX(0);
+}
+.k-pin:not(.k-pin--live) .k-pin__rail { display: none; }
