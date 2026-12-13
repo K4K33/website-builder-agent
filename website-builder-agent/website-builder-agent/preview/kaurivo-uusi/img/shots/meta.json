@@ -171,5 +171,31 @@
   "contains": [],
   "source": "siru-vanha rajattu vasemmasta reunasta 320 px leveäksi puhelinnäkymäksi",
   "form": false
+ },
+ "kuura-ruoka-p": {
+  "w": 320,
+  "h": 384,
+  "clip": "screen",
+  "contains": [],
+  "form": false,
+  "source": "demot/kuura.html, puhelinnäkymä 320x384 osiosta"
+ },
+ "siru-palvelut-p": {
+  "w": 320,
+  "h": 384,
+  "clip": "screen",
+  "contains": [],
+  "form": false,
+  "source": "demot/siru.html, puhelinnäkymä 320x384 osiosta"
+ },
+ "ahven-jalki-p": {
+  "w": 320,
+  "h": 384,
+  "clip": "screen",
+  "contains": [
+   "ahven-laatat.webp"
+  ],
+  "form": false,
+  "source": "demot/ahven.html, puhelinnäkymä 320x384 osiosta"
  }
 }

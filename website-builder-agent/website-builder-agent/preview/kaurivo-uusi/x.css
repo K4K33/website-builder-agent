@@ -425,3 +425,252 @@ html.xp-bar-light .xp .bar nav a[aria-current]{box-shadow:inset 0 -2px currentCo
 @media(min-width:900px){.xp-pro #tarvitsemme .nd{row-gap:clamp(18px,1.8vw,36px);column-gap:clamp(20px,2.2vw,44px)}.xp-pro #tarvitsemme .wrap{column-gap:clamp(24px,3vw,56px)}}
 /* kierros 7g: otsikko kantaa oikean sarakkeen kahdella rivillä */
 @media(min-width:900px){.xp-pro #tarvitsemme h2{font-size:clamp(60px,6.6vw,132px);line-height:.95;max-width:none}}
+
+/* ===== Kierros 8 (13.12.2026): sivun rooliasteikko. Tämä lohko voittaa kaikki yllä olevat koot. =====
+   display (vain hero) > otsikko 2 > otsikko 3 > otsikko 4 (listan nimi, kysymys) > johdanto > leipäteksti.
+   Leveä (>= 900): otsikko 2 = hero / 1,72 (enintään 5 vw), otsikko 3 = otsikko 2 / 1,55, otsikko 4 = otsikko 3 / 1,52;
+   puhelin: / 1,42 ja / 1,36. Lopun kehotus 0,7 x hero. Portti: engine/scroll/test/page_hierarchy.test.mjs. */
+.xp-home{--hero:clamp(52px,9.4vw,168px)}
+.xp-pal{--hero:clamp(50px,8.4vw,176px)}
+.xp-pro{--hero:clamp(44px,11.6vw,190px)}
+.xp-hin{--hero:clamp(110px,21vw,400px)}
+.xp-yht{--hero:clamp(46px,5.4vw,108px)}
+@media(min-width:900px){.xp-yht{--hero:clamp(72px,5.4vw,108px)}}
+.xp{--h2:min(calc(var(--hero) / 1.72),clamp(32px,5vw,92px));--h3:calc(var(--h2) / 1.55);--h4:max(calc(var(--h3) / 1.52),19px);--close:calc(var(--hero) * .7);--body:clamp(17px,min(calc(var(--h2) / 2.35),calc(1.25vw + 4px)),21px);--lead:clamp(19px,1.5vw,26px)}
+@media(max-width:899px){.xp{--h2:min(calc(var(--hero) / 1.42),40px);--h3:calc(var(--h2) / 1.36);--h4:22px;--body:17px;--lead:19px}}
+/* hero: koko säilyy; yhteyden hero vahvemmaksi, jotta sen alle mahtuu asteikko */
+.xp-yht .ph20 h1{font-size:var(--hero)!important;max-width:16ch}
+.xp main>section:first-of-type p:not(.big){font-size:var(--lead)!important;line-height:1.4}
+/* otsikko 2 */
+.xp main>section:not(:first-of-type) :is(h2,.sec-h),.xp-pal #aloita .say{font-size:var(--h2)!important;line-height:1.02;letter-spacing:-.025em}
+/* yksi iso lopetus */
+.xp-home #aloita .sec-h{font-size:var(--close)!important;line-height:.95}
+/* hiljainen osio: pienempi otsikko, kuvat tai sisältö kantavat */
+.xp-home #esimerkit .sec-h,.xp-pro #tarvitsemme h2,.xp-hin #ehdot h2,.xp-yht #yhteystiedot h2,.xp-yht #yhteystiedot .addr{font-size:var(--h3)!important;line-height:1.08}
+/* otsikko 3: vaiheiden ja palvelujen nimet, hintojen luvut */
+.xp main>section:not(:first-of-type) h3,.xp-hin #ehdot .tm li b,.xp-hin .tm .t4 b{font-size:var(--h3)!important;line-height:1.08}
+/* otsikko 4: listan nimet hiljaisessa osiossa, kysymykset */
+.xp-pro #tarvitsemme .nd h3,.dm .nm,.xp main .faq summary{font-size:var(--h4)!important;line-height:1.2}
+.xp main .faq summary{font-weight:600}
+/* leipäteksti */
+.xp main>section:not(:first-of-type) :is(p:not(.say),li span:not(.ic):not(.nm):not(.fx):not(.pv),dd,.go,.fx2),.dm .pv .fx{font-size:var(--body)!important;line-height:1.5}
+/* koristeikonit pois: vaiheiden pallot pieneksi merkiksi viivalla, listojen kuvakkeet pois */
+.xp-pg .ic{display:none!important}
+.ex li,.xp-yht .pr li{grid-template-columns:minmax(0,1fr)!important}
+.st .tn svg,.vt2 .tn svg{display:none}
+.xp-home .st .tn{width:14px;height:14px;left:calc(-1 * (var(--rail) / 2 + clamp(14px,1.6vw,24px)) - 7px);top:calc(clamp(14px,2.4vh,30px) + var(--h3) * .55 - 7px);border:0;background:var(--line)}
+.xp-home .st.xp-in .tn{background:var(--role-accent)}
+.xp-pro .vt2 .tn{width:14px;height:14px;left:calc(var(--r) / 2 - 7px);border:0;background:var(--line)}
+.xp-pro .vt2 .st.xp-in .tn{background:var(--role-accent)}
+
+/* ===== Kierros 8b: sommittelu pienemmälle tekstille. Teksti levenee riveiksi, kuvat kasvavat, hiljaiset osiot yhdeksi riviksi. ===== */
+/* etusivu: vaiheet riveinä (nimi | selitys), viiva ja täyttyminen säilyvät */
+@media(min-width:900px){
+  .xp-home .st{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr);column-gap:clamp(20px,2.4vw,48px);align-items:baseline}
+  .xp-home .st p{max-width:none;margin-top:0}
+  .xp-home #prosessi .wrap{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+}
+@media(max-width:899px){.xp-home{--rail:22px}.xp-home .st p{max-width:none}}
+/* etusivu: yksi iso lopetus vasemmalle, lupaus ja painike sen viereen */
+@media(min-width:900px){
+  .xp-home #aloita .wrap{grid-template-columns:minmax(0,8fr) minmax(0,4fr);justify-items:start;text-align:left;align-items:end;column-gap:clamp(24px,4vw,80px)}
+  .xp-home #aloita .wrap>*{justify-self:start}
+  .xp-home #aloita .sec-h{grid-row:1/3;grid-column:1}
+  .xp-home #aloita p{grid-column:2;grid-row:1;align-self:end;margin:0}
+  .xp-home #aloita .btn{grid-column:2;grid-row:2}
+}
+@media(max-width:899px){.xp-home #aloita .wrap{justify-items:start;text-align:left}.xp-home #aloita .wrap>*{justify-self:start}}
+/* etusivu, puhelin: puhelinnäkymä isompana, nimi ja kuvaus vieressä */
+@media(max-width:760px){.dm a{grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:center}.dm .pv{grid-row:1/3;border-bottom:4px solid #2a2d33;border-radius:16px}}
+.dm .pv::after{display:none}
+@media(min-width:761px){.dm .pv{border-bottom-width:clamp(4px,.6vw,8px);border-bottom-style:solid;border-radius:clamp(14px,2vw,26px)}}
+/* prosessi: hiljainen osio — otsikko pienenä ylhäällä, neljä asiaa yhdellä rivillä */
+.xp-pro #tarvitsemme .wrap{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:clamp(18px,2vw,32px)}
+.xp-pro #tarvitsemme h2{grid-column:1!important;grid-row:1!important;text-align:left;margin:0;max-width:none}
+.xp-pro #tarvitsemme .nd{grid-column:1!important;grid-row:2!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:clamp(16px,3vw,56px)!important;row-gap:clamp(16px,2vw,28px)!important}
+@media(min-width:900px){.xp-pro #tarvitsemme .nd{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.xp-pro #tarvitsemme .nd li{gap:6px}
+/* yhteys: hiljainen osio yhdellä rivillä */
+@media(min-width:900px){
+  .xp-yht #yhteystiedot .wrap{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:baseline;column-gap:clamp(24px,3vw,56px);text-align:left;justify-items:start}
+  .xp-yht #yhteystiedot h2,.xp-yht #yhteystiedot p{margin:0;max-width:none}
+}
+/* hinnat: hiljainen osio — otsikko ja kolme ehtoa yhdellä rivillä, kysymyslinkki sen alla */
+@media(min-width:900px){
+  .xp-hin #ehdot .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);column-gap:clamp(24px,3vw,56px);align-items:start}
+  .xp-hin #ehdot h2{grid-column:1;grid-row:1;text-align:left}
+  .xp-hin #ehdot .tm{grid-column:2;grid-row:1;text-align:left;justify-items:start}
+  .xp-hin #ehdot .tm li{justify-items:start}
+  .xp-hin #ehdot .ask-q{grid-column:1;grid-row:2;margin:0;text-align:left}
+}
+/* palvelut: johdanto otsikon viereen ylös, palvelut koko leveydelle isoin kuvin */
+@media(min-width:1100px){
+  #palvelut .wrap{grid-template-columns:minmax(0,1fr)!important}
+  #palvelut .tx{position:static!important;grid-template-columns:minmax(0,6fr) minmax(0,5fr);column-gap:clamp(24px,4vw,80px);align-items:end}
+  #palvelut .tx h2{grid-row:1/3}
+  .xp.xp-pal #palvelut .tx p{max-width:none}
+}
+/* herojen johdanto: kevyt mutta luettava */
+.xp main>section:first-of-type p:not(.big){font-size:clamp(19px,2vw,34px)!important;font-weight:400}
+/* kierros 8c */
+/* etusivu: leveällä aikajana vaakana — otsikko ylhäällä, neljä vaihetta rivissä, viiva täyttyy vasemmalta oikealle */
+@media(min-width:900px){
+  .xp-home #prosessi .wrap{grid-template-columns:minmax(0,1fr)!important;gap:clamp(24px,3vw,48px)}
+  .xp-home #prosessi .sec-h{position:static;max-width:none}
+  .xp-home .vt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(20px,2.4vw,48px);padding-left:0;padding-top:34px}
+  .xp-home .vt::before{left:0;right:0;top:6px;bottom:auto;width:auto;height:2px}
+  .xp-home .vt>.xp-fill{left:0;top:6px;height:2px!important;width:0;transition:width var(--xp-dur) var(--xp-ease)}
+  .xp-home .vt:has(.st:nth-of-type(1).xp-in)>.xp-fill{width:12.5%}
+  .xp-home .vt:has(.st:nth-of-type(2).xp-in)>.xp-fill{width:37.5%}
+  .xp-home .vt:has(.st:nth-of-type(3).xp-in)>.xp-fill{width:62.5%}
+  .xp-home .vt:has(.st:nth-of-type(4).xp-in)>.xp-fill{width:100%}
+  .xp-home .st{display:block;padding-block:0}
+  .xp-home .st p{margin-top:8px}
+  .xp-home .st .tn{left:0;top:-34px}
+}
+@media(min-width:900px) and (prefers-reduced-motion:reduce){.xp-home .vt>.xp-fill{transition:none}}
+/* prosessi: hiljainen rivi — otsikko ensimmäisenä sarakkeena */
+@media(min-width:900px){
+  .xp-pro #tarvitsemme .wrap{grid-template-columns:minmax(0,2fr) minmax(0,10fr)!important;align-items:start}
+  .xp-pro #tarvitsemme .nd{grid-column:2!important;grid-row:1!important}
+}
+/* prosessi: yksi iso lopetus */
+.xp-pro #sitoumus h2{font-size:var(--close)!important;line-height:.96}
+@media(min-width:900px){.xp-pro #sitoumus .tx p{max-width:40ch}}
+/* hinnat: johdannon yläraja leveimmillä näytöillä */
+@media(min-width:1700px){.xp main>section:first-of-type p:not(.big){font-size:clamp(19px,2vw,40px)!important}}
+.xp-hin .ex li:nth-child(even){margin-top:0}
+.xp-yht .pr .s2,.xp-yht .pr .s3,.xp-yht .pr .s4{margin-top:0!important}
+@media(min-width:900px){.xp-yht .pr .s2{margin-top:clamp(12px,1.4vw,28px)!important}.xp-yht .pr .s3{margin-top:clamp(24px,2.8vw,56px)!important}.xp-yht .pr .s4{margin-top:clamp(36px,4.2vw,84px)!important}}
+/* palvelut: hero puhelimessa vahvemmaksi (ei pienennetty) */
+@media(max-width:899px){.xp-pal{--hero:56px}.xp-pal .pv20 h1{font-size:var(--hero)!important}}
+/* kierros 8d */
+/* reunatila osion ulkopuolelle (sama kuin kierros 6b muille osioille) */
+.xp.xp-home #prosessi{padding-top:0;margin-top:clamp(24px,3vw,48px)}
+.xp.xp-pal #palvelut{padding-block:0;margin-block:clamp(56px,5.6vw,80px) clamp(44px,4.4vw,64px)}
+.xp.xp-home #esimerkit{padding-block:0;margin-block:clamp(56px,6vw,86px) clamp(32px,3vw,44px)}
+/* kysymykset ovat sivun listan nimiä: otsikko 3 -koko, vastaus leipätekstinä */
+.xp main .faq summary{font-size:var(--h3)!important;line-height:1.12}
+/* prosessi: hiljaisen rivin otsikkosarake leveämmäksi, jottei se veny kolmelle riville */
+@media(min-width:900px){.xp-pro #tarvitsemme .wrap{grid-template-columns:minmax(0,3fr) minmax(0,9fr)!important}}
+/* prosessi: kuvat isommiksi leveimmillä näytöillä */
+@media(min-width:1600px){.xp-pro .vt2 .st{grid-template-columns:minmax(0,4fr) minmax(0,8fr)!important}}
+/* hinnat: otsikko kahdelle riville, lisäpalvelut sen viereen */
+@media(min-width:900px){#laajempi .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important}}
+/* kierros 8e */
+.xp{--body:clamp(17px,min(calc(var(--h2) / 2.35),calc(1.25vw + 4px)),21px)}
+@media(min-width:900px){.xp{--body:clamp(18px,min(calc(var(--h2) / 2.3),calc(1.25vw + 4px)),21px)}}
+@media(max-width:899px){.xp{--body:17px}}
+/* etusivu: aikajanan välit tiiviimmiksi; otsikko ja vaiheet ovat yksi kokonaisuus */
+@media(min-width:900px){
+  .xp-home #prosessi .wrap{gap:clamp(12px,1.4vw,24px)!important}
+  .xp-home .vt{padding-top:26px}
+  .xp-home .vt::before,.xp-home .vt>.xp-fill{top:5px}
+  .xp-home .st .tn{top:-26px}
+  .xp-home .st p{margin-top:4px;line-height:1.4!important}
+  .xp-home .st h3{line-height:1}
+}
+@media(max-width:899px){
+  .xp-home{--rail:14px}
+  .xp-home #prosessi .sec-h{max-width:none}
+  .xp-home .st{padding-block:6px}
+  .xp-home .st p{margin-top:2px;line-height:1.4!important}
+  .xp-home #aloita .wrap{gap:12px}
+  .xp-home #aloita p{margin-bottom:4px}
+}
+/* hinnat ja yhteys: kysymykset tiiviimmin */
+/* yhteys: otsikko vasemmalle, kolme kysymystä vastauksineen kahteen sarakkeeseen sen viereen */
+@media(min-width:900px){.xp-yht #kysyttya .faq{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+/* prosessi: 1920 hiljaisen rivin otsikko kahdelle riville */
+@media(min-width:1600px){.xp-pro #tarvitsemme .wrap{grid-template-columns:minmax(0,4fr) minmax(0,9fr)!important}}
+/* hinnat puhelimessa: lisäpalvelut tiiviimmin */
+@media(max-width:899px){.xp-hin .ex{gap:14px}.xp-hin .ex li{row-gap:2px}}
+/* kierros 8f */
+@media(min-width:900px){
+  .xp-home .vt{padding-top:14px}
+  .xp-home .vt::before,.xp-home .vt>.xp-fill{top:2px}
+  .xp-home .st .tn{top:-19px;width:12px;height:12px}
+  .xp-home #prosessi .wrap{gap:clamp(8px,1vw,16px)!important}
+}
+/* etusivu puhelimessa: vaiheen nimi ja selitys samalla rivillä (run-in), painike koko leveydelle */
+@media(max-width:899px){
+  .xp-home .st h3{display:inline;margin-right:.35em}
+  .xp-home .st p{display:inline}
+  .xp-home .st .tn{top:calc(6px + var(--h3) * .5 - 7px)}
+  .xp-home #aloita .btn{justify-self:stretch;text-align:center}
+}
+/* palvelut: hero vahvemmaksi (ei pienennetty) */
+@media(min-width:900px){.xp-pal{--hero:clamp(56px,9.2vw,190px)}.xp-pal .pv20 h1{font-size:var(--hero)!important}}
+@media(max-width:899px){.xp-hin .ex{gap:8px}.xp-hin #laajempi .wrap{gap:16px}}
+/* yhteys: viimeinen osio — kysymykset tiiviisti, otsikko lopetuksen kokoisena */
+.xp-yht #kysyttya h2{font-size:var(--close)!important;line-height:1;margin-bottom:clamp(6px,.8vw,12px)}
+.xp-yht #kysyttya .faq summary{padding:10px 0 4px}
+.xp-yht #kysyttya .faq p{padding:0 0 10px!important}
+@media(min-width:900px){
+  .xp-yht #kysyttya .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);column-gap:clamp(20px,2.4vw,48px);align-items:start}
+  .xp-yht #kysyttya h2{grid-column:1;grid-row:1;margin:0}
+  .xp-yht #kysyttya .faq{grid-column:2!important;grid-row:1!important;column-gap:clamp(20px,2.4vw,40px)!important}
+  .xp-yht #kysyttya .faq details{display:block!important}
+}
+.xp-yht #kysyttya h2{font-size:var(--h2)!important}
+.xp-yht #kysyttya .faq summary{padding:12px 0 6px}
+.xp-yht #kysyttya .faq summary::after{float:none;margin-left:.4em}
+.xp-yht #kysyttya h2{font-size:var(--close)!important}
+@media(min-width:900px) and (max-width:1199px){
+  .xp-yht #kysyttya .wrap{grid-template-columns:minmax(0,1fr)}
+  .xp-yht #kysyttya .faq{grid-column:1!important;grid-row:2!important}
+}
+.xp-yht #kysyttya .faq summary{padding:10px 0 4px}
+@media(max-width:899px){.xp-yht #kysyttya .faq summary{padding:8px 0 2px}.xp-yht #kysyttya .faq p{padding:0 0 8px!important;line-height:1.4!important}.xp-yht #kysyttya h2{margin-bottom:4px}}
+/* kierros 8g */
+@media(max-width:899px){.xp-home #aloita .sec-h{font-size:calc(var(--hero) * .74)!important}.xp-home #aloita .wrap{gap:8px}}
+.xp-hin #ukk .faq summary{padding:10px 0 4px}
+.xp-hin #ukk .faq p{padding-bottom:12px!important}
+@media(max-width:899px){.xp-yht #kysyttya .faq summary{padding:8px 0 4px}.xp-yht #kysyttya .faq p{padding:0 0 12px!important;line-height:1.5!important}}
+/* ===== Kierros 8h: vanhojen porttien kanssa yhteensovitus. Leipä puhelimella 18 px, otsikko 2 leveämpi alue (6vw), hiljainen osio
+   leveällä otsikko 3 -portaassa (h2/1.51), puhelimella otsikko 2 -koossa (tila ja paino erottavat), yhteystiedoissa osoite hallitsee. ===== */
+.xp{--h2:min(calc(var(--hero) / 1.72),clamp(32px,6vw,92px));--h4:min(max(calc(var(--h3) / 1.52),19px),32px)}
+@media(max-width:899px){.xp{--h2:min(calc(var(--hero) / 1.42),40px);--h4:22px;--body:18px}}
+@media(min-width:900px){.xp-home #esimerkit .sec-h,.xp-pro #tarvitsemme h2,.xp-hin #ehdot h2{font-size:calc(var(--h2) / 1.51)!important}}
+@media(max-width:899px){.xp-home #esimerkit .sec-h,.xp-pro #tarvitsemme h2,.xp-hin #ehdot h2{font-size:var(--h2)!important}}
+.xp-hin #ehdot .tm li b{font-size:var(--h4)!important}
+.xp-yht #yhteystiedot .addr{font-size:calc(var(--body) * 2.3)!important;line-height:1.05}
+@media(max-width:899px){.xp-yht #yhteystiedot .addr{font-size:calc(var(--body) * 1.8)!important}}
+.xp-yht main>section:first-of-type p:not(.big){font-size:clamp(19px,1.8vw,27px)!important}
+.xp.xp-home #prosessi{margin-top:clamp(44px,5.2vw,88px)}
+.xp.xp-pal #aloita{margin-top:clamp(40px,5.2vw,80px)}
+@media(max-width:899px){.xp-home #aloita .btn{justify-self:start}}
+@media(min-width:1100px){
+  .xp-hin #ehdot .wrap{grid-template-columns:minmax(0,9fr) minmax(0,3fr)}
+  .xp-hin #ehdot h2{grid-column:2}.xp-hin #ehdot .tm{grid-column:1;grid-row:1/3}.xp-hin #ehdot .ask-q{grid-column:2}
+  .xp-pro #tarvitsemme .wrap{grid-template-columns:minmax(0,9fr) minmax(0,3fr)!important}
+  .xp-pro #tarvitsemme h2{grid-column:2;grid-row:1}.xp-pro #tarvitsemme .wrap>:not(h2){grid-column:1;grid-row:1}
+  .xp-yht #yhteystiedot .wrap{grid-template-columns:minmax(0,3fr) auto minmax(0,1fr)}
+}
+@media(min-width:1600px){.xp-pro #tarvitsemme .wrap{grid-template-columns:minmax(0,9fr) minmax(0,4fr)!important}}
+@media(min-width:1200px){.xp-yht #kysyttya .wrap{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}}
+@media(min-width:900px){.xp-yht #yhteystiedot .addr{font-size:var(--h2)!important}}
+@media(min-width:1100px){.xp-pro #tarvitsemme h2{grid-column:2!important;grid-row:1!important}.xp-pro #tarvitsemme .nd{grid-column:1!important;grid-row:1!important}}
+@media(min-width:761px){.dm{grid-template-columns:repeat(3,minmax(0,min(30%,33vh)))}}
+@media(max-width:760px){.dm{gap:14px}.dm a{grid-template-columns:minmax(0,32fr) minmax(0,68fr)}}
+.xp.xp-home #aloita{margin-top:clamp(68px,6vw,104px)}
+/* 8i: otsikko 2 5,5vw (listanimet mahtuvat sarakkeisiin), prosessi #tarvitsemme keskitetty otsikko + neljä saraketta, yhteystiedot auto-sarakkeet */
+.xp{--h2:min(calc(var(--hero) / 1.72),clamp(32px,5.5vw,92px))}
+@media(max-width:899px){.xp{--h2:min(calc(var(--hero) / 1.42),40px)}}
+@media(min-width:1100px){
+  .xp-pro #tarvitsemme .wrap{grid-template-columns:minmax(0,1fr)!important}
+  .xp-pro #tarvitsemme h2{grid-column:1!important;grid-row:1!important;text-align:center;justify-self:center}
+  .xp-pro #tarvitsemme .nd{grid-column:1!important;grid-row:2!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .xp-yht #yhteystiedot .wrap{grid-template-columns:auto auto minmax(0,1fr)}
+}
+@media(min-width:1100px){.xp-pro #tarvitsemme .wrap{gap:clamp(16px,1.4vw,28px)!important}.xp-pro #tarvitsemme .nd p{max-width:none}}
+@media(min-width:1200px){.xp-yht #kysyttya .wrap{grid-template-columns:minmax(0,3fr) minmax(0,9fr)}.xp-yht #kysyttya h2{font-size:var(--h2)!important}}
+@media(min-width:1366px){
+  .xp-pro #tarvitsemme .wrap{grid-template-columns:minmax(0,9fr) minmax(0,3fr)!important;column-gap:clamp(32px,3vw,64px)!important;align-items:start}
+  .xp-pro #tarvitsemme h2{grid-column:2!important;grid-row:1!important;text-align:left;justify-self:start}
+  .xp-pro #tarvitsemme .nd{grid-column:1!important;grid-row:1!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(min-width:1600px){.xp-pro #tarvitsemme .wrap{grid-template-columns:minmax(0,9fr) minmax(0,4fr)!important}.xp-pro #tarvitsemme .nd{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(min-width:1366px){.xp-pro #tarvitsemme .nd{grid-template-columns:repeat(4,minmax(0,1fr))!important;column-gap:clamp(20px,1.8vw,36px)!important}}
+@media(min-width:1600px){.xp-pro #tarvitsemme .wrap{grid-template-columns:minmax(0,9fr) minmax(0,5fr)!important}}
+@media(min-width:1100px){.xp-yht #yhteystiedot .wrap{align-items:center}}
