@@ -27,7 +27,15 @@
   const lines = [...document.querySelectorAll('[data-xp-line]')].map(l => ({ l, fill: l.querySelector('.xp-fill'), max: 0 }));
   const counts = [...document.querySelectorAll('[data-count-from]')];
   let started = false;
-  const show = e => e.classList.add('xp-in');
+  // kierros 4: paljastus odottaa, että elementin kuvat ovat ladattu ja purettu (ei tyhjää kehystä nousuun); virhe ei jumita
+  const imgsOf = e => e.tagName === 'IMG' ? [e] : [...e.querySelectorAll('img')];
+  const show = e => { if (e.classList.contains('xp-in') || e.dataset.xpWait) return;
+    const wait = imgsOf(e).filter(i => !i.complete); if (!wait.length) { e.classList.add('xp-in'); return; }
+    e.dataset.xpWait = '1'; wait.forEach(i => { i.loading = 'eager'; });
+    Promise.all(wait.map(i => new Promise(ok => { i.addEventListener('load', ok, { once: true }); i.addEventListener('error', ok, { once: true }); }).then(() => i.decode?.().catch(() => {}))))
+      .then(() => { delete e.dataset.xpWait; e.classList.add('xp-in'); }); };
+  // laiskat kuvat latautumaan jo 1,5 ruutua ennen paljastusta, ettei nopea vieritys ehdi kuvan edelle
+  const warm = vh => { for (const e of els) if (!e.classList.contains('xp-in')) { const r = e.getBoundingClientRect(); if (r.top < vh * 2.5) imgsOf(e).forEach(i => { if (i.loading === 'lazy') i.loading = 'eager'; }); } };
   if (rm || !H.classList.contains('xp-js')) { els.forEach(show); steps.forEach(show); }
   // luku lähtöarvoon vain, jos se lasketaan
   const finals = counts.map(c => c.textContent);
@@ -37,7 +45,7 @@
     const f = t => { const k = Math.min(1, (t - t0) / 2000), v = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); c.textContent = k < 1 ? fmt(v, finals[i]) : finals[i]; if (k < 1) requestAnimationFrame(f); };
     requestAnimationFrame(f); };
   const tick = () => {
-    if (!started) return; const vh = innerHeight;
+    if (!started) return; const vh = innerHeight; warm(vh);
     for (const e of els) if (!e.classList.contains('xp-in')) { const r = e.getBoundingClientRect(); if (r.top < vh && (r.bottom > 0 || r.top < 0)) show(e); }
     for (const L of lines) { const lr = L.l.getBoundingClientRect(), still = rm || !H.classList.contains('xp-js');
       for (const s of L.l.querySelectorAll('[data-xp-step]')) { const r = s.getBoundingClientRect(); if (still || r.top < vh * .8) { show(s); L.max = Math.max(L.max, r.top - lr.top + r.height * .5); } }
@@ -48,7 +56,7 @@
   // yläpalkki tummaksi tekstiksi vaalean osion kohdalla
   const bar = document.querySelector('[role="banner"]'), lights = document.body.hasAttribute('data-bar-flip') ? [...document.querySelectorAll('[data-tone="light"]')] : [];
   const flip = () => { if (!bar || !lights.length) return; const y = bar.getBoundingClientRect().height / 2; H.classList.toggle('xp-bar-light', lights.some(s => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom >= y; })); };
-  const begin = () => { started = true; H.classList.remove('xp-intro'); window.__intro = { phase: 'done' }; tick(); flip(); };
+  const begin = () => { if (started) return; started = true; H.classList.remove('xp-intro'); window.__intro = { phase: 'done' }; tick(); flip(); };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
   flip();
 
@@ -57,6 +65,10 @@
   const logo = document.querySelector('[data-logo] svg');
   if (!it || !H.classList.contains('xp-intro') || rm || !k || !logo || !k.animate) { begin(); return; }
   window.__intro = { phase: 'running' };
+  // kierros 4: intro väistyy heti, kun kävijä vierittää tai painaa näppäintä; vieritetty sisältö ei jää paljastumatta
+  const skip = () => { if (started) return; ['wheel', 'touchmove', 'keydown', 'scroll'].forEach(t => removeEventListener(t, skip));
+    it.getAnimations({ subtree: true }).forEach(a => a.finish()); it.style.display = 'none'; begin(); };
+  ['wheel', 'touchmove', 'keydown', 'scroll'].forEach(t => addEventListener(t, skip, { passive: true }));
   // laskeutuminen: kultainen rengas ja kipinät yläpalkin logon kohdalla (omistaja 9.12.); data-depicts kertoo, mitä ne kuvaavat
   const burst = b => { const host = logo.closest('[data-logo]'), hr = host.getBoundingClientRect(), B = 700, box = document.createElement('span');
     box.className = 'xp-burst'; box.setAttribute('aria-hidden', 'true'); box.setAttribute('data-motion-exception', 'intro'); box.setAttribute('data-depicts', 'logo: logon K tiivistyy yläpalkkiin');
@@ -72,13 +84,13 @@
   const ink = getComputedStyle(marks[0]).stroke;
   marks.forEach(m => { m.animate([{ strokeDashoffset: 1900 }, { strokeDashoffset: 0 }], { duration: D, delay: 100, easing: 'cubic-bezier(.2,.7,.1,1)', fill: 'forwards' });
     m.animate([{ fill: 'transparent', stroke: ink }, { fill: ink, stroke: 'transparent' }], { duration: 600, delay: D - 200 + 100, easing: 'ease', fill: 'forwards' }); });
-  setTimeout(() => {
+  setTimeout(() => { if (started) return;
     const a = box(marks), b = box([...logo.querySelectorAll('path')]), kr = k.getBoundingClientRect(), s = b.w / a.w;
     k.style.transformOrigin = `${a.cx - kr.left}px ${a.cy - kr.top}px`;
     const tx = b.cx - a.cx, ty = b.cy - a.cy;
     it.animate([{ backgroundColor: getComputedStyle(it).backgroundColor }, { backgroundColor: 'transparent' }], { duration: F * .9, easing: 'ease-in-out', fill: 'forwards' });
     const fl = k.animate([{ transform: 'none' }, { transform: `translate(${tx * .9}px,${ty * .9}px) scale(${s * 1.35})`, offset: .8 }, { transform: `translate(${tx}px,${ty}px) scale(${s})` }], { duration: F, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
-    fl.onfinish = () => requestAnimationFrame(() => { // yksi ruutu loppuasennossa, sitten vaihto oikeaan logoon
+    fl.onfinish = () => requestAnimationFrame(() => { if (started) return; // yksi ruutu loppuasennossa, sitten vaihto oikeaan logoon
       H.classList.remove('xp-intro'); it.style.display = 'none';
       burst(b);
       begin();
