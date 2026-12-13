@@ -344,3 +344,82 @@ html.xp-bar-light .xp .bar nav a[aria-current]{box-shadow:inset 0 -2px currentCo
 .xp.xp-pal #palvelut .tx .go{margin-top:clamp(12px,1.6vw,28px)}
 .xp-yht main>section#alku{padding-block:0;margin-block:clamp(20px,2.4vw,40px) clamp(56px,4.2vw,80px)}
 .xp.xp-home #aloita{padding-bottom:0;margin-bottom:clamp(48px,6vw,104px)}
+/* kierros 7: step and service pictures (the site's own demo shots) with a light hover/press motion that acts the stage out */
+.sv{display:block;position:relative;isolation:isolate;margin:0;color:inherit;transition:transform .5s var(--xp-ease),box-shadow .5s var(--xp-ease)}
+.sv .fx{display:block;overflow:hidden;border-radius:12px;background:var(--frame);box-shadow:0 18px 40px -22px rgba(0,0,0,.7)}
+.sv img{display:block;width:100%;height:auto;transition:transform .7s var(--xp-ease)}
+.sv-zoom img{transform-origin:12% 48%}
+.sv-zoom:hover img,.sv-zoom:active img{transform:scale(1.7)}
+.sv-lift:hover,.sv-lift:active,.sv-live:hover,.sv-live:active,.sv-live:focus-visible{transform:translateY(-8px) scale(1.03)}
+.sv-live .fx{border-radius:18px;padding:5px}
+.sv-live .fx img{border-radius:13px}
+.sv-live:hover .fx,.sv-live:focus-visible .fx{box-shadow:0 0 0 3px var(--role-accent),0 24px 48px -20px rgba(0,0,0,.8)}
+.sv-fan::before,.sv-fan::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:12px;background:#24272b;border:1px solid var(--line);transition:transform .6s var(--xp-ease)}
+.sv-fan::before{transform:rotate(-2deg) translate(-6px,5px)}
+.sv-fan::after{transform:rotate(2deg) translate(6px,8px)}
+.sv-fan:hover::before,.sv-fan:active::before{transform:rotate(-7deg) translate(-28px,10px)}
+.sv-fan:hover::after,.sv-fan:active::after{transform:rotate(6deg) translate(28px,14px)}
+.sv-edit::after{content:"";position:absolute;left:2.5%;width:50%;height:14%;top:28%;border:2px solid var(--role-accent);border-radius:8px;opacity:0;transition:top .8s var(--xp-ease),opacity .3s}
+.sv-edit:hover::after,.sv-edit:active::after{opacity:1;top:49%}
+@media(prefers-reduced-motion:reduce){.sv,.sv img,.sv::before,.sv::after{transition:none}}
+/* prosessi: picture is the third column of each step row */
+.xp-pro .vt2 .svw{margin-top:12px;width:min(100%,360px)}
+.xp-pro .vt2 .sv-live{width:clamp(96px,26vw,140px)}
+@media(min-width:900px){
+  .xp-pro .vt2 .st{grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);padding-block:clamp(10px,1.2vw,20px)}
+  .xp-pro .vt2 .svw{margin-top:0;width:100%;justify-self:end}
+  .xp-pro .vt2 .sv-live{width:clamp(110px,9vw,170px);margin-left:auto}
+}
+/* palvelut: picture under the service text */
+.xp-pal .pr .sv{grid-column:1/-1;margin-top:10px}
+.xp-pal .pr .p1 .sv{width:clamp(150px,14vw,240px)}
+/* cards gone: needs and after-sending steps are open text on the page surface */
+.nd li,.xp-yht .pr li{background:none;border-radius:0;padding:0}
+/* kierros 7b: needs as one row of four facts under the right-hand heading (no surfaces); larger step pictures */
+@media(min-width:900px){
+  .xp-pro .nd{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(24px,3vw,56px)}
+  .xp-pro .nd li{grid-column:auto !important;margin:0}
+  .xp-pro .vt2 .st{grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr)}
+  .xp-pro .vt2 .sv-live{width:clamp(130px,11vw,210px)}
+}
+@media(max-width:899px){.xp-pro .nd{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}.xp-pro .nd li{grid-column:auto !important}}
+.xp-pro .nd .ic{width:clamp(56px,4.4vw,84px)}
+.xp-pal .pr .p1 .sv{width:clamp(170px,16vw,280px)}
+/* kierros 7c: step = name over sentence beside its picture; needs sit beside the right-hand heading */
+@media(min-width:900px){
+  .xp-pro .vt2 .st{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(24px,3vw,64px);row-gap:6px;align-items:center;align-content:center;padding-block:clamp(14px,1.6vw,28px)}
+  .xp-pro .vt2 .st h3{grid-column:1;grid-row:1;align-self:end}
+  .xp-pro .vt2 .st p{grid-column:1;grid-row:2;align-self:start;margin-top:0}
+  .xp-pro .vt2 .st .svw{grid-column:2;grid-row:1/3}
+  .xp-pro .vt2 .tn{top:clamp(14px,1.6vw,28px);transform:none}
+  .xp-pro #tarvitsemme .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(32px,4vw,80px);align-items:center}
+  .xp-pro #tarvitsemme h2{grid-column:2;grid-row:1}
+  .xp-pro #tarvitsemme .nd{grid-column:1;grid-row:1;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:clamp(28px,3vw,56px)}
+}
+.xp-pro #tarvitsemme .nd h3{font-size:clamp(34px,3.6vw,68px)}
+.xp-pro #tarvitsemme .nd p{font-size:clamp(21px,1.9vw,34px);line-height:1.3;max-width:none}
+.xp-pro #tarvitsemme h2{font-size:clamp(52px,7vw,140px)}
+.xp-pro #tarvitsemme h2{font-size:clamp(52px,6vw,120px);max-width:none}
+@media(min-width:900px){.xp-pro #tarvitsemme .wrap{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}}
+.xp-pro #tarvitsemme h2{font-size:clamp(52px,5vw,100px)}
+.xp-pro #tarvitsemme .nd h3{font-size:clamp(30px,3vw,56px)}
+@media(min-width:900px){.xp-pro #tarvitsemme .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+/* kierros 7d: one demo per page pair (A5) -> palvelut: Siru + Ahven, prosessi: Kuura; frames carry no fill of their own (two-tone rule) */
+.sv .fx{background:none}
+.sv-fan::before,.sv-fan::after{background:none;border:1px solid var(--line)}
+.xp-pal .pr .p1 .sv{width:auto}
+.sv-fan{margin-inline:12px}
+@media(min-width:900px){
+  .xp-pro #tarvitsemme .nd li{grid-template-columns:auto minmax(0,1fr);column-gap:16px;row-gap:6px}
+  .xp-pro #tarvitsemme .nd .ic{grid-row:1/3;width:clamp(44px,3.4vw,64px)}
+  .xp-pro #tarvitsemme .nd h3{font-size:clamp(26px,2.4vw,46px)}
+}
+@media(min-width:900px){.xp-pro .vt2 .st{align-content:start}.xp-pro .vt2 .st h3{align-self:start;margin-top:clamp(6px,.8vw,14px)}.xp-pro .vt2 .st p{align-self:start}}
+.xp-pal .pr li{grid-template-columns:minmax(0,1fr)}
+.xp-pro #tarvitsemme .nd li{grid-template-columns:minmax(0,1fr) !important}
+.xp-pro #tarvitsemme .nd h3{font-size:clamp(30px,3vw,56px) !important}
+/* kierros 7f: steps without a picture put their sentence in the picture column; needs one column on phones */
+@media(min-width:900px){.xp-pro .vt2 .st:not(:has(.svw)) p{grid-column:2;grid-row:1/3;align-self:center}.xp-pro .vt2 .st:not(:has(.svw)) h3{grid-row:1/3;align-self:center;margin-top:0}}
+@media(max-width:899px){.xp-pro #tarvitsemme .nd{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:900px){.xp-pro .vt2 .st:has(.svw){grid-template-rows:auto 1fr}.xp-pro .vt2 .st:not(:has(.svw)) .tn{top:50%;transform:translateY(-50%)}}
+@media(min-width:900px){.xp-pro #tarvitsemme .nd{row-gap:clamp(18px,1.8vw,36px);column-gap:clamp(20px,2.2vw,44px)}.xp-pro #tarvitsemme .wrap{column-gap:clamp(24px,3vw,56px)}}
