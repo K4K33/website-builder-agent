@@ -423,3 +423,5 @@ html.xp-bar-light .xp .bar nav a[aria-current]{box-shadow:inset 0 -2px currentCo
 @media(max-width:899px){.xp-pro #tarvitsemme .nd{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:900px){.xp-pro .vt2 .st:has(.svw){grid-template-rows:auto 1fr}.xp-pro .vt2 .st:not(:has(.svw)) .tn{top:50%;transform:translateY(-50%)}}
 @media(min-width:900px){.xp-pro #tarvitsemme .nd{row-gap:clamp(18px,1.8vw,36px);column-gap:clamp(20px,2.2vw,44px)}.xp-pro #tarvitsemme .wrap{column-gap:clamp(24px,3vw,56px)}}
+/* kierros 7g: otsikko kantaa oikean sarakkeen kahdella rivillä */
+@media(min-width:900px){.xp-pro #tarvitsemme h2{font-size:clamp(60px,6.6vw,132px);line-height:.95;max-width:none}}
