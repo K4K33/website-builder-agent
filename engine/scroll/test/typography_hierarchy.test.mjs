@@ -62,7 +62,8 @@ const measure = () => {
       const hr = main.e.getBoundingClientRect(), ir = intro.e.getBoundingClientRect();
       let space = null;
       if (ir.top >= hr.bottom - 1 && ir.left < hr.right && ir.right > hr.left) { // intro under the heading
-        const nexts = [...s.querySelectorAll('p,li,dd,h2,h3,h4,summary,a.btn,[data-cta],img,figure,ul,ol,dl,form,details,svg')].filter(e => shown(e) && !intro.e.contains(e) && !e.contains(intro.e) && !main.e.contains(e) && e.getBoundingClientRect().top >= ir.bottom - 1);
+        const nexts = [...s.querySelectorAll('p,li,dd,h2,h3,h4,summary,a.btn,[data-cta],img,figure,ul,ol,dl,form,details,svg')].filter(e => shown(e) && !intro.e.contains(e) && !e.contains(intro.e) && !main.e.contains(e) && e.getBoundingClientRect().top >= ir.bottom - 1
+          && e.getBoundingClientRect().left < ir.right && e.getBoundingClientRect().right > ir.left); // same column only: a neighbour column is not 'next'
         if (nexts.length) { const nt = Math.min(...nexts.map(e => e.getBoundingClientRect().top)); space = { a: Math.round(ir.top - hr.bottom), b: Math.round(nt - ir.bottom) }; }
       }
       introInfo = { len: intro.text.length, sentences, text: intro.text.slice(0, 50), space };
