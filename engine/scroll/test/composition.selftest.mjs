@@ -11,4 +11,8 @@ const b = run('bad.html'), fails = b.stdout.split('\n').filter(l => l.startsWith
 for (const [rule, needle] of [['A2a side', 'in a row'], ['A2b heading', 'is the section heading'], ['A2b ratio', 'one dominant heading'], ['A2c mass', 'text mass'],
   ['A1 calm', 'call to action has room'], ['A1 gap', 'space above'], ['A3 repeat', 'demo "acme"'], ['A3 mood', 'has data-mood']])
   say(fails.some(l => l.includes(needle)), `bad.html fails ${rule}${fails.find(l => l.includes(needle)) ? ': ' + fails.find(l => l.includes(needle)).slice(6, 140) : ' (did not fail)'}`);
+// A3: a before/after pair counts once; a [data-compare] with three pictures is no pair and counts three times
+{ const gc = run('good-compare.html'), bc = run('bad-compare.html'), hit = bc.stdout.split('\n').find(l => l.startsWith('FAIL') && l.includes('demo "acme"'));
+  say(gc.status === 0, `good-compare.html (name + pair + one picture = 3) passes${gc.status ? '\n' + gc.stdout.split('\n').filter(l => l.startsWith('FAIL')).join('\n') : ''}`);
+  say(!!hit, `bad-compare.html (name + three pictures in one [data-compare] = 4) fails A3${hit ? ': ' + hit.slice(6, 140) : ' (did not fail)'}`); }
 console.log(bad ? `\n${bad} FAILED` : '\nALL PASS'); process.exit(bad ? 1 : 0);

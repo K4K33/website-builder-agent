@@ -9,7 +9,8 @@
 //             carries a highlight (<strong>, <b>, <mark>): emphasise, do not delete.
 // A1  calm    a section with a call to action (a.btn, [data-cta]) outside a form has no FAQ (details) and no form fields;
 //             the space between the content of two sections is 56-144 px at >= 1100 px and 40-112 px below.
-// A3  repeat  a demo company (demot/<slug>.html) is named or pictured (visible text, or an image file starting with the slug)
+// A3  repeat  a demo company (demot/<slug>.html) is named or pictured (visible text, or an image file starting with the slug);
+//             a [data-compare] figure with exactly two pictures (before/after) is one picture
 //             at most N_PAGE times per page and N_SITE times on the site; the site is about the studio, demos are a part.
 //     mood    an AI picture (img[data-ai]) outside a demo frame or thumbnail is a mood picture: it needs data-mood with the
 //             reason (>= 30 characters) on the img or its figure, at most one per page. A mood picture that does not show
@@ -77,7 +78,8 @@ const measure = (slugs) => {
   const text = document.body.innerText.toLowerCase(), rep = {};
   for (const sl of slugs) {
     const words = (text.match(new RegExp(`(^|[^a-zåäö])${sl}`, 'g')) || []).length;
-    const pics = [...document.querySelectorAll('img')].filter(i => shown(i) && (i.currentSrc || i.src).split('/').pop().startsWith(sl)).length;
+    // a before/after pair ([data-compare] holding exactly two pictures) is one depiction (owner 14.12., hero B); any other picture counts alone
+    const pics = new Set([...document.querySelectorAll('img')].filter(i => shown(i) && (i.currentSrc || i.src).split('/').pop().startsWith(sl)).map(i => { const c = i.closest('[data-compare]'); return c && c.querySelectorAll('img').length === 2 ? c : i; })).size;
     rep[sl] = { words, pics, n: words + pics, where: [...document.querySelectorAll('img')].filter(i => shown(i) && (i.currentSrc || i.src).split('/').pop().startsWith(sl)).map(i => i.src.split('/').pop()).join(',') };
   }
   const mood = [...document.querySelectorAll('img[data-ai]')].filter(i => !i.closest('[data-demo-frame],[data-demo-thumb]'))
