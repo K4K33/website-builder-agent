@@ -4,14 +4,14 @@ Vaihe 2 (9.12.2026): etusivu. Vaihe 3 tiedoston lopussa.
 Lähtökohta: Kaurivon tuote on yrityksen verkkosivu. Kävijä on pienen yrityksen omistaja, joka ei tunne Kaurivoa. Hänen pitää ensin tuntea, millainen oma sivu voisi olla (tunnelma), sitten nähdä, että Kaurivo on oikeasti tehnyt sellaisia (todiste), ja tietää, mitä seuraavaksi tapahtuu (rauha).
 
 ## index.html #alku
-Inspiraatiot: H16, H8, H5, H13
-Muulta alalta: boutique-hotellin etusivu, jossa koko ruudun huonekuva myy tunnelman ennen yhtään sanaa -> koko ruudun kuva asiakkaan tilasta, jonka sivu on tehty
-Valinta: H16
-Miksi tälle yritykselle: Kaurivon asiakas ostaa tunnelman, jonka oma sivu välittää omille asiakkaille; iso kuva kuvitteellisen asiakkaan salista näyttää sen heti. H8 (laitenäkymä) jäi pois, koska kehykset tekivät heron raskaaksi, ja demot tulevat heti seuraavassa osiossa.
-Sovitus: sommittelu kuva koko ruudun, otsikko kuvan rauhalliselle alareunalle vasemmalle, painike samalle riville; kuvasuhde ruudun mukainen (16:9 työpöydällä, pysty rajaus mobiilissa); rytmi yksi asia, ei muuta ensimmäisessä näkymässä; liike kuva paljastuu maskilla ja otsikko nousee riveittäin kerran, intro piirtää logon yläpalkkiin.
-Viesti: Kaurivo tekee ilmaisen demon yrityksesi omasta aineistosta.
-Tasot: 1 otsikko · 2 yksi lause · 3 painike (korostus)
-Sommittelu: taysikuva
+Inspiraatiot: H11, H8, H16, H12
+Muulta alalta: remonttiyrityksen ennen/jälkeen-kuvapari, jossa sama keittiö näkyy vierekkäin ennen ja jälkeen -> sama yritys vierekkäin nykyisellä sivullaan ja Kaurivon demossa
+Valinta: H11
+Miksi tälle yritykselle: Omistajan valinta 14.12. (vaihtoehto B, tilapäinen kunnes lippulaivademo on valmis): ensimmäinen näkymä kertoo heti, että Kaurivo tekee verkkosivuja ja mitä muutos tarkoittaa. Edellinen täysikuva (H16, ravintolan sali) ei kertonut, mitä Kaurivo myy. H8 (selain- ja puhelinkehykset, vaihtoehto A) hylättiin omistajan päätöksellä.
+Sovitus: sommittelu otsikko koko leveydellä, lause ja painike samalla rivillä, alla täysleveä kahden kuvan nauha reunasta reunaan (vanha sivu | Kaurivon demo, yhteinen yläreuna, korostusviiva välissä, puhelimessa päällekkäin); kuvasuhde kuvakaappausten oma 966:434; rytmi otsikko, lupaus, vertailu; liike otsikko nousee riveittäin kerran, nauha nousee kerran.
+Viesti: Kaurivo tekee nykyisestä sivustasi uuden, ja näet sen ennen kuin päätät.
+Tasot: 1 otsikko · 2 yksi lause · 3 vertailukuvat ja painike (korostus)
+Sommittelu: vertailu
 
 ## index.html #esimerkit
 Inspiraatiot: S20, S05, S02, H19
