@@ -28,7 +28,8 @@
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
-import { extname, join, normalize } from 'node:path';
+import { extname, join, normalize, dirname } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const { chromium, devices } = createRequire(import.meta.url)('playwright');
 
@@ -37,7 +38,7 @@ const argv = process.argv.slice(2);
 const opt = k => { const i = argv.indexOf(k); return i >= 0 ? argv.splice(i, 2)[1] : null; };
 const widths = (opt('--widths') || '390,1100,1366,1440,1920').split(',').map(Number);
 const only = new Set((opt('--only') || 'a,b,c,d,e,f,g,h,i,j,k,l').split(','));
-const shots = opt('--shots');
+const shots = opt('--shots'), todayArg = opt('--today');
 const [pagePath, ...pages] = argv, home = (pagePath || '').split('/').pop();
 if (!pagePath || !pages.length) { console.error('usage: node experience.test.mjs <dir/first.html> <page.html> [...] [--widths ...] [--only a,b] [--shots dir]'); process.exit(2); }
 if (shots) await mkdir(shots, { recursive: true });
@@ -53,6 +54,26 @@ const base = `http://127.0.0.1:${server.address().port}/${pagePath}`;
 
 let failures = 0;
 const check = (ok, msg) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${msg}`); if (!ok) failures++; };
+// j-temporary (owner 14.12.2026): a narrow, dated exemption from j for one before/after strip in the home hero of Kaurivo's own site only.
+// data-j-temporary="asetettu YYYY-MM-DD; vanhenee YYYY-MM-DD; syy: <at least 30 chars>"; project setting build/<slug>/project.json {"kaurivo_own_site": true}.
+// --today YYYY-MM-DD is for the self-test only (run_gates never passes it).
+const today = todayArg || new Date().toISOString().slice(0, 10), exempt = new Set();
+const ownSite = (() => { try { return JSON.parse(readFileSync(join(ROOT, dirname(dirname(pagePath)), 'project.json'))).kaurivo_own_site === true; } catch { return false; } })();
+function jTemp(tags, H) {
+  if (tags.length > 1) return { error: `${tags.length} tagged elements (at most one per site)` };
+  const t = tags[0], m = /^asetettu (\d{4}-\d{2}-\d{2}); vanhenee (\d{4}-\d{2}-\d{2}); syy: (.+)$/.exec((t.attr || '').trim());
+  if (!ownSite) return { error: 'the project is not marked as Kaurivo\'s own site (project.json kaurivo_own_site)' };
+  if (!m) return { error: 'format is "asetettu YYYY-MM-DD; vanhenee YYYY-MM-DD; syy: ..."' };
+  const [, set, expires, why] = m, days = (Date.parse(expires) - Date.parse(set)) / 864e5;
+  if (!t.compare || t.imgs !== 2) return { error: `only a [data-compare] with exactly two pictures (${t.compare ? t.imgs + ' pictures' : 'not [data-compare]'})` };
+  if (!t.inHero) return { error: 'only inside the hero (section[data-hero])' };
+  if (why.trim().length < 30) return { error: `reason under 30 characters (${why.trim().length})` };
+  if (!(days > 0 && days <= 30)) return { error: `expiry must be 1-30 days after it was set (${days} days)` };
+  if (set > today) return { error: `set in the future (${set})` };
+  if (expires < today) return { error: `expired ${expires}` };
+  if (t.h > H * .2) return { error: `the strip takes ${(t.h / H * 100).toFixed(1)} % of the page (<= 20 %)` };
+  return { ok: true, expires, why: why.trim(), h: t.h };
+}
 const sizeFor = w => w <= 500 ? { ...devices['iPhone 13'], viewport: { width: w, height: 844 }, deviceScaleFactor: 1 } : { viewport: { width: w, height: w === 1440 ? 900 : Math.round(w * .62) } };
 
 // in-page helpers, installed before any page script runs
@@ -163,11 +184,15 @@ const ONCE = () => {
   const demos = [...secs].map(s => { const u = X.union([...s.querySelectorAll('[data-demo-frame],[data-demo-thumb]')]); return { id: s.id || s.className, h: s.getBoundingClientRect().height, row: u ? u.b - u.t : 0 }; });
   // owner 14.12.: the demo share is the pictures' own boxes (frames, thumbnails, [data-compare] strips), wherever they sit, not the whole section;
   // their vertical spans are merged so side-by-side pictures count once
-  const spans = [...document.querySelectorAll('[data-demo-frame],[data-demo-thumb],[data-compare]')].filter(e => X.shown(e)).map(e => { const r = e.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; }).filter(([t, b]) => b > t).sort((p, q) => p[0] - q[0]);
-  let demoH = 0, cur = null; for (const [t, b] of spans) { if (cur && t <= cur[1]) cur[1] = Math.max(cur[1], b); else { if (cur) demoH += cur[1] - cur[0]; cur = [t, b]; } } if (cur) demoH += cur[1] - cur[0];
+  const merged = els => { const sp = els.filter(e => X.shown(e)).map(e => { const r = e.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; }).filter(([t, b]) => b > t).sort((p, q) => p[0] - q[0]);
+    let h = 0, cur = null; for (const [t, b] of sp) { if (cur && t <= cur[1]) cur[1] = Math.max(cur[1], b); else { if (cur) h += cur[1] - cur[0]; cur = [t, b]; } } return cur ? h + cur[1] - cur[0] : h; };
+  const demoEls = [...document.querySelectorAll('[data-demo-frame],[data-demo-thumb],[data-compare]')], demoH = merged(demoEls);
+  // j-temporary (owner 14.12.): what is tagged, and the demo share without the tagged strip
+  const jtemp = [...document.querySelectorAll('[data-j-temporary]')].map(e => ({ attr: e.getAttribute('data-j-temporary'), compare: e.matches('[data-compare]'), imgs: e.querySelectorAll('img').length, inHero: !!e.closest('section[data-hero]'), h: e.getBoundingClientRect().height }));
+  const demoHx = merged(demoEls.filter(e => !e.closest('[data-j-temporary]')));
   // j2: a services page (<main data-page="palvelut">): every demo frame/thumbnail, with its figure, sums to <= 10 % of the page, each <= 30 % of the screen
   const svc = !!document.querySelector('main[data-page="palvelut"]'), svcDemos = svc ? [...new Set([...document.querySelectorAll('[data-demo-frame],[data-demo-thumb]')].map(e => e.closest('figure') || e))].map(e => e.getBoundingClientRect().height) : [];
-  return { small: [...new Set(small)].slice(0, 5), tones: [...bad].slice(0, 5), caps: [...new Set(caps)].slice(0, 5), demos, demoH, svc, svcDemos, H: document.documentElement.scrollHeight, vh: innerHeight };
+  return { small: [...new Set(small)].slice(0, 5), tones: [...bad].slice(0, 5), caps: [...new Set(caps)].slice(0, 5), demos, demoH, demoHx, jtemp, svc, svcDemos, H: document.documentElement.scrollHeight, vh: innerHeight };
 };
 const ANIMS = () => {
   const out = [], undecl = []; let running = 0;
@@ -245,8 +270,12 @@ for (const pg of pages) {
     if (only.has('f')) check(cover.length === 0, `${tag} f: demo frames cover no text, button or other frame${cover.length ? ' - ' + [...new Set(cover)].slice(0, 3).join(' | ') : ''}`);
     if (only.has('h')) check(barBad.length === 0, `${tag} h: nothing shows through or sits on the top bar${barBad.length ? ' - ' + [...new Set(barBad)].slice(0, 3).join(' | ') : ''}`);
     if (only.has('i')) check(once.caps.length === 0, `${tag} i: no caption under 18 px below a picture or heading${once.caps.length ? ' - ' + once.caps.join(' | ') : ''}`);
+    if (only.has('j') && once.jtemp.length && pg !== home) check(false, `${tag} j: j-temporary only on the home page hero (found ${once.jtemp.length} here)`);
     if (only.has('j') && pg === home) { const badJ = once.demos.filter(d => d.row > once.vh * .55);
-      check(once.demoH <= once.H * .25 && badJ.length === 0, `${tag} j: demo pictures take <= 25 % of the home page (${(once.demoH / once.H * 100).toFixed(1)} %; was per section: ${once.demos.map(d => `${d.id} ${(d.h / once.H * 100).toFixed(0)} %`).join(', ') || '-'}) and one row <= 55 % of the screen (${once.demos.map(d => `${d.id} ${(d.row / once.vh * 100).toFixed(0)} % vh`).join('; ') || 'no demos'})`); }
+      const jt = once.jtemp.length ? jTemp(once.jtemp, once.H) : null; if (jt?.error) check(false, `${tag} j: j-temporary refused - ${jt.error}`);
+      const dh = jt?.ok ? once.demoHx : once.demoH, note = jt?.ok ? ` - PASS vapautuksella (j-temporary, vanhenee ${jt.expires}; vapautettu nauha ${(jt.h / once.H * 100).toFixed(1)} %, kaikki demot ${(once.demoH / once.H * 100).toFixed(1)} %)` : '';
+      if (jt?.ok) exempt.add(`EXEMPT  j-temporary vanhenee ${jt.expires}: ${jt.why}`);
+      check(dh <= once.H * .25 && badJ.length === 0, `${tag} j: demo pictures take <= 25 % of the home page (${(dh / once.H * 100).toFixed(1)} %${jt?.ok ? ' without the exempted strip' : ''}; was per section: ${once.demos.map(d => `${d.id} ${(d.h / once.H * 100).toFixed(0)} %`).join(', ') || '-'}) and one row <= 55 % of the screen (${once.demos.map(d => `${d.id} ${(d.row / once.vh * 100).toFixed(0)} % vh`).join('; ') || 'no demos'})${note}`); }
     if (only.has('j') && once.svc) { const sum = once.svcDemos.reduce((a, h) => a + h, 0), big = once.svcDemos.filter(h => h > once.vh * .3);
       check(sum <= once.H * .1 && big.length === 0, `${tag} j: services page - demos <= 10 % of the page (${(sum / once.H * 100).toFixed(1)} %) and each <= 30 % of the screen (${once.svcDemos.map(h => (h / once.vh * 100).toFixed(0) + ' %').join(', ') || 'no demos'})`); }
     if (only.has('k')) check(undecl.size === 0, `${tag} k: every animation says what it shows (data-depicts)${undecl.size ? ' - ' + [...undecl].slice(0, 4).join(' | ') : ''}`);
@@ -281,4 +310,5 @@ if (only.has('l')) { const seen = new Map(), dir = pagePath.replace(/[^/]*$/, ''
   check(many.length === 0, `site l: each e-mail address shown at most once across ${new Set([home, ...pages]).size} pages${many.length ? ' - ' + many.map(([k, v]) => `${k} ${v.length}x (${v.join(', ')})`).join(' | ') : ''}`); }
 await browser.close(); server.close();
 console.log(failures ? `\n${failures} FAILED` : '\nALL PASS');
+for (const e of exempt) console.log(e);
 process.exit(failures ? 1 : 0);

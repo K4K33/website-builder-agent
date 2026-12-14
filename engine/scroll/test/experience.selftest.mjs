@@ -12,4 +12,12 @@ for (const [g, f] of [...'abcdefghijkl'].map(g => [g, `bad-${g}.html`]).concat([
   const hit = r.stdout.split('\n').filter(l => l.startsWith('FAIL') && (l.includes(` ${g}: `) || l.includes(` ${g}: `.trimStart())));
   say(r.status === 1 && hit.length > 0, `${f} fails gate ${g}${hit.length ? ': ' + hit[0].slice(6, 170) : ' (did not fail)'}`);
 }
+// j-temporary (owner 14.12.): one dated exemption for one before/after strip in the hero of Kaurivo's own site; every misuse fails
+const jt = c => spawnSync(process.execPath, [T, `engine/scroll/test/fixtures/jtemp/${c}/site/index.html`, 'index.html', '--widths', '1440', '--only', 'j', '--today', '2026-12-14'], { encoding: 'utf8', cwd: fileURLToPath(new URL('../../../', import.meta.url)) });
+{ const r = jt('ok'), ok = r.status === 0 && /PASS vapautuksella \(j-temporary, vanhenee 2027-01-13/.test(r.stdout) && /^EXEMPT  j-temporary vanhenee 2027-01-13/m.test(r.stdout);
+  say(ok, `jtemp/ok passes j only as "PASS vapautuksella" with an EXEMPT line${ok ? '' : '\n' + r.stdout.split('\n').filter(l => / j:|EXEMPT/.test(l)).join('\n')}`); }
+for (const [c, why] of [['no-tag', 'the same strip without the tag counts'], ['expired', 'expired'], ['client', 'not Kaurivo\'s own site'], ['not-hero', 'only inside the hero'], ['three', 'exactly two pictures'],
+  ['two-tags', 'at most one per site'], ['short-why', 'reason under 30'], ['too-long', '1-30 days'], ['big-strip', '<= 20 %'], ['others-over', 'other demos still <= 25 %']]) {
+  const r = jt(c), hit = r.stdout.split('\n').find(l => l.startsWith('FAIL') && l.includes(' j: '));
+  say(r.status === 1 && !!hit && !/^EXEMPT/m.test(r.stdout.replace(/^EXEMPT.*vanhenee 2027-01-13.*$/m, c === 'others-over' ? '' : '$&')), `jtemp/${c} fails j (${why})${hit ? ': ' + hit.slice(6, 170) : ' (did not fail)'}`); }
 console.log(bad ? `\n${bad} FAILED` : '\nALL PASS'); process.exit(bad ? 1 : 0);

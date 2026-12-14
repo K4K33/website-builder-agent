@@ -43,8 +43,9 @@ const run = (name, file, args) => {
   console.log(`\n== ${name}: ${args.join(' ')}`);
   const r = spawnSync(process.execPath, [join(HERE, file), home, ...args], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64e6 });
   const fails = (r.stdout || '').split('\n').filter(l => l.startsWith('FAIL'));
-  process.stdout.write(fails.length ? fails.join('\n') + '\n' : `ALL PASS\n`); if (r.status && !fails.length) process.stdout.write((r.stderr || '').slice(-2000));
-  runs.push({ gate: name, args, exit: r.status, fails: fails.slice(0, 40) });
+  const ex = [...new Set((r.stdout || '').split('\n').filter(l => l.startsWith('EXEMPT')))]; // j-temporary (owner 14.12.): a pass with an exemption is never a plain pass
+  process.stdout.write((fails.length ? fails.join('\n') + '\n' : ex.length ? `PASS vapautuksella\n` : `ALL PASS\n`) + (ex.length ? ex.join('\n') + '\n' : '')); if (r.status && !fails.length) process.stdout.write((r.stderr || '').slice(-2000));
+  runs.push({ gate: name, args, exit: r.status, fails: fails.slice(0, 40), ...(ex.length ? { exemptions: ex } : {}) });
 };
 run('page_rules', 'page_rules.test.mjs', [...pages, '--widths', '768']); // 768 added 14.12. (owner): tablet width in every width-based gate
 run('hero_dna', 'hero_dna.test.mjs', pages);
@@ -57,7 +58,9 @@ run('composition (A1 calm, A2 text place/one heading/mass, A3 demo repetition/mo
 run('typography_hierarchy (ratio, max 3 levels, one-sentence intro, char budgets, no twin paragraphs, heading-intro proximity)', 'typography_hierarchy.test.mjs', [...pages, '--widths', '390,768,1100,1440,1920']);
 run('page_hierarchy (one display, heading ladder, list names, no clipped text, a quiet section)', 'page_hierarchy.test.mjs', [...pages, '--widths', '390,768,1100,1366,1440,1920']);
 run('experience k,l (every page)', 'experience.test.mjs', [...pages, '--only', 'k,l', '--widths', '390,768,1440']);
-const pass = runs.every(r => r.exit === 0);
-writeFileSync(stampOf(site), JSON.stringify({ site: rel, site_sha256: sha, pages, module_h_pages: xp, pass, at: new Date().toISOString(), runs }, null, 1));
-console.log(`\n${pass ? 'GATES PASS' : 'GATES FAIL'} (${relative(ROOT, stampOf(site))})`);
+const pass = runs.every(r => r.exit === 0), exemptions = [...new Set(runs.flatMap(r => r.exemptions || []))];
+const label = !pass ? 'GATES FAIL' : exemptions.length ? `GATES PASS vapautuksella (${exemptions.map(e => e.replace(/^EXEMPT\s+/, '').split(':')[0]).join('; ')})` : 'GATES PASS';
+// an exemption never releases the client link on its own: that still needs demo_origin_gate + release_safety evidence and the owner's approval
+writeFileSync(stampOf(site), JSON.stringify({ site: rel, site_sha256: sha, pages, module_h_pages: xp, pass, result: label, ...(exemptions.length ? { exemptions, client_link: 'HOLD: vapautus ei yksin vapauta asiakaslinkkiä (vaatii demo_origin_gate- ja release_safety-näytön sekä omistajan hyväksynnän)' } : {}), at: new Date().toISOString(), runs }, null, 1));
+console.log(`\n${label} (${relative(ROOT, stampOf(site))})`);
 process.exit(pass ? 0 : 1);
