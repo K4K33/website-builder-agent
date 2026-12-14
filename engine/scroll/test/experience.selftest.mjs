@@ -20,4 +20,7 @@ for (const [c, why] of [['no-tag', 'the same strip without the tag counts'], ['e
   ['two-tags', 'at most one per site'], ['short-why', 'reason under 30'], ['too-long', '1-30 days'], ['big-strip', '<= 20 %'], ['others-over', 'other demos still <= 25 %']]) {
   const r = jt(c), hit = r.stdout.split('\n').find(l => l.startsWith('FAIL') && l.includes(' j: '));
   say(r.status === 1 && !!hit && !/^EXEMPT/m.test(r.stdout.replace(/^EXEMPT.*vanhenee 2027-01-13.*$/m, c === 'others-over' ? '' : '$&')), `jtemp/${c} fails j (${why})${hit ? ': ' + hit.slice(6, 170) : ' (did not fail)'}`); }
+{ const r = spawnSync(process.execPath, [T, 'engine/scroll/test/fixtures/jtemp/other-page/site/index.html', 'index.html', 'sivu.html', '--widths', '1440', '--only', 'j', '--today', '2026-12-14'], { encoding: 'utf8', cwd: fileURLToPath(new URL('../../../', import.meta.url)) });
+  const hit = r.stdout.split('\n').find(l => l.startsWith('FAIL') && l.includes('sivu.html') && l.includes('only on the home page'));
+  say(r.status === 1 && !!hit && !/^EXEMPT/m.test(r.stdout), `jtemp/other-page: data-j-temporary on a page other than the home page fails j${hit ? ': ' + hit.slice(6, 150) : ' (did not fail)'}`); }
 console.log(bad ? `\n${bad} FAILED` : '\nALL PASS'); process.exit(bad ? 1 : 0);
