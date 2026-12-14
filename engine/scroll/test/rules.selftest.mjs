@@ -26,6 +26,9 @@ say(cp.some(l => l.includes('Perustelu samalle')), 'notes copy (same sequence as
 // page_rules: an opaque panel excuses text on a picture only if it covers the text and is stacked above the picture
 const pr = node('./page_rules.test.mjs', ['engine/scroll/test/fixtures/panel-bad.html', 'a']), ov = fails(pr).find(l => l.includes('declared text-free')) || '';
 say(ov.includes('Alla jäävä') && ov.includes('Pieni tausta') && !ov.includes('Paneeli peittää'), `panel-bad: panel under the picture and too-small panel fail, covering panel passes${ov ? ': ' + ov.slice(6, 220) : ' (did not fail)'}`);
+// page_rules: the empty-area rule on an 8 px grid (owner 14.12.) still fails genuinely empty sections, exactly as the old 24 px grid did
+for (const g of ['8', '24']) { const r = node('./page_rules.test.mjs', ['engine/scroll/test/fixtures/empty-grid.html', 'a', '--empty-grid', g]), l = fails(r).filter(x => x.includes('% empty'));
+  say(l.length > 0 && l.every(x => x.includes('tyhja70') && x.includes('tyhja65') && x.includes('tekstityhja') && !x.includes('tiivis55')), `empty-grid ${g} px: 70 %, 65 % and one-line sections fail, 55 % passes${l[0] ? ': ' + l[0].slice(6, 200) : ' (no line)'}`); }
 // no_forms: pictures with form fields, undeclared screenshots, the Kuura booking form and fields inside a demo frame fail
 const F = 'engine/scroll/test/fixtures/forms/', fg = node('./no_forms.test.mjs', [F + 'index.html', 'index.html']);
 say(fg.status === 0, `forms good passes (live form outside frames, declared screenshot)${fg.status ? '\n' + fails(fg).join('\n') : ''}`);

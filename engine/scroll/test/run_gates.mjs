@@ -46,17 +46,17 @@ const run = (name, file, args) => {
   process.stdout.write(fails.length ? fails.join('\n') + '\n' : `ALL PASS\n`); if (r.status && !fails.length) process.stdout.write((r.stderr || '').slice(-2000));
   runs.push({ gate: name, args, exit: r.status, fails: fails.slice(0, 40) });
 };
-run('page_rules', 'page_rules.test.mjs', pages);
+run('page_rules', 'page_rules.test.mjs', [...pages, '--widths', '768']); // 768 added 14.12. (owner): tablet width in every width-based gate
 run('hero_dna', 'hero_dna.test.mjs', pages);
-if (xp.length) run('experience a-l', 'experience.test.mjs', xp);
-run('layout_rules A1-A5', 'layout_rules.test.mjs', pages);
+if (xp.length) run('experience a-l', 'experience.test.mjs', [...xp, '--widths', '390,768,1100,1366,1440,1920']);
+run('layout_rules A1-A5', 'layout_rules.test.mjs', [...pages, '--widths', '390,768,1440']);
 run('design_notes', 'design_notes.test.mjs', pages);
 run('no_forms', 'no_forms.test.mjs', pages);
 run('load (first-load weight, image-ready reveals)', 'load.test.mjs', pages);
-run('composition (A1 calm, A2 text place/one heading/mass, A3 demo repetition/mood pictures)', 'composition.test.mjs', [...pages, '--widths', '390,1100,1440,1920']);
-run('typography_hierarchy (ratio, max 3 levels, one-sentence intro, char budgets, no twin paragraphs, heading-intro proximity)', 'typography_hierarchy.test.mjs', [...pages, '--widths', '390,1100,1440,1920']);
+run('composition (A1 calm, A2 text place/one heading/mass, A3 demo repetition/mood pictures)', 'composition.test.mjs', [...pages, '--widths', '390,768,1100,1440,1920']);
+run('typography_hierarchy (ratio, max 3 levels, one-sentence intro, char budgets, no twin paragraphs, heading-intro proximity)', 'typography_hierarchy.test.mjs', [...pages, '--widths', '390,768,1100,1440,1920']);
 run('page_hierarchy (one display, heading ladder, list names, no clipped text, a quiet section)', 'page_hierarchy.test.mjs', [...pages, '--widths', '390,768,1100,1366,1440,1920']);
-run('experience k,l (every page)', 'experience.test.mjs', [...pages, '--only', 'k,l', '--widths', '390,1440']);
+run('experience k,l (every page)', 'experience.test.mjs', [...pages, '--only', 'k,l', '--widths', '390,768,1440']);
 const pass = runs.every(r => r.exit === 0);
 writeFileSync(stampOf(site), JSON.stringify({ site: rel, site_sha256: sha, pages, module_h_pages: xp, pass, at: new Date().toISOString(), runs }, null, 1));
 console.log(`\n${pass ? 'GATES PASS' : 'GATES FAIL'} (${relative(ROOT, stampOf(site))})`);

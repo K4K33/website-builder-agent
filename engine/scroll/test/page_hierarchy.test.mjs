@@ -11,7 +11,8 @@
 // P4 big      headings >= 0.6 x hero (phone 0.75: a phone scale is tighter): at most 2 per page (the hero and the closing).
 // P5 lists    a list item's name (h3/h4/strong/b/dt/[data-name]) is >= 1.35 x its description (phone 1.25), or >= 1.15 x and 200 heavier.
 // P6 clip     no text outside the viewport, no horizontal page scroll, no text cut by an overflow-hidden ancestor or ellipsis.
-// P7 quiet    pages with >= 4 sections have at least one quiet section: its heading <= 0.75 x the largest section heading (not hero/closing).
+// P7 quiet    pages with >= 4 sections have at least one quiet section: its largest text <= 0.75 x the largest such text (not hero/closing);
+//             only a short marked [data-dominant] that is no heading and holds none (an address) is left out.
 //             Judged at >= 900 px only: below that, body >= 18 px and heading/body >= 1.7 (typography_hierarchy) leave no room for a smaller
 //             section heading, so a phone shows quietness by space and weight.
 import { createRequire } from 'node:module';
@@ -81,8 +82,10 @@ const measure = () => {
     }
     if (why) { seen.add(p); clip.push(`${name(p)} ${why}`); }
   }
-  // quiet section: a non-hero, non-closing section whose largest h1-h4 heading is <= quiet x the largest such heading ([data-dominant] content, e.g. an address, is not the heading)
-  const secTop = secs.filter(s => s !== heroSec && s !== closeSec).map(s => Math.max(0, ...heads.filter(h => h.sec === s && /^h[1-4]\b/.test(h.name)).map(h => h.fs))).filter(x => x > 0);
+  // quiet section: a non-hero, non-closing section whose largest text is <= quiet x the largest such text. Only a marked, short,
+  // non-heading [data-dominant] (an address, a number: <= 40 chars, no heading inside) is left out; any other big text counts
+  const exempt = e => { const d = e.closest('[data-dominant]'); return !!d && !d.matches('h1,h2,h3,h4') && !d.querySelector('h1,h2,h3,h4') && !d.closest('h1,h2,h3,h4') && (d.innerText || '').trim().length <= 40; };
+  const secTop = secs.filter(s => s !== heroSec && s !== closeSec).map(s => Math.max(0, ...[...s.querySelectorAll('*')].filter(e => !e.closest(SKIP) && shown(e) && own(e).length > 1 && !exempt(e)).map(fs0))).filter(x => x > 0);
   const quiet = secTop.length ? Math.min(...secTop) / Math.max(...secTop) : null;
   const closing = heads.filter(h => h.closing).sort((a, b) => b.fs - a.fs)[0];
   return { hero, body, lv, sections: secs.length, outside: heads.filter(h => !h.hero && !h.closing && h.fs >= .8 * hero - .01).map(h => `${h.name} ${Math.round(h.fs)}px`),
@@ -107,7 +110,7 @@ for (const w of widths) {
     { const lim = phone ? LIM.bigPhone : LIM.big, big = m.bigs.filter(b => b.r >= lim - 1e-4).map(b => b.t); check(big.length <= LIM.bigMax, `${at}: ${big.length} headings >= ${lim} x hero (<= ${LIM.bigMax})${big.length > LIM.bigMax ? ' — ' + big.join('; ') : ''}`); }
     for (const l of m.lists) { const min = phone ? LIM.listPhone : LIM.list, ok = l.r >= min - 1e-6 || (l.r >= LIM.listWeighted && l.dw >= 200); check(ok, `${at}: list name dominates description ${Math.round(l.nf)}/${Math.round(l.df)}px = ${l.r.toFixed(2)}, weight +${l.dw} (>= ${min}, or >= ${LIM.listWeighted} and +200) [${l.name}]`); }
     check(!m.clip.length, `${at}: no clipped or overflowing text${m.clip.length ? ' — ' + m.clip.join('; ') : ''}`);
-    if (w >= 900 && m.sections >= 4 && m.quiet !== null) check(m.quiet <= LIM.quiet + 1e-6, `${at}: a quiet section (smallest section heading / largest = ${m.quiet.toFixed(2)} <= ${LIM.quiet})`);
+    if (w >= 900 && m.sections >= 4 && m.quiet !== null) check(m.quiet <= LIM.quiet + 1e-6, `${at}: a quiet section (quietest section's largest text / loudest = ${m.quiet.toFixed(2)} <= ${LIM.quiet})`);
   }
   await p.close();
 }

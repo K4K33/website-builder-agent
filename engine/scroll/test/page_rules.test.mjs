@@ -25,6 +25,8 @@ const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 // --widths 821,900,1024 adds in-between desktop widths (all rules run at each); default 390 + 1440
 const argv = process.argv.slice(2), wi = argv.indexOf('--widths');
 const extraWidths = wi >= 0 ? argv.splice(wi, 2)[1].split(',').map(Number) : [];
+// --empty-grid N: sample step of the 'section <= 60 % empty' rule (default 8 px; 24 px aliased with 17-21 px text lines, owner 14.12.)
+const gi = argv.indexOf('--empty-grid'), EMPTY_GRID = gi >= 0 ? +argv.splice(gi, 2)[1] : 8;
 // --require-faq: the source site has an FAQ, so every view must carry one (>= 3); otherwise an FAQ is optional but must match its JSON-LD
 const fi = argv.indexOf('--require-faq'), requireFaq = fi >= 0; if (requireFaq) argv.splice(fi, 1);
 // --report build/report.md: every top-level section must have an id that the build report names (hero type + text model reasoning)
@@ -339,7 +341,7 @@ for (const [w, opts] of Object.entries(sizes)) {
       return { gap: Math.round(gap), gapAt: Math.round(gapAt), worst: worst / H, worstAt: Math.round(worstAt), clipped: [...new Set(clipped)], spill: [...new Set(spill)], broken: [...new Set(broken)], small: [...new Set(small)].slice(0, 6), tagHits, hero: hero ? hero.dataset.hero : null, heroComp: hero ? hero.dataset.composition || '' : '', faq, ldQ };
     });
     // --- 5.12. V10 rules: small text, bands, body size, empty area <= 60 %, text model per section ---
-    const sec = await page.evaluate(async () => {
+    const sec = await page.evaluate(async G => {
       const view = document.querySelector('[data-view].on') || document.querySelector('main') || document.body, vw = innerWidth;
       const effOp = el => { let o = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') return 0; o *= +cs.opacity; } return o; };
       const ownText = el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 1);
@@ -365,12 +367,12 @@ for (const [w, opts] of Object.entries(sizes)) {
         const vis = el => el.matches('img, picture, iframe, canvas, video, svg, figure, [data-demo-frame]') || !!el.querySelector('img, picture, iframe, canvas, video, [data-demo-frame]');
         const caps = [...s.querySelectorAll('figcaption, p, small, span, div')].filter(e => e.textContent.trim().length > 1 && effOp(e) > .1 && !e.closest('[data-allow-small], [data-allow-band]') && e.textContent.trim().length < 220
           && parseFloat(getComputedStyle(e).fontSize) * scale(e) < 16 && e.previousElementSibling && vis(e.previousElementSibling)).map(e => e.textContent.trim().slice(0, 24));
-        // covered area: tight text line boxes (Range client rects) + visual boxes, sampled on a 24 px grid inside the section box
+        // covered area: tight text line boxes (Range client rects) + visual boxes, sampled on a G px grid (EMPTY_GRID) inside the section box
         const rects = [];
         for (const e of texts) for (const n of e.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { const r = document.createRange(); r.selectNodeContents(n); for (const q of r.getClientRects()) rects.push(q); }
         for (const e of [...visuals, ...bgs]) rects.push(e.getBoundingClientRect());
         let tot = 0, cov = 0;
-        for (let y = box.top + 12; y < box.bottom; y += 24) for (let x = box.left + 12; x < box.right; x += 24) { tot++; if (rects.some(q => x >= q.left && x <= q.right && y >= q.top && y <= q.bottom)) cov++; }
+        for (let y = box.top + G / 2; y < box.bottom; y += G) for (let x = box.left + G / 2; x < box.right; x += G) { tot++; if (rects.some(q => x >= q.left && x <= q.right && y >= q.top && y <= q.bottom)) cov++; }
         const cut = [], overShot = [];
         // text may sit on a picture only if the picture is declared text-free ([data-text-free]); posters/screenshots hold their own text
         const shots = [...s.querySelectorAll('img')].filter(e => effOp(e) > .1 && !decor(e) && !e.closest('[data-text-free]') && !e.hasAttribute('data-text-free')).map(e => Object.assign(e.getBoundingClientRect().toJSON(), { el: e }));
@@ -404,7 +406,7 @@ for (const [w, opts] of Object.entries(sizes)) {
         out.push({ name, id: s.id, model: s.dataset.textModel || null, small: [...new Set(small)].slice(0, 4), bodySmall: [...new Set(bodySmall)].slice(0, 3), band, caps: [...new Set(caps)].slice(0, 3), cut: [...new Set(cut)].slice(0, 4), overlap: [...new Set(overlap)].slice(0, 4), overShot: [...new Set(overShot)].slice(0, 4), empty: tot ? 1 - cov / tot : 0 });
       }
       scrollTo(0, 0); return out;
-    });
+    }, EMPTY_GRID);
     const fails = (f, fmt) => sec.filter(f).map(fmt);
     check(!fails(x => x.small.length, x => 1).length, `${tag} no text under 14px effective outside [data-allow-small]${fails(x => x.small.length, x => ` [${x.name}: ${x.small.join(' | ')}]`).join('')}`);
     check(!fails(x => x.bodySmall.length, x => 1).length, `${tag} body text >= ${page.viewportSize().width >= 1024 ? 18 : 16}px${fails(x => x.bodySmall.length, x => ` [${x.name}: ${x.bodySmall.join(' | ')}]`).join('')}`);
@@ -413,7 +415,7 @@ for (const [w, opts] of Object.entries(sizes)) {
     check(!fails(x => x.overlap.length, x => 1).length, `${tag} no two text lines overlap${fails(x => x.overlap.length, x => ` [${x.name}: ${x.overlap.join(' | ')}]`).join('')}`);
     check(!fails(x => x.overShot.length, x => 1).length, `${tag} text sits on a picture only if it is declared text-free ([data-text-free])${fails(x => x.overShot.length, x => ` [${x.name}: ${x.overShot.join(' | ')}]`).join('')}`);
     check(!fails(x => x.band, x => 1).length, `${tag} no label bands between blocks${fails(x => x.band, x => ` [${x.name}]`).join('')}`);
-    check(!fails(x => x.empty > .6, x => 1).length, `${tag} every section <= 60 % empty (text line boxes + visuals sampled on a 24px grid)${fails(x => x.empty > .6, x => ` [${x.name} ${(x.empty * 100).toFixed(0)} %]`).join('')}`);
+    check(!fails(x => x.empty > .6, x => 1).length, `${tag} every section <= 60 % empty (text line boxes + visuals sampled on a ${EMPTY_GRID}px grid)${fails(x => x.empty > .6, x => ` [${x.name} ${(x.empty * 100).toFixed(0)} %]`).join('')}`);
     if (reportText) {
       check(sec.every(x => x.model), `${tag} every section declares data-text-model${fails(x => !x.model, x => ` [${x.name}]`).join('')}`);
       check(sec.every(x => x.id && reportText.includes(x.id)), `${tag} build report names every section id (hero + text model reasoning)${fails(x => !(x.id && reportText.includes(x.id)), x => ` [${x.name}]`).join('')}`);
