@@ -1,8 +1,10 @@
 // Composition, calm and repetition (owner 11.12.2026, kierros 4). Applies to every client site.
 //   node engine/scroll/test/composition.test.mjs <site>/index.html page.html [page.html ...] [--widths 390,1440]
 // Sections = top-level <section> elements in <main>. Measured with reduced motion (final state), file:// load.
-// A2a side    (>= 1100 px) the dominant text of each section sits left (< .2 of the content width), indent (.2-.4),
-//             right (> .4) or center (text-align center); at most 2 consecutive sections in the same place.
+// A2a side    (>= 1100 px) the content blocks of each section (paragraphs, lists, pictures, columns: everything visible
+//             outside the dominant heading) sit left, center or right, or spread wide (> .6 of the content width, no side);
+//             at most 2 consecutive sections with all content on the same side. Headings may all stay left (owner 14.12.2026,
+//             kierros 9; before that the heading's own place was measured). A section with no content but its heading: NOTE.
 // A2b one     the largest text of a section is its h1/h2 or inside [data-dominant], no other text is as large, and it is
 //     dominant >= 1.4x the next size at >= 900 px, >= 1.25x below (two steps of a 1.2 scale; phone scales are compressed).
 // A2c mass    consecutive paragraphs / list items without a heading between: <= 280 characters, or <= 560 when the run
@@ -51,8 +53,21 @@ const measure = (slugs) => {
       const sr = s.getBoundingClientRect(), cs = getComputedStyle(s), wrap = s.querySelector(':scope > .wrap') || s, ws = getComputedStyle(wrap), wr = wrap.getBoundingClientRect();
       const cl = wr.left + parseFloat(ws.paddingLeft), cw = wr.width - parseFloat(ws.paddingLeft) - parseFloat(ws.paddingRight);
       const hr = unit.getBoundingClientRect(), rel = (hr.left - cl) / cw;
-      o.side = getComputedStyle(top.e).textAlign === 'center' && Math.abs((hr.left + hr.right) / 2 - (cl + cw / 2)) < cw * .1 ? 'center' : rel < .2 ? 'left' : rel > .4 ? 'right' : 'indent';
-      o.rel = +rel.toFixed(2);
+      o.head = getComputedStyle(top.e).textAlign === 'center' && Math.abs((hr.left + hr.right) / 2 - (cl + cw / 2)) < cw * .1 ? 'center' : rel < .2 ? 'left' : rel > .4 ? 'right' : 'indent';
+      // A2a (owner 14.12., kierros 9): the place of the content blocks (paragraphs, lists, pictures, columns), not of the heading.
+      // Content = visible text or media outside the dominant heading unit. Spread over > .6 of the width = wide (no side).
+      const MEDIA = 'img,picture,video,canvas,svg,input,textarea,select,details,a.btn,[data-cta],[data-demo-frame],[data-demo-thumb]';
+      const blocks = [...s.querySelectorAll('*')].filter(e => shown(e) && !unit.contains(e) && !e.contains(unit) && !e.closest('[aria-hidden="true"],.sr-only') && !e.parentElement.closest('svg')
+        && (e.matches(MEDIA) || own(e))).flatMap(e => {
+          if (e.matches(MEDIA)) return [e.getBoundingClientRect()];
+          // text: the line boxes of its own text, not the block box (a short line in a full-width <p> sits on one side)
+          return [...e.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).flatMap(n => { const r = document.createRange(); r.selectNodeContents(n); return [...r.getClientRects()]; });
+        }).filter(r => r.width > 0 && r.height > 0);
+      if (blocks.length) {
+        const L = (Math.min(...blocks.map(r => r.left)) - cl) / cw, R = (Math.max(...blocks.map(r => r.right)) - cl) / cw, mid = (L + R) / 2;
+        o.side = R - L > .6 ? 'wide' : Math.abs(mid - .5) < .1 ? 'center' : mid < .5 ? 'left' : 'right';
+        o.rel = `${L.toFixed(2)}-${R.toFixed(2)}`;
+      } else { o.side = null; o.rel = 'no content apart from the heading'; }
     }
     // text mass
     let run = 0, hl = false, worst = { n: 0, over: -1e9 };
@@ -105,8 +120,9 @@ for (const w of widths) {
       if (s.gap != null) check(s.gap >= g0 && s.gap <= g1, `${at} #${s.id}: space above ${s.gap} px (${g0}-${g1})`);
     });
     if (wide) {
-      let n = 1; secs.forEach((s, i) => { if (i && s.side && s.side === secs[i - 1].side) n++; else n = 1;
-        check(n <= LIM.side, `${at} #${s.id}: text place ${s.side} (${s.rel}), ${n} in a row (<= ${LIM.side})`); });
+      let n = 1; secs.forEach((s, i) => { if (i && s.side && s.side !== 'wide' && s.side === secs[i - 1].side) n++; else n = 1;
+        if (s.top && !s.side) console.log(`NOTE  ${at} #${s.id}: content place not judged (${s.rel})`);
+        else if (s.side) check(n <= LIM.side, `${at} #${s.id}: content place ${s.side} (${s.rel} of the width; heading ${s.head}), ${n} in a row (<= ${LIM.side})`); });
     }
     if (w === widths[0]) {
       for (const [sl, r] of Object.entries(rep)) { check(r.n <= LIM.nPage, `${pg}: demo "${sl}" ${r.n} times (${r.words} named, ${r.pics} pictures ${r.where}; <= ${LIM.nPage} per page)`); site_rep[sl] = (site_rep[sl] || 0) + r.n; }

@@ -13,6 +13,8 @@
 // P6 clip     no text outside the viewport, no horizontal page scroll, no text cut by an overflow-hidden ancestor or ellipsis.
 // P7 quiet    pages with >= 4 sections have at least one quiet section: its largest text <= 0.75 x the largest such text (not hero/closing);
 //             only a short marked [data-dominant] that is no heading and holds none (an address) is left out.
+//             Or (owner 14.12.2026, kierros 9): every such section's largest text is one size (±2 px) and the closing heading is
+//             >= 1.4 x that size; sizes that are nearly but not quite equal (56 vs 50 px) fail both ways.
 //             Judged at >= 900 px only: below that, body >= 18 px and heading/body >= 1.7 (typography_hierarchy) leave no room for a smaller
 //             section heading, so a phone shows quietness by space and weight.
 import { createRequire } from 'node:module';
@@ -20,7 +22,7 @@ import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
-export const LIM = { same: 1.1, step: 1.5, stepPhone: 1.3, body: 2.2, bodyPhone: 1.7, display: 0.8, closing: 0.75, big: 0.6, bigPhone: 0.75, bigMax: 2, list: 1.35, listPhone: 1.25, listWeighted: 1.15, quiet: 0.75, maxLevels: 5, minLevels: 2 };
+export const LIM = { same: 1.1, step: 1.5, stepPhone: 1.3, body: 2.2, bodyPhone: 1.7, display: 0.8, closing: 0.75, big: 0.6, bigPhone: 0.75, bigMax: 2, list: 1.35, listPhone: 1.25, listWeighted: 1.15, quiet: 0.75, sameSec: 2, closeOverSec: 1.4, maxLevels: 5, minLevels: 2 };
 const args = process.argv.slice(2), table = args.includes('--table'); if (table) args.splice(args.indexOf('--table'), 1);
 const wi = args.indexOf('--widths'), widths = wi >= 0 ? args.splice(wi, 2)[1].split(',').map(Number) : [390, 768, 1100, 1366, 1440, 1920];
 const [home, ...pages] = args;
@@ -90,7 +92,7 @@ const measure = () => {
   const closing = heads.filter(h => h.closing).sort((a, b) => b.fs - a.fs)[0];
   return { hero, body, lv, sections: secs.length, outside: heads.filter(h => !h.hero && !h.closing && h.fs >= .8 * hero - .01).map(h => `${h.name} ${Math.round(h.fs)}px`),
     closing: closing ? { fs: closing.fs, name: closing.name } : null, bigs: heads.map(h => ({ r: h.fs / hero, t: `${h.name} ${Math.round(h.fs)}px` })),
-    lists, clip: clip.slice(0, 12), quiet, all: heads.map(h => ({ name: h.name, fs: Math.round(h.fs), hero: h.hero, closing: h.closing })) };
+    lists, clip: clip.slice(0, 12), quiet, secRange: secTop.length ? [Math.min(...secTop), Math.max(...secTop)] : [0, 0], all: heads.map(h => ({ name: h.name, fs: Math.round(h.fs), hero: h.hero, closing: h.closing })) };
 };
 
 const browser = await chromium.launch(), rows = [];
@@ -110,7 +112,13 @@ for (const w of widths) {
     { const lim = phone ? LIM.bigPhone : LIM.big, big = m.bigs.filter(b => b.r >= lim - 1e-4).map(b => b.t); check(big.length <= LIM.bigMax, `${at}: ${big.length} headings >= ${lim} x hero (<= ${LIM.bigMax})${big.length > LIM.bigMax ? ' — ' + big.join('; ') : ''}`); }
     for (const l of m.lists) { const min = phone ? LIM.listPhone : LIM.list, ok = l.r >= min - 1e-6 || (l.r >= LIM.listWeighted && l.dw >= 200); check(ok, `${at}: list name dominates description ${Math.round(l.nf)}/${Math.round(l.df)}px = ${l.r.toFixed(2)}, weight +${l.dw} (>= ${min}, or >= ${LIM.listWeighted} and +200) [${l.name}]`); }
     check(!m.clip.length, `${at}: no clipped or overflowing text${m.clip.length ? ' — ' + m.clip.join('; ') : ''}`);
-    if (w >= 900 && m.sections >= 4 && m.quiet !== null) check(m.quiet <= LIM.quiet + 1e-6, `${at}: a quiet section (quietest section's largest text / loudest = ${m.quiet.toFixed(2)} <= ${LIM.quiet})`);
+    if (w >= 900 && m.sections >= 4 && m.quiet !== null) {
+      // owner 14.12. (kierros 9): one section-heading size (±2 px) is allowed instead of a quiet section, but then the closing
+      // carries the page's contrast: >= 1.4 x that size. Nearly equal (e.g. 56 vs 50 px) is neither and fails.
+      const [lo, hi] = m.secRange, same = hi - lo <= LIM.sameSec + 1e-6;
+      if (same) check(!!m.closing && m.closing.fs >= LIM.closeOverSec * hi - .5, `${at}: a quiet section: one section-heading size ${Math.round(lo)}-${Math.round(hi)}px (±${LIM.sameSec}), so the closing ${m.closing ? Math.round(m.closing.fs) + 'px [' + m.closing.name + ']' : '(none)'} >= ${LIM.closeOverSec} x ${Math.round(hi)}px`);
+      else check(m.quiet <= LIM.quiet + 1e-6, `${at}: a quiet section (quietest section's largest text / loudest = ${m.quiet.toFixed(2)} <= ${LIM.quiet}; or one size ±${LIM.sameSec} px: here ${Math.round(lo)}-${Math.round(hi)}px)`);
+    }
   }
   await p.close();
 }

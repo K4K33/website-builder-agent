@@ -754,3 +754,82 @@ html.xp-bar-light .xp .bar nav a[aria-current]{box-shadow:inset 0 -2px currentCo
 @media(min-width:761px) and (max-width:1099px){.vb .th{grid-template-columns:repeat(2,minmax(0,calc((30vh - 76px) * 2.2258)))}}
 @media(min-width:761px) and (max-width:899px){.xp-home #aloita .sec-h{font-size:calc(var(--hero) * .74)!important}}
 @media(min-width:761px) and (max-width:1099px){.xp-home #aloita{margin-top:52px!important}}
+/* ===== Kierros 9 (omistajan päätös 14.12.): yksi osio-otsikkokoko kaikilla sivuilla (390: 32 px, 1440: 56 px, lineaarinen,
+   yläraja 68 px), osio-otsikot vasemmalla. Sivun kontrasti tulee lopetuksesta: etusivulla 0,746 × hero (1440: 101 px), muilla
+   ≥ 900 px:ssä 1,42 × osio-otsikko. Alaotsikot osio-otsikko / 1,52 (puhelimella h4-portaan kokoiset), leipä puhelimella 18 px.
+   --h2 jää ennalleen (leipä johdetaan siitä); :not(#aloita) nostaa säännön sivukohtaisten id-sääntöjen yli. ===== */
+.xp{--sec:clamp(32px,max(calc(23.1px + 2.286vw),3.889vw),76px);--close:calc(var(--hero) * .746);--closeS:min(calc(var(--sec) * 1.8),calc(var(--hero) * .74));--h3:calc(var(--sec) / 1.52)}
+@media(max-width:899px){.xp{--h3:calc(var(--h4) * 1.09);--closeS:var(--sec)}.xp.xp-hin #ehdot .tm li b{font-size:var(--h3)!important}}
+/* tarvittavien asioiden nimet alaotsikon kokoisina: nimi ≥ 1,15 × kuvaus */
+.xp.xp-pro #tarvitsemme .nd h3{font-size:var(--h3)!important}
+@media(max-width:760px){.xp{--body:18px}.xp main p,.xp main li,.xp.xp-home #prosessi .st p,.xp main .faq p{font-size:18px!important}.xp main :is(#ukk,#kysyttya) .faq summary{font-size:18px!important;font-weight:600}}
+.xp main>section:not(:first-of-type):not(#aloita) :is(h2,.sec-h){font-size:var(--sec)!important;text-align:left!important;justify-self:start!important;margin-inline:0!important}
+.xp.xp-home #aloita .sec-h{font-size:var(--close)!important}
+/* :not(#z) ohittaa yleisen osio-otsikkosäännön (id + 3 luokkaa) */
+.xp.xp-pal #aloita .say,.xp.xp-pro #sitoumus:not(#z) h2,.xp.xp-hin #ukk:not(#z) h2,.xp.xp-yht #kysyttya:not(#z) h2{font-size:var(--closeS)!important;line-height:1}
+.xp.xp-pal #aloita .wrap{justify-items:start!important;text-align:left!important}
+.xp.xp-pal #aloita .say,.xp.xp-pal #aloita .btn{margin-left:0!important}
+/* yhteystiedot: otsikko hallitsee, osoite alaotsikon kokoisena (ei enää data-dominant), pino vasemmalle */
+.xp.xp-yht #yhteystiedot .wrap{display:grid;grid-template-columns:minmax(0,1fr)!important;row-gap:clamp(8px,1vw,16px);justify-items:start;text-align:left;align-items:start}
+.xp.xp-yht #yhteystiedot .wrap>*{grid-column:1!important;grid-row:auto!important}
+.xp.xp-yht #yhteystiedot .addr{font-size:var(--h3)!important}
+/* yhteyden hero kantaa lopetuksen: lopetus ≤ 0,75 × hero */
+@media(min-width:900px){.xp.xp-yht{--hero:max(clamp(72px,5.4vw,108px),calc(var(--sec) * 1.95))}}
+/* kysymysosiot lopetuksena: otsikko kysymysten yläpuolelle, ettei iso otsikko ahtaudu kapeaan palstaan */
+@media(min-width:900px){.xp:is(.xp-hin,.xp-yht) :is(#ukk,#kysyttya) .wrap{grid-template-columns:minmax(0,1fr)!important}.xp:is(.xp-hin,.xp-yht) :is(#ukk,#kysyttya) .wrap>*{grid-column:1!important;grid-row:auto!important}}
+.xp.xp-home #esimerkit .sec-h{text-align:left;justify-self:start}
+.xp.xp-hin #ehdot .wrap{text-align:left;justify-items:start}
+.xp.xp-hin #ehdot :is(.tm,.tm li,.ask-q){text-align:left;justify-self:start;justify-items:start;margin-inline:0}
+/* tarvitsemme: otsikko kohteiden yläpuolelle kaikilla leveyksillä (sivupalstassa se ahtautui 1100 px:llä päällekkäin) */
+.xp.xp-pro #tarvitsemme .wrap{grid-template-columns:minmax(0,1fr)!important}
+.xp.xp-pro #tarvitsemme .wrap>*{grid-column:1!important;grid-row:auto!important}
+@media(min-width:1100px){
+  .xp.xp-hin #ehdot .wrap{grid-template-columns:minmax(0,3fr) minmax(0,9fr)}
+  .xp.xp-hin #ehdot h2{grid-column:1}.xp.xp-hin #ehdot .tm{grid-column:2;grid-row:1/3}.xp.xp-hin #ehdot .ask-q{grid-column:1}
+}
+/* yhteyden hero kasvoi lopetuksen takia (≥ 1,9 × osio-otsikko): otsikko koko leveydelle, lomake sen alle,
+   koska sivupalstaan iso otsikko ei mahdu ("yrityksestäsi," meni lomakkeen päälle). */
+@media(min-width:900px){
+  .xp.xp-yht .ph20 .wrap{grid-template-columns:minmax(0,1fr)!important}
+  .xp.xp-yht .ph20 h1{max-width:none!important}
+  .xp.xp-yht .ph20 .tx p{max-width:44ch}
+}
+/* tyhjyys ≤ 60 % sommittelulla (kierros 9): pienempi otsikko jätti lyhyet rivit leveään tilaan */
+@media(min-width:900px){
+  .xp.xp-yht #yhteystiedot .wrap{grid-template-columns:auto minmax(0,1fr)!important;column-gap:clamp(32px,4vw,80px);row-gap:clamp(8px,1vw,14px);align-items:baseline}
+  .xp.xp-yht #yhteystiedot .wrap>h2{grid-column:1/-1!important;grid-row:1!important}
+  .xp.xp-yht #yhteystiedot .wrap>.addr{grid-column:1!important;grid-row:2!important}
+  .xp.xp-yht #yhteystiedot .wrap>p{grid-column:2!important;grid-row:2!important;font-size:var(--lead)!important}
+  .xp:is(.xp-hin,.xp-yht) :is(#ukk,#kysyttya) .wrap{row-gap:clamp(16px,1.6vw,28px)!important}
+  .xp.xp-hin #laajempi .ex p{font-size:var(--lead)!important}
+}
+@media(min-width:1100px){
+  .xp.xp-hin #ehdot .wrap{grid-template-columns:auto minmax(0,1fr)!important;align-items:start}
+  .xp.xp-hin #ehdot h2{grid-column:1!important;grid-row:1!important;white-space:nowrap}
+  .xp.xp-hin #ehdot .tm{grid-column:2!important;grid-row:1/3!important}
+  .xp.xp-hin #ehdot .ask-q{grid-column:1!important;grid-row:2!important;margin-top:16px!important}
+}
+@media(min-width:1100px){.xp.xp-home #prosessi .st p{font-size:var(--lead)!important}}
+@media(min-width:761px){.xp.xp-hin #laajempi .tx p{font-size:var(--lead)!important}}
+/* tabletti 761–899: puhelimen porras 1,3 sallii alaotsikon sec/1,32; lopetus erottuu myös tabletilla (≤ 0,74 × hero) */
+@media(min-width:761px) and (max-width:899px){.xp{--h3:calc(var(--sec) / 1.32);--closeS:min(calc(var(--sec) * 1.6),calc(var(--hero) * .74))}.xp.xp-hin #laajempi .ex p{font-size:var(--lead)!important}}
+/* ≥ 1600: leveissä palstoissa lyhyet rivit jättivät tilaa tyhjäksi; teksti isommaksi ja yhteystiedot yhdelle riville */
+/* palvelujen lopetus on kahden virkkeen kappale: 1,42 × osio-otsikko riittää erottumaan */
+.xp.xp-pal #aloita .say{font-size:min(calc(var(--sec) * 1.42),var(--closeS))!important}
+@media(min-width:1600px){
+  .xp.xp-yht #yhteystiedot .wrap{grid-template-columns:auto minmax(0,1fr)!important;align-items:center}
+  .xp.xp-yht #yhteystiedot .wrap>h2{grid-column:1!important;grid-row:1/3!important}
+  .xp.xp-yht #yhteystiedot .wrap>.addr{grid-column:2!important;grid-row:1!important}
+  .xp.xp-yht #yhteystiedot .wrap>p{grid-column:2!important;grid-row:2!important}
+  .xp.xp-home #prosessi .st p{font-size:26px!important}.xp.xp-hin #laajempi .tx p{font-size:28px!important}
+  .xp.xp-pro #tarvitsemme .nd p,.xp.xp-hin #laajempi .ex p{font-size:24px!important}
+}
+/* hinta sovitaan: kapeampi otsikkopalsta, lisäpalvelut leveämpään palstaan yhdelle riville (tyhjyys ≤ 60 %) */
+@media(min-width:1100px){.xp.xp-hin #laajempi .wrap{grid-template-columns:minmax(0,4fr) minmax(0,8fr)!important;align-items:start!important}.xp.xp-hin #laajempi :is(.ex,.tx) p{font-size:21px!important}}
+@media(min-width:1600px){.xp.xp-hin #laajempi :is(.ex,.tx) p{font-size:24px!important}}
+/* tabletti 761–899: osio-otsikko 47 px (lineaarinen 41 px jätti otsikon ja vaiheiden rivit harvoiksi, tyhjyys 63 %);
+   väli 761–1099 vähintään 47 px, jolloin koko kasvaa tasaisesti 1100 px:n 48 px:iin. Yhteyden hero 64 px tabletilla,
+   jotta otsikot jäävät alle 0,75 × hero. */
+@media(min-width:761px) and (max-width:1099px){.xp{--sec:max(47px,calc(23.1px + 2.286vw))}}
+@media(min-width:761px) and (max-width:899px){.xp.xp-yht{--hero:64px}}
+@media(min-width:1100px) and (max-width:1599px){.xp.xp-home main>#aloita{margin-top:72px}}
