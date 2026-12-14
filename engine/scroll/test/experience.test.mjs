@@ -16,7 +16,8 @@
 // Owner 8.12.2026, second round:
 //  h  top bar: nothing shows through a fixed/sticky bar (opaque background, no gradient) and no text sits on top of it, at every scroll stop
 //  i  no separate caption under 18 px right under a picture or heading (only the "Havainnekuva..." label)
-//  j  home page (the first path): the section(s) holding demo frames or thumbnails take <= 25 % of the page height,
+//  j  home page (the first path): demo frames, thumbnails and [data-compare] strips (their own boxes, vertical spans merged,
+//     wherever they sit; owner 14.12.) take <= 25 % of the page height,
 //     and the row of demos is <= 55 % of the viewport height
 //     owner 11.12.: on a services page (<main data-page="palvelut">) demos sit inside the service they illustrate; all demo frames/thumbnails
 //     (with their figure) take <= 10 % of the page height and each <= 30 % of the viewport height
@@ -160,9 +161,13 @@ const ONCE = () => {
   // j: demo sections and the row of demos
   const secs = new Set([...document.querySelectorAll('[data-demos],[data-demo-frame],[data-demo-thumb]')].map(e => e.hasAttribute('data-demos') ? e : e.closest('section')).filter(Boolean));
   const demos = [...secs].map(s => { const u = X.union([...s.querySelectorAll('[data-demo-frame],[data-demo-thumb]')]); return { id: s.id || s.className, h: s.getBoundingClientRect().height, row: u ? u.b - u.t : 0 }; });
+  // owner 14.12.: the demo share is the pictures' own boxes (frames, thumbnails, [data-compare] strips), wherever they sit, not the whole section;
+  // their vertical spans are merged so side-by-side pictures count once
+  const spans = [...document.querySelectorAll('[data-demo-frame],[data-demo-thumb],[data-compare]')].filter(e => X.shown(e)).map(e => { const r = e.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; }).filter(([t, b]) => b > t).sort((p, q) => p[0] - q[0]);
+  let demoH = 0, cur = null; for (const [t, b] of spans) { if (cur && t <= cur[1]) cur[1] = Math.max(cur[1], b); else { if (cur) demoH += cur[1] - cur[0]; cur = [t, b]; } } if (cur) demoH += cur[1] - cur[0];
   // j2: a services page (<main data-page="palvelut">): every demo frame/thumbnail, with its figure, sums to <= 10 % of the page, each <= 30 % of the screen
   const svc = !!document.querySelector('main[data-page="palvelut"]'), svcDemos = svc ? [...new Set([...document.querySelectorAll('[data-demo-frame],[data-demo-thumb]')].map(e => e.closest('figure') || e))].map(e => e.getBoundingClientRect().height) : [];
-  return { small: [...new Set(small)].slice(0, 5), tones: [...bad].slice(0, 5), caps: [...new Set(caps)].slice(0, 5), demos, svc, svcDemos, H: document.documentElement.scrollHeight, vh: innerHeight };
+  return { small: [...new Set(small)].slice(0, 5), tones: [...bad].slice(0, 5), caps: [...new Set(caps)].slice(0, 5), demos, demoH, svc, svcDemos, H: document.documentElement.scrollHeight, vh: innerHeight };
 };
 const ANIMS = () => {
   const out = [], undecl = []; let running = 0;
@@ -240,8 +245,8 @@ for (const pg of pages) {
     if (only.has('f')) check(cover.length === 0, `${tag} f: demo frames cover no text, button or other frame${cover.length ? ' - ' + [...new Set(cover)].slice(0, 3).join(' | ') : ''}`);
     if (only.has('h')) check(barBad.length === 0, `${tag} h: nothing shows through or sits on the top bar${barBad.length ? ' - ' + [...new Set(barBad)].slice(0, 3).join(' | ') : ''}`);
     if (only.has('i')) check(once.caps.length === 0, `${tag} i: no caption under 18 px below a picture or heading${once.caps.length ? ' - ' + once.caps.join(' | ') : ''}`);
-    if (only.has('j') && pg === home) { const badJ = once.demos.filter(d => d.h > once.H * .25 || d.row > once.vh * .55);
-      check(badJ.length === 0, `${tag} j: demos take <= 25 % of the home page and one row <= 55 % of the screen (${once.demos.map(d => `${d.id} ${(d.h / once.H * 100).toFixed(0)} %, row ${(d.row / once.vh * 100).toFixed(0)} % vh`).join('; ') || 'no demos'})`); }
+    if (only.has('j') && pg === home) { const badJ = once.demos.filter(d => d.row > once.vh * .55);
+      check(once.demoH <= once.H * .25 && badJ.length === 0, `${tag} j: demo pictures take <= 25 % of the home page (${(once.demoH / once.H * 100).toFixed(1)} %; was per section: ${once.demos.map(d => `${d.id} ${(d.h / once.H * 100).toFixed(0)} %`).join(', ') || '-'}) and one row <= 55 % of the screen (${once.demos.map(d => `${d.id} ${(d.row / once.vh * 100).toFixed(0)} % vh`).join('; ') || 'no demos'})`); }
     if (only.has('j') && once.svc) { const sum = once.svcDemos.reduce((a, h) => a + h, 0), big = once.svcDemos.filter(h => h > once.vh * .3);
       check(sum <= once.H * .1 && big.length === 0, `${tag} j: services page - demos <= 10 % of the page (${(sum / once.H * 100).toFixed(1)} %) and each <= 30 % of the screen (${once.svcDemos.map(h => (h / once.vh * 100).toFixed(0) + ' %').join(', ') || 'no demos'})`); }
     if (only.has('k')) check(undecl.size === 0, `${tag} k: every animation says what it shows (data-depicts)${undecl.size ? ' - ' + [...undecl].slice(0, 4).join(' | ') : ''}`);
