@@ -59,6 +59,9 @@ run('typography_hierarchy (ratio, max 3 levels, one-sentence intro, char budgets
 run('page_hierarchy (one display, heading ladder, list names, no clipped text, a quiet section)', 'page_hierarchy.test.mjs', [...pages, '--widths', '390,768,1100,1366,1440,1920']);
 run('details (D1 side-by-side top line, D2 FAQ lines, D4 one card interaction)', 'details.test.mjs', [...pages, '--widths', '390,768,1100,1366,1440,1920']);
 run('signature (exactly one signature moment, plays once, reduced motion)', 'signature.test.mjs', pages);
+run('proof (only measured numbers from build data, no unsourced claims, reviews or logos)', 'proof.test.mjs', pages);
+// demo_shots.test.mjs (kierros 11 B5) is written and self-tested but NOT YET here: it fails today's demo pictures (slogans, unsourced
+// sentences, half-empty pictures); switched on once the owner decides how the demos are fixed.
 run('experience k,l (every page)', 'experience.test.mjs', [...pages, '--only', 'k,l', '--widths', '390,768,1440']);
 const pass = runs.every(r => r.exit === 0), exemptions = [...new Set(runs.flatMap(r => r.exemptions || []))];
 const label = !pass ? 'GATES FAIL' : exemptions.length ? `GATES PASS vapautuksella (${exemptions.map(e => e.replace(/^EXEMPT\s+/, '').split(':')[0]).join('; ')})` : 'GATES PASS';

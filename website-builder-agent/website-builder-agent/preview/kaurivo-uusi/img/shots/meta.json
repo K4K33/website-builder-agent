@@ -7,7 +7,8 @@
   "contains": [
    "kuura-sali.webp"
   ],
-  "form": false
+  "form": false,
+  "from": "demot/kuura.html#koti"
  },
  "kuura-hero-s": {
   "w": 358,
@@ -17,7 +18,8 @@
   "contains": [
    "kuura-sali.webp"
   ],
-  "form": false
+  "form": false,
+  "from": "demot/kuura.html#koti"
  },
  "ahven-phone": {
   "w": 320,
@@ -53,7 +55,8 @@
   "contains": [
    "kuura-kattaus.webp"
   ],
-  "form": false
+  "form": false,
+  "from": "demot/kuura.html#ruoka"
  },
  "siru-palvelut": {
   "w": 1280,
@@ -63,7 +66,8 @@
    "siru-tuoli.webp"
   ],
   "clip": "element",
-  "form": false
+  "form": false,
+  "from": "demot/siru.html#palvelut"
  },
  "ahven-jalki": {
   "w": 1280,
@@ -73,7 +77,8 @@
    "ahven-laatat.webp"
   ],
   "clip": "element",
-  "form": false
+  "form": false,
+  "from": "demot/ahven.html#jalki"
  },
  "siru-uusi": {
   "w": 966,
@@ -81,7 +86,8 @@
   "clip": "element",
   "keep": "",
   "contains": [],
-  "form": false
+  "form": false,
+  "from": "demot/siru.html#koti"
  },
  "siru-vanha": {
   "w": 966,
@@ -90,7 +96,8 @@
   "keep": "",
   "contains": [],
   "source": "v10 siru-old-d.webp, rajattu vanhan sivun laatikkoon + sivun taustaa",
-  "form": false
+  "form": false,
+  "from": "before"
  },
  "ahven-alku": {
   "w": 1280,
@@ -98,7 +105,8 @@
   "clip": "element",
   "keep": "64,12,1059,380",
   "contains": [],
-  "form": false
+  "form": false,
+  "from": "demot/ahven.html#koti"
  },
  "siru-varaus": {
   "w": 1280,
@@ -178,7 +186,8 @@
   "clip": "screen",
   "contains": [],
   "form": false,
-  "source": "demot/kuura.html, puhelinnäkymä 320x384 osiosta"
+  "source": "demot/kuura.html, puhelinnäkymä 320x384 osiosta",
+  "from": "demot/kuura.html#ruoka"
  },
  "siru-palvelut-p": {
   "w": 320,
@@ -186,7 +195,8 @@
   "clip": "screen",
   "contains": [],
   "form": false,
-  "source": "demot/siru.html, puhelinnäkymä 320x384 osiosta"
+  "source": "demot/siru.html, puhelinnäkymä 320x384 osiosta",
+  "from": "demot/siru.html#palvelut"
  },
  "ahven-jalki-p": {
   "w": 320,
@@ -196,6 +206,7 @@
    "ahven-laatat.webp"
   ],
   "form": false,
-  "source": "demot/ahven.html, puhelinnäkymä 320x384 osiosta"
+  "source": "demot/ahven.html, puhelinnäkymä 320x384 osiosta",
+  "from": "demot/ahven.html#jalki"
  }
 }
