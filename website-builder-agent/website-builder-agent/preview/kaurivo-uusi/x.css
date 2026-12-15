@@ -682,8 +682,7 @@ html.xp-bar-light .xp .bar nav a[aria-current]{box-shadow:inset 0 -2px currentCo
 }
 /* ===== Kierros 8k: hero B (omistaja 14.12., tilapäinen): otsikko koko leveydellä, alla täysleveä ennen/jälkeen-nauha (H11) ===== */
 .xh.hb{min-height:0;display:block;padding:clamp(28px,4.4vw,72px) 0 0}
-.hb h1{max-width:none}
-.hb h1>span{display:inline}
+.hb h1{max-width:none} /* rivit omille riveilleen kaikille (omistaja 15.12.): xp.css [data-xp=lines]>span{display:block} */
 .hb .row{margin-top:clamp(16px,2vw,32px)}
 .hb .cmp{position:relative;margin:clamp(28px,3.2vw,56px) 0 0}
 .hb .cmp .th{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;text-decoration:none;color:inherit}
