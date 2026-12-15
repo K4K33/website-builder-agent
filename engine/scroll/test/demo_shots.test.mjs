@@ -9,6 +9,9 @@
 //              in the h1, a price marked "esimerkkihinta"), (b) the "Havainnekuva …" caption, or (c) marked
 //              data-source="research:<n>" (on it or an ancestor) where <n> is a row "| <n> |" of build/<slug>/research.md.
 //              A stock slogan (demo_quality SLOGANS) always fails, sourced or not.
+// E3 whole lines  (owner 15.12.2026: card text must not stop mid-line) meta.json "frame" {vw, vh, mobile, x, y, w, h} is the page
+//              rect the picture was cut from (CSS px, viewport vw x vh, the "Esimerkkisivu:" bar hidden as when capturing). No text
+//              line of the "from" page may cross an edge of that rect: the crop runs between whole elements. Fixed/sticky text is skipped.
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { readFileSync, existsSync } from 'node:fs';
@@ -69,6 +72,26 @@ for (const [name, s] of shots) {
         const src = e.closest('[data-source]'); out.push({ t, tag: e.tagName, h1: !!e.closest('h1'), src: src ? src.getAttribute('data-source') : '' }); }
       else if (c.nodeType === 1 && !['SCRIPT', 'STYLE'].includes(c.tagName) && getComputedStyle(c).display !== 'none') walk(c); } };
     walk(root); return out; }, [id, vh]);
+  // E3: no text line crosses the crop edge
+  const fr = meta[name].frame;
+  if (!fr) check(false, `${name} E3: img/shots/meta.json gives the cropped page rect ("frame")`);
+  else {
+    const c = await b.newContext({ viewport: { width: fr.vw, height: fr.vh }, isMobile: !!fr.mobile, hasTouch: !!fr.mobile, reducedMotion: 'reduce' }), q = await c.newPage();
+    await q.goto(pathToFileURL(join(site, file)).href); await q.waitForTimeout(900);
+    const cut = await q.evaluate(fr => {
+      for (const e of document.querySelectorAll('body *')) if (/^Esimerkkisivu:/.test(e.textContent.trim()) && e.getBoundingClientRect().top < 5 && e.getBoundingClientRect().height < 160) { e.style.display = 'none'; break; }
+      const out = [], w = document.createTreeWalker(document.body, 4); let n;
+      while ((n = w.nextNode())) { if (!n.textContent.trim()) continue; const e = n.parentElement; if (!e || e.closest('script,style')) continue;
+        let fx = false; for (let a = e; a; a = a.parentElement) { const p = getComputedStyle(a).position; if (p === 'fixed' || p === 'sticky') { fx = true; break; } } if (fx) continue;
+        const cs = getComputedStyle(e); if (cs.visibility === 'hidden' || +cs.opacity === 0) continue;
+        const r = document.createRange(); r.selectNodeContents(n);
+        for (const k of r.getClientRects()) { if (k.width <= 1 || k.height <= 1) continue; const l = k.left + scrollX, rr = k.right + scrollX, t = k.top + scrollY, bo = k.bottom + scrollY;
+          if (rr > fr.x + 1 && l < fr.x + fr.w - 1 && bo > fr.y + 1 && t < fr.y + fr.h - 1 && (t < fr.y - 1 || bo > fr.y + fr.h + 1 || l < fr.x - 1 || rr > fr.x + fr.w + 1))
+            out.push(`"${n.textContent.trim().slice(0, 30)}" at ${Math.round(t)}-${Math.round(bo)}`); } }
+      return out; }, fr);
+    await c.close();
+    check(!cut.length, `${name} E3: the crop ${fr.w}x${fr.h} at ${Math.round(fr.x)},${Math.round(fr.y)} of ${file} (${fr.vw}x${fr.vh}) cuts no text line${cut.length ? ' — ' + cut.slice(0, 4).join('; ') : ''}`);
+  }
   if (!texts) { check(false, `${name} E2: region ${from} exists`); continue; }
   const bad = [];
   for (const x of texts) {

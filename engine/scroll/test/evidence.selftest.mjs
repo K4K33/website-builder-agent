@@ -1,4 +1,4 @@
-// Self-test for demo_shots.test.mjs (E1 empty, E2 source) and proof.test.mjs (P1-P3): good fixtures pass, each bad fixture
+// Self-test for demo_shots.test.mjs (E1 empty, E2 source, E3 whole lines) and proof.test.mjs (P1-P3): good fixtures pass, each bad fixture
 // fails its own rule (negative tests).   node engine/scroll/test/evidence.selftest.mjs
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +13,7 @@ for (const [test, dir, page, rule, needle] of [
   ['./demo_shots.test.mjs', 'demo_shots', 'lahteeton.html', 'E2 sentence without a source', 'no source'],
   ['./demo_shots.test.mjs', 'demo_shots', 'vaaralahde.html', 'E2 source that is no research row', 'is no row of research.md'],
   ['./demo_shots.test.mjs', 'demo_shots', 'tyhja.html', 'E1 half-empty picture', 'E1'],
+  ['./demo_shots.test.mjs', 'demo_shots', 'leikattu.html', 'E3 crop edge through a text line', 'E3'],
   ['./proof.test.mjs', 'proof', 'bad-number.html', 'P1 number differs from build data', 'P1'],
   ['./proof.test.mjs', 'proof', 'bad-loose.html', 'P1 proof number without data-measure', 'number without data-measure'],
   ['./proof.test.mjs', 'proof', 'bad-claim.html', 'P2 unsourced satisfaction claim', 'P2'],
