@@ -27,3 +27,9 @@
 html.xp-intro [data-logo] svg{opacity:0}
 html:not(.xp-intro) [data-intro]{display:none}
 @media (prefers-reduced-motion:reduce){[data-intro]{display:none}}
+/* kortin pieni vuorovaikutus (kierros 11): [data-card-fx="zoom"] – kortin kuva suurenee kehyksensä [data-fx-frame] sisällä hiirellä,
+   näppäimistöllä ja kosketuksella (napautus, ei linkkikorteissa). Yksi liike, ei sisällön eikä asettelun muutosta, ei liikettä reduced motionilla. */
+[data-card-fx=zoom] [data-fx-frame]{overflow:hidden}
+[data-card-fx=zoom] [data-fx-frame] img{transition:transform .5s var(--xp-ease)}
+[data-card-fx=zoom]:hover [data-fx-frame] img,[data-card-fx=zoom]:focus-visible [data-fx-frame] img,[data-card-fx=zoom].is-fx [data-fx-frame] img{transform:scale(1.06)}
+@media (prefers-reduced-motion:reduce){[data-card-fx] [data-fx-frame] img{transition:none}}

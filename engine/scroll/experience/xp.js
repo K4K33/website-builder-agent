@@ -22,6 +22,8 @@
   addEventListener('click', e => { const a = e.target.closest?.('a[href]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
     const u = new URL(a.href, location.href); if (u.origin !== location.origin || (u.pathname === location.pathname && u.search === location.search)) return;
     try { sessionStorage.setItem('xp-nav', String(Date.now())); } catch (_) {} }, true);
+  // [data-card-fx]: kosketusnäytöllä napautus vaihtaa kortin tilan; linkkikortissa napautus avaa linkin eikä vaihda tilaa
+  if (matchMedia('(hover: none)').matches) addEventListener('click', e => { const c = e.target.closest?.('[data-card-fx]'); if (c && !c.closest('a[href]') && !c.querySelector('a[href]')) c.classList.toggle('is-fx'); });
   const els = [...document.querySelectorAll('[data-xp]')];
   const steps = [...document.querySelectorAll('[data-xp-step]')];
   const lines = [...document.querySelectorAll('[data-xp-line]')].map(l => ({ l, fill: l.querySelector('.xp-fill'), max: 0 }));
@@ -65,6 +67,8 @@
   const logo = document.querySelector('[data-logo] svg');
   if (!it || !H.classList.contains('xp-intro') || rm || !k || !logo || !k.animate) { begin(); return; }
   window.__intro = { phase: 'running' };
+  // kierros 11: uudelleenlatauksessa selaimen palauttama vierityskohta ei ole kävijän vieritys eikä saa ohittaa introa
+  try { history.scrollRestoration = 'manual'; } catch (_) {} if (scrollY) scrollTo(0, 0);
   // kierros 4: intro väistyy heti, kun kävijä vierittää tai painaa näppäintä; vieritetty sisältö ei jää paljastumatta
   const skip = () => { if (started) return; ['wheel', 'touchmove', 'keydown', 'scroll'].forEach(t => removeEventListener(t, skip));
     it.getAnimations({ subtree: true }).forEach(a => a.finish()); it.style.display = 'none'; begin(); };

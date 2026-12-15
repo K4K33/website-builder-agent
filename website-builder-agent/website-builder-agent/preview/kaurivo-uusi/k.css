@@ -193,7 +193,7 @@ footer p{grid-column:1/-1;font-size:14px;color:var(--soft);max-width:70ch}
 #raataloity .sec-h{font-size:clamp(44px,9vw,172px);line-height:.92;max-width:12ch}
 #raataloity .sec-p{font-size:clamp(20px,2vw,40px)}
 @media(min-width:1700px){:root{--max:1640px}}
-.faq details:nth-last-child(-n+2) p{padding-bottom:0}.faq details:nth-last-child(-n+2){border-bottom:0}
+.faq details:nth-last-child(-n+2) p{padding-bottom:0}
 #ukk .sec-h{font-size:clamp(44px,8.4vw,168px);line-height:.92}
 @media(max-width:760px){#laajempi .num{font-size:21vw}}
 @media(min-width:1024px){.faq details p{font-size:clamp(20px,1.95vw,40px)}.faq summary{font-size:clamp(26px,2.6vw,52px)}}

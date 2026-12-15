@@ -4,7 +4,7 @@
 // Pages: every *.html directly in the site folder (demos in subfolders are judged by portfolio.test). index.html is the home page.
 // experience.test: all gates (a-l) on pages that load module H (engine/experience/xp.js); k and l (every motion declared,
 // one e-mail address shown once) on every page. layout_rules (A1-A5: rows, colour switches, contrast, small text, repeated
-// demos) on every page; composition: text place, one dominant heading, text mass, calm CTA, section gaps, demo repetition, mood pictures (kierros 4); typography_hierarchy: heading/body ratio, ≤3 text levels, one-sentence intro, character budgets, proximity (kierros 6); page_hierarchy: one display text, heading ladder, list names, clipped text, a quiet section (kierros 8); load: first-load weight and reveals only after their images load (owner 11.12.); no_forms: no picture or demo frame with form fields (owner 10.12.); design_notes: build/<slug>/design-notes.md records 3 inspirations, choice and adaptation per section.
+// demos) on every page; composition: text place, one dominant heading, text mass, calm CTA, section gaps, demo repetition, mood pictures (kierros 4); typography_hierarchy: heading/body ratio, ≤3 text levels, one-sentence intro, character budgets, proximity (kierros 6); page_hierarchy: one display text, heading ladder, list names, clipped text, a quiet section (kierros 8); load: first-load weight and reveals only after their images load (owner 11.12.); no_forms: no picture or demo frame with form fields (owner 10.12.); design_notes: build/<slug>/design-notes.md records 3 inspirations, choice and adaptation per section; details: side-by-side top line, FAQ lines, one card interaction; signature: exactly one signature moment (kierros 11).
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, statSync, writeFileSync, existsSync } from 'node:fs';
@@ -57,6 +57,8 @@ run('load (first-load weight, image-ready reveals)', 'load.test.mjs', pages);
 run('composition (A1 calm, A2 text place/one heading/mass, A3 demo repetition/mood pictures)', 'composition.test.mjs', [...pages, '--widths', '390,768,1100,1440,1920']);
 run('typography_hierarchy (ratio, max 3 levels, one-sentence intro, char budgets, no twin paragraphs, heading-intro proximity)', 'typography_hierarchy.test.mjs', [...pages, '--widths', '390,768,1100,1440,1920']);
 run('page_hierarchy (one display, heading ladder, list names, no clipped text, a quiet section)', 'page_hierarchy.test.mjs', [...pages, '--widths', '390,768,1100,1366,1440,1920']);
+run('details (D1 side-by-side top line, D2 FAQ lines, D4 one card interaction)', 'details.test.mjs', [...pages, '--widths', '390,768,1100,1366,1440,1920']);
+run('signature (exactly one signature moment, plays once, reduced motion)', 'signature.test.mjs', pages);
 run('experience k,l (every page)', 'experience.test.mjs', [...pages, '--only', 'k,l', '--widths', '390,768,1440']);
 const pass = runs.every(r => r.exit === 0), exemptions = [...new Set(runs.flatMap(r => r.exemptions || []))];
 const label = !pass ? 'GATES FAIL' : exemptions.length ? `GATES PASS vapautuksella (${exemptions.map(e => e.replace(/^EXEMPT\s+/, '').split(':')[0]).join('; ')})` : 'GATES PASS';
