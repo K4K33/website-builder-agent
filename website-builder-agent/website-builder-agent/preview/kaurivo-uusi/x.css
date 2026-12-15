@@ -836,3 +836,4 @@ html.xp-bar-light .xp .bar nav a[aria-current]{box-shadow:inset 0 -2px currentCo
 @media(max-width:760px){.xp.xp-home{--hero:clamp(54px,9.4vw,168px)}.xp.xp-yht{--hero:clamp(46px,13.85vw,54px)}.xp.xp-home .xh h1{font-size:var(--hero)!important}}
 @media(max-width:760px){.xp.xp-home #aloita .sec-h{font-size:39px!important}}
 @media(max-width:760px){.xp.xp-pro{--hero:max(clamp(46px,13.85vw,54px),min(11.6vw,190px))}.xp.xp-pro .ph6 h1{font-size:var(--hero)!important}}
+@media(max-width:760px){.xp.xp-home #prosessi .st h3,.xp.xp-home #prosessi .st p{display:block}.xp.xp-home #prosessi .st h3{margin:0 0 2px}.xp.xp-home #prosessi .st{padding-block:2px}.xp.xp-home #prosessi .wrap{gap:8px!important}}
