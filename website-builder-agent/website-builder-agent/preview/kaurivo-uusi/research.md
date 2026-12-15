@@ -56,3 +56,12 @@ Yksi tehtävä per osio; teksti ankkuroituu kuvaan; tyhjä tila kehystää yhtä
 
 ## 7. Kuvat
 Lähdekuvia ei ole. Hylätty: v9/v10 img/ (omistajan päätös), kuvapankki. Katso image-plan.md.
+
+## 8. Esimerkkiyritysten määrittely (kierros 11)
+Kuura, Siru ja Ahven ovat Kaurivon kuvitteellisia esimerkkiyrityksiä (rivi 19). Niiden palvelut ovat Kaurivon määrittelemiä esimerkkejä, eivät oikean yrityksen tietoja; demokuvan teksti viittaa näihin riveihin (`data-source="research:E1"`).
+
+| # | Väite | Lähde | Käytetty |
+|---|---|---|---|
+| E1 | Salonki Sirun palvelut: leikkaus, värjäys, hoitokäsittely; esimerkkihinnat 59 €, 95 €, 45 € | Kaurivon esimerkkimäärittely (kuvitteellinen yritys) | demot/siru.html #palvelut |
+| E2 | Ravintola Kuuran ruokalistan rivit: ruisleipä ja voi, päivän keitto, kauden pääruoka, jälkiruoka | Kaurivon esimerkkimäärittely (kuvitteellinen yritys) | demot/kuura.html #ruoka |
+| E3 | Remonttiyritys Ahvenen työvaiheet: purku, vedeneristys, laatoitus, kalusteet | Kaurivon esimerkkimäärittely (kuvitteellinen yritys) | demot/ahven.html #tyo |

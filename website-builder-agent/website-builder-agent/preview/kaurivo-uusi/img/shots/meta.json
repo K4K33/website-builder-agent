@@ -3,7 +3,7 @@
   "w": 520,
   "h": 579,
   "clip": "element",
-  "keep": "26,310,159,69;211,19,283,20",
+  "keep": "26,397,159,69;211,19,283,20",
   "contains": [
    "kuura-sali.webp"
   ],
@@ -14,7 +14,7 @@
   "w": 358,
   "h": 548,
   "clip": "element",
-  "keep": "20,281,153,66;49,19,283,20",
+  "keep": "20,369,153,66;49,19,283,20",
   "contains": [
    "kuura-sali.webp"
   ],
@@ -48,10 +48,10 @@
   "form": true
  },
  "kuura-ruoka": {
-  "w": 1280,
-  "h": 1045,
+  "w": 1208,
+  "h": 658,
   "clip": "element",
-  "keep": "672,990,283,20",
+  "keep": "",
   "contains": [
    "kuura-kattaus.webp"
   ],
@@ -59,9 +59,9 @@
   "from": "demot/kuura.html#ruoka"
  },
  "siru-palvelut": {
-  "w": 1280,
-  "h": 746,
-  "keep": "743,682,473,31",
+  "w": 1212,
+  "h": 706,
+  "keep": "",
   "contains": [
    "siru-tuoli.webp"
   ],
@@ -72,7 +72,7 @@
  "ahven-jalki": {
   "w": 1280,
   "h": 587,
-  "keep": "727,554,489,31",
+  "keep": "",
   "contains": [
    "ahven-laatat.webp"
   ],
@@ -81,11 +81,13 @@
   "from": "demot/ahven.html#jalki"
  },
  "siru-uusi": {
-  "w": 966,
-  "h": 434,
+  "w": 868,
+  "h": 390,
   "clip": "element",
-  "keep": "",
-  "contains": [],
+  "keep": "0,57,247,186;328,340,283,20",
+  "contains": [
+   "siru-tila.webp"
+  ],
   "form": false,
   "from": "demot/siru.html#koti"
  },
@@ -100,13 +102,15 @@
   "from": "before"
  },
  "ahven-alku": {
-  "w": 1280,
-  "h": 617,
+  "w": 1208,
+  "h": 701,
   "clip": "element",
-  "keep": "64,12,1059,380",
-  "contains": [],
+  "keep": "",
+  "contains": [
+   "ahven-kylpyhuone.webp"
+  ],
   "form": false,
-  "from": "demot/ahven.html#koti"
+  "from": "demot/ahven.html#tyo"
  },
  "siru-varaus": {
   "w": 1280,
@@ -184,19 +188,25 @@
   "w": 320,
   "h": 384,
   "clip": "screen",
-  "contains": [],
+  "contains": [
+   "kuura-sali.webp"
+  ],
   "form": false,
   "source": "demot/kuura.html, puhelinnäkymä 320x384 osiosta",
-  "from": "demot/kuura.html#ruoka"
+  "from": "demot/kuura.html#ruoka",
+  "keep": ""
  },
  "siru-palvelut-p": {
   "w": 320,
   "h": 384,
   "clip": "screen",
-  "contains": [],
+  "contains": [
+   "siru-tuoli.webp"
+  ],
   "form": false,
   "source": "demot/siru.html, puhelinnäkymä 320x384 osiosta",
-  "from": "demot/siru.html#palvelut"
+  "from": "demot/siru.html#palvelut",
+  "keep": "20,185,233,43"
  },
  "ahven-jalki-p": {
   "w": 320,
@@ -207,6 +217,7 @@
   ],
   "form": false,
   "source": "demot/ahven.html, puhelinnäkymä 320x384 osiosta",
-  "from": "demot/ahven.html#jalki"
+  "from": "demot/ahven.html#jalki",
+  "keep": ""
  }
 }
