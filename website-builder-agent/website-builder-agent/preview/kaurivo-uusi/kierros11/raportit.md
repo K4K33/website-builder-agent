@@ -102,11 +102,16 @@ Haara `claude/upbeat-curie-mlma7h`. Mitään ei julkaistu, ei lähetetty viestej
 |---|---|---|---|
 | Cloudflare Pages Function + sähköposti Workerista + Turnstile | Workers Free: 100 000 pyyntöä/vrk (Pages Functions laskee samaan kiintiöön), 10 ms CPU-aikaa per pyyntö. Turnstile Free: rajattomasti tarkistuksia, enintään 20 widgetiä. | Workers Paid: alkaen 5 $/kk, 10 milj. pyyntöä/kk, sitten 0,30 $ / milj. | Ilmaisella tasolla viestejä voi lähettää vain tilin vahvistettuihin vastaanotto-osoitteisiin, mikä riittää yhteyslomakkeelle (viesti omistajalle). Sähköpostin lähetys on Cloudflaren dokumentaatiossa merkitty betaksi. Ilmaistason päivittäistä lähetysrajaa en löytänyt sivulta; vahvistettuihin osoitteisiin lähetys ei sivun mukaan kuluta sitä. Vaatii sivuston Cloudflaressa. |
 | Supabase Edge Function + Resend | Supabase Free: 500 000 Edge Function -kutsua/kk, enintään 2 aktiivista projektia, projekti pysähtyy viikon käyttämättömyyden jälkeen. Resend Free: 3 000 viestiä/kk, enintään 100/vrk, 3 domainia. | Supabase Pro: alkaen 25 $/kk (2 milj. kutsua, sitten 2 $ / milj.). Resendin maksulliset tasot: hinnat sivulla volyymin mukaan. | Kaksi palvelua ja API-avain palvelimella. Viikon taukoon pysähtyvä ilmaisprojekti sopii huonosti hiljaiselle yhteyslomakkeelle. |
-| Netlify Forms | Uusilla krediittipohjaisilla tileillä lomakkeet ovat dokumentaation mukaan ilmaisia ja rajattomia. Free-tasolla 300 krediittiä/kk deployhin, laskentaan, kaistaan ja pyyntöihin. | Personal 9 $/kk (1 000 krediittiä), Pro 20 $/kk (alkaen 3 000 krediittiä). | Vaatii hostauksen Netlifyssä. Vanhoilla hinnoittelutileillä lomakkeet laskutetaan erikseen. |
+| Netlify Forms | Uusilla krediittipohjaisilla tileillä lomakelähetykset ovat ilmaisia eivätkä kuluta krediittejä, eikä lähetysrajaa tai tasoja ole. Free-tasolla 300 krediittiä/kk deployhin, laskentaan, kaistaan ja pyyntöihin. | Personal 9 $/kk (1 000 krediittiä), Pro 20 $/kk (alkaen 3 000 krediittiä). | Vaatii hostauksen Netlifyssä. Ehto: jos Free-tason krediitit loppuvat kesken kuun, projekti pysähtyy eikä ota vastaan lomakelähetyksiä ennen seuraavaa laskutuskautta. Vanhoilla (legacy) tileillä raja on 100 lähetystä/kk sivustoa kohden (Forms Level 0). |
 | Formspree | Free: 50 lähetystä/kk, arkisto 30 päivää, 2 linkitettyä sähköpostia, ei tiedostoja. | Personal 15 $/kk (200 lähetystä), Professional 30 $/kk (2 000), Business 90 $/kk (20 000); vuosilaskutuksella halvempi. | Ei vaadi omaa palvelinta eikä tiettyä hostausta. Ulkopuolinen käsittelijä, joten tietosuoja ja käsittelijäsopimus on tarkistettava. |
 
 - Kaikkien riskit: roskapostibotit (piilokenttä ja Turnstile tai vastaava), henkilötietojen käsittely (tietosuojaseloste ja käsittelijäsopimus) ja salaisuuksien hallinta.
 - Nykyinen mailto ei maksa eikä käsittele tietoja, mutta kaikilla laitteilla ei ole sähköpostiohjelmaa.
+- Netlify-väitteen uusintatarkistus 16.12.2026, varmuusaste **korkea** uusille krediittipohjaisille tileille:
+  - Forms-dokumentaatio: "For credit-based plans, Forms are free and unlimited."
+  - Krediittitilien laskutus-FAQ:n taulukko: "Forms submissions: Free", ja sama FAQ: "Form usage is free and unlimited … there are no submission limits or tier levels for forms."
+  - Ristiriidan vaikutelma: hintasivun krediittikuvauksessa mainitaan "form submissions" muiden mitattujen ominaisuuksien joukossa. Dokumentaation taulukko kertoo niiden hinnaksi nollan, joten tulkitsen maininnan luetteloksi, en maksuksi.
+  - Varaukset: väite koskee vain krediittipohjaisia tilejä (vanhoilla tileillä 100/kk), ja krediittien loppuminen pysäyttää myös lomakkeen. Hinnoittelu voi muuttua, joten tarkistus uusitaan ennen toteutuspäätöstä.
 - Korjaus aiempaan arviooni: Netlify Formsin ilmaisraja ei ole enää noin 100 lähetystä/kk krediittipohjaisilla tileillä, ja Resendin ilmaistasolla on myös 100 viestin päiväraja.
 
 Lähteet (haettu 16.12.2026):
@@ -118,6 +123,8 @@ Lähteet (haettu 16.12.2026):
 - https://resend.com/pricing
 - https://www.netlify.com/pricing/
 - https://docs.netlify.com/manage/forms/usage-and-billing/
+- https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/billing-faq-for-credit-based-plans
+- https://docs.netlify.com/manage/billing/billing-for-legacy-plans/billing-faq-for-legacy-plans
 - https://formspree.io/plans
 
 **3. Mitä testattiin**
@@ -132,4 +139,5 @@ Lähteet (haettu 16.12.2026):
 ## Omistajan päätökset 16.12.2026
 - Esimerkkikorttien kuvaus ei näy työpöydällä (näkyy kosketuslaitteilla ja ruudunlukijalle).
 - K-animaatio laskeutuu yläpalkin logoon.
-- 3D-lippulaivaan ja lomakkeen lähetykseen ei ryhdytä ennen omistajan päätöstä.
+- 3D-lippulaivaan ja lomakkeen lähetykseen ei ryhdytä ennen omistajan päätöstä. Lomake odottaa omistajan hostauspäätöstä.
+- Kaurivon sivu jäädytetty 16.12.2026: vain virheiden korjaus, ei uusia kierroksia ennen seuraavaa ohjetta.
