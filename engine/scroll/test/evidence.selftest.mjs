@@ -1,4 +1,4 @@
-// Self-test for demo_shots.test.mjs (E1 empty, E2 source, E3 whole lines) and proof.test.mjs (P1-P3): good fixtures pass, each bad fixture
+// Self-test for demo_shots.test.mjs (E1 empty, E2 source, E3 whole lines) proof.test.mjs (P1-P3) and the load.test.mjs measure.json snapshot (stale snapshot fails): good fixtures pass, each bad fixture
 // fails its own rule (negative tests).   node engine/scroll/test/evidence.selftest.mjs
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -19,7 +19,8 @@ for (const [test, dir, page, rule, needle] of [
   ['./proof.test.mjs', 'proof', 'bad-claim.html', 'P2 unsourced satisfaction claim', 'P2'],
   ['./proof.test.mjs', 'proof', 'bad-quote.html', 'P3 testimonial without a source', 'P3'],
   ['./proof.test.mjs', 'proof', 'bad-logos.html', 'P3 client logo wall', 'P3'],
-  ['./proof.test.mjs', 'proof', 'bad-stars.html', 'P3 star rating', 'P3']]) {
+  ['./proof.test.mjs', 'proof', 'bad-stars.html', 'P3 star rating', 'P3'],
+  ['./load.test.mjs', 'measure', 'index.html', 'measure.json snapshot no longer true (413 kB recorded, page ~1 kB)', 'snapshot still holds']]) {
   const r = run(test, dir, page), hit = fails(r).find(l => l.includes(needle));
   say(r.status === 1 && !!hit, `${dir} ${page} fails ${rule}${hit ? ': ' + hit.slice(6, 150) : ' (did not fail)'}`);
 }

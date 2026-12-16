@@ -1,0 +1,14 @@
+{
+ "at": "2026-12-16",
+ "conditions": "390x844, 150 ms RTT, 1.6 Mbit/s, CPU 4x, cache off, intro on",
+ "pages": {
+  "prosessi": {
+   "kb": 413,
+   "load_s": 2.5
+  },
+  "index": {
+   "kb": 303,
+   "load_s": 2.2
+  }
+ }
+}

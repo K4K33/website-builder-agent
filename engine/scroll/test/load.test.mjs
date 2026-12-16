@@ -6,18 +6,24 @@
 // - no [data-xp] element gets xp-in while an image inside it is not loaded (no empty frame rising)
 // - the intro must not hold back scrolled content: the first reveal comes <= 1200 ms after the first scroll,
 //   and after scrolling to the end every [data-xp] element is revealed
+// --record writes build/<slug>/measure.json (first-load kB and load-event seconds per page, same conditions) for a
+// "Mitattu" proof block (proof.test P1). Without --record an existing snapshot must still hold: kB within ±3 %, load
+// within ±35 % (load time varies run to run), else FAIL until re-recorded (owner 16.12.2026, kierros 12 B).
 // Limits from the measurement 11.12.: index first load 297 KB, largest image 148 KB; the limits leave ~1.5x room for the
 // first view and stop one uncompressed photo (a 1440 px webp at good quality is 80-150 KB).
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, normalize } from 'node:path';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 export const FIRST_KB = 450, IMG_KB = 160;
-const [home, ...pages] = process.argv.slice(2);
+const record = process.argv.includes('--record');
+const [home, ...pages] = process.argv.slice(2).filter(a => !a.startsWith('--'));
 if (!home || !pages.length) { console.error('usage: node load.test.mjs <site/index.html> <page.html> [...]'); process.exit(2); }
-const site = dirname(home);
+const site = dirname(home), mfile = join(dirname(site), 'measure.json');
+const snap = existsSync(mfile) ? JSON.parse(readFileSync(mfile, 'utf8')) : null, rec = { pages: {} };
 const MIME = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.avif': 'image/avif', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.json': 'application/json', '.mp4': 'video/mp4' };
 const server = createServer(async (req, res) => {
   const f = normalize(join(site, decodeURIComponent(req.url.split('?')[0])));
@@ -45,6 +51,11 @@ for (const pg of pages) {
   });
   await p.goto(`http://localhost:${port}/${pg}?intro=1`, { waitUntil: 'load', timeout: 120000 });
   const first = done.reduce((a, r) => a + r.encodedDataLength, 0);
+  const kb = Math.round(first / 1024), loadS = Math.round(await p.evaluate(() => performance.getEntriesByType('navigation')[0].loadEventEnd) / 100) / 10;
+  const key = pg.replace(/\.html$/, ''), old = snap?.pages?.[key];
+  rec.pages[key] = { kb, load_s: loadS };
+  if (old && !record) check(Math.abs(kb - old.kb) <= old.kb * .03 && Math.abs(loadS - old.load_s) <= old.load_s * .35,
+    `${pg}: measure.json snapshot still holds (now ${kb} kB, ${loadS} s; recorded ${old.kb} kB, ${old.load_s} s; re-run with --record after changes)`);
   await p.waitForTimeout(300);
   const t0 = await p.evaluate(() => performance.now()), sh = await p.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 300; y < sh + 844; y += 675) { await p.evaluate(y => scrollTo(0, y), y); await p.waitForTimeout(450); }
@@ -62,5 +73,6 @@ for (const pg of pages) {
   await ctx.close();
 }
 await browser.close(); server.close();
+if (record) { writeFileSync(mfile, JSON.stringify({ at: new Date().toISOString().slice(0, 10), conditions: '390x844, 150 ms RTT, 1.6 Mbit/s, CPU 4x, cache off, intro on', ...rec }, null, 1) + '\n'); console.log('recorded ' + mfile); }
 console.log(failures ? `\n${failures} FAIL` : '\nALL PASS');
 process.exit(failures ? 1 : 0);
