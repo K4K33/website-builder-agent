@@ -1,5 +1,8 @@
 # Kierros 12, vaihe 1: esimerkkidemojen suunnitelma
 
+> **Omistaja hyväksyi suunnitelman 16.12.2026.** Rivit E4, E6–E10 (kestot) ja E12 on kirjattu research.md:hen. Kuvausten tekstit (E5, E8, E10) ovat hyväksyttävinä tiedostossa `tekstiehdotukset.md`, ja E11 (kaupunki) on auki.
+> **Ristiriita, joka huomattiin portin teossa:** suunnitelman pohjavärit #EEF2F1, #FBFBF9 ja #E1E5E6 ovat kaikki lähes valkoisia. Niiden erot ovat ΔE 3,7–8,2, joten oma porttiehdotukseni (ΔE > 15) kaatuisi niihin. Omistaja päättää, muutetaanko pohjavärejä vai porttia.
+
 Kuura, Siru ja Ahven ovat Kaurivon kuvitteellisia esimerkkiyrityksiä (research.md rivi 19). Tämä on suunnitelma omistajan hyväksyttäväksi; mitään ei ole rakennettu. Kuvat tekee omistaja itse kuvalistan (`kuvalista.md`) mukaan.
 
 ## 1. Nykytilan arvio
