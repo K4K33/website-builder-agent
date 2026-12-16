@@ -94,25 +94,42 @@ Haara `claude/upbeat-curie-mlma7h`. Mitään ei julkaistu, ei lähetetty viestej
 ### C8: Yhteyslomakkeen lähetys
 
 **1. Mitä tehtiin**
-- Vertailin lähetystapoja omasta tietämyksestäni (ulottuu vuoden 2026 puoliväliin). En hakenut verkosta, koska maksullisia kutsuja ei sallittu.
+- Tarkistin hinnat ja ilmaisrajat palveluiden virallisilta hinta- ja dokumentaatiosivuilta 16.12.2026 (lähteet alla). Haku tehtiin suoralla sivulatauksella, ilman maksullisia palveluita.
 
 **2. Mitä havaittiin**
 
-| Vaihtoehto | Ilmaisraja / hinta | Huomioita |
-|---|---|---|
-| Cloudflare Pages Function + Email Routing + Turnstile | noin 0 € | Viestit vain omaan, vahvistettuun osoitteeseen. Vaatii hostauksen Cloudflaressa. |
-| Supabase Edge Function + Resend | Supabase noin 500 000 kutsua/kk ilmaiseksi (Pro 25 $/kk), Resend noin 3 000 viestiä/kk ilmaiseksi | Ilmainen projekti pysähtyy käyttämättömänä. API-avain pidetään palvelimella. EU-alue valittava. |
-| Netlify Forms | noin 100 lähetystä/kk ilmaiseksi | Vain Netlify-hostauksella. |
-| Formspree | noin 50 lähetystä/kk ilmaiseksi | Yhdysvaltalainen käsittelijä, GDPR huomioitava. |
+| Vaihtoehto | Ilmaistaso | Seuraava taso | Huomioita |
+|---|---|---|---|
+| Cloudflare Pages Function + sähköposti Workerista + Turnstile | Workers Free: 100 000 pyyntöä/vrk (Pages Functions laskee samaan kiintiöön), 10 ms CPU-aikaa per pyyntö. Turnstile Free: rajattomasti tarkistuksia, enintään 20 widgetiä. | Workers Paid: alkaen 5 $/kk, 10 milj. pyyntöä/kk, sitten 0,30 $ / milj. | Ilmaisella tasolla viestejä voi lähettää vain tilin vahvistettuihin vastaanotto-osoitteisiin, mikä riittää yhteyslomakkeelle (viesti omistajalle). Sähköpostin lähetys on Cloudflaren dokumentaatiossa merkitty betaksi. Ilmaistason päivittäistä lähetysrajaa en löytänyt sivulta; vahvistettuihin osoitteisiin lähetys ei sivun mukaan kuluta sitä. Vaatii sivuston Cloudflaressa. |
+| Supabase Edge Function + Resend | Supabase Free: 500 000 Edge Function -kutsua/kk, enintään 2 aktiivista projektia, projekti pysähtyy viikon käyttämättömyyden jälkeen. Resend Free: 3 000 viestiä/kk, enintään 100/vrk, 3 domainia. | Supabase Pro: alkaen 25 $/kk (2 milj. kutsua, sitten 2 $ / milj.). Resendin maksulliset tasot: hinnat sivulla volyymin mukaan. | Kaksi palvelua ja API-avain palvelimella. Viikon taukoon pysähtyvä ilmaisprojekti sopii huonosti hiljaiselle yhteyslomakkeelle. |
+| Netlify Forms | Uusilla krediittipohjaisilla tileillä lomakkeet ovat dokumentaation mukaan ilmaisia ja rajattomia. Free-tasolla 300 krediittiä/kk deployhin, laskentaan, kaistaan ja pyyntöihin. | Personal 9 $/kk (1 000 krediittiä), Pro 20 $/kk (alkaen 3 000 krediittiä). | Vaatii hostauksen Netlifyssä. Vanhoilla hinnoittelutileillä lomakkeet laskutetaan erikseen. |
+| Formspree | Free: 50 lähetystä/kk, arkisto 30 päivää, 2 linkitettyä sähköpostia, ei tiedostoja. | Personal 15 $/kk (200 lähetystä), Professional 30 $/kk (2 000), Business 90 $/kk (20 000); vuosilaskutuksella halvempi. | Ei vaadi omaa palvelinta eikä tiettyä hostausta. Ulkopuolinen käsittelijä, joten tietosuoja ja käsittelijäsopimus on tarkistettava. |
 
 - Kaikkien riskit: roskapostibotit (piilokenttä ja Turnstile tai vastaava), henkilötietojen käsittely (tietosuojaseloste ja käsittelijäsopimus) ja salaisuuksien hallinta.
 - Nykyinen mailto ei maksa eikä käsittele tietoja, mutta kaikilla laitteilla ei ole sähköpostiohjelmaa.
+- Korjaus aiempaan arviooni: Netlify Formsin ilmaisraja ei ole enää noin 100 lähetystä/kk krediittipohjaisilla tileillä, ja Resendin ilmaistasolla on myös 100 viestin päiväraja.
+
+Lähteet (haettu 16.12.2026):
+- https://developers.cloudflare.com/workers/platform/pricing/
+- https://developers.cloudflare.com/pages/functions/pricing/
+- https://developers.cloudflare.com/email-routing/limits/
+- https://developers.cloudflare.com/turnstile/plans/
+- https://supabase.com/pricing
+- https://resend.com/pricing
+- https://www.netlify.com/pricing/
+- https://docs.netlify.com/manage/forms/usage-and-billing/
+- https://formspree.io/plans
 
 **3. Mitä testattiin**
-- Ei mitään. Hinnat ja ilmaisrajat ovat tarkistamatta, koska verkkohakua ei tehty.
+- Ei toteutusta eikä koelähetyksiä. Luvut on luettu sivuilta; hinnat ilman arvonlisäveroa ja dollareina, kuten sivuilla.
 
 **4. Mitä jäi tekemättä**
-- Toteutus, deploy ja hintojen tarkistus.
+- Toteutus ja deploy: omistajan päätöksellä lomakkeeseen ei ryhdytä ennen erillistä päätöstä.
 
 **5. Suositus**
-- Päätä ensin hostaus. Jos se on Cloudflare, Pages Function + Email Routing + Turnstile on halvin. Tarkista hinnat ennen päätöstä.
+- Päätä ensin hostaus. Cloudflare-hostauksella Pages Function + Turnstile on ilmainen ja riittää omistajalle lähtevään viestiin. Ilman tiettyä hostausta Formspree on yksinkertaisin, mutta ilmaistaso (50/kk) on pieni.
+
+## Omistajan päätökset 16.12.2026
+- Esimerkkikorttien kuvaus ei näy työpöydällä (näkyy kosketuslaitteilla ja ruudunlukijalle).
+- K-animaatio laskeutuu yläpalkin logoon.
+- 3D-lippulaivaan ja lomakkeen lähetykseen ei ryhdytä ennen omistajan päätöstä.

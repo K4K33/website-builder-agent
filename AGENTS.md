@@ -22,3 +22,9 @@ Before designing, building, revising or sharing any Kaurivo customer website or 
 - Run the existing concept evidence check in `utils/demo_origin_gate.py` and validate the current release with `utils/release_safety.py` from the application directory. Require the current master-prompt hash, exact-build evidence and all applicable checks. Run the independent visual review and verify the deployed build and business journeys in a real browser.
 - Before providing an open link, removing a sign-in gate or marking a demo ready in the CRM, confirm that the evidence requirements already passed for that exact version. Owner-only staging may be used to obtain live verification. Missing evidence means HOLD.
 - An access request such as “open link” specifies who should be able to view the demo. It is not a quality approval. If a demo is on HOLD, keep any existing draft restricted and report which requirement is missing.
+
+## Moving and overwriting files
+
+- Never move, rename or overwrite a file without first checking the target. Use `mv -n` / `cp -n`, or test that the target does not exist; if it exists, stop and look at it before deciding.
+- Before moving or overwriting anything in a git-ignored folder (for example `build/`), take a backup copy outside the target path first: ignored files have no git history and cannot be restored.
+- Do not make an irreversible change and ask about it afterwards. Ask the owner before the change, or do not make it.
