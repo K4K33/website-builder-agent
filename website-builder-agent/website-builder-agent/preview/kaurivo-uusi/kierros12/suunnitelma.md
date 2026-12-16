@@ -1,7 +1,7 @@
 # Kierros 12, vaihe 1: esimerkkidemojen suunnitelma
 
 > **Omistaja hyväksyi suunnitelman 16.12.2026.** Rivit E4, E6–E10 (kestot) ja E12 on kirjattu research.md:hen. Kuvausten tekstit (E5, E8, E10) ovat hyväksyttävinä tiedostossa `tekstiehdotukset.md`, ja E11 (kaupunki) on auki.
-> **Ristiriita, joka huomattiin portin teossa:** suunnitelman pohjavärit #EEF2F1, #FBFBF9 ja #E1E5E6 ovat kaikki lähes valkoisia. Niiden erot ovat ΔE 3,7–8,2, joten oma porttiehdotukseni (ΔE > 15) kaatuisi niihin. Omistaja päättää, muutetaanko pohjavärejä vai porttia.
+> **Pohjavärit muutettu (omistaja 16.12.):** alkuperäiset pohjat #EEF2F1, #FBFBF9 ja #E1E5E6 olivat kaikki lähes valkoisia (ΔE 3,7–8,2), joten ne olisivat kaatuneet demo_variety-portissa (ΔE > 15). Uudet pohjat: Siru valkoinen #FBFBF9, Kuura tumma #18231F, Ahven betoninharmaa #C9CFD2. Parien erot: Siru–Ahven 16,2, Kuura–Siru 86,2 ja Kuura–Ahven yli 60. Portti pysyy ennallaan.
 
 Kuura, Siru ja Ahven ovat Kaurivon kuvitteellisia esimerkkiyrityksiä (research.md rivi 19). Tämä on suunnitelma omistajan hyväksyttäväksi; mitään ei ole rakennettu. Kuvat tekee omistaja itse kuvalistan (`kuvalista.md`) mukaan.
 
@@ -52,10 +52,10 @@ Periaatteet kaikille kolmelle:
 ### Kuura – ravintola
 
 - **Paletti (vaalea, talvinen):**
-  - pohja huurteinen valkoinen #EEF2F1
-  - teksti kuusenvihreä-musta #18231F
-  - korostus puolukka #9B2335 (painikkeet, aktiivinen valinta)
-  - toissijainen koivu #C9B79C (viivat, pohjat)
+  - pohja talvi-ilta, kuusenvihreä-musta #18231F (omistaja 16.12.: pohjavärit selvästi erilaisiksi)
+  - teksti huurteinen valkoinen #EEF2F1 (14,3:1)
+  - korostus puolukka #9B2335: vain painikkeen ja aktiivisen valinnan pohjana vaalealla tekstillä (6,9:1), ei tekstinä tummalla (2,1:1)
+  - toissijainen koivu #C9B79C: viivat ja korostusteksti (8,3:1)
   - Vaalea pohja erottaa Kuuran Kaurivon omasta tummasta sivusta.
 - **Typografia:**
   - Fraunces, pystyasento, ei kursiivisanapareja; otsikot 600, opsz suuri
@@ -108,10 +108,10 @@ Periaatteet kaikille kolmelle:
 ### Ahven – remonttiyritys
 
 - **Paletti (rakennustyömaa, ei musta-lime-teknologiapohja):**
-  - pohja betoninharmaa #E1E5E6
+  - pohja betoninharmaa #C9CFD2 (omistaja 16.12.: pohjavärit selvästi erilaisiksi)
   - teksti tummansininen #13202B
-  - korostus signaalioranssi #E8641B (painikkeet, liukusäätimen kahva)
-  - toissijainen saumaharmaa #8A949B
+  - korostus signaalioranssi #E8641B: painikkeet tummalla tekstillä (4,9:1); liukusäätimen kahvassa tumma #13202B-reunus, koska oranssi erottuu harmaasta vain 2,1:1 (WCAG 1.4.11 vaatii 3:1)
+  - toissijainen saumaharmaa #8A949B: vain koristeviivat, ei tekstiä (2,0:1)
 - **Typografia:**
   - otsikot Barlow Condensed 700 (työmaakylttien tiivis kirjain)
   - leipäteksti Barlow 400, 18–20 px
@@ -136,7 +136,7 @@ Periaatteet kaikille kolmelle:
 
 | | Kuura | Siru | Ahven |
 |---|---|---|---|
-| Pohja | vaalea huurre | valkoinen + tumma luumuosio | betoninharmaa |
+| Pohja | tumma talvi-ilta #18231F | valkoinen #FBFBF9 + tumma luumuosio | betoninharmaa #C9CFD2 |
 | Otsikkofontti | Fraunces (serif) | Familjen Grotesk | Barlow Condensed |
 | Hero-rakenne | panoraama + tietonauha | keskitetty pystykuva kaarikehyksessä | täysleveä vertailu + nauha |
 | Vuorovaikutus | pöytävarauksen valitsin | palvelun valinta → kesto, hinta, ajat | ennen/jälkeen-liukusäädin |
