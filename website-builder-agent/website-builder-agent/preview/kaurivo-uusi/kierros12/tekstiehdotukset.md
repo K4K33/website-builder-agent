@@ -1,4 +1,6 @@
-# Kierros 12: tekstiehdotukset hyväksyttäviksi (E5, E8, E10)
+# Kierros 12: tekstit (E5, E8, E10)
+
+> **Omistaja hyväksyi tekstit 16.12.2026.** Ne on kirjattu research.md:hen riveiksi E5, E8b ja E10b.
 
 Omistaja hyväksyi suunnitelman 16.12.2026. Suunnitelman mukaan ruokalistan ja kuvausten tekstit hyväksytään erikseen ennen rakentamista. Kaikki tämän tiedoston tiedot ovat kuvitteellisten esimerkkiyritysten määrittelyä.
 
