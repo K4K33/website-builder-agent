@@ -35,7 +35,7 @@ Hyväksytyt rivit kirjataan `research.md`:hen riveiksi E5, E8b ja E10b.
 | Laatoitus | Lattia ja seinät laatoitetaan ja saumataan. |
 | Kalusteet | Kalusteet ja hanat asennetaan, ja tila siivotaan. |
 
-## Yhä auki
+## Päätökset ja auki olevat
 
-- **E11, kaupunki ja toiminta-alue:** pysyykö "Kaupunki" yleisenä vai valitaanko oikea kaupunki? Jos oikea, nimet tarkistetaan ensin, ettei samalla paikkakunnalla ole samannimistä yritystä.
+- **E11, kaupunki ja toiminta-alue:** omistaja päätti 16.12.2026, että osoite pysyy yleisenä ("Esimerkkikatu 1, 00100 Kaupunki"). Toiminta-alue on "Kaupunki ja lähikunnat" (research E11).
 - **Kuvat:** tulevat kuvalistan mukaan kansioon `build/kaurivo-uusi/kuvat-kierros12/`.
