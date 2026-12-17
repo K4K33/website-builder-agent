@@ -93,12 +93,12 @@ Pakolliset merkinnät ("Havainnekuva, kuvitteellinen yritys", esimerkkihinta) s�
 
   Tekstin vähentäminen nostaa osioiden tyhjyyden yli 60 %:n. Sitä ei saa ratkaista nostamalla rajaa, joten se vaatii sommittelua: esimerkiksi hintasivun lisärivit toiseen muotoon ja osioiden korkeuden pienentämistä. Odottaa päätöstäsi.
 - Palvelusivun demojen vähennys 3 → 2 ja kaikki uudet tekstit: ehdotuksena `ehdotukset.md`:ssä.
-- CTA-sijainti 390 px:ssä: toteutettuna vaihtoehto 1 (painike yläpalkissa, kun sivun oma painike on vieritetty pois). Vaihtoehto 2 (painike vain avatussa valikossa) on kuvakaappauksena, ei sivustolla.
+- CTA-sijainti: **omistaja valitsi 17.12. vaihtoehdon 1** (painike yläpalkissa, kun sivun oma painike on vieritetty pois). Se on jo sivustolla; vaihtoehto 2 jäi vain kuvakaappaukseksi.
 - Kuvakaappauksia ei ole committoitu (build/ on gitignoressa; lupa kysytään erikseen).
 
 ## 5. Suositus
 
 1. Päätä T4: joko tiukat rajat ja hintasivun uusi sommittelu seuraavalla kierroksella, tai T4 vain raporttina.
-2. Valitse CTA: vaihtoehto 1 (nykyinen, painike aina vieritettynä näkyvissä) on suositus, koska valikon takana painike vaatii ylimääräisen napautuksen.
+2. CTA: päätetty (vaihtoehto 1, yläpalkki).
 3. Hyväksy tai muokkaa `ehdotukset.md`.
 4. Tarkista K-merkin liike oikealla puhelimella (iOS Safari) ennen kuin kukaan ulkopuolinen näkee sivun.
