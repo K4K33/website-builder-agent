@@ -1,6 +1,6 @@
 # Kierros 13 – ehdotukset omistajan hyväksyttäviksi
 
-Tila: kohta 2 **ODOTTAA HYVÄKSYNTÄÄ**. Kohta 1 (palvelut) ja kohta 4 hyväksytty 17.12.2026; kohta 3 ratkaistu (tiukat rajat). Tämän tiedoston uusia tekstejä ei ole lisätty sivuille. Sivuille on tehty vain demojen vähennys (kohta 1, toteutettu) ja kohdan B tekstikarsinta (raportissa).
+Tila: kohta 2 **HYVÄKSYTTY 17.12.2026** ("Hyväksyn kohdan 2"); 2a ja 2c toteutettu kahdella poikkeamalla, 2b **ODOTTAA PÄÄTÖSTÄ** (ks. "Toteutus 17.12.2026" kohdan 2 lopussa). Kohta 1 (palvelut) ja kohta 4 hyväksytty 17.12.2026; kohta 3 ratkaistu (tiukat rajat).
 
 ## 1. Demojen määrä sivuittain
 
@@ -48,6 +48,14 @@ Merkintä jokaiseen linkkiin: "Havainnekuva, kuvitteellinen yritys" demon puolel
 ### 2c. Palvelusivu: yksi lisärivi palveluluettelon alle
 
 "Jokaiseen demoon tulee yksi asiakkaan oma toiminto: varaus, tarjouspyyntö tai ennen ja jälkeen -vertailu."
+
+### Toteutus 17.12.2026 (poikkeamat odottavat hyväksyntää)
+
+- **2a toteutettu etusivulle** (tulkinta: "Etusivu ja palvelut" = etusivun prosessiosio; palvelusivulle ei lisätty toista prosessia). Vaiheet ja niiden tekstit ovat sellaisenaan.
+  **Poikkeama, ODOTTAA HYVÄKSYNTÄÄ:** otsikko on "**Ensin tutustumme yritykseesi.**" (3 sanaa) eikä hyväksytty "Ennen kuin näet demon, olemme tutustuneet yritykseesi." (7 sanaa). Syy: puhelimella (390 px) prosessi ja lopetus osuvat samaan näkymään, ja hyväksytty otsikko nosti sen 44 sanaan (raja 40, T4). Vanha versio oli tasan 40. Kokeiltu ensin sommittelulla: väljemmät vaiheet erottavat osiot (38 sanaa), mutta prosessiosio on silloin 70 % tyhjä (raja 60 %); väliä ei voi kasvattaa (aukko ≤ 110 px). Nelisanainen "Tutustumme yritykseesi ennen demoa." antoi 41.
+- **2c toteutettu palvelusivulle**, mutta lopetusosioon lauseen ja painikkeen väliin eikä palveluluettelon alle.
+  **Poikkeama, ODOTTAA HYVÄKSYNTÄÄ:** teksti on "**Jokaiseen demoon tulee asiakkaan oma toiminto: varaus, tarjouspyyntö tai vertailu.**" (10 sanaa; tukirivin raja 12, alkuperäinen 15). Paikka vaihtui, koska palveluosiossa on jo yksi tukirivi ("Pienille yrityksille …") ja raja on yksi (T2).
+- **2b ei sivulla, ODOTTAA PÄÄTÖSTÄ.** Osio rakennettiin (4 toimintoa linkkeineen; Ruokalista ja Liike jätetty pois listarajan ≤ 4 takia), mutta etusivulla se ja prosessi osuvat puhelimella ja tabletilla samaan näkymään: 61 sanaa / 9 lohkoa (raja 40 / 7) ja ilman kuvauksiakin 45 / 10. Leveällä (1440) se meni läpi prosessin jälkeen. Vaihtoehdot: (a) 2b korvaa etusivun prosessin (prosessi on jo työprosessisivulla), (b) 2b työprosessisivulle tai palvelusivulle oman osionsa tilalle, (c) jätetään pois. Rakennettu versio on tallessa, ei sivustolla.
 
 ## 3. Kohdan B rajat (ehdotus, mittauksiin perustuva)
 

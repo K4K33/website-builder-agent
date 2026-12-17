@@ -847,3 +847,6 @@ ul.prices{list-style:none;padding:0;margin:0 auto}
   .xp-pal #palvelut .pr li.p4>:not(figure){grid-column:1}
   .xp-pal #palvelut .pr li.p4>figure{grid-column:2;grid-row:1/4;margin-top:0}
 }
+/* 17.12. kohta 2c: palvelusivun lopetuksen tukirivi lähemmäs lausetta kuin painiketta */
+.xp.xp-pal #aloita .toiminto{margin:0;font-size:var(--body)!important;max-width:44ch}
+.xp.xp-pal #aloita .toiminto{margin-top:-10px}

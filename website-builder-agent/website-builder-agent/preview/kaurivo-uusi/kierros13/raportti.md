@@ -110,3 +110,9 @@ Pakolliset merkinnät ("Havainnekuva, kuvitteellinen yritys", esimerkkihinta) s�
 - Toteutettu ehdotuksen perusteen mukaan: Sirun ennen/jälkeen-vertailu poistettu "Vanhan sivun uudistus" -kohdasta, koska sama vertailu on etusivun herossa. Jäljellä Ahven (yrityssivu, laajempi sivusto) ja Siru (ylläpito).
 - Sommittelu: uudistus on tekstirivi, ja ylläpito on koko leveydellä (teksti vasemmalla, kuva oikealla), jotta vasempaan palstaan ei jää aukkoa.
 - `measure.json` tallennettu uudelleen; prosessisivun Mitattu nyt 365 kB / 2,3 s (yhteinen CSS kasvoi).
+
+## Lisäys 17.12.2026: kohta 2 (omistaja: "Hyväksyn kohdan 2")
+
+- Tehty: etusivun prosessi Tutkimus, Konsepti, Demo, Viesti (uudet kuvakkeet Konsepti ja Viesti); palvelusivun lopetukseen rivi demon omasta toiminnosta; design-notes päivitetty (prosessin Viesti ja Miksi, palvelut #aloita Tasot).
+- Poikkeamat ja 2b:n tila: ks. ehdotukset.md, "Toteutus 17.12.2026". Otsikko lyhennetty T4-rajan takia, 2c siirretty lopetukseen T2-rajan takia, 2b odottaa päätöstä.
+- Portteja ei löysennetty eikä rajoja muutettu.
