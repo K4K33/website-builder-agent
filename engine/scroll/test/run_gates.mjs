@@ -58,6 +58,11 @@ run('composition (A1 calm, A2 text place/one heading/mass, A3 demo repetition/mo
 run('typography_hierarchy (ratio, max 3 levels, one-sentence intro, char budgets, no twin paragraphs, heading-intro proximity)', 'typography_hierarchy.test.mjs', [...pages, '--widths', '390,768,1100,1440,1920']);
 run('page_hierarchy (one display, heading ladder, list names, no clipped text, a quiet section)', 'page_hierarchy.test.mjs', [...pages, '--widths', '390,768,1100,1366,1440,1920']);
 run('details (D1 side-by-side top line, D2 FAQ lines, D4 one card interaction)', 'details.test.mjs', [...pages, '--widths', '390,768,1100,1366,1440,1920']);
+run('nav_menu (kierros 13: chosen nav style works by name, size, contrast, keyboard)', 'nav_menu.test.mjs', [...pages, '--widths', '390,768,1440']);
+const demos = existsSync(join(site, 'demot')) ? readdirSync(join(site, 'demot')).filter(f => f.endsWith('.html')).map(f => 'demot/' + f) : [];
+run('decor_shadow (kierros 13: no soft shadows, glows or blurred gradients; site and demos)', 'decor_shadow.test.mjs', [...pages, ...demos, '--widths', '390,768,1440']);
+// kierros 13 B: T4 (words and blocks per view) waits for the owner's approval of its limits; it is measured and reported, not gated
+run('text_stage (kierros 13: one lead sentence, <= 1 short support, lists <= 4, support after lead)', 'text_stage.test.mjs', [...pages, '--widths', '390,768,1440', '--only', 'T1,T2,T3,T5']);
 run('signature (exactly one signature moment, plays once, reduced motion)', 'signature.test.mjs', pages);
 run('proof (only measured numbers from build data, no unsourced claims, reviews or logos)', 'proof.test.mjs', pages);
 run('demo_shots (demo pictures not half empty, every text a label or from a marked research source)', 'demo_shots.test.mjs', pages);

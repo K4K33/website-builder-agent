@@ -24,6 +24,37 @@
     try { sessionStorage.setItem('xp-nav', String(Date.now())); } catch (_) {} }, true);
   // [data-card-fx]: kosketusnäytöllä napautus vaihtaa kortin tilan; linkkikortissa napautus avaa linkin eikä vaihda tilaa
   if (matchMedia('(hover: none)').matches) addEventListener('click', e => { const c = e.target.closest?.('[data-card-fx]'); if (c && !c.closest('a[href]') && !c.querySelector('a[href]')) c.classList.toggle('is-fx'); });
+  // laskeutumisen rengas ja kipinät yläpalkin logon kohdalle (b = laskeutumislaatikko, keskipiste cx, cy)
+  const burstAt = (logo, b, why) => { const host = logo.closest('[data-logo]'), hr = host.getBoundingClientRect(), B = 700, box = document.createElement('span');
+    box.className = 'xp-burst'; box.setAttribute('aria-hidden', 'true'); box.setAttribute('data-motion-exception', why); box.setAttribute('data-depicts', 'logo: logon K tiivistyy yläpalkkiin');
+    box.style.left = (b.cx - hr.left) + 'px'; box.style.top = (b.cy - hr.top) + 'px'; host.append(box);
+    const ring = document.createElement('i'); ring.className = 'xp-ring'; box.append(ring);
+    ring.animate([{ transform: 'scale(1)', opacity: .9 }, { transform: 'scale(7)', opacity: 0 }], { duration: B, easing: 'cubic-bezier(.1,.7,.2,1)' });
+    for (let i = 0; i < 14; i++) { const sp = document.createElement('i'); sp.className = 'xp-spark'; box.append(sp);
+      const rot = i / 14 * 360 + Math.random() * 12, dist = 26 + Math.random() * 40;
+      sp.animate([{ transform: `rotate(${rot}deg) translateY(0)`, opacity: 1 }, { transform: `rotate(${rot}deg) translateY(-${dist}px) scaleY(.2)`, opacity: 0 }], { duration: B - 60, easing: 'cubic-bezier(.1,.7,.2,1)', fill: 'forwards' }); }
+    setTimeout(() => box.remove(), B + 50); };
+
+  // signature-tyyppi scrub (kierros 13): tila lasketaan aina scrollY:stä (ei aikaa, ei vierityksen kaappausta, ei palautusvirhettä).
+  // Sijainti etenee lineaarisesti ja koko pienenee ease-outilla, joten merkki ei osu alla olevaan tekstiin. Rengas soi kerran,
+  // kun edistyminen saavuttaa 1 alaspäin vieritettäessä; ylös vieritys palauttaa merkin (data-motion-exception="scrub").
+  const sc = document.querySelector('[data-scrub]'), sk = sc && sc.querySelector('svg'), slogo = document.querySelector('[data-logo] svg');
+  if (sc && sk && slogo && !rm && H.classList.contains('xp-js')) {
+    let g = null, prev = null, fired = false, sq = false;
+    const measure = () => { const y = scrollY; sk.style.cssText = ''; H.classList.remove('xp-landed');
+      const r = sk.getBoundingClientRect(), sr = sc.getBoundingClientRect(), l = slogo.getBoundingClientRect(), barB = (document.querySelector('[role="banner"]') || sc).getBoundingClientRect().bottom;
+      g = { x: r.left, y: r.top + y, w: r.width, h: r.height, l, phase: Math.max(1, Math.min(innerHeight * 1.5, sr.bottom + y - barB)) };
+      Object.assign(sk.style, { position: 'fixed', left: g.x + 'px', top: '0px', width: g.w + 'px', height: g.h + 'px' }); };
+    const frame = () => { sq = false; if (!g) measure(); g.l = slogo.getBoundingClientRect(); const p = Math.min(1, Math.max(0, scrollY / g.phase)), e = 1 - Math.pow(1 - p, 2);
+      const s = 1 + (g.l.width / g.w - 1) * e, tx = (g.l.left - g.x) * p, ty = g.y + (g.l.top - g.y) * p;
+      sk.style.transform = `translate(${tx.toFixed(2)}px,${ty.toFixed(2)}px) scale(${s.toFixed(4)})`;
+      H.classList.toggle('xp-landed', p >= 1);
+      if (p >= 1 && prev !== null && prev < 1 && !fired) { fired = true; burstAt(slogo, { cx: g.l.left + g.l.width / 2, cy: g.l.top + g.l.height / 2 }, 'scrub'); }
+      prev = p; window.__scrub = { p, phase: g.phase, fired }; };
+    const req = () => { if (!sq) { sq = true; requestAnimationFrame(frame); } };
+    addEventListener('scroll', req, { passive: true }); addEventListener('resize', () => { g = null; req(); });
+    frame();
+  }
   const els = [...document.querySelectorAll('[data-xp]')];
   const steps = [...document.querySelectorAll('[data-xp-step]')];
   const lines = [...document.querySelectorAll('[data-xp-line]')].map(l => ({ l, fill: l.querySelector('.xp-fill'), max: 0 }));
@@ -74,15 +105,7 @@
     it.getAnimations({ subtree: true }).forEach(a => a.finish()); it.style.display = 'none'; begin(); };
   ['wheel', 'touchmove', 'keydown', 'scroll'].forEach(t => addEventListener(t, skip, { passive: true }));
   // laskeutuminen: kultainen rengas ja kipinät yläpalkin logon kohdalla (omistaja 9.12.); data-depicts kertoo, mitä ne kuvaavat
-  const burst = b => { const host = logo.closest('[data-logo]'), hr = host.getBoundingClientRect(), B = 700, box = document.createElement('span');
-    box.className = 'xp-burst'; box.setAttribute('aria-hidden', 'true'); box.setAttribute('data-motion-exception', 'intro'); box.setAttribute('data-depicts', 'logo: logon K tiivistyy yläpalkkiin');
-    box.style.left = (b.cx - hr.left) + 'px'; box.style.top = (b.cy - hr.top) + 'px'; host.append(box);
-    const ring = document.createElement('i'); ring.className = 'xp-ring'; box.append(ring);
-    ring.animate([{ transform: 'scale(1)', opacity: .9 }, { transform: 'scale(7)', opacity: 0 }], { duration: B, easing: 'cubic-bezier(.1,.7,.2,1)' });
-    for (let i = 0; i < 14; i++) { const sp = document.createElement('i'); sp.className = 'xp-spark'; box.append(sp);
-      const rot = i / 14 * 360 + Math.random() * 12, dist = 26 + Math.random() * 40;
-      sp.animate([{ transform: `rotate(${rot}deg) translateY(0)`, opacity: 1 }, { transform: `rotate(${rot}deg) translateY(-${dist}px) scaleY(.2)`, opacity: 0 }], { duration: B - 60, easing: 'cubic-bezier(.1,.7,.2,1)', fill: 'forwards' }); }
-    setTimeout(() => box.remove(), B + 50); };
+  const burst = b => burstAt(logo, b, 'intro');
   const D = +it.dataset.draw || 1400, F = +it.dataset.fly || 800;
   const box = list => { const rs = list.map(e => e.getBoundingClientRect()); const l = Math.min(...rs.map(r => r.left)), t = Math.min(...rs.map(r => r.top)), r = Math.max(...rs.map(r => r.right)), b = Math.max(...rs.map(r => r.bottom)); return { l, t, w: r - l, h: b - t, cx: (l + r) / 2, cy: (t + b) / 2 }; };
   const ink = getComputedStyle(marks[0]).stroke;

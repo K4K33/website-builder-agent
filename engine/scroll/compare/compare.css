@@ -30,10 +30,10 @@
 .k-cmp__handle::before { content: ""; position: absolute; top: 0; bottom: 0; left: 21px; width: 2px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .25); }
 .k-cmp__grip {
   position: relative; width: 40px; height: 40px; border-radius: 50%;
-  background: #fff; box-shadow: 0 2px 8px rgb(0 0 0 / .3); display: grid; place-items: center;
+  background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .25); display: grid; place-items: center;
   transition: transform .16s cubic-bezier(0.23, 1, 0.32, 1);
 }
 .k-cmp__grip svg { width: 22px; height: 22px; color: #1d1b18; }
 .k-cmp.is-dragging .k-cmp__grip { transform: scale(.94); }
-.k-cmp__handle:focus-visible .k-cmp__grip { box-shadow: 0 0 0 3px var(--k-accent, #e2a13d), 0 2px 8px rgb(0 0 0 / .3); }
+.k-cmp__handle:focus-visible .k-cmp__grip { box-shadow: 0 0 0 3px var(--k-accent, #e2a13d); }
 @media (prefers-reduced-motion: reduce) { .k-cmp__grip { transition: none; } }

@@ -332,6 +332,8 @@ for (const [w, opts] of Object.entries(sizes)) {
       const tagHits = []; for (const fr of view.querySelectorAll('[data-demo-frame]')) { const fb = fr.getBoundingClientRect(); for (const tg of view.querySelectorAll('[data-tag]')) { if (!vis(tg)) continue; const b = tg.getBoundingClientRect(); if (b.left < fb.right - 1 && b.right > fb.left + 1 && b.top < fb.bottom - 1 && b.bottom > fb.top + 1) tagHits.push(tg.textContent.trim()); } }
       // static gaps between content blocks (a pinned scene's container counts as content: it is filled while scrolling)
       const pinned = [...view.querySelectorAll('*')].filter(e => getComputedStyle(e).position === 'sticky').map(e => e.parentElement);
+      // 17.12. a scroll-bound signature stage ([data-scrub]) is filled by the mark while scrolling, like a pinned scene
+      pinned.push(...[...view.querySelectorAll('[data-scrub]')].filter(e => getComputedStyle(e).display !== 'none'));
       const iv = [...cand.filter(vis), ...pinned].map(el => { const r = el.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; }).filter(([a, b]) => b - a > 2).sort((p, q) => p[0] - q[0]);
       let end = iv.length ? iv[0][1] : 0, gap = 0, gapAt = 0; for (const [a, b] of iv) { if (a - end > gap) { gap = a - end; gapAt = end; } end = Math.max(end, b); }
       const hero = view.querySelector('[data-hero]');

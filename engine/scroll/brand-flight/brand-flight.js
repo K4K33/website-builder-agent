@@ -10,13 +10,13 @@
 const STYLE = `
 html.bf-armed,html.bf-flying{scrollbar-gutter:stable}
 .bf-logo{position:fixed;left:0;top:0;z-index:70;pointer-events:none;will-change:transform,opacity;color:var(--bf-color,#fff);transform-origin:50% 50%}
-.bf-logo svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 22px var(--bf-glow,rgba(70,90,255,.55)))}
+.bf-logo svg{display:block;width:100%;height:auto;overflow:visible}
 .bf-logo path{fill:currentColor;fill-opacity:0;stroke:currentColor;stroke-width:2.4;stroke-dasharray:1;stroke-dashoffset:1;animation:bf-draw .6s cubic-bezier(.6,0,.2,1) forwards,bf-fill .3s .45s ease forwards}
 .bf-logo path:nth-child(2){animation-delay:.05s,.5s}.bf-logo path:nth-child(3){animation-delay:.1s,.55s}
 @keyframes bf-draw{to{stroke-dashoffset:0}}@keyframes bf-fill{to{fill-opacity:1;stroke-opacity:0}}
 .bf-cv{position:fixed;left:0;top:0;z-index:72;pointer-events:none}
 .bf-burst{position:fixed;left:0;top:0;z-index:73;pointer-events:none;width:0;height:0}
-.bf-burst b{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:2px solid #cfd6ff;opacity:0;box-shadow:0 0 24px var(--bf-glow,rgba(110,130,255,.8))}
+.bf-burst b{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:2px solid #cfd6ff;opacity:0}
 .bf-burst i{position:absolute;left:0;top:0;width:18px;height:2px;margin-top:-1px;border-radius:2px;background:linear-gradient(90deg,#fff,transparent);opacity:0;transform-origin:0 50%}
 .bf-burst.go b{animation:bf-ring .45s cubic-bezier(.1,.7,.2,1) forwards}.bf-burst.go i{animation:bf-spark .45s cubic-bezier(.1,.7,.2,1) forwards}
 @keyframes bf-ring{0%{transform:scale(.2);opacity:1}100%{transform:scale(3.4);opacity:0}}

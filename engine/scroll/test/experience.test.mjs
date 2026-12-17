@@ -103,7 +103,7 @@ const INIT = () => {
     const has = s => t.matches(s) || !!t.querySelector(s), k = m[1].toLowerCase();
     const ok = k === 'teksti' ? t.textContent.trim().length > 0 : k === 'kuva' ? has('img,picture,video,canvas,svg[role="img"]')
       : k === 'sivu' ? has('img[data-shot],iframe,[data-demo-frame],[data-demo-thumb]') || !!t.closest('[data-demo-frame],[data-demo-thumb]')
-      : k === 'logo' ? !!t.closest('[data-intro],[data-logo]') : k === 'eteneminen' ? t.matches('.xp-fill') && !!t.closest('[data-xp-line]')?.querySelector('[data-xp-step]') /* only the line's fill moves as progress */ : has('img,picture,video,canvas,svg');
+      : k === 'logo' ? !!t.closest('[data-intro],[data-logo],[data-scrub]') : k === 'eteneminen' ? t.matches('.xp-fill') && !!t.closest('[data-xp-line]')?.querySelector('[data-xp-step]') /* only the line's fill moves as progress */ : has('img,picture,video,canvas,svg');
     return ok ? null : `${name} declares "${v.slice(0, 30)}" but holds no ${k}`;
   };
 };
@@ -111,7 +111,7 @@ const INIT = () => {
 // in-page: content elements (text leaves and pictures), tagged once
 const TAG = () => {
   const X = window.__xp, own = e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 0);
-  const els = [...document.body.querySelectorAll('*')].filter(e => !e.closest('[data-intro],[role="banner"],script,style,[aria-hidden="true"]') && !e.parentElement.closest('[data-demo-frame]')
+  const els = [...document.body.querySelectorAll('*')].filter(e => !e.closest('[data-intro],[data-scrub],[role="banner"],script,style,[aria-hidden="true"]') && !e.parentElement.closest('[data-demo-frame]')
     && (e.matches('img,svg[role="img"],video,canvas,[data-demo-frame],input,textarea,select,button,[data-visual]') || (own(e) && !e.closest('button,select'))));
   X.els = els; X.fixedUp = e => { for (let a = e; a && a !== document.body; a = a.parentElement) { const p = getComputedStyle(a).position; if (p === 'sticky' || p === 'fixed') return true; } return false; };
   return els.length;
@@ -137,7 +137,9 @@ const VIEW = () => {
   const X = window.__xp, vh = innerHeight, vw = innerWidth;
   const isText = e => !e.matches('img,svg,video,canvas,[data-demo-frame],input,textarea,select,button,[data-visual]');
   const live = X.els.filter(e => X.shown(e) && X.effOp(e) > .5);
-  const boxes = live.map(e => { if (!isText(e)) return e.getBoundingClientRect(); const rg = document.createRange(); rg.selectNodeContents(e); return rg.getBoundingClientRect(); }).filter(r => r.width > 0 && r.bottom > 0 && r.top < vh);
+  // kierros 13: the scroll-bound signature mark is a drawn visual while it shows (not in X.els: it may run backwards by design)
+  const sigMark = [...document.querySelectorAll('[data-scrub] svg')].filter(e => X.shown(e) && X.effOp(e) > .5);
+  const boxes = [...live, ...sigMark].map(e => { if (!isText(e)) return e.getBoundingClientRect(); const rg = document.createRange(); rg.selectNodeContents(e); return rg.getBoundingClientRect(); }).filter(r => r.width > 0 && r.bottom > 0 && r.top < vh);
   let tot = 0, cov = 0;
   for (let y = 12; y < vh; y += 24) for (let x = 12; x < vw; x += 24) { tot++; if (boxes.some(r => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom)) cov++; }
   // f: frames on top of text, buttons or other frames

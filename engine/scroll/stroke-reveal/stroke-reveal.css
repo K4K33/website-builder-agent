@@ -30,7 +30,7 @@
   display: block; position: absolute; left: 0; top: 0; width: 0; height: 0;
   pointer-events: none; opacity: 0; transition: opacity .25s ease; will-change: transform;
 }
-.k-reveal__tool svg { position: absolute; width: var(--k-tool-size, 60px); height: auto; transform: translate(-30%, -96%); filter: drop-shadow(2px 3px 2px rgb(0 0 0 / .35)); }
+.k-reveal__tool svg { position: absolute; width: var(--k-tool-size, 60px); height: auto; transform: translate(-30%, -96%); }
 .k-reveal.k-pin--live .k-reveal__tool.is-active { opacity: 1; }
 .k-reveal .k-pin__captions { z-index: 1; }
 .k-reveal.k-pin--live .k-pin__captions { background: none; }

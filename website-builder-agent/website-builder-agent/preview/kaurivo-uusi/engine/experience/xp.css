@@ -33,3 +33,15 @@ html:not(.xp-intro) [data-intro]{display:none}
 [data-card-fx=zoom] [data-fx-frame] img{transition:transform .5s var(--xp-ease)}
 [data-card-fx=zoom]:hover [data-fx-frame] img,[data-card-fx=zoom]:focus-visible [data-fx-frame] img,[data-card-fx=zoom].is-fx [data-fx-frame] img{transform:scale(1.06)}
 @media (prefers-reduced-motion:reduce){[data-card-fx] [data-fx-frame] img{transition:none}}
+
+/* signature-tyyppi scrub (kierros 13): [data-scrub] iso merkki heron alussa; vieritys (0..1) siirtää sen yläpalkin logoksi ja
+   ylös vieritys palauttaa sen. Ilman JS:ää ja reduced motionilla alustaa ei ole: yläpalkin logo näkyy ja sisältö alkaa heti. */
+[data-scrub]{display:none}
+html.xp-js [data-scrub]{display:block;position:relative;height:34vh;height:34svh;pointer-events:none}
+[data-scrub] svg{position:absolute;left:0;top:14%;height:72%;width:auto;fill:var(--xp-intro-ink,currentColor);transform-origin:0 0;z-index:61;overflow:visible}
+@media (min-width:600px){[data-scrub] svg{top:4%;height:92%}}
+@media (min-width:900px){html.xp-js [data-scrub]{height:24vh;height:24svh}[data-scrub] svg{top:0;height:100%}}
+html.xp-js:has([data-scrub]) [data-logo] svg{opacity:0}
+html.xp-js.xp-landed [data-logo] svg{opacity:1}
+html.xp-landed [data-scrub] svg,html.menu-open [data-scrub] svg{visibility:hidden}
+@media (prefers-reduced-motion:reduce){html [data-scrub]{display:none}html [data-logo] svg{opacity:1}}

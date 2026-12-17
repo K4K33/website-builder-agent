@@ -28,3 +28,12 @@ Before designing, building, revising or sharing any Kaurivo customer website or 
 - Never move, rename or overwrite a file without first checking the target. Use `mv -n` / `cp -n`, or test that the target does not exist; if it exists, stop and look at it before deciding.
 - Before moving or overwriting anything in a git-ignored folder (for example `build/`), take a backup copy outside the target path first: ignored files have no git history and cannot be restored.
 - Do not make an irreversible change and ask about it afterwards. Ask the owner before the change, or do not make it.
+
+## Navigation, decoration, motion and text (owner 17.12.2026)
+
+- Navigation is a chosen style (`nav_style`: hamburger or inline) and the `nav_menu` gate checks it: accessible name, a 44 × 44 px target, icon or link contrast, and keyboard use (focus trap, Esc, focus return).
+- No decorative soft shadows, glows or blurred gradient backgrounds behind pictures, frames or blocks, in any state. Only the focus ring and underline or accent bars may draw a zero-blur shadow. The `decor_shadow` gate checks the site, its demos and the engine modules.
+- A scroll-bound signature derives its state from the scroll position only. It never captures or locks scrolling, uses transform and opacity only, lands on its target within 2 px, and is absent without JavaScript or with reduced motion. It is the only motion allowed to run backwards and must be marked as the exception.
+- Each section carries one lead sentence and at most one short support text; lists hold at most four items. Per-view text limits are proposed from measurements and approved by the owner before they gate. When trimming text raises empty space, fix it with composition or images, never by loosening an existing gate.
+- Every new rule ships as a general builder rule with a machine check and negative tests, not only as a change to one site.
+
