@@ -81,24 +81,25 @@ Pakolliset merkinnät ("Havainnekuva, kuvitteellinen yritys", esimerkkihinta) s�
 
 ## 4. Mitä jäi tekemättä
 
-- **T4 ruutukohtainen raja ei ole porttina.** Nykyversiolla se kaatuu neljässä kohdassa:
-
-  | Sivu | Leveys | Sanoja | Lohkoja | Raja |
-  |---|---|---|---|---|
-  | Etusivu | 390 | 45 | 7 | 40 / 7 |
-  | Prosessi | 390 | 47 | 7 | 40 / 7 |
-  | Hinnat | 390 | 53 | 10 | 40 / 7 |
-  | Hinnat | 768 | 73 | 12 | 55 / 8 |
-  | Hinnat | 1440 | 70 | 12 | 55 / 8 |
-
-  Tekstin vähentäminen nostaa osioiden tyhjyyden yli 60 %:n. Sitä ei saa ratkaista nostamalla rajaa, joten se vaatii sommittelua: esimerkiksi hintasivun lisärivit toiseen muotoon ja osioiden korkeuden pienentämistä. Odottaa päätöstäsi.
+- ~~T4 ruutukohtainen raja ei ole porttina.~~ Ratkaistu 17.12.: omistaja valitsi tiukat rajat, ks. lisäys alla.
 - Palvelusivun demojen vähennys 3 → 2 ja kaikki uudet tekstit: ehdotuksena `ehdotukset.md`:ssä.
 - CTA-sijainti: **omistaja valitsi 17.12. vaihtoehdon 1** (painike yläpalkissa, kun sivun oma painike on vieritetty pois). Se on jo sivustolla; vaihtoehto 2 jäi vain kuvakaappaukseksi.
 - Kuvakaappauksia ei ole committoitu (build/ on gitignoressa; lupa kysytään erikseen).
 
 ## 5. Suositus
 
-1. Päätä T4: joko tiukat rajat ja hintasivun uusi sommittelu seuraavalla kierroksella, tai T4 vain raporttina.
+1. T4: päätetty (tiukat rajat, portissa).
 2. CTA: päätetty (vaihtoehto 1, yläpalkki).
 3. Hyväksy tai muokkaa `ehdotukset.md`.
 4. Tarkista K-merkin liike oikealla puhelimella (iOS Safari) ennen kuin kukaan ulkopuolinen näkee sivun.
+
+## Lisäys 17.12.2026: T4 käyttöön (omistaja: "Tiukat rajat")
+
+- `text_stage` T4 kaataa nyt run_gatesin (puhelin ≤ 40 sanaa ja ≤ 7 lohkoa ruudussa, leveä ≤ 55 ja ≤ 8). SKILL.md ja AGENTS.md päivitetty. Negatiivinen testi `bad-view` k13-itsetestissä.
+- Rajan ylitykset korjattiin tiivistämällä ja sommittelulla, ei tyhjällä tilalla eikä nostamalla rajoja. Tekstimuutokset on listattu hyväksyttäviksi: `ehdotukset.md` kohta 4.
+  - Hinnat: lisäpalvelujen 2×2-luettelo yhdeksi lauseeksi (kaikki neljä palvelua mainitaan), "Kysy hinnasta" -linkki pois, ehtojen ja heron rivit lyhyemmiksi. Puhelimella haarukkahinta kahdella rivillä jättikoossa. ≥ 1100 px:ssä laajempi-osion otsikko ja lause samalla rivillä, kuten ehdot-rivissä.
+  - Etusivu: Kartoitus-vaihe −2 sanaa; lopetuslause ei enää toista Toteutus-vaiheen tarjousasiaa.
+  - Prosessi: "Mitä tarvitsemme" -kohdista kaksi lisälausetta pois.
+- Sanamäärät nyt (sama mittari kuin yllä): etusivu 58, palvelut 72, prosessi 83, hinnat 71, yhteys 91, tietosuoja 35. Yhteensä 410; kierroksen alussa 501 (−18 %).
+- Testattu: `run_gates.mjs` → **GATES PASS** ilman vapautusta (T4 mukana), k13-itsetesti ALL PASS. `measure.json` tallennettu uudelleen; prosessisivun Mitattu nyt 364 kB / 2,3 s. Kuvakaappaukset uusittu kansioon `build/kaurivo-uusi/shots/kierros13/` (ei committoitu).
+- Ei testattu: oikea puhelin, Safari, riippumaton arvio.

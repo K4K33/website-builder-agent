@@ -61,8 +61,8 @@ run('details (D1 side-by-side top line, D2 FAQ lines, D4 one card interaction)',
 run('nav_menu (kierros 13: chosen nav style works by name, size, contrast, keyboard)', 'nav_menu.test.mjs', [...pages, '--widths', '390,768,1440']);
 const demos = existsSync(join(site, 'demot')) ? readdirSync(join(site, 'demot')).filter(f => f.endsWith('.html')).map(f => 'demot/' + f) : [];
 run('decor_shadow (kierros 13: no soft shadows, glows or blurred gradients; site and demos)', 'decor_shadow.test.mjs', [...pages, ...demos, '--widths', '390,768,1440']);
-// kierros 13 B: T4 (words and blocks per view) waits for the owner's approval of its limits; it is measured and reported, not gated
-run('text_stage (kierros 13: one lead sentence, <= 1 short support, lists <= 4, support after lead)', 'text_stage.test.mjs', [...pages, '--widths', '390,768,1440', '--only', 'T1,T2,T3,T5']);
+// kierros 13 B: T4 (words and blocks per view) approved by the owner 17.12.2026 ("tiukat rajat"): gated with the rest
+run('text_stage (kierros 13: one lead sentence, <= 1 short support, lists <= 4, words and blocks per view, support after lead)', 'text_stage.test.mjs', [...pages, '--widths', '390,768,1440']);
 run('signature (exactly one signature moment, plays once, reduced motion)', 'signature.test.mjs', pages);
 run('proof (only measured numbers from build data, no unsourced claims, reviews or logos)', 'proof.test.mjs', pages);
 run('demo_shots (demo pictures not half empty, every text a label or from a marked research source)', 'demo_shots.test.mjs', pages);

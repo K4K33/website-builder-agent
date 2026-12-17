@@ -835,3 +835,9 @@ html.xp-bar-light .xp .bar nav a[aria-current]{box-shadow:inset 0 -2px currentCo
 ul.prices{list-style:none;padding:0;margin:0 auto}
 /* 17.12. k13: phone steps as run-in lines (name + explanation on one line), not a short name over a narrow column */
 @media(max-width:760px){.xp.xp-home #prosessi .st h3{float:left;margin:0 .3em 0 0;line-height:1}.xp.xp-home #prosessi .st p{margin:0}.xp.xp-home #prosessi .st::after{content:"";display:block;clear:both}}
+/* 17.12. k13 T4: hinnat #laajempi without the add-on list: heading and one line side by side (one quiet row) */
+.xp.xp-hin #laajempi .wrap{display:block}
+@media(min-width:761px){.xp.xp-hin #laajempi .tx{grid-template-columns:minmax(0,1fr)!important;gap:clamp(10px,1vw,18px)}.xp.xp-hin #laajempi .tx p{max-width:none}}
+@media(min-width:1100px){.xp.xp-hin #laajempi .tx{grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;column-gap:clamp(28px,3vw,64px)}.xp.xp-hin #laajempi .tx h2{white-space:nowrap;max-width:none}.xp.xp-hin #laajempi .tx p{max-width:34ch}}
+/* 17.12. k13 T4: phone hinnat hero, the range price in the same giant scale on two lines (the hero grows with its own figures, not with space) */
+@media(max-width:599px){.xp.xp-hin .ph12 .p2 p.big{font-size:min(22vw,88px)!important;white-space:normal;line-height:.9}}

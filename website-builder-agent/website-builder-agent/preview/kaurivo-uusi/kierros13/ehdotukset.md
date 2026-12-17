@@ -52,3 +52,21 @@ Merkintä jokaiseen linkkiin: "Havainnekuva, kuvitteellinen yritys" demon puolel
 ## 3. Kohdan B rajat (ehdotus, mittauksiin perustuva)
 
 Katso raportti (kierros13/raportti.md, kohta B ja 4). Ruutukohtainen raja T4 odottaa hyväksyntää: se on ristiriidassa nykyisen tyhjyyssäännön kanssa (osio ≤ 60 % tyhjää), kun tekstiä karsitaan ja osiot saavat "jalustan".
+
+## 4. T4-rajojen vaatimat tekstimuutokset (17.12.2026, tehty previewiin, ODOTTAA HYVÄKSYNTÄÄ)
+
+Omistaja hyväksyi tiukat ruuturajat. Näiden tekstien kanssa sivut alittavat rajat ja tyhjyyssäännön. Jos jokin sanamuoto ei käy, kerro korvaava: sanamäärän pitää pysyä samana tai pienempänä.
+
+| Sivu | Ennen | Nyt |
+|---|---|---|
+| Hinnat, laajempi | "Saat hinnan kirjallisena ennen aloitusta." + neljä lisäpalvelua kuvakkeineen ja selityksineen (Ajanvaraus, Verkkokauppa, Integraatiot, Laajempi animaatio) | "Ajanvaraus, verkkokauppa, integraatiot ja animaatio hinnoitellaan kirjallisesti etukäteen." (kaikki neljä mainitaan, kuvakkeet ja selitysrivit pois) |
+| Hinnat, ehdot | "Kysy hinnasta jo ennen demoa" (linkki yhteyssivulle) | poistettu; yläpalkin "Pyydä oma demo" ja UKK:n "Voinko ottaa yhteyttä…" kattavat sen |
+| Hinnat, ehdot | "Hinnat ovat ilman arvonlisäveroa." | "Hinnat ilman arvonlisäveroa." |
+| Hinnat, ehdot | "Verkkotunnus / Palvelintila omissa nimissäsi, noin." | "… omissa nimissäsi." (hintahaarukka kertoo jo arviosta) |
+| Hinnat, hero | "neljästä kahdeksaan sivua" | "4–8 sivua" |
+| Etusivu, Kartoitus | "Käymme läpi nykyisen sivusi ja sen, mitä asiakkaasi etsivät." | "Käymme läpi nykyisen sivusi ja asiakkaidesi tarpeet." |
+| Etusivu, lopetus | "Kiinteä tarjous tulee vasta, kun olet nähnyt oman demosi." | "Kiinteän tarjouksen saat vasta demon jälkeen." |
+| Prosessi, tarvitsemme | "Yrityksestä, töistä ja tiloista. Ne korvaavat havainnekuvat." | "Yrityksestä, töistä ja tiloista." |
+| Prosessi, tarvitsemme | "Sähköposti, puhelin ja osoite, kuten haluat ne sivulle." | "Sähköposti, puhelin ja osoite." |
+
+Sommittelu (ei tekstiä): hintasivun toinen hinta puhelimella kahdelle riville jättikoossa; laajempi-osion otsikko ja lause samalle riville ≥ 1100 px:ssä.
