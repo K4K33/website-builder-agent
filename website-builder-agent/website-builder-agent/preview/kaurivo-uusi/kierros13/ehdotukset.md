@@ -1,6 +1,6 @@
 # Kierros 13 – ehdotukset omistajan hyväksyttäviksi
 
-Tila: kohta 2 **HYVÄKSYTTY 17.12.2026** ("Hyväksyn kohdan 2"); 2a ja 2c toteutettu kahdella poikkeamalla, 2b **ODOTTAA PÄÄTÖSTÄ** (ks. "Toteutus 17.12.2026" kohdan 2 lopussa). Kohta 1 (palvelut) ja kohta 4 hyväksytty 17.12.2026; kohta 3 ratkaistu (tiukat rajat).
+Tila: kohta 2 **HYVÄKSYTTY 17.12.2026**. Omistajan päätös 17.12.: 2b korvaa etusivun prosessin ("Korvaa etusivun prosessi"), joten 2a ei ole sivustolla. 2b ja 2c toteutettu poikkeamin, jotka **ODOTTAVAT HYVÄKSYNTÄÄ** (ks. "Toteutus 17.12.2026"). Kohta 1 ja kohta 4 hyväksytty 17.12.2026; kohta 3 ratkaistu (tiukat rajat).
 
 ## 1. Demojen määrä sivuittain
 
@@ -50,6 +50,12 @@ Merkintä jokaiseen linkkiin: "Havainnekuva, kuvitteellinen yritys" demon puolel
 "Jokaiseen demoon tulee yksi asiakkaan oma toiminto: varaus, tarjouspyyntö tai ennen ja jälkeen -vertailu."
 
 ### Toteutus 17.12.2026 (poikkeamat odottavat hyväksyntää)
+
+**Päivitys omistajan päätöksen jälkeen ("Korvaa etusivun prosessi"):** etusivun prosessi on poistettu, ja tilalla on 2b. Siksi alla oleva 2a-otsikon lyhennys ei ole enää sivustolla; prosessi on edelleen työprosessisivulla ennallaan.
+- **2b toteutettu, poikkeama ODOTTAA HYVÄKSYNTÄÄ:** kolme toimintoa neljän sijaan (Pöytävaraus, Ajanvaraus, Ennen ja jälkeen; yksi kustakin demosta). **Tarjouspyyntö jätetty pois:** neljällä puhelinnäkymään tuli 45 sanaa (raja 40), kolmella 39. Otsikko ja muut tekstit sellaisenaan, nimet ovat linkkejä demoihin.
+- Sommittelu: leveällä otsikko vasemmalla ja toiminnot oikealla riveinä, joista jokainen alkaa edellistä sisempää; puhelimella allekkain. Ensimmäinen kokeilu (kaksi porrastettua palstaa) oli leveällä 85 % tyhjä.
+
+Alkuperäinen kirjaus ennen päätöstä:
 
 - **2a toteutettu etusivulle** (tulkinta: "Etusivu ja palvelut" = etusivun prosessiosio; palvelusivulle ei lisätty toista prosessia). Vaiheet ja niiden tekstit ovat sellaisenaan.
   **Poikkeama, ODOTTAA HYVÄKSYNTÄÄ:** otsikko on "**Ensin tutustumme yritykseesi.**" (3 sanaa) eikä hyväksytty "Ennen kuin näet demon, olemme tutustuneet yritykseesi." (7 sanaa). Syy: puhelimella (390 px) prosessi ja lopetus osuvat samaan näkymään, ja hyväksytty otsikko nosti sen 44 sanaan (raja 40, T4). Vanha versio oli tasan 40. Kokeiltu ensin sommittelulla: väljemmät vaiheet erottavat osiot (38 sanaa), mutta prosessiosio on silloin 70 % tyhjä (raja 60 %); väliä ei voi kasvattaa (aukko ≤ 110 px). Nelisanainen "Tutustumme yritykseesi ennen demoa." antoi 41.

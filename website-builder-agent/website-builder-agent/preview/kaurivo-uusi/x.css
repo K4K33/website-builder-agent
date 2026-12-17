@@ -850,3 +850,11 @@ ul.prices{list-style:none;padding:0;margin:0 auto}
 /* 17.12. kohta 2c: palvelusivun lopetuksen tukirivi lähemmäs lausetta kuin painiketta */
 .xp.xp-pal #aloita .toiminto{margin:0;font-size:var(--body)!important;max-width:44ch}
 .xp.xp-pal #aloita .toiminto{margin-top:-10px}
+/* 17.12. etusivu #ominaisuudet: kolme toimintoa run-in-riveinä, jokainen alkaa edellistä sisempää (porras); nimi on linkki demoon */
+.xp.xp-home #ominaisuudet{padding-block:0;margin-top:clamp(48px,5.8vw,88px)}
+.xp-home #ominaisuudet .om{list-style:none;margin:clamp(16px,2vw,40px) 0 0;padding:0;display:grid;gap:clamp(10px,1.4vw,24px)}
+.xp-home #ominaisuudet .om h3{display:inline;font-size:var(--h3)!important;line-height:1.1;margin:0 .35em 0 0}
+.xp-home #ominaisuudet .om h3 a{color:inherit;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.14em}
+.xp-home #ominaisuudet .om p{display:inline;font-size:var(--body)!important;margin:0}
+@media(min-width:900px){.xp-home #ominaisuudet .om p{font-size:var(--lead)!important}.xp-home #ominaisuudet .om li:nth-child(2){margin-left:8%}.xp-home #ominaisuudet .om li:nth-child(3){margin-left:16%}}
+@media(min-width:900px){.xp-home #ominaisuudet .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,4vw,80px);align-items:center}.xp-home #ominaisuudet .om{margin:0}.xp-home #ominaisuudet .om li:nth-child(2){margin-left:6%}.xp-home #ominaisuudet .om li:nth-child(3){margin-left:12%}}
