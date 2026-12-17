@@ -103,3 +103,10 @@ Pakolliset merkinnät ("Havainnekuva, kuvitteellinen yritys", esimerkkihinta) s�
 - Sanamäärät nyt (sama mittari kuin yllä): etusivu 58, palvelut 72, prosessi 83, hinnat 71, yhteys 91, tietosuoja 35. Yhteensä 410; kierroksen alussa 501 (−18 %).
 - Testattu: `run_gates.mjs` → **GATES PASS** ilman vapautusta (T4 mukana), k13-itsetesti ALL PASS. `measure.json` tallennettu uudelleen; prosessisivun Mitattu nyt 364 kB / 2,3 s. Kuvakaappaukset uusittu kansioon `build/kaurivo-uusi/shots/kierros13/` (ei committoitu).
 - Ei testattu: oikea puhelin, Safari, riippumaton arvio.
+
+## Lisäys 17.12.2026: palvelusivun demot (omistaja: "Palvelut kahteen demoon")
+
+- Ehdotuksen rivi oli virheellinen: palvelusivulla ei ollut Ahvenen ennen/jälkeen-vertailua. Sivulla oli neljä demokuvaa kahdesta demosta (Ahven ×2, Siru ×2).
+- Toteutettu ehdotuksen perusteen mukaan: Sirun ennen/jälkeen-vertailu poistettu "Vanhan sivun uudistus" -kohdasta, koska sama vertailu on etusivun herossa. Jäljellä Ahven (yrityssivu, laajempi sivusto) ja Siru (ylläpito).
+- Sommittelu: uudistus on tekstirivi, ja ylläpito on koko leveydellä (teksti vasemmalla, kuva oikealla), jotta vasempaan palstaan ei jää aukkoa.
+- `measure.json` tallennettu uudelleen; prosessisivun Mitattu nyt 365 kB / 2,3 s (yhteinen CSS kasvoi).

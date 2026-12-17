@@ -841,3 +841,9 @@ ul.prices{list-style:none;padding:0;margin:0 auto}
 @media(min-width:1100px){.xp.xp-hin #laajempi .tx{grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;column-gap:clamp(28px,3vw,64px)}.xp.xp-hin #laajempi .tx h2{white-space:nowrap;max-width:none}.xp.xp-hin #laajempi .tx p{max-width:34ch}}
 /* 17.12. k13 T4: phone hinnat hero, the range price in the same giant scale on two lines (the hero grows with its own figures, not with space) */
 @media(max-width:599px){.xp.xp-hin .ph12 .p2 p.big{font-size:min(22vw,88px)!important;white-space:normal;line-height:.9}}
+/* 17.12. k13 C: palvelut 2 demoa: uudistus ilman vertailukuvaa on tekstirivi; ylläpito koko leveydelle, teksti vasemmalla ja kuva oikealla (ei tyhjää vasenta saraketta) */
+@media(min-width:1100px){
+  .xp-pal #palvelut .pr li.p4{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,6vw,120px);align-items:start;margin-top:0}
+  .xp-pal #palvelut .pr li.p4>:not(figure){grid-column:1}
+  .xp-pal #palvelut .pr li.p4>figure{grid-column:2;grid-row:1/4;margin-top:0}
+}

@@ -1,13 +1,13 @@
 # Kierros 13 – ehdotukset omistajan hyväksyttäviksi
 
-Tila: kohdat 1 (palvelut 3 → 2), 2 ja 3 **ODOTTAVAT HYVÄKSYNTÄÄ**; kohta 4 hyväksytty 17.12.2026. Tämän tiedoston uusia tekstejä ei ole lisätty sivuille. Sivuille on tehty vain demojen vähennys (kohta 1, toteutettu) ja kohdan B tekstikarsinta (raportissa).
+Tila: kohta 2 **ODOTTAA HYVÄKSYNTÄÄ**. Kohta 1 (palvelut) ja kohta 4 hyväksytty 17.12.2026; kohta 3 ratkaistu (tiukat rajat). Tämän tiedoston uusia tekstejä ei ole lisätty sivuille. Sivuille on tehty vain demojen vähennys (kohta 1, toteutettu) ja kohdan B tekstikarsinta (raportissa).
 
 ## 1. Demojen määrä sivuittain
 
 | Sivu | Ennen | Ehdotus | Tila |
 |---|---|---|---|
 | Etusivu | Heron ennen/jälkeen-nauha (Siru) + kolmen puhelinkuvan rivi (Kuura, Siru, Ahven), yhteensä 31,2 % sivusta (390 px) | Vain heron ennen/jälkeen-nauha. Kolme demoa löytyy tekstilinkkeinä uudesta osiosta "Mitä sivullesi voi tulla" (kohta 2). | Rivi poistettu; demot 21,9 % (390) ja 17,3 % (1440) ilman vapautusta, joten `data-j-temporary` on poistettu. Linkkiosio odottaa hyväksyntää. |
-| Palvelut | 3 demokohdetta (Ahven ennen/jälkeen, Siru ennen/jälkeen, Sirun palvelut) | 2: Ahven ennen/jälkeen ("Vanhan sivun uudistus") ja Sirun palvelut. Sirun ennen/jälkeen on jo etusivun herossa. | Ei toteutettu: odottaa päätöstä |
+| Palvelut | 4 demokuvaa kahdesta demosta: Ahvenen etusivu (yrityssivu), Ahvenen työnäytesivu (laajempi sivusto), Sirun ennen/jälkeen-vertailu (vanhan sivun uudistus), Sirun palvelusivu (ylläpito). *Korjaus: alkuperäinen ehdotus kuvasi rivin väärin, sivulla ei ollut Ahvenen ennen/jälkeen-vertailua.* | Sirun ennen/jälkeen-vertailu pois, koska sama vertailu on etusivun herossa. Jäljelle 3 kuvaa kahdesta demosta. | **Hyväksytty ja toteutettu 17.12.2026.** Uudistus on tekstirivi, ja ylläpito on koko leveydellä kuva oikealla. |
 | Työprosessi | 1 demo (Kuura tietokone + puhelin) | 1, ei muutosta | – |
 | Hinnat, Yhteys, Tietosuoja | 0 | 0 | – |
 
