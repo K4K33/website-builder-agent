@@ -1,6 +1,6 @@
 # Kierros 13 – ehdotukset omistajan hyväksyttäviksi
 
-Tila: **ODOTTAA HYVÄKSYNTÄÄ.** Tämän tiedoston uusia tekstejä ei ole lisätty sivuille. Sivuille on tehty vain demojen vähennys (kohta 1, toteutettu) ja kohdan B tekstikarsinta (raportissa).
+Tila: kohdat 1 (palvelut 3 → 2), 2 ja 3 **ODOTTAVAT HYVÄKSYNTÄÄ**; kohta 4 hyväksytty 17.12.2026. Tämän tiedoston uusia tekstejä ei ole lisätty sivuille. Sivuille on tehty vain demojen vähennys (kohta 1, toteutettu) ja kohdan B tekstikarsinta (raportissa).
 
 ## 1. Demojen määrä sivuittain
 
@@ -53,7 +53,7 @@ Merkintä jokaiseen linkkiin: "Havainnekuva, kuvitteellinen yritys" demon puolel
 
 Katso raportti (kierros13/raportti.md, kohta B ja 4). Ruutukohtainen raja T4 odottaa hyväksyntää: se on ristiriidassa nykyisen tyhjyyssäännön kanssa (osio ≤ 60 % tyhjää), kun tekstiä karsitaan ja osiot saavat "jalustan".
 
-## 4. T4-rajojen vaatimat tekstimuutokset (17.12.2026, tehty previewiin, ODOTTAA HYVÄKSYNTÄÄ)
+## 4. T4-rajojen vaatimat tekstimuutokset (17.12.2026, tehty previewiin, **HYVÄKSYTTY** omistajan toimesta 17.12.2026)
 
 Omistaja hyväksyi tiukat ruuturajat. Näiden tekstien kanssa sivut alittavat rajat ja tyhjyyssäännön. Jos jokin sanamuoto ei käy, kerro korvaava: sanamäärän pitää pysyä samana tai pienempänä.
 
