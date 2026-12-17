@@ -1,6 +1,6 @@
 # Kierros 13 – ehdotukset omistajan hyväksyttäviksi
 
-Tila: kohta 2 **HYVÄKSYTTY 17.12.2026**. Omistajan päätös 17.12.: 2b korvaa etusivun prosessin ("Korvaa etusivun prosessi"), joten 2a ei ole sivustolla. 2b ja 2c toteutettu poikkeamin, jotka **ODOTTAVAT HYVÄKSYNTÄÄ** (ks. "Toteutus 17.12.2026"). Kohta 1 ja kohta 4 hyväksytty 17.12.2026; kohta 3 ratkaistu (tiukat rajat).
+Tila: kohta 2 **HYVÄKSYTTY JA TOTEUTETTU 17.12.2026**, poikkeamat (2b ilman Tarjouspyyntöä, 2c:n lyhennetty rivi lopetuksessa) **HYVÄKSYTTY** omistajan toimesta 17.12.2026 ("Hyväksyn poikkeamat"). 2b korvaa etusivun prosessin, joten 2a ei ole sivustolla. Kohta 1 ja kohta 4 hyväksytty 17.12.2026; kohta 3 ratkaistu (tiukat rajat).
 
 ## 1. Demojen määrä sivuittain
 
@@ -49,19 +49,19 @@ Merkintä jokaiseen linkkiin: "Havainnekuva, kuvitteellinen yritys" demon puolel
 
 "Jokaiseen demoon tulee yksi asiakkaan oma toiminto: varaus, tarjouspyyntö tai ennen ja jälkeen -vertailu."
 
-### Toteutus 17.12.2026 (poikkeamat odottavat hyväksyntää)
+### Toteutus 17.12.2026 (poikkeamat hyväksytty 17.12.2026)
 
 **Päivitys omistajan päätöksen jälkeen ("Korvaa etusivun prosessi"):** etusivun prosessi on poistettu, ja tilalla on 2b. Siksi alla oleva 2a-otsikon lyhennys ei ole enää sivustolla; prosessi on edelleen työprosessisivulla ennallaan.
-- **2b toteutettu, poikkeama ODOTTAA HYVÄKSYNTÄÄ:** kolme toimintoa neljän sijaan (Pöytävaraus, Ajanvaraus, Ennen ja jälkeen; yksi kustakin demosta). **Tarjouspyyntö jätetty pois:** neljällä puhelinnäkymään tuli 45 sanaa (raja 40), kolmella 39. Otsikko ja muut tekstit sellaisenaan, nimet ovat linkkejä demoihin.
+- **2b toteutettu, poikkeama HYVÄKSYTTY:** kolme toimintoa neljän sijaan (Pöytävaraus, Ajanvaraus, Ennen ja jälkeen; yksi kustakin demosta). **Tarjouspyyntö jätetty pois:** neljällä puhelinnäkymään tuli 45 sanaa (raja 40), kolmella 39. Otsikko ja muut tekstit sellaisenaan, nimet ovat linkkejä demoihin.
 - Sommittelu: leveällä otsikko vasemmalla ja toiminnot oikealla riveinä, joista jokainen alkaa edellistä sisempää; puhelimella allekkain. Ensimmäinen kokeilu (kaksi porrastettua palstaa) oli leveällä 85 % tyhjä.
 
 Alkuperäinen kirjaus ennen päätöstä:
 
 - **2a toteutettu etusivulle** (tulkinta: "Etusivu ja palvelut" = etusivun prosessiosio; palvelusivulle ei lisätty toista prosessia). Vaiheet ja niiden tekstit ovat sellaisenaan.
-  **Poikkeama, ODOTTAA HYVÄKSYNTÄÄ:** otsikko on "**Ensin tutustumme yritykseesi.**" (3 sanaa) eikä hyväksytty "Ennen kuin näet demon, olemme tutustuneet yritykseesi." (7 sanaa). Syy: puhelimella (390 px) prosessi ja lopetus osuvat samaan näkymään, ja hyväksytty otsikko nosti sen 44 sanaan (raja 40, T4). Vanha versio oli tasan 40. Kokeiltu ensin sommittelulla: väljemmät vaiheet erottavat osiot (38 sanaa), mutta prosessiosio on silloin 70 % tyhjä (raja 60 %); väliä ei voi kasvattaa (aukko ≤ 110 px). Nelisanainen "Tutustumme yritykseesi ennen demoa." antoi 41.
+  **Poikkeama (vanhentunut: prosessi poistui etusivulta):** otsikko oli "**Ensin tutustumme yritykseesi.**" (3 sanaa) eikä hyväksytty "Ennen kuin näet demon, olemme tutustuneet yritykseesi." (7 sanaa). Syy: puhelimella (390 px) prosessi ja lopetus osuvat samaan näkymään, ja hyväksytty otsikko nosti sen 44 sanaan (raja 40, T4). Vanha versio oli tasan 40. Kokeiltu ensin sommittelulla: väljemmät vaiheet erottavat osiot (38 sanaa), mutta prosessiosio on silloin 70 % tyhjä (raja 60 %); väliä ei voi kasvattaa (aukko ≤ 110 px). Nelisanainen "Tutustumme yritykseesi ennen demoa." antoi 41.
 - **2c toteutettu palvelusivulle**, mutta lopetusosioon lauseen ja painikkeen väliin eikä palveluluettelon alle.
-  **Poikkeama, ODOTTAA HYVÄKSYNTÄÄ:** teksti on "**Jokaiseen demoon tulee asiakkaan oma toiminto: varaus, tarjouspyyntö tai vertailu.**" (10 sanaa; tukirivin raja 12, alkuperäinen 15). Paikka vaihtui, koska palveluosiossa on jo yksi tukirivi ("Pienille yrityksille …") ja raja on yksi (T2).
-- **2b ei sivulla, ODOTTAA PÄÄTÖSTÄ.** Osio rakennettiin (4 toimintoa linkkeineen; Ruokalista ja Liike jätetty pois listarajan ≤ 4 takia), mutta etusivulla se ja prosessi osuvat puhelimella ja tabletilla samaan näkymään: 61 sanaa / 9 lohkoa (raja 40 / 7) ja ilman kuvauksiakin 45 / 10. Leveällä (1440) se meni läpi prosessin jälkeen. Vaihtoehdot: (a) 2b korvaa etusivun prosessin (prosessi on jo työprosessisivulla), (b) 2b työprosessisivulle tai palvelusivulle oman osionsa tilalle, (c) jätetään pois. Rakennettu versio on tallessa, ei sivustolla.
+  **Poikkeama, HYVÄKSYTTY 17.12.2026:** teksti on "**Jokaiseen demoon tulee asiakkaan oma toiminto: varaus, tarjouspyyntö tai vertailu.**" (10 sanaa; tukirivin raja 12, alkuperäinen 15). Paikka vaihtui, koska palveluosiossa on jo yksi tukirivi ("Pienille yrityksille …") ja raja on yksi (T2).
+- **2b ei sivulla (vanhentunut: ratkaistu omistajan päätöksellä).** Osio rakennettiin (4 toimintoa linkkeineen; Ruokalista ja Liike jätetty pois listarajan ≤ 4 takia), mutta etusivulla se ja prosessi osuvat puhelimella ja tabletilla samaan näkymään: 61 sanaa / 9 lohkoa (raja 40 / 7) ja ilman kuvauksiakin 45 / 10. Leveällä (1440) se meni läpi prosessin jälkeen. Vaihtoehdot: (a) 2b korvaa etusivun prosessin (prosessi on jo työprosessisivulla), (b) 2b työprosessisivulle tai palvelusivulle oman osionsa tilalle, (c) jätetään pois. Rakennettu versio on tallessa, ei sivustolla.
 
 ## 3. Kohdan B rajat (ehdotus, mittauksiin perustuva)
 

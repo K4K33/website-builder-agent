@@ -117,3 +117,4 @@ Pakolliset merkinnät ("Havainnekuva, kuvitteellinen yritys", esimerkkihinta) s�
 - Poikkeamat ja 2b:n tila: ks. ehdotukset.md, "Toteutus 17.12.2026". Otsikko lyhennetty T4-rajan takia, 2c siirretty lopetukseen T2-rajan takia, 2b odottaa päätöstä.
 - Portteja ei löysennetty eikä rajoja muutettu.
 - Omistajan päätös 17.12. ("Korvaa etusivun prosessi"): etusivun prosessi poistettu, tilalla "Sivulle tulee se, mitä asiakkaasi tekevät." kolmella toiminnolla (Tarjouspyyntö pois T4-rajan takia, odottaa hyväksyntää). Työprosessisivun Mitattu-luku 365 → 366 kB (x.css kasvoi), measure.json tallennettu uudelleen.
+- Omistaja hyväksyi 17.12. poikkeamat ("Hyväksyn poikkeamat"): Tarjouspyyntö pois etusivun toimintoosiosta ja palvelusivun lopetuksen rivi lyhennettynä. Kohta 2 on valmis.
