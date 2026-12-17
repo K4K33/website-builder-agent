@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ahven · esimerkkisivu, kuvitteellinen remonttiyritys</title>
+<meta name="description" content="Esimerkkisivu kuvitteelliselle remonttiyritys Ahvenelle: kylpyhuone ennen ja jälkeen, työvaiheet kestoineen ja tarjouspyyntö. Kaurivon tekemä demo.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js');(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('xp-js')})(document.documentElement)</script>
+<link rel="stylesheet" href="../engine/experience/xp.css">
+<style>
+@font-face{font-family:"Barlow Condensed";src:url(../fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Barlow;src:url(../fonts/barlow-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(../fonts/barlow-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--role-base:#C9CFD2;--role-surface:#13202B;--role-ink:#13202B;--role-accent:#E8641B;--line:#8A949B}
+*{box-sizing:border-box;margin:0;padding:0}html{-webkit-text-size-adjust:100%}
+body{background:var(--role-base);color:var(--role-ink);font:400 18px/1.55 Barlow,sans-serif}@media(min-width:1024px){body{font-size:20px}}
+a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+img{display:block;max-width:100%;height:auto}figure{margin:0}
+h1,h2,h3,.nm{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.95;text-transform:none}
+h1{font-size:clamp(52px,9vw,132px);letter-spacing:-.01em}
+h2{font-size:clamp(40px,5vw,76px)}
+h3{font-size:clamp(26px,2.4vw,36px);line-height:1.05}
+.fic{background:var(--role-surface);color:#E6EBEE;font:500 18px/1.3 Barlow,sans-serif;padding:12px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.fic a{font-weight:600}
+.w{max-width:1344px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.btn{display:inline-block;background:var(--role-accent);color:var(--role-ink);font:600 20px/1 Barlow,sans-serif;text-decoration:none;padding:20px 28px;border:0;border-radius:4px;cursor:pointer}
+.cap{font-size:18px;padding-top:8px}
+section{padding:clamp(48px,6vw,104px) 0}
+
+/* hero H4: kuva ensin, kävijä paljastaa muutoksen itse */
+#koti{padding:0 0 clamp(32px,4vw,56px)}
+.ba{position:relative;max-width:1344px;margin:0 auto;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.ba img{width:100%;height:min(calc(min(100vw,1344px) * .5625),max(320px,calc(100vh - 360px)));object-fit:cover;object-position:50% 60%}
+.ba .af{position:absolute;inset:0}
+.js .ba .af{clip-path:inset(0 0 0 var(--p,50%))}
+.ba .hd{position:absolute;top:0;bottom:0;left:var(--p,50%);width:0;display:none}
+.js .ba .hd{display:block}
+.ba .hd::before{content:"";position:absolute;top:0;bottom:0;left:-2px;width:4px;background:#fff;box-shadow:0 0 0 1px rgba(19,32,43,.35)}
+.ba .hd i{position:absolute;top:50%;left:-26px;width:52px;height:52px;margin-top:-26px;border-radius:50%;background:var(--role-accent);border:3px solid var(--role-ink)}
+.ba .hd i::before,.ba .hd i::after{content:"";position:absolute;top:50%;margin-top:-7px;border:7px solid transparent}
+.ba .hd i::before{left:5px;border-right-color:var(--role-ink)}.ba .hd i::after{right:5px;border-left-color:var(--role-ink)}
+.ba:focus-visible{outline:4px solid var(--role-accent);outline-offset:4px}
+html:not(.js) .ba{display:grid;grid-template-columns:1fr 1fr;gap:8px;cursor:auto}html:not(.js) .ba .af{position:static}html:not(.js) .ba img{height:auto}
+.lbl{display:flex;justify-content:space-between;gap:12px;align-items:baseline;max-width:1344px;margin:0 auto;padding:10px clamp(20px,4vw,48px) 0;font-weight:600}
+.strip{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px 48px;margin-top:clamp(20px,2.2vw,32px)}
+.nm{font-size:clamp(30px,3vw,44px)}
+@media(max-width:700px){.strip{grid-template-columns:1fr}.lbl{flex-wrap:wrap}.lbl span{order:3;flex-basis:100%}}
+
+/* työvaiheet: aikajana vaaka leveällä, pysty puhelimella */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);margin-top:clamp(28px,3vw,48px);border-top:4px solid var(--role-ink)}
+.steps li{padding-top:22px;position:relative}
+.steps li::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--role-accent);border:3px solid var(--role-ink)}
+.steps .d{font-weight:600;margin:6px 0 4px;display:block}
+@media(max-width:900px){.steps{grid-template-columns:1fr;border-top:0;border-left:4px solid var(--role-ink);padding-left:28px;gap:28px}.steps li{padding-top:0}.steps li::before{top:6px;left:-40px}}
+
+/* työnäyte: kollaasi, kuvat vaiheiden järjestyksessä */
+.col{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,3fr) minmax(0,3fr);gap:clamp(12px,1.6vw,24px);margin-top:clamp(28px,3vw,48px);align-items:start}
+@media(max-width:900px) and (min-width:701px){.col{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.col .v{grid-row:span 2}}
+.col img{border-radius:8px}
+.col figcaption{font-size:18px;padding-top:8px}
+.col .l:first-child img{aspect-ratio:3/2;object-fit:cover;width:100%}.col .l:last-child img{aspect-ratio:4/5;object-fit:cover;width:100%}
+@media(max-width:700px){.col{grid-template-columns:1fr}.col .v{grid-row:auto}}
+#jalki h2+p{max-width:36ch;margin-top:12px}
+
+/* toiminta-alue: hiljainen rivi */
+#alue{padding:clamp(28px,3vw,48px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#alue .w{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 32px}#alue h2{font-size:clamp(26px,2.4vw,36px)}#alue p{font-size:clamp(22px,2vw,28px)}
+
+/* tarjouspyyntö */
+#tarjous{background:var(--role-surface);color:#EEF1F2}
+#tarjous .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px)}
+#tarjous .note{margin-top:14px}
+.fm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.fm label{display:grid;gap:6px;font-weight:600;min-width:0}
+.fm input,.fm select,.fm textarea{font:400 20px/1.3 Barlow,sans-serif;color:inherit;background:transparent;border:2px solid #9AA6AE;border-radius:4px;padding:16px;width:100%;min-height:60px}
+.fm select option{color:#13202B}
+.fm textarea{min-height:120px}.fm .wd{grid-column:1/-1}
+.fm .btn{grid-column:1/-1;justify-self:start}
+@media(max-width:800px){#tarjous .w,.fm{grid-template-columns:1fr}}
+
+footer{background:var(--role-surface);color:#EEF1F2;border-top:1px solid #33424E;padding:clamp(28px,3vw,44px) 0}
+footer .w{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:baseline}footer b{font:700 clamp(40px,5vw,72px)/1 "Barlow Condensed",sans-serif}footer nav{display:flex;gap:8px 28px;flex-wrap:wrap}footer p{flex-basis:100%}
+.dn{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:#13202B;font:600 18px/1.3 Barlow,sans-serif;padding:14px 20px;border-radius:8px;z-index:50;max-width:calc(100% - 32px)}.dn[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="fic"><span>Esimerkkisivu: Remonttiyritys Ahven on kuvitteellinen yritys, ja kuvat ovat havainnekuvia.</span><a href="../index.html">Takaisin Kaurivoon</a></div>
+<main>
+<section id="koti" data-hero="H4" data-hero-note="Katsoja paljastaa muutoksen itse: koko leveä ennen/jälkeen-kuva, nimi ja kehotus kuvan alla">
+<figure>
+<div class="ba" role="slider" tabindex="0" aria-label="Ennen ja jälkeen: vedä tai käytä nuolinäppäimiä" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Puolet ennen, puolet jälkeen" data-demo-interaction="Vedä ennen ja jälkeen -kuvaa" data-depicts="muutos: sama kylpyhuone ennen remonttia ja sen jälkeen" data-relates="Ahvenen oma työ: sama kylpyhuone ennen ja jälkeen remontin">
+<img class="bf" src="../img/ai/ahven-ennen.webp" width="1344" height="756" alt="Havainnekuva, kuvitteellinen yritys: kylpyhuone ennen remonttia, vanhat laatat ja kaluste" data-ai data-text-free draggable="false">
+<img class="af" src="../img/ai/ahven-jalkeen.webp" width="1344" height="756" alt="Havainnekuva, kuvitteellinen yritys: sama kylpyhuone remontin jälkeen" data-ai data-text-free draggable="false">
+<span class="hd" aria-hidden="true"><i></i></span>
+</div>
+<figcaption class="lbl" data-source="research:E13"><b aria-hidden="true">Ennen</b><span>Havainnekuva, kuvitteellinen yritys</span><b aria-hidden="true">Jälkeen</b></figcaption>
+</figure>
+<div class="w strip" data-source="research:19">
+<div><p class="nm">Ahven</p><h1>Kylpyhuone&shy;remontit</h1></div>
+<a class="btn" href="#tarjous">Pyydä tarjous</a>
+</div>
+</section>
+
+<section id="tyo" data-section="S07" data-composition="aikajana">
+<div class="w">
+<h2 data-xp="rise" data-depicts="teksti: osion otsikko">Työvaiheet</h2>
+<ol class="steps" data-source="research:E10" data-depicts="teksti: työvaiheet järjestyksessä">
+<li data-xp="rise" style="--d:0"><h3>Purku</h3><span class="d">2–3 päivää</span><p>Vanhat pinnat puretaan ja jätteet viedään pois.</p></li>
+<li data-xp="rise" style="--d:1"><h3>Vedeneristys</h3><span class="d">2 päivää</span><p>Lattia ja seinät eristetään ja annetaan kuivua.</p></li>
+<li data-xp="rise" style="--d:2"><h3>Laatoitus</h3><span class="d">4–6 päivää</span><p>Lattia ja seinät laatoitetaan ja saumataan.</p></li>
+<li data-xp="rise" style="--d:3"><h3>Kalusteet</h3><span class="d">1–2 päivää</span><p>Kalusteet ja hanat asennetaan, ja tila siivotaan.</p></li>
+</ol>
+</div>
+</section>
+
+<section id="jalki" data-section="S05" data-composition="kollaasi">
+<div class="w">
+<h2 data-xp="rise" data-depicts="teksti: osion otsikko">Työnäyte</h2>
+<p data-xp="rise" data-source="research:E3" data-depicts="teksti: mitä kuvissa näkyy">Samat vaiheet työmaalla: purku, vedeneristys ja laatoitus.</p>
+<div class="col" data-source="research:E3">
+<figure class="l" data-xp="rise" style="--d:0" data-depicts="kuva: purkuvaihe"><img src="../img/ai/ahven-purku.webp" width="1248" height="832" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: purettu kylpyhuone" data-ai data-text-free data-relates="Ahvenen työvaihe purku"><figcaption>Purku · havainnekuva, kuvitteellinen yritys</figcaption></figure>
+<figure class="v" data-xp="rise" style="--d:1" data-depicts="kuva: vedeneristysvaihe"><img src="../img/ai/ahven-vedeneristys.webp" width="895" height="1120" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: vedeneristetty lattia ja seinä" data-ai data-text-free data-relates="Ahvenen työvaihe vedeneristys"><figcaption>Vedeneristys · havainnekuva, kuvitteellinen yritys</figcaption></figure>
+<figure class="l" data-xp="rise" style="--d:2" data-depicts="kuva: laatoitusvaihe"><img src="../img/ai/ahven-laatat.webp" width="1024" height="1024" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: laatoitettu seinä" data-ai data-text-free data-relates="Ahvenen työvaihe laatoitus"><figcaption>Laatoitus · havainnekuva, kuvitteellinen yritys</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section id="alue" data-section="S14" data-composition="rivi">
+<div class="w"><h2>Toiminta-alue</h2><p data-source="research:E11">Kaupunki ja lähikunnat</p></div>
+</section>
+
+<section id="tarjous" data-section="S09" data-composition="jako" data-need="Remontin tarjous tarvitsee koon, nykytilan ja toivotun aloituksen ennen hinta-arviota.">
+<div class="w">
+<div><h2>Pyydä tarjous</h2><p class="note">Esimerkkilomake: tietoja ei lähetetä.</p></div>
+<form class="fm" onsubmit="return false" data-source="research:E12">
+<label>Kylpyhuoneen koko (m²)<input name="m2" type="number" inputmode="decimal" min="1" max="40" step="0.5"></label>
+<label>Toivottu aloitus<select name="kk"><option value="">Valitse kuukausi</option><option>Tammikuu</option><option>Helmikuu</option><option>Maaliskuu</option><option>Huhtikuu</option><option>Toukokuu</option><option>Kesäkuu</option><option>Heinäkuu</option><option>Elokuu</option><option>Syyskuu</option><option>Lokakuu</option><option>Marraskuu</option><option>Joulukuu</option></select></label>
+<label class="wd">Nykytila<textarea name="nyt" placeholder="Esimerkiksi rakennusvuosi ja mitä on jo uusittu"></textarea></label>
+<label>Nimi<input name="nimi" autocomplete="name"></label>
+<label>Puhelin tai sähköposti<input name="yht" autocomplete="email"></label>
+<button class="btn" type="submit" data-demo-cta>Lähetä tarjouspyyntö</button>
+</form>
+</div>
+</section>
+</main>
+<footer>
+<div class="w"><b>Ahven</b><nav aria-label="Ahven"><a href="#tyo">Työvaiheet</a><a href="#jalki">Työnäyte</a><a href="#tarjous">Tarjous</a></nav><p>Kuvitteellinen yritys. Sivu on Kaurivon tekemä esimerkki.</p></div>
+</footer>
+<p id="dn" class="dn" role="status" hidden>Esimerkkilomake: tässä esimerkkisivulla mitään ei lähetetä.</p>
+<script>
+(function(){
+var n=document.getElementById('dn'),t;document.querySelectorAll('[data-demo-cta]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();n.hidden=false;clearTimeout(t);t=setTimeout(function(){n.hidden=true},3500)})});
+// ennen/jälkeen: veto kuvasta tai kahvasta (hiiri, kosketus), nuolinäppäimet; arvo = ennen-kuvan osuus vasemmalta
+var s=document.querySelector('.ba'),p=50,drag=false;
+function set(v){p=Math.max(0,Math.min(100,Math.round(v)));s.style.setProperty('--p',p+'%');s.setAttribute('aria-valuenow',p);
+ s.setAttribute('aria-valuetext',p===0?'Vain jälkeen':p===100?'Vain ennen':'Ennen '+p+' %, jälkeen '+(100-p)+' %')}
+function at(e){var r=s.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)}
+s.addEventListener('pointerdown',function(e){drag=true;s.setPointerCapture(e.pointerId);at(e)});
+s.addEventListener('pointermove',function(e){if(drag)at(e)});
+s.addEventListener('pointerup',function(){drag=false});s.addEventListener('pointercancel',function(){drag=false});
+s.addEventListener('keydown',function(e){var k={ArrowLeft:-5,ArrowDown:-5,ArrowRight:5,ArrowUp:5,PageDown:-25,PageUp:25}[e.key];
+ if(e.key==='Home')set(0);else if(e.key==='End')set(100);else if(k)set(p+k);else return;e.preventDefault()});
+set(50);
+})();
+</script>
+<script src="../engine/experience/xp.js" defer></script>
+</body>
+</html>
