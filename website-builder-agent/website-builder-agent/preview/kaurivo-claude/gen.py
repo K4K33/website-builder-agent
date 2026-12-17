@@ -65,7 +65,7 @@ def shot(src, w, h, alt, lazy=True):
 # ---------------- etusivu ----------------
 page('index.html', 'Kaurivo – näe uusi sivusi ennen kuin päätät',
      'Kaurivo tekee pienelle yritykselle ilmaisen demon sen omista palveluista. Kiinteän tarjouksen saat vasta demon jälkeen.', f'''
-<section class="m bl" id="alku" data-hold>
+<section class="m bl" id="alku">
   <div class="stack">
     <h1 class="t" data-r>Näe uusi sivusi ennen kuin päätät.</h1>
     <p class="lead" data-r style="--i:1">Teemme ilmaisen demon yrityksesi omista palveluista, väreistä ja kuvista.</p>

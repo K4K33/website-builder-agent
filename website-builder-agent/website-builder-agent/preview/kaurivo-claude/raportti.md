@@ -72,8 +72,12 @@ Sivut generoidaan komennolla `python3 gen.py` (kuusi HTML-sivua yhdestä lähtee
 - impeccable-detektori löysi yhden asian: UKK-kysymyksen riviväli 1,25. Nostettu 1,3:een.
 
 **Jäi tietoisesti (omistajan tulkittavaksi)**
-- **K-avaus peittää etusivun viestin ensimmäisestä näkymästä.** Ennen ensimmäistä vieritystä kävijä näkee vain K:n; otsikko "Näe uusi sivusi ennen kuin päätät." ilmestyy vasta vierityksen aikana. Tämä on toimeksiannon kirjaimellinen toteutus.
-  - Vaihtoehtoinen tulkinta, jota pidän todennäköisesti parempana: K täyttää noin 60 % ensimmäisestä näytöstä ja otsikko on näkyvissä sen alla heti. Vieritys vie K:n palkkiin, ja otsikko jää paikalleen. Viesti näkyisi silloin heti, ja liike säilyisi.
+- **K-avaus muutettu omistajan päätöksellä (17.12.2026, "Otsikko näkyviin heti").** Alkuperäinen kirjaimellinen toteutus peitti viestin: ensimmäisessä näkymässä oli vain K.
+  - Nyt K on puhelimessa ja 768 px:ssä heron yläosassa (noin 40 % näytöstä), ja otsikko, johdanto ja painike ovat heti sen alla. Työpöydällä (≥ 900 px) K on oikealla ja teksti vasemmalla.
+  - Ensimmäinen vieritys vie K:n palkin logoksi kuten ennenkin, eikä K palaa ylös vieritettäessä.
+  - Heron otsikko on työpöydällä 7,2 vw (104 px 1440 px:ssä), ja etusivun lopetus on samaa kokoa. Osio-otsikot ovat 95 px.
+  - Tarkistettu leveyksillä 360/390/768/1100/1440/1920: K ja teksti eivät mene päällekkäin, otsikko näkyy heti, teksti mahtuu näkymään, K telakoituu, ei sanakatkoja, ja reduced motion näyttää kaiken heti.
+  - Porttimittaria ei ajettu uudelleen tämän muutoksen jälkeen; yllä oleva porttitaulukko koskee edellistä versiota.
 - **Tyhjää tilaa on paljon**, erityisesti puhelimessa ja 768 px:ssä. Se johtuu periaatteesta "yksi asia kerrallaan, noin näytön kokoisena".
   - Rakentajan versio on tiheämpi. Uusi on rauhallisempi mutta pidempi vierittää.
   - Raja on makuasia, eikä sitä voi arvioida kuvista.

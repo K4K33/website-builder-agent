@@ -127,8 +127,16 @@ form.ask{display:grid;gap:22px;width:min(100%,46rem)}
 
 /* K-avaus (vain etusivu, vain kun liike sallittu ja JS päällä) */
 .kfly{display:none}
-.k-on .kfly{display:grid;position:fixed;inset:var(--bar) 0 0;place-items:center;z-index:60;pointer-events:none}
-.k-on .kfly svg{width:min(calc(100vw - 2*var(--gut)),calc((100svh - var(--bar) - 72px)*1.427));height:auto;fill:var(--brass);transform-origin:0 0;will-change:transform}
+/* K ja otsikko jakavat ensimmäisen näytön: puhelimessa K yläosassa, työpöydällä oikealla. Otsikko näkyy heti. */
+.k-on .kfly{display:grid;position:fixed;inset:calc(var(--bar) + 24px) var(--gut) auto;height:calc((100svh - var(--bar)) * .4);place-items:center start;z-index:60;pointer-events:none}
+.k-on .kfly svg{width:min(100%,calc((100svh - var(--bar)) * .4 * 1.427));height:auto;fill:var(--brass);transform-origin:0 0;will-change:transform}
+@media(min-width:900px){
+  .k-on .kfly{inset:calc(var(--bar) + 24px) var(--gut) 24px 56%;height:auto;place-items:center end}
+  .k-on .kfly svg{width:min(100%,calc((100svh - var(--bar) - 48px) * 1.427))}
+  .kfly+main #alku .t{max-width:calc(54vw - var(--gut));font-size:clamp(46px,7.2vw,140px)}
+  .kfly+main #alku .stack{max-width:calc(54vw - var(--gut))}
+  .kfly+main .d1{font-size:clamp(46px,7.2vw,140px)}
+}
 .k-on .bar .logo svg{opacity:0}
 .k-docked .kfly{display:none}
 .k-docked .bar .logo svg{opacity:1}
