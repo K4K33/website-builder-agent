@@ -51,12 +51,12 @@ Periaatteet kaikille kolmelle:
 
 ### Kuura – ravintola
 
-- **Paletti (vaalea, talvinen):**
+- **Paletti (tumma, talvinen ilta):**
   - pohja talvi-ilta, kuusenvihreä-musta #18231F (omistaja 16.12.: pohjavärit selvästi erilaisiksi)
   - teksti huurteinen valkoinen #EEF2F1 (14,3:1)
   - korostus puolukka #9B2335: vain painikkeen ja aktiivisen valinnan pohjana vaalealla tekstillä (6,9:1), ei tekstinä tummalla (2,1:1)
   - toissijainen koivu #C9B79C: viivat ja korostusteksti (8,3:1)
-  - Vaalea pohja erottaa Kuuran Kaurivon omasta tummasta sivusta.
+  - Vihertävä talvi-ilta erottaa Kuuran Kaurivon omasta neutraalista tummasta sivusta (#111315).
 - **Typografia:**
   - Fraunces, pystyasento, ei kursiivisanapareja; otsikot 600, opsz suuri
   - leipäteksti Public Sans 400, 18–20 px

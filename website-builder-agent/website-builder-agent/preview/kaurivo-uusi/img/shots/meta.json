@@ -1,11 +1,11 @@
 {
  "kuura-hero": {
   "w": 520,
-  "h": 579,
+  "h": 455,
   "clip": "element",
-  "keep": "26,397,159,69;211,19,283,20",
+  "keep": "21,310,148,74;21,273,290,21",
   "contains": [
-   "kuura-sali.webp"
+   "kuura-ikkunapoyta.webp"
   ],
   "form": false,
   "from": "demot/kuura.html#koti",
@@ -16,16 +16,16 @@
    "x": 0,
    "y": 0,
    "w": 520,
-   "h": 579
+   "h": 455
   }
  },
  "kuura-hero-s": {
   "w": 358,
-  "h": 548,
+  "h": 535,
   "clip": "element",
-  "keep": "20,369,153,66;49,19,283,20",
+  "keep": "20,310,148,74;20,273,290,21",
   "contains": [
-   "kuura-sali.webp"
+   "kuura-ikkunapoyta.webp"
   ],
   "form": false,
   "from": "demot/kuura.html#koti",
@@ -36,7 +36,7 @@
    "x": 0,
    "y": 0,
    "w": 358,
-   "h": 548
+   "h": 535
   }
  },
  "ahven-phone": {
@@ -66,12 +66,13 @@
   "form": true
  },
  "kuura-ruoka": {
-  "w": 1176,
-  "h": 657,
+  "w": 1194,
+  "h": 475,
   "clip": "element",
-  "keep": "620,623,283,20",
+  "keep": "629,435,290,21",
   "contains": [
-   "kuura-kattaus.webp"
+   "kuura-keitto.webp",
+   "kuura-paaruoka.webp"
   ],
   "form": false,
   "from": "demot/kuura.html#ruoka",
@@ -79,16 +80,16 @@
    "vw": 1280,
    "vh": 800,
    "mobile": false,
-   "x": 52,
-   "y": 800,
-   "w": 1176,
-   "h": 657
+   "x": 43,
+   "y": 843,
+   "w": 1194,
+   "h": 475
   }
  },
  "siru-palvelut": {
-  "w": 1176,
-  "h": 761,
-  "keep": "620,727,283,20",
+  "w": 1178,
+  "h": 665,
+  "keep": "672,639,288,22",
   "contains": [
    "siru-tuoli.webp"
   ],
@@ -99,17 +100,19 @@
    "vw": 1280,
    "vh": 800,
    "mobile": false,
-   "x": 52,
-   "y": 612,
-   "w": 1176,
-   "h": 761
+   "x": 51,
+   "y": 1063,
+   "w": 1178,
+   "h": 665
   }
  },
  "ahven-jalki": {
   "w": 1280,
-  "h": 587,
+  "h": 619,
   "keep": "",
   "contains": [
+   "ahven-purku.webp",
+   "ahven-vedeneristys.webp",
    "ahven-laatat.webp"
   ],
   "clip": "element",
@@ -120,27 +123,27 @@
    "vh": 800,
    "mobile": false,
    "x": 0,
-   "y": 1423,
+   "y": 1185,
    "w": 1280,
-   "h": 587
+   "h": 619
   }
  },
  "siru-uusi": {
   "w": 868,
   "h": 390,
   "clip": "element",
-  "keep": "0,57,247,186;328,340,283,20",
+  "keep": "35,23,349,87;545,307,288,22",
   "contains": [
-   "siru-tila.webp"
+   "siru-peili.webp"
   ],
   "form": false,
   "from": "demot/siru.html#koti",
   "frame": {
-   "vw": 966,
-   "vh": 700,
+   "vw": 868,
+   "vh": 390,
    "mobile": false,
-   "x": 48.5,
-   "y": 20.5,
+   "x": 0,
+   "y": 0,
    "w": 868,
    "h": 390
   }
@@ -156,23 +159,24 @@
   "from": "before"
  },
  "ahven-alku": {
-  "w": 1176,
-  "h": 700,
+  "w": 1280,
+  "h": 706,
   "clip": "element",
-  "keep": "12,666,283,20",
+  "keep": "48,531,823,138;481,453,304,24",
   "contains": [
-   "ahven-kylpyhuone.webp"
+   "ahven-ennen.webp",
+   "ahven-jalkeen.webp"
   ],
   "form": false,
-  "from": "demot/ahven.html#tyo",
+  "from": "demot/ahven.html#koti",
   "frame": {
    "vw": 1280,
    "vh": 800,
    "mobile": false,
-   "x": 52,
-   "y": 589,
-   "w": 1176,
-   "h": 700
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 706
   }
  },
  "siru-varaus": {
@@ -252,18 +256,19 @@
   "h": 384,
   "clip": "screen",
   "contains": [
-   "kuura-kattaus.webp"
+   "kuura-keitto.webp",
+   "kuura-paaruoka.webp"
   ],
   "form": false,
   "source": "demot/kuura.html, puhelinnäkymä 320x384 osiosta",
   "from": "demot/kuura.html#ruoka",
-  "keep": "20,184,233,43",
+  "keep": "",
   "frame": {
    "vw": 320,
    "vh": 384,
    "mobile": true,
    "x": 0,
-   "y": 372,
+   "y": 1033,
    "w": 320,
    "h": 384
   }
@@ -278,13 +283,13 @@
   "form": false,
   "source": "demot/siru.html, puhelinnäkymä 320x384 osiosta",
   "from": "demot/siru.html#palvelut",
-  "keep": "20,160,233,43",
+  "keep": "",
   "frame": {
    "vw": 320,
    "vh": 384,
    "mobile": true,
    "x": 0,
-   "y": 714,
+   "y": 674,
    "w": 320,
    "h": 384
   }
@@ -294,7 +299,7 @@
   "h": 384,
   "clip": "screen",
   "contains": [
-   "ahven-laatat.webp"
+   "ahven-purku.webp"
   ],
   "form": false,
   "source": "demot/ahven.html, puhelinnäkymä 320x384 osiosta",
@@ -305,7 +310,7 @@
    "vh": 384,
    "mobile": true,
    "x": 0,
-   "y": 1096,
+   "y": 1240,
    "w": 320,
    "h": 384
   }

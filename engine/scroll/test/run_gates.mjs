@@ -62,6 +62,8 @@ run('signature (exactly one signature moment, plays once, reduced motion)', 'sig
 run('proof (only measured numbers from build data, no unsourced claims, reviews or logos)', 'proof.test.mjs', pages);
 run('demo_shots (demo pictures not half empty, every text a label or from a marked research source)', 'demo_shots.test.mjs', pages);
 run('experience k,l (every page)', 'experience.test.mjs', [...pages, '--only', 'k,l', '--widths', '390,768,1440']);
+// kierros 12 (omistaja 16.12.): example demos differ (palette, heading font, hero) and each has one keyboard-usable interaction that reads without JS
+if (existsSync(join(site, 'demot')) && readdirSync(join(site, 'demot')).filter(f => f.endsWith('.html')).length >= 2) run('demo_variety (V1 palette, V2 font, V3 hero, V4 one interaction, V5 no-JS)', 'demo_variety.test.mjs', []);
 const pass = runs.every(r => r.exit === 0), exemptions = [...new Set(runs.flatMap(r => r.exemptions || []))];
 const label = !pass ? 'GATES FAIL' : exemptions.length ? `GATES PASS vapautuksella (${exemptions.map(e => e.replace(/^EXEMPT\s+/, '').split(':')[0]).join('; ')})` : 'GATES PASS';
 // an exemption never releases the client link on its own: that still needs demo_origin_gate + release_safety evidence and the owner's approval
