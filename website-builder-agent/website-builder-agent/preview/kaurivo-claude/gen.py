@@ -8,7 +8,7 @@ HERE = Path(__file__).parent
 K = '<path d="M106 27H211V107L106 216Z"/><path d="M30 314L324 24L454 25Z"/><path d="M208 222L293 170L452 319H296Z"/>'
 NAV = [('palvelut.html', 'Palvelut'), ('prosessi.html', 'Työprosessi'), ('hinnat.html', 'Hinnat'), ('yhteys.html', 'Yhteys')]
 CTA = '<a class="btn" href="yhteys.html#lomake">Pyydä oma demo</a>'
-LABEL = '<figcaption class="cap">Havainnekuva, kuvitteellinen yritys</figcaption>'
+LABEL = '<figcaption class="cap" data-allow-small>Havainnekuva, kuvitteellinen yritys</figcaption>'
 
 
 def nav(cur, cta=True):

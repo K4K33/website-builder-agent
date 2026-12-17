@@ -44,7 +44,9 @@ p{margin:0}
 .bar{position:fixed;inset:0 0 auto;z-index:50;height:var(--bar);background:var(--bg);display:flex;align-items:center;gap:32px;padding:0 var(--gut)}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-stretch:125%;font-weight:800;font-size:20px;letter-spacing:.01em;margin-right:auto}
 .logo svg{width:44px;height:auto;color:var(--brass);fill:currentColor}
-.nav{display:flex;align-items:center;gap:clamp(20px,2.4vw,40px)}
+.nav{display:flex;align-items:center;gap:clamp(16px,2.4vw,40px)}
+.bar .btn{white-space:nowrap}
+@media(max-width:1000px){.bar .btn{font-size:17px;padding:.8em 1.1em}}
 .nav a{font-size:18px;font-weight:500;text-decoration:none;padding:6px 0}
 .nav a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--brass);text-decoration-thickness:2px;text-underline-offset:.4em}
 .nav .btn{padding:.75em 1.2em;font-size:17px}
@@ -52,8 +54,9 @@ p{margin:0}
 
 /* hetket: yksi asia noin yhden näytön kokoisena, paikka vaihtelee */
 main{display:block}
-.m{position:relative;min-height:88svh;display:grid;padding:clamp(80px,10vw,160px) var(--gut);align-content:center}
-.m:first-child{min-height:100svh;padding-top:calc(var(--bar) + clamp(40px,6vw,96px))}
+.m{position:relative;min-height:72svh;display:grid;padding:clamp(64px,7vw,120px) var(--gut);align-content:center}
+.m:first-child{min-height:76svh;padding-top:calc(var(--bar) + clamp(40px,6vw,96px))}
+.kfly+main .m:first-child{min-height:100svh}
 .tl{align-content:start;justify-items:start}
 .tr{align-content:start;justify-items:end}
 .bl{align-content:end;justify-items:start}
@@ -84,7 +87,7 @@ figure{margin:0}
 }
 
 /* määritelmät (tarvitsemme, ehdot): iso nimi, lause perässä, ei laatikoita */
-.dl{display:grid;gap:clamp(28px,3vw,56px) clamp(32px,6vw,120px);margin:0}
+.dl{display:grid;gap:clamp(28px,3vw,56px) clamp(32px,6vw,120px);margin:clamp(40px,5vw,88px) 0 0}
 .dl div{display:grid;gap:6px}
 .dl dt{font-stretch:125%;font-weight:800;font-size:var(--h3);line-height:1}
 .dl dd{margin:0;font-size:var(--lead);line-height:1.4;max-width:28ch}
@@ -97,7 +100,7 @@ figure{margin:0}
 .faq{width:min(100%,58rem);display:grid}
 .faq details{border-top:1px solid rgba(236,231,220,.28)}
 .faq details:last-child{border-bottom:1px solid rgba(236,231,220,.28)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:baseline;padding:22px 0;font-size:clamp(20px,1.7vw,28px);font-weight:700;font-stretch:110%;line-height:1.25}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:baseline;padding:22px 0;font-size:clamp(20px,1.7vw,28px);font-weight:700;font-stretch:110%;line-height:1.3}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";color:var(--brass);font-size:1.3em;line-height:.8;font-weight:400;transition:transform .3s var(--ease)}
 .faq details[open] summary::after{transform:rotate(45deg)}
@@ -112,7 +115,8 @@ form.ask{display:grid;gap:22px;width:min(100%,46rem)}
 .chk{display:flex;gap:14px;align-items:flex-start;font-size:19px}
 .chk input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--brass);flex:none}
 .ask .btn{border:0;cursor:pointer;justify-self:start}
-@media(min-width:900px){.f2{display:grid;grid-template-columns:1fr 1fr;gap:22px}}
+.f2{display:grid;gap:22px}
+@media(min-width:900px){.f2{grid-template-columns:1fr 1fr}}
 
 .mail{font-stretch:125%;font-weight:800;font-size:clamp(28px,5.2vw,92px);line-height:1;text-decoration:underline;text-decoration-color:var(--brass);text-decoration-thickness:.06em;text-underline-offset:.16em;overflow-wrap:anywhere}
 
@@ -127,7 +131,7 @@ form.ask{display:grid;gap:22px;width:min(100%,46rem)}
 .k-on .kfly svg{width:min(calc(100vw - 2*var(--gut)),calc((100svh - var(--bar) - 72px)*1.427));height:auto;fill:var(--brass);transform-origin:0 0;will-change:transform}
 .k-on .bar .logo svg{opacity:0}
 .k-docked .kfly{display:none}
-.k-docked .bar .logo svg{opacity:1;transition:opacity .25s ease}
+.k-docked .bar .logo svg{opacity:1}
 
 /* paljastus kerran: terävöityy sumeasta ja nousee; JS lisää .in eikä poista sitä */
 .js [data-r]{opacity:0;filter:blur(10px);transform:translateY(18px);transition:opacity .8s var(--ease),filter .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0) * 100ms)}
@@ -144,7 +148,7 @@ form.ask{display:grid;gap:22px;width:min(100%,46rem)}
   .sheet[hidden]{display:none}
   .sheet a{font-stretch:125%;font-weight:800;font-size:40px;line-height:1.15;text-decoration:none;padding:6px 0}
   .sheet .btn{font-size:19px;margin-top:24px;justify-self:start}
-  .m{min-height:86svh;padding-block:72px}
+  .m{min-height:70svh;padding-block:56px}
   .lead{max-width:none}
   .pair{grid-template-columns:1fr}
   .tr,.br{justify-items:start}
