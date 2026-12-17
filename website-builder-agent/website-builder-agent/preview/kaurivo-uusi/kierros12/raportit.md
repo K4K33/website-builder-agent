@@ -125,7 +125,7 @@ Täydet portit kuudella leveydellä (gates25): **GATES PASS vapautuksella** (j-t
 - Täydet portit: tulos alla (Porttiajo, vaihe 2).
 
 **Ei tehty**
-- Uusia kuvia (11 webp `img/ai`, 10 uudelleen kaapattua `img/shots`) ja kuvakaappauksia ei ole lisätty preview-kansioon eikä commitoitu, koska omistaja pyysi kysymään ensin. Preview-kansion demosivut viittaavat näihin kuviin, joten niistä puuttuu kuvia, kunnes ne lisätään. Fontit (OFL-lisenssit mukana) on lisätty.
+- Omistaja hyväksyi 17.12. kuvien lisäämisen: 11 webp-kuvaa (`img/ai`) ja 10 uudelleen kaapattua demokuvaa (`img/shots`) ovat nyt preview-kansiossa. Kuvakaappauksia ei lisätty, ne ovat vain `build/kaurivo-uusi/shots/kierros12/`-kansiossa. Preview-kansion demosivut viittaavat näihin kuviin, joten niistä puuttuu kuvia, kunnes ne lisätään. Fontit (OFL-lisenssit mukana) on lisätty.
 - Riippumatonta visuaaliarviota ei ole tehty, joten demoille ei anneta arvosanaa. Tila: HOLD.
 - Ei julkaisua, ei viestejä, ei maksullisia kutsuja.
 
