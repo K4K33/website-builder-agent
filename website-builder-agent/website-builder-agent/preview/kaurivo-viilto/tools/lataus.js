@@ -1,6 +1,6 @@
 // Kuristettu ensilataus (150 ms RTT, 1,6 Mbit/s, CPU 4x): node lataus.js
 const { chromium } = require('playwright');
-const runs = [['K14 (kaurivo-claude)', 'kaurivo-claude/index.html', false], ['Viilto ilman 3D:tä', 'kaurivo-viilto/index.html?no3d', false], ['Viilto + 3D', 'kaurivo-viilto/index.html', true]];
+const runs = [['K14 (kaurivo-claude)', 'kaurivo-claude/index.html', false], ['Viilto ilman 3D:tä', 'kaurivo-viilto/index.html?no3d', false], ['Viilto + 3D', 'kaurivo-viilto/index.html', true], ...['palvelut', 'prosessi', 'hinnat', 'yhteys', 'tietosuoja'].map(s => ['Viilto ' + s, 'kaurivo-viilto/' + s + '.html', false])];
 (async () => {
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   for (const [vw, vh] of [[390, 844], [1440, 900]]) for (const [name, path, gl] of runs) {

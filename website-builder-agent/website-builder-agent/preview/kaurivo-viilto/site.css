@@ -83,13 +83,6 @@ a{color:inherit}
 .js:not(.static) .wipe{clip-path:polygon(0 0,0 0,-40% 100%,-40% 100%);transition:clip-path 1s var(--ease) calc(var(--i,0) * 140ms)}
 .js:not(.static) .under.in .wipe{clip-path:polygon(0 0,140% 0,100% 100%,-40% 100%)}
 
-/* Seuraava osio: yläreuna samassa kulmassa. */
-.next{position:relative;background:var(--bone);padding:clamp(56px,10vh,120px) var(--gut) 120px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
-.next .t2{max-width:14ch}
-.next .lead{color:var(--lead-b)}
-.can{list-style:none;margin:40px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 0;max-width:1100px;font:700 clamp(30px,3.6vw,56px)/1.15 var(--head)}
-.can li{margin-right:.9em}
-.soon{margin-top:64px;color:var(--lead-b)}
 /* Tekstiliike 2: rivi nousee maskin alta. Tekstiliike 3: lista liukuu viillon suuntaan porrastettuna. */
 .js:not(.static) .rise{transform:translateY(.5em);opacity:0;transition:transform 1s var(--ease) calc(var(--i,0)*140ms),opacity .8s var(--ease) calc(var(--i,0)*140ms)}
 .js:not(.static) .rise.in{transform:none;opacity:1}
@@ -98,15 +91,114 @@ a{color:inherit}
 .rise-list li:nth-child(2){transition-delay:60ms}.rise-list li:nth-child(3){transition-delay:120ms}.rise-list li:nth-child(4){transition-delay:180ms}.rise-list li:nth-child(5){transition-delay:240ms}.rise-list li:nth-child(6){transition-delay:300ms}
 
 /* Viilto: yksi kirkas viiva, myöhemmin K-haara yläpalkissa. */
-.cut{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:31;overflow:visible}
+.cut.fly{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:31;overflow:visible}
 .cut line{stroke:var(--cut);stroke-width:2.5;stroke-linecap:square}
 .cut.gone{display:none}
-html:not(.js) .cut{display:none}
+html:not(.js) .cut.fly{display:none}
 
+/* Alasivujen viiltohero: yöpuoli ylhäällä vasemmalla, luupuoli (::before) oikealla alhaalla. Korkeus ja viiva: site.js. */
+.cuthero{position:relative;background:var(--night);color:var(--bone);min-height:100svh;overflow:hidden}
+.cuthero::before{content:"";position:absolute;inset:0;background:var(--bone);clip-path:var(--tri,polygon(100% 100%,100% 100%,100% 100%))}
+.cuthero .ht{position:absolute;left:var(--gut);top:calc(var(--bar) + 7vh);width:min(44vw,640px);z-index:1}
+.cuthero .ht .lead{color:var(--lead-n)}
+.cuthero>.cut{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.js:not(.static) .cut line[pathLength]{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s var(--ease) .15s forwards}
+.js:not(.static) [data-stepline]:not(.drawn) line[pathLength]{animation:none}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ho{position:absolute;right:var(--gut);bottom:32px;width:min(46vw,680px);z-index:1;color:var(--night)}
+.ho .lead{color:var(--lead-b)}
+.ho.below{position:relative;right:auto;bottom:auto;width:auto;max-width:680px;margin:0 var(--gut);padding:24px 0 8px}
+.price-b{width:max-content}
+.price-b .lead{max-width:24ch}
+.price{margin:0 0 14px}
+.num{display:inline-block;text-align:right;font-variant-numeric:tabular-nums}
+.mail{width:max-content}
+.mail .lead{margin:0 0 10px}
+.addr{margin:0;font:700 clamp(30px,3.6vw,56px)/1.05 var(--head)}
+.addr a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 3px no-repeat;padding-bottom:4px}
+.legal{min-height:0}
+
+/* Vaiheet viivan varrella */
+.stepline ol{list-style:none;margin:0;padding:0}
+.stepline li{position:absolute;font:700 clamp(24px,2.4vw,34px)/1 var(--head);white-space:nowrap}
+.stepline li a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .35s var(--ease)}
+.stepline li a:hover,.stepline li a:focus-visible{background-size:100% 2px}
+.hero-steps{position:absolute;inset:0;z-index:2;color:var(--night);pointer-events:none}
+.hero-steps li{pointer-events:auto}
+.stepline:not(.placed) li{position:static;display:inline-block;margin-right:1em}
+.js:not(.static) .stepline li{opacity:0;transform:translate(-.4em,.32em);transition:opacity .7s var(--ease),transform .9s var(--ease)}
+.js:not(.static) .stepline.in li{opacity:1;transform:none}
+.stepline li:nth-child(2){transition-delay:.12s}.stepline li:nth-child(3){transition-delay:.24s}.stepline li:nth-child(4){transition-delay:.36s}
+.stepline.mini{position:relative;max-width:620px;margin:28px 0 64px}
+.stepline.mini>.cut{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* Sisältöosiot luunvalkoisella. Kuvien kulmat leikataan samassa 39° kulmassa (64 px × 52 px). */
+.sec{position:relative;background:var(--bone);padding:clamp(64px,11vh,140px) var(--gut)}
+.sec .lead{color:var(--lead-b)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,88px);align-items:center}
+.split.flip .txt{order:2}
+.shot{margin:0;position:relative}
+.shot img,.join{display:block;width:100%;height:auto;clip-path:polygon(64px 0,100% 0,100% calc(100% - 52px),calc(100% - 64px) 100%,0 100%,0 52px)}
+.shot.tall{width:100%;max-width:460px;justify-self:center}
+.shot .mark,.join .mark,.join+.mark{position:static;display:block;margin-top:10px;color:var(--lead-b);white-space:normal}
+.js:not(.static) .shot,.js:not(.static) .join{clip-path:polygon(0 0,0 0,-60% 100%,-60% 100%);transition:clip-path 1.2s var(--ease)}
+.js:not(.static) .shot.in,.js:not(.static) .join.in{clip-path:polygon(0 0,160% 0,100% 100%,-60% 100%)}
+.join-sec .txt{margin-bottom:40px}
+.join{position:relative;aspect-ratio:2200/1376;max-width:1100px}
+.join img{position:absolute;inset:0;width:100%;height:100%}
+.join .old{clip-path:polygon(0 0,85.9% 0,14.1% 100%,0 100%)}
+.join .new{clip-path:polygon(85.9% 0,100% 0,100% 100%,14.1% 100%)}
+.join .cut{position:absolute;inset:0;width:100%;height:100%}
+.join.small{max-width:640px}
+figure.join{margin:0}
+.join .mark{position:absolute;left:auto;right:0;top:100%}
+.join-sec figure.join{margin-bottom:40px}
+.need-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin:40px 0 0;max-width:1100px}
+.need-l dt{font:700 clamp(28px,2.8vw,42px)/1 var(--head);margin:0 0 8px}
+.need-l dd{margin:0;color:var(--lead-b)}
+.end .t2{max-width:16ch}
+.faq-sec{padding-top:0}
+.faq{max-width:860px;margin-top:24px}
+.faq details{border-top:1.5px solid rgba(11,12,14,.35)}
+.faq details:last-child{border-bottom:1.5px solid rgba(11,12,14,.35)}
+.faq summary{cursor:pointer;list-style:none;font:600 21px/1.3 var(--body);padding:20px 44px 20px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:18px;height:2px;background:currentColor;box-shadow:none;transform:translateY(-50%) rotate(-39deg);transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(0)}
+.faq details p{margin:0 0 22px;max-width:62ch;color:var(--lead-b)}
+.t3{font:700 clamp(34px,3.4vw,52px)/.95 var(--head);margin:0}
+.form-sec form{max-width:780px;margin-top:28px;display:grid;gap:22px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.f label{display:block;font:600 17px/1.3 var(--body);margin-bottom:8px}
+.f input,.f textarea{width:100%;font:400 18px/1.4 var(--body);padding:14px;border:2px solid var(--night);background:transparent;color:var(--night);border-radius:0}
+.f textarea{min-height:140px;resize:vertical}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:18px}
+.chk input{width:22px;height:22px;margin-top:3px;accent-color:var(--night)}
+.form-sec .btn{justify-self:start;border:0;cursor:pointer;background:var(--night);color:var(--bone)}
+.form-sec form>p{margin:0;color:var(--lead-b)}
+.sec .btn,.end .btn{background:var(--night);color:var(--bone)}
+.foot{background:var(--bone);padding:40px var(--gut) 56px;color:var(--night)}
+.foot nav{display:flex;flex-wrap:wrap;gap:10px 28px;font:600 18px/1.3 var(--body);margin-bottom:18px}
+.foot nav a{text-decoration:none}
+.foot p{margin:0;max-width:62ch;color:var(--lead-b);font-size:18px}
+.can a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 3px no-repeat;transition:background-size .35s var(--ease)}
+.can a:hover,.can a:focus-visible{background-size:100% 3px}
+
+@media (max-width:899px){
+  .split{grid-template-columns:minmax(0,1fr)}
+  .split.flip .txt{order:0}
+  .need-l{grid-template-columns:minmax(0,1fr)}
+}
 @media (max-width:767px){
+  .cuthero .ht{top:calc(var(--bar) + 26px);width:auto;right:var(--gut)}
+  .f2{grid-template-columns:minmax(0,1fr)}
+  .shot img,.join{clip-path:polygon(32px 0,100% 0,100% calc(100% - 26px),calc(100% - 32px) 100%,0 100%,0 26px)}
   .hero-text{top:calc(var(--bar) + 26px);width:auto;right:var(--gut)}
   .t1{font-size:clamp(44px,12.4vw,60px)}
   .slab{left:var(--gut);right:var(--gut);width:auto;top:calc(100svh - 44px)}
   .mark{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Kuva, jonka kulmassa on sisältöä: oma reunaväri reunukseksi, jotta vino kulma leikkaa vain reunusta. */
+/* content-box: kuvasuhde pysyy samana ennen ja jälkeen latauksen (ei asettelun hyppäystä) */
+.shot.pad img{--p:clamp(18px,3vw,40px);box-sizing:content-box;width:calc(100% - 2 * var(--p));padding:var(--p);background:var(--pad-bg)}

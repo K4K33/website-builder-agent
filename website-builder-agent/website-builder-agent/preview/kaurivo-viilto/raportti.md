@@ -1,3 +1,120 @@
+# Kierros 15 – Viisto viilto, vaihe 2: raportti
+
+Tila: **HOLD, ei julkaistu.** Ei julkaisua, ei viestejä, ei maksullisia kutsuja eikä npm-asennuksia. `preview/kaurivo-uusi`, `preview/kaurivo-claude`, rakentajan koodi ja portit ovat koskemattomia (K14 vain luettiin ja kaapattiin, portteja vain ajettiin).
+
+Yksityinen Artifact, versio 2: https://claude.ai/artifact/DPopojkcBLhEXZuQTWbFwy
+
+Valinnat (omistaja hyväksyi "Jatka vaiheeseen 2"): otsikot New Title Bold, sanamerkki Panchang Semibold, viiva koboltti #2f5bff.
+
+## 1. Mitä tehtiin
+- Koko sivusto, kuusi sivua, generoidaan yhdestä tiedostosta: `python3 gen.py`. Tekstit ja faktat ovat K14:stä; uusia lukuja, referenssejä tai ihmisiä ei keksitty.
+  - **Etusivu**: vaiheen 1 viiltohero (`parts/index-hero.html`), sen jälkeen palvelut lyhyesti, pieni vaiheviiva ja lopetus.
+  - **Palvelut, Työprosessi, Hinnat, Yhteys, Tietosuoja**: jokaisella oma viiltohero. Yö on ylhäällä vasemmalla, luu alhaalla oikealla, ja niiden välissä on 39° koboltti viiva.
+    - Hinnat: viiva jakaa hinnat. 990 € on yöpuolella, 1 900–3 500 € luupuolella, ja luvut laskevat kerran.
+    - Työprosessi: vaiheet Kartoitus, Demo, Tarjous, Julkaisu on asetettu viivan varrelle.
+    - Yhteys: hello@kaurivo.com näkyy vain täällä, kerran.
+  - UKK-haitari on jokaisella alasivulla (FAQPage JSON-LD), lisäksi ennen/jälkeen-liitos viistolla saumalla.
+- `site.js` laskee heron mitat: viiva kulkee tekstilohkon oikean alakulman ohi, joten teksti on aina yöpuolella ja kuva luupuolella. Kapealla kuva siirtyy heron alle.
+- Kuvat:
+  - Sirun vanhasta ja uudesta sivusta tehtiin rajatut versiot (`siru-*-c*.webp`). Uuden sivun demopalkki katkesi viistoon saumaan.
+  - Jos vino kulmaleikkaus osuisi kuvan sisältöön (esim. "Kuuran ruokalista" katkesi), kuva saa oman reunavärinsä reunukseksi. `gen.py` mittaa tämän kuvasta automaattisesti.
+- `tools/paallekkaisyys.js` yleistettiin:
+  - kaikki sivut ja kaikki `svg.cut`-viivat (myös viewBox-skaalatut);
+  - lisäksi tarkistetaan, ettei viivan varren vaihenimi osu muuhun tekstiin.
+- `tools/lataus.js` mittaa nyt myös alasivut.
+- Vertailukuvat kolmesta versiosta (K14, rakentaja `kaurivo-uusi`, K15): `vertailu/versiot-{index,hinnat}-{1440,390}.webp`.
+
+## 2. Mitä havaittiin
+- **Omat virheet, jotka löytyivät kuvista ja korjattiin**:
+  - hero oli liian korkea, ja kuva jäi ensimmäisen näkymän alle;
+  - CSS:n `min-height:100svh` kumosi lyhennetyn heron, jolloin viiva ja luukolmio eivät kohdanneet;
+  - etusivun vaihenimi "Kartoitus" osui linkkiin "Näin työ etenee";
+  - yhteyssivun sähköpostilohko oli kiinni reunassa 390 px:ssä;
+  - reunuksellinen kuva muutti korkeuttaan latautuessaan, mikä siirsi UKK:ta (portti experience a havaitsi);
+  - sama kuva (kuura-varaus) oli kolmella sivulla;
+  - sanamerkiltä puuttui `data-logo`.
+- **Avoimet huomiot**:
+  - Palvelut-sivulla Sirun uusi sivu näkyy kahdesti: Yrityssivu-osiossa ja uudistusliitoksen "jälkeen"-puolella. Portti `page_rules` merkitsee tämän.
+  - Etusivun 3D-laatan tekstuuri on yhä alkuperäinen kaappaus, jossa on demopalkki. Rajattu kuva olisi eri kuvasuhteessa, joten laatan mitat pitäisi muuttaa.
+  - Lopetusosioissa ei ole kuvaa.
+  - Demolinkit (`../kaurivo-claude/demot/`) toimivat vain paikallisesti, eivät Artifactissa.
+- **impeccable-detektori** (kaikki 6 sivua + CSS): 15 löydöstä, kolmea tyyppiä.
+  - *cream-palette* 6×: omistajan väri.
+  - *cramped-padding* heron `<section>` 6×: väärä hälytys, teksti on sisennetty `--gut`-marginaalilla.
+  - *low-contrast* 2× (Hinnat, Yhteys): väärä hälytys. Teksti on luukolmion päällä, mutta kolmio on `::before`-pseudoelementti, jota detektori ei näe. Sama syy selittää `layout_rules` A3 -hylkäykset.
+- **Fontit**: woff2-tiedostot eivät edelleenkään ole gitissä (ITF FFL kieltää julkisen repon kautta jakamisen). Repon kloonaaja ei näe oikeita fontteja ennen kuin lataa ne `fonts/README.md`:n osoitteista.
+
+## 3. Mitä testattiin (ja mitä ei)
+**Päällekkäisyys** (`node tools/paallekkaisyys.js`, 6 sivua × 390, 768, 1100, 1440, 1920 × liike päällä ja vähennetty liike, askel 4 % näkymästä)
+- Tulos: **PASS 60/60, nolla päällekkäisyyttä**, MITTAUKSET mittausta.
+- Negatiiviset testit kaatuvat, eli tarkistin havaitsee virheet:
+  - viiva siirrettiin tekstin päälle: FAIL 10/10;
+  - vanha minivaiheviivan väli palautettiin: FAIL 10/10 ("Kartoitus" × "Näin työ etenee").
+
+**Kuristettu lataus** (`node tools/lataus.js`, 150 ms RTT, 1,6 Mbit/s, CPU 4×, yksi ajo, paikallinen palvelin ilman pakkausta)
+- Alasivut, 390: FCP 0,56–0,60 s, kaikki siirrot 107–109 kB.
+- Alasivut, 1440: FCP 0,57–0,61 s, LCP enintään 1,45 s (palvelut), 107–154 kB.
+- Etusivu ilman 3D:tä: FCP 0,76 s / 0,79 s. 3D valmis 6,1–6,2 s, yhteensä 831–850 kB, josta three.js 670 kB (gzip 167 kB).
+- K14 samalla ajolla: FCP 0,66 s / 0,62 s.
+
+**Kuvakaappaukset**: kaikki 6 sivua 390 ja 1440, lisäksi 768 neljästä alasivusta.
+- Katsottu itse.
+- Ei konsolivirheitä, ei vaakavieritystä eikä rikkinäisiä kuvia.
+- Chromiumin koko sivun kaappaus näyttää osan kuvista tyhjinä. Ne tarkistettiin erikseen näkymäkaappauksilla, ja ne näkyvät.
+
+**Portit mittarina** (rakentajan `engine/scroll/test`, ei muutettu, ajettu tälle versiolle; tiiviste `scratchpad/k15/g/sha.txt`)
+
+PORTTITAULUKKO
+
+- Hylkäysten pääryhmät:
+  - page_rules:
+    - `data-hero`- ja `data-need`-merkinnät puuttuvat (rakentajan kirjausvaatimus, ei tehty tälle esikatselulle);
+    - kaksi eri täytettyä painiketta ("Siirry sisältöön" -ohituslinkki ja "Pyydä demo");
+    - tyhjät välit herossa.
+  - experience:
+    - `data-depicts` puuttuu;
+    - paljastus kesken vierityspysähdyksessä;
+    - yli 70 % tyhjää viiltoheron luupuolella;
+    - useampi kesto ja käyrä (viivan piirto, pyyhkäisy, nousu);
+    - koboltti ja kolmio lasketaan kolmanneksi suureksi pinnaksi.
+  - Nämä ovat osin K15-briefin tietoisia valintoja (kolme tekstiliikkeen perhettä, viilto), osin puuttuvia merkintöjä. Tarkat rivit ovat tiedostoissa `scratchpad/k15/g/*.txt`.
+
+**Ei testattu**
+- Oikea puhelin ja GPU (3D vain SwiftShader).
+- Safari ja Firefox.
+- Kosketus.
+- Ruudunlukija.
+- Hampurilaisvalikko näppäimistöllä.
+- Lomakkeen mailto-avaus oikeassa sähköpostiohjelmassa.
+
+**Riippumaton arvio**: ei tehty. Se tehdään vain luvalla.
+
+## 4. Mitä jäi tekemättä
+- 3D-tekstuurin vaihto rajattuun kuvaan (vaatii laatan mittasuhteen muutoksen).
+- Palvelut-sivun kaksoiskuva.
+- Lopetusosioiden kuvat.
+- Rakentajan kirjausmerkinnät (`data-hero`, `data-need`, `data-depicts`, design-notes), jos tämä halutaan run_gatesin läpi.
+- Fonttien jakeluratkaisu repon ulkopuolelle.
+
+## 5. Suositus
+1. Katso Artifact ja vertailukuvat, ja päätä, jatketaanko Viisto viilto -suunnasta.
+2. Jos jatketaan: korjataan 3D-tekstuuri ja kaksoiskuva ja lisätään merkinnät, jotta portit mittaavat sivua oikein. Sen jälkeen ajetaan riippumaton arvio luvallasi.
+3. Ratkaise fonttien säilytys (yksityinen säilö tai julkaisupalvelimen asennus).
+
+## Rakentajalle opittu
+- **Teksti ensin, viiva sitten**: laske diagonaalin paikka tekstilohkon kulmasta (y = c − x·tan α, c = tekstin ala + oikea reuna · tan α), älä näytön kulmasta. Silloin teksti pysyy aina viivan samalla puolella eikä hero kasva turhaan.
+- **Älä jätä CSS:n `min-height`-varaversiota voimaan**, kun JS laskee korkeuden: nollaa se samassa kohdassa.
+- **Viiva laskeutuu ennen uutta tekstiä**: liikkuva elementti ei saa ylittää tekstiä, joka on juuri ilmestymässä.
+- **Päällekkäisyystarkistin tarvitsee negatiivisen testin**, ja testin pitää siirtää sitä, mitä asettelu ei korjaa itse. Tekstin siirto ei kelvannut, koska viiva seurasi tekstiä; viivan siirto kelpasi.
+- **Viivan varrelle sijoitetut nimet** on tarkistettava myös muuta tekstiä vastaan, ei vain viivaa vastaan.
+- **Vino kulmaleikkaus kuvaan**: mittaa kulmat ennen leikkausta. Jos niissä on sisältöä, anna kuvalle reunus sen omasta reunaväristä. Reunus tehdään `content-box`-mallilla, ettei kuvasuhde muutu latauksen jälkeen.
+- **Demon yläpalkki** ("Takaisin Kaurivoon") rajataan pois kuvista, joita leikataan tai yhdistetään.
+- **3D vasta julisteen jälkeen**: lataa three.js `load`-tapahtuman ja joutoajan jälkeen. Ensipiirto pysyy samana kuin ilman 3D:tä.
+- **ITF Free Font License -fontit** (Fontshare): ei julkiseen repoon, ei asiakkaan mallieditoriin, ei osajoukkoja.
+- **Chromiumin koko sivun kuvakaappaus** voi jättää isoja kuvia tyhjiksi. Tarkista epäilyttävät kohdat näkymäkaappauksella ennen kuin korjaat koodia.
+
+---
+
 # Kierros 15 – Viisto viilto, vaihe 1: raportti
 
 Tila: **VAIHE 1 valmis, odottaa omistajan "jatka".** Ei julkaisua, ei viestejä, ei maksullisia kutsuja eikä npm-asennuksia. `preview/kaurivo-uusi`, `preview/kaurivo-claude`, rakentajan koodi ja portit ovat koskemattomia; K14-sivua vain luettiin ja kaapattiin.

@@ -6,15 +6,9 @@
   const A = 39 * Math.PI / 180, dir = [Math.cos(A), -Math.sin(A)], n = [Math.sin(A), Math.cos(A)]; // dir ylös oikealle, n alas oikealle
   const $ = s => document.querySelector(s);
   const hero = $('.hero'), stage = $('.stage'), ha = $('.half.a'), hb = $('.half.b'), slab = $('.slab'), under = $('.under');
-  const svg = $('.cut'), line = $('#cutline'), bar = $('#bar'), br = $('.logo .br'), wordmark = $('.wordmark');
+  const svg = $('.cut.fly'), line = $('#cutline'), bar = $('#bar'), br = $('.logo .br'), wordmark = $('.wordmark');
   const clamp = v => Math.max(0, Math.min(1, v)), ease = t => 1 - Math.pow(1 - t, 3), inOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const isStatic = rm || !('IntersectionObserver' in window);
-  if (isStatic) d.classList.add('static');
-
-  // Valikko alle 768 px
-  const burger = $('.burger'), sheet = $('#valikko');
-  burger.addEventListener('click', () => { const o = sheet.hidden; sheet.hidden = !o; burger.setAttribute('aria-expanded', o); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) { sheet.hidden = true; burger.setAttribute('aria-expanded', false); burger.focus(); } });
 
   let W, H, C, ends, maxP = 0, landed = false, gl = null, opened = false;
 
@@ -76,10 +70,6 @@
     const io2 = new IntersectionObserver(es => es.forEach(e => bar.classList.toggle('on-bone', e.isIntersecting && e.boundingClientRect.top < 64)), { rootMargin: '0px 0px -95% 0px' });
     io2.observe(under); measure(); addEventListener('resize', measure); return;
   }
-
-  // Muut tekstiliikkeet: kerran, kun ne tulevat näkyviin.
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
-  document.querySelectorAll('.rise,.rise-list').forEach(el => io.observe(el));
 
   let raf = 0;
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); }, { passive: true });
