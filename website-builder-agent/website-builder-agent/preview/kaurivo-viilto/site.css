@@ -1,0 +1,112 @@
+/* Kaurivo, kierros 15 "Viisto viilto" – esikatselu vaihe 1 */
+@font-face{font-family:NewTitle;src:url(fonts/new-title-bold.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Panchang;src:url(fonts/panchang-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Satoshi;src:url(fonts/satoshi-variable.woff2) format('woff2');font-weight:300 900;font-display:swap}
+
+:root{
+  --night:#0b0c0e; --bone:#ece6da; --lead-n:#bdb6a9; --lead-b:#3d3832;
+  --cut:#2f5bff;                  /* vain viilto */
+  --bar:64px; --gut:clamp(20px,6vw,88px);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --head:NewTitle,'Arial Narrow',sans-serif; --body:Satoshi,system-ui,sans-serif; --mark:Panchang,ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;background:var(--bone);color:var(--night);font:400 19px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cut);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;z-index:50;background:var(--bone);color:var(--night);padding:10px 14px}
+.skip:focus{left:8px}
+
+/* Yläpalkki: umpinainen, tumma heron päällä ja luu luun päällä. Logo tulee vasta, kun viilto laskeutuu. */
+.bar{position:fixed;inset:0 0 auto;height:var(--bar);z-index:30;display:flex;align-items:center;gap:24px;padding:0 var(--gut);background:var(--night);color:var(--bone);transition:background .5s var(--ease),color .5s var(--ease)}
+.bar.on-bone{background:var(--bone);color:var(--night)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;visibility:hidden}
+.logo svg{width:34px;height:24px;fill:currentColor}
+.logo span{font:600 13px/1 var(--mark);letter-spacing:.2em}
+.js .bar .logo{visibility:hidden}
+.bar.landed .logo{visibility:visible}
+.bar.landed.pop .logo svg{animation:pop .42s var(--ease) 1}
+@keyframes pop{0%{transform:scale(.86)}45%{transform:scale(1.14)}100%{transform:scale(1)}}
+.nav{margin-left:auto;display:flex;align-items:center;gap:clamp(16px,2.2vw,34px);font:500 17px/1 var(--body)}
+.nav a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding:6px 0;transition:background-size .35s var(--ease)}
+.nav a:hover,.nav a:focus-visible{background-size:100% 2px}
+.btn{display:inline-block;font:600 18px/1 var(--body);padding:16px 24px;text-decoration:none;background:var(--bone);color:var(--night);clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.bar .btn{padding:12px 20px 12px 16px;font-size:16px}
+.bar.on-bone .btn,.under .btn,.next .btn{background:var(--night);color:var(--bone)}
+.nav a.btn{background:var(--bone);color:var(--night)}
+.bar.on-bone .nav a.btn{background:var(--night);color:var(--bone)}
+.burger{display:none;margin-left:auto;font:600 17px/1 var(--body);color:inherit;background:none;border:2px solid currentColor;padding:10px 14px}
+.sheet{position:fixed;inset:var(--bar) 0 auto;z-index:29;background:var(--night);color:var(--bone);display:flex;flex-direction:column;padding:12px var(--gut) 28px;font:600 22px/1 var(--body)}
+.sheet[hidden]{display:none}
+.sheet a{padding:14px 0;text-decoration:none}
+.sheet .btn{margin-top:12px;align-self:flex-start}
+@media (max-width:767px){.nav{display:none}.burger{display:block}}
+
+/* Typografia */
+.t1{font:700 clamp(54px,7.4vw,118px)/.9 var(--head);margin:0 0 22px;letter-spacing:-.005em}
+.t2{font:700 clamp(44px,5.4vw,88px)/.92 var(--head);margin:0 0 18px}
+.lead{margin:0 0 26px;font-size:clamp(19px,1.5vw,22px);max-width:30ch}
+.wordmark{font:600 clamp(20px,2.4vw,36px)/1 var(--mark);letter-spacing:.16em;margin:0 0 clamp(18px,3vh,34px)}
+.go{font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat;padding-bottom:3px}
+
+/* Hero: tumma näyttö, jonka viilto jakaa. Oletus = staattinen (ei JS:ää tai vähennetty liike). */
+.hero{position:relative;background:var(--night);color:var(--bone)}
+.stage{position:relative;display:flex;flex-direction:column}
+.half.a{order:0;position:relative;min-height:100svh;background:var(--night)}
+.half.b{display:none}
+.hero-text{position:absolute;left:var(--gut);top:calc(var(--bar) + 7vh);width:min(40vw,600px)}
+.hero-text .lead{color:var(--lead-n)}
+.slab{position:absolute;margin:0;right:var(--gut);top:calc(100svh - 54px);transform:translateY(-100%);width:50vw;aspect-ratio:13/9}
+.slab img,.slab canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.slab canvas{opacity:0;transition:opacity .3s linear}
+.slab.gl canvas{opacity:1}
+.slab.gl .poster{opacity:0;transition:opacity .3s linear .05s}
+.mark{position:absolute;right:0;top:100%;margin-top:8px;font:500 15px/1.2 var(--body);color:var(--lead-n);white-space:nowrap}
+.under{order:1;position:relative;background:var(--bone);color:var(--night);padding:calc(12vw + 56px) var(--gut) 72px;clip-path:polygon(0 12vw,100% 0,100% 100%,0 100%);margin-top:-12vw}
+.under .lead{color:var(--lead-b)}
+.static-new{display:block;width:min(100%,900px);height:auto;margin:0 0 40px auto;clip-path:polygon(9% 0,100% 0,91% 100%,0 100%)}
+.under-text{max-width:620px}
+
+/* Animoitu tila: tarra-näyttämö natiivin vierityksen päällä (ei scroll-jackia). */
+.js:not(.static) .hero{height:260svh}
+.js:not(.static) .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:block}
+.js:not(.static) .half{position:absolute;inset:0;min-height:0;will-change:transform}
+.js:not(.static) .half.b{display:block;background:var(--night)}
+.js:not(.static) .under{position:absolute;inset:0;margin:0;clip-path:none;padding-top:calc(var(--bar) + 7vh)}
+.js:not(.static) .static-new{display:none}
+.js:not(.static) .slab{z-index:3}
+.js:not(.static) .mark{transition:color .5s var(--ease)}
+.js:not(.static) .hero.opened .mark{color:var(--lead-b)}
+
+/* Tekstiliike 1: viisto pyyhkäisy viillon kulmassa, kerran. */
+.js:not(.static) .wipe{clip-path:polygon(0 0,0 0,-40% 100%,-40% 100%);transition:clip-path 1s var(--ease) calc(var(--i,0) * 140ms)}
+.js:not(.static) .under.in .wipe{clip-path:polygon(0 0,140% 0,100% 100%,-40% 100%)}
+
+/* Seuraava osio: yläreuna samassa kulmassa. */
+.next{position:relative;background:var(--bone);padding:clamp(56px,10vh,120px) var(--gut) 120px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.next .t2{max-width:14ch}
+.next .lead{color:var(--lead-b)}
+.can{list-style:none;margin:40px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 0;max-width:1100px;font:700 clamp(30px,3.6vw,56px)/1.15 var(--head)}
+.can li{margin-right:.9em}
+.soon{margin-top:64px;color:var(--lead-b)}
+/* Tekstiliike 2: rivi nousee maskin alta. Tekstiliike 3: lista liukuu viillon suuntaan porrastettuna. */
+.js:not(.static) .rise{transform:translateY(.5em);opacity:0;transition:transform 1s var(--ease) calc(var(--i,0)*140ms),opacity .8s var(--ease) calc(var(--i,0)*140ms)}
+.js:not(.static) .rise.in{transform:none;opacity:1}
+.js:not(.static) .rise-list li{transform:translate(-.6em,.48em);opacity:0;transition:transform .9s var(--ease),opacity .7s var(--ease)}
+.js:not(.static) .rise-list.in li{transform:none;opacity:1}
+.rise-list li:nth-child(2){transition-delay:60ms}.rise-list li:nth-child(3){transition-delay:120ms}.rise-list li:nth-child(4){transition-delay:180ms}.rise-list li:nth-child(5){transition-delay:240ms}.rise-list li:nth-child(6){transition-delay:300ms}
+
+/* Viilto: yksi kirkas viiva, myöhemmin K-haara yläpalkissa. */
+.cut{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:31;overflow:visible}
+.cut line{stroke:var(--cut);stroke-width:2.5;stroke-linecap:square}
+.cut.gone{display:none}
+html:not(.js) .cut{display:none}
+
+@media (max-width:767px){
+  .hero-text{top:calc(var(--bar) + 26px);width:auto;right:var(--gut)}
+  .t1{font-size:clamp(44px,12.4vw,60px)}
+  .slab{left:var(--gut);right:var(--gut);width:auto;top:calc(100svh - 44px)}
+  .mark{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
