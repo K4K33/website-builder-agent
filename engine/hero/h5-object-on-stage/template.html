@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H5 esine näyttämöllä, malli</title>
+<meta name="description" content="Yleinen malli: yksi esine tummalla näyttämöllä, kevyt kallistus osoittimen mukaan ja lattiaheijastus.">
+<style>
+/* PARAMETRIT: kallistus enintään --tilt (aste), heijastuksen opacity enintään .25, tilojen määrä = .state-elementtien määrä */
+:root{--ink:#0d0e12;--paper:#f4f5f8;--gut:clamp(20px,5vw,64px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ink);color:var(--paper);font:400 14px/1.4 system-ui,sans-serif}
+.stage{min-height:100svh;display:grid;grid-template-rows:auto auto 1fr auto;gap:16px;padding:clamp(88px,13vh,132px) var(--gut) 40px;background:radial-gradient(70% 46% at 50% 78%,rgba(42,53,214,.3),transparent 72%),var(--ink);overflow:hidden}
+h1{font:700 clamp(34px,5.4vw,84px)/.98 system-ui,sans-serif;letter-spacing:-.04em;max-width:15ch}
+.scene{display:grid;place-items:start center;perspective:1400px}
+.obj{position:relative;width:min(780px,100%);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.win{border-radius:14px;overflow:hidden;background:#fff;color:#111}
+.bar{height:34px;background:#e8eaf2;display:flex;align-items:center;gap:6px;padding:0 12px}.bar i{width:9px;height:9px;border-radius:50%;background:#bcc0cf}
+.view{position:relative;height:clamp(240px,min(31vw,41vh),420px)}
+.state{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.state.on{opacity:1;visibility:visible;transition:opacity .5s}
+.state:nth-child(1){background:linear-gradient(135deg,#dfe5ff,#fff)}.state:nth-child(2){background:linear-gradient(135deg,#ffe3e3,#fff)}.state:nth-child(3){background:linear-gradient(135deg,#dff5e8,#fff)}
+/* Heijastus: käännetty kopio (JS kopioi .win:in sisällön), gradienttimaski, opacity <= .25 */
+.refc{position:relative;height:clamp(70px,min(10vw,11vh),150px);margin-top:6px;overflow:hidden;opacity:.22;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%);pointer-events:none}
+.ref{position:absolute;left:0;right:0;bottom:100%;transform-origin:50% 100%;transform:scaleY(-1)}
+.hit{position:absolute;inset:0;z-index:3;background:none;border:0;cursor:pointer}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;opacity:.8}
+@keyframes sway{from{transform:rotateX(2deg) rotateY(-5deg)}to{transform:rotateX(-2deg) rotateY(5deg)}}
+@media(hover:none),(pointer:coarse){.obj{animation:sway 8s ease-in-out infinite alternate}}
+@media(prefers-reduced-motion:reduce){.obj{animation:none;transform:none}.state,.state.on{transition:none}}
+</style>
+<body>
+<section class="stage" id="st" aria-labelledby="t">
+  <p>Osio</p>
+  <h1 id="t">Yksi esine. Monta tapaa.</h1>
+  <div class="scene"><div class="obj" id="obj">
+    <div class="win" id="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="view"><div class="state on">Tila yksi</div><div class="state">Tila kaksi</div><div class="state">Tila kolme</div></div></div>
+    <div class="refc" aria-hidden="true"><div class="win ref" id="ref"></div></div>
+    <button class="hit" id="hit" type="button" aria-label="Näytä seuraava tila"></button>
+  </div></div>
+  <div class="foot"><span id="cap">Tila yksi</span><span>Nimi · Nimi · Nimi</span></div>
+</section>
+<script>
+(()=>{const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,hov=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const win=document.getElementById('win'),ref=document.getElementById('ref'),obj=document.getElementById('obj'),st=document.getElementById('st'),S=[...win.querySelectorAll('.state')];let k=0;
+const set=n=>{k=n;S.forEach((s,i)=>s.classList.toggle('on',i===n));document.getElementById('cap').textContent=S[n].textContent;ref.innerHTML=win.innerHTML};
+document.getElementById('hit').onclick=()=>set((k+1)%S.length);set(0);
+if(!RM&&hov){let tx=0,ty=0,x=0,y=0,run=false;const loop=()=>{x+=(tx-x)*.1;y+=(ty-y)*.1;obj.style.setProperty('--ry',x.toFixed(2)+'deg');obj.style.setProperty('--rx',y.toFixed(2)+'deg');if(Math.abs(tx-x)+Math.abs(ty-y)>.02)requestAnimationFrame(loop);else run=false};
+st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*12;ty=-((e.clientY-r.top)/r.height-.5)*8;if(!run){run=true;requestAnimationFrame(loop)}});
+st.addEventListener('pointerleave',()=>{tx=ty=0;if(!run){run=true;requestAnimationFrame(loop)}})}
+})();
+</script>

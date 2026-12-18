@@ -1,0 +1,74 @@
+{
+ "hyva": {
+  "from": "demot/d.html#hyva",
+  "frame": {
+   "vw": 1280,
+   "vh": 800,
+   "mobile": false,
+   "x": 0,
+   "y": 0,
+   "w": 640,
+   "h": 300
+  }
+ },
+ "slogan": {
+  "from": "demot/d.html#slogan",
+  "frame": {
+   "vw": 1280,
+   "vh": 800,
+   "mobile": false,
+   "x": 0,
+   "y": 300,
+   "w": 640,
+   "h": 300
+  }
+ },
+ "lahteeton": {
+  "from": "demot/d.html#lahteeton",
+  "frame": {
+   "vw": 1280,
+   "vh": 800,
+   "mobile": false,
+   "x": 0,
+   "y": 600,
+   "w": 640,
+   "h": 300
+  }
+ },
+ "vaaralahde": {
+  "from": "demot/d.html#vaaralahde",
+  "frame": {
+   "vw": 1280,
+   "vh": 800,
+   "mobile": false,
+   "x": 0,
+   "y": 900,
+   "w": 640,
+   "h": 300
+  }
+ },
+ "tyhja": {
+  "from": "demot/d.html#tyhja",
+  "frame": {
+   "vw": 1280,
+   "vh": 800,
+   "mobile": false,
+   "x": 0,
+   "y": 1200,
+   "w": 640,
+   "h": 132
+  }
+ },
+ "leikattu": {
+  "from": "demot/d.html#hyva",
+  "frame": {
+   "vw": 1280,
+   "vh": 800,
+   "mobile": false,
+   "x": 0,
+   "y": 0,
+   "w": 640,
+   "h": 125
+  }
+ }
+}

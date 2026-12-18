@@ -1,0 +1,204 @@
+/* Kaurivo, kierros 15 "Viisto viilto" – esikatselu vaihe 1 */
+@font-face{font-family:NewTitle;src:url(fonts/new-title-bold.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Panchang;src:url(fonts/panchang-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Satoshi;src:url(fonts/satoshi-variable.woff2) format('woff2');font-weight:300 900;font-display:swap}
+
+:root{
+  --night:#0b0c0e; --bone:#ece6da; --lead-n:#bdb6a9; --lead-b:#3d3832;
+  --cut:#2f5bff;                  /* vain viilto */
+  --bar:64px; --gut:clamp(20px,6vw,88px);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --head:NewTitle,'Arial Narrow',sans-serif; --body:Satoshi,system-ui,sans-serif; --mark:Panchang,ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;background:var(--bone);color:var(--night);font:400 19px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cut);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;z-index:50;background:var(--bone);color:var(--night);padding:10px 14px}
+.skip:focus{left:8px}
+
+/* Yläpalkki: umpinainen, tumma heron päällä ja luu luun päällä. Logo tulee vasta, kun viilto laskeutuu. */
+.bar{position:fixed;inset:0 0 auto;height:var(--bar);z-index:30;display:flex;align-items:center;gap:24px;padding:0 var(--gut);background:var(--night);color:var(--bone);transition:background .5s var(--ease),color .5s var(--ease)}
+.bar.on-bone{background:var(--bone);color:var(--night)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;visibility:hidden}
+.logo svg{width:34px;height:24px;fill:currentColor}
+.logo span{font:600 13px/1 var(--mark);letter-spacing:.2em}
+.js .bar .logo{visibility:hidden}
+.bar.landed .logo{visibility:visible}
+.bar.landed.pop .logo svg{animation:pop .42s var(--ease) 1}
+@keyframes pop{0%{transform:scale(.86)}45%{transform:scale(1.14)}100%{transform:scale(1)}}
+.nav{margin-left:auto;display:flex;align-items:center;gap:clamp(16px,2.2vw,34px);font:500 17px/1 var(--body)}
+.nav a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding:6px 0;transition:background-size .35s var(--ease)}
+.nav a:hover,.nav a:focus-visible{background-size:100% 2px}
+.btn{display:inline-block;font:600 18px/1 var(--body);padding:16px 24px;text-decoration:none;background:var(--bone);color:var(--night);clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.bar .btn{padding:12px 20px 12px 16px;font-size:16px}
+.bar.on-bone .btn,.under .btn,.next .btn{background:var(--night);color:var(--bone)}
+.nav a.btn{background:var(--bone);color:var(--night)}
+.bar.on-bone .nav a.btn{background:var(--night);color:var(--bone)}
+.burger{display:none;margin-left:auto;font:600 17px/1 var(--body);color:inherit;background:none;border:2px solid currentColor;padding:10px 14px}
+.sheet{position:fixed;inset:var(--bar) 0 auto;z-index:29;background:var(--night);color:var(--bone);display:flex;flex-direction:column;padding:12px var(--gut) 28px;font:600 22px/1 var(--body)}
+.sheet[hidden]{display:none}
+.sheet a{padding:14px 0;text-decoration:none}
+.sheet .btn{margin-top:12px;align-self:flex-start}
+@media (max-width:767px){.nav{display:none}.burger{display:block}}
+
+/* Typografia */
+.t1{font:700 clamp(54px,7.4vw,118px)/.9 var(--head);margin:0 0 22px;letter-spacing:-.005em}
+.t2{font:700 clamp(44px,5.4vw,88px)/.92 var(--head);margin:0 0 18px}
+.lead{margin:0 0 26px;font-size:clamp(19px,1.5vw,22px);max-width:30ch}
+.wordmark{font:600 clamp(20px,2.4vw,36px)/1 var(--mark);letter-spacing:.16em;margin:0 0 clamp(18px,3vh,34px)}
+.go{font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat;padding-bottom:3px}
+
+/* Hero: tumma näyttö, jonka viilto jakaa. Oletus = staattinen (ei JS:ää tai vähennetty liike). */
+.hero{position:relative;background:var(--night);color:var(--bone)}
+.stage{position:relative;display:flex;flex-direction:column}
+.half.a{order:0;position:relative;min-height:100svh;background:var(--night)}
+.half.b{display:none}
+.hero-text{position:absolute;left:var(--gut);top:calc(var(--bar) + 7vh);width:min(40vw,600px)}
+.hero-text .lead{color:var(--lead-n)}
+.slab{position:absolute;margin:0;right:var(--gut);top:calc(100svh - 54px);transform:translateY(-100%);width:50vw;aspect-ratio:13/9}
+.slab img,.slab canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.slab canvas{opacity:0;transition:opacity .3s linear}
+.slab.gl canvas{opacity:1}
+.slab.gl .poster{opacity:0;transition:opacity .3s linear .05s}
+.mark{position:absolute;right:0;top:100%;margin-top:8px;font:500 15px/1.2 var(--body);color:var(--lead-n);white-space:nowrap}
+.under{order:1;position:relative;background:var(--bone);color:var(--night);padding:calc(12vw + 56px) var(--gut) 72px;clip-path:polygon(0 12vw,100% 0,100% 100%,0 100%);margin-top:-12vw}
+.under .lead{color:var(--lead-b)}
+.static-new{display:block;width:min(100%,900px);height:auto;margin:0 0 40px auto;clip-path:polygon(9% 0,100% 0,91% 100%,0 100%)}
+.under-text{max-width:620px}
+
+/* Animoitu tila: tarra-näyttämö natiivin vierityksen päällä (ei scroll-jackia). */
+.js:not(.static) .hero{height:260svh}
+.js:not(.static) .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:block}
+.js:not(.static) .half{position:absolute;inset:0;min-height:0;will-change:transform}
+.js:not(.static) .half.b{display:block;background:var(--night)}
+.js:not(.static) .under{position:absolute;inset:0;margin:0;clip-path:none;padding-top:calc(var(--bar) + 7vh)}
+.js:not(.static) .static-new{display:none}
+.js:not(.static) .slab{z-index:3}
+.js:not(.static) .mark{transition:color .5s var(--ease)}
+.js:not(.static) .hero.opened .mark{color:var(--lead-b)}
+
+/* Tekstiliike 1: viisto pyyhkäisy viillon kulmassa, kerran. */
+.js:not(.static) .wipe{clip-path:polygon(0 0,0 0,-40% 100%,-40% 100%);transition:clip-path 1s var(--ease) calc(var(--i,0) * 140ms)}
+.js:not(.static) .under.in .wipe{clip-path:polygon(0 0,140% 0,100% 100%,-40% 100%)}
+
+/* Tekstiliike 2: rivi nousee maskin alta. Tekstiliike 3: lista liukuu viillon suuntaan porrastettuna. */
+.js:not(.static) .rise{transform:translateY(.5em);opacity:0;transition:transform 1s var(--ease) calc(var(--i,0)*140ms),opacity .8s var(--ease) calc(var(--i,0)*140ms)}
+.js:not(.static) .rise.in{transform:none;opacity:1}
+.js:not(.static) .rise-list li{transform:translate(-.6em,.48em);opacity:0;transition:transform .9s var(--ease),opacity .7s var(--ease)}
+.js:not(.static) .rise-list.in li{transform:none;opacity:1}
+.rise-list li:nth-child(2){transition-delay:60ms}.rise-list li:nth-child(3){transition-delay:120ms}.rise-list li:nth-child(4){transition-delay:180ms}.rise-list li:nth-child(5){transition-delay:240ms}.rise-list li:nth-child(6){transition-delay:300ms}
+
+/* Viilto: yksi kirkas viiva, myöhemmin K-haara yläpalkissa. */
+.cut.fly{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:31;overflow:visible}
+.cut line{stroke:var(--cut);stroke-width:2.5;stroke-linecap:square}
+.cut.gone{display:none}
+html:not(.js) .cut.fly{display:none}
+
+/* Alasivujen viiltohero: yöpuoli ylhäällä vasemmalla, luupuoli (::before) oikealla alhaalla. Korkeus ja viiva: site.js. */
+.cuthero{position:relative;background:var(--night);color:var(--bone);min-height:100svh;overflow:hidden}
+.cuthero::before{content:"";position:absolute;inset:0;background:var(--bone);clip-path:var(--tri,polygon(100% 100%,100% 100%,100% 100%))}
+.cuthero .ht{position:absolute;left:var(--gut);top:calc(var(--bar) + 7vh);width:min(44vw,640px);z-index:1}
+.cuthero .ht .lead{color:var(--lead-n)}
+.cuthero>.cut{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.js:not(.static) .cut line[pathLength]{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s var(--ease) .15s forwards}
+.js:not(.static) [data-stepline]:not(.drawn) line[pathLength]{animation:none}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ho{position:absolute;right:var(--gut);bottom:32px;width:min(46vw,680px);z-index:1;color:var(--night)}
+.ho .lead{color:var(--lead-b)}
+.ho.below{position:relative;right:auto;bottom:auto;width:auto;max-width:680px;margin:0 var(--gut);padding:24px 0 8px}
+.price-b{width:max-content}
+.price-b .lead{max-width:24ch}
+.price{margin:0 0 14px}
+.num{display:inline-block;text-align:right;font-variant-numeric:tabular-nums}
+.mail{width:max-content}
+.mail .lead{margin:0 0 10px}
+.addr{margin:0;font:700 clamp(30px,3.6vw,56px)/1.05 var(--head)}
+.addr a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 3px no-repeat;padding-bottom:4px}
+.legal{min-height:0}
+
+/* Vaiheet viivan varrella */
+.stepline ol{list-style:none;margin:0;padding:0}
+.stepline li{position:absolute;font:700 clamp(24px,2.4vw,34px)/1 var(--head);white-space:nowrap}
+.stepline li a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .35s var(--ease)}
+.stepline li a:hover,.stepline li a:focus-visible{background-size:100% 2px}
+.hero-steps{position:absolute;inset:0;z-index:2;color:var(--night);pointer-events:none}
+.hero-steps li{pointer-events:auto}
+.stepline:not(.placed) li{position:static;display:inline-block;margin-right:1em}
+.js:not(.static) .stepline li{opacity:0;transform:translate(-.4em,.32em);transition:opacity .7s var(--ease),transform .9s var(--ease)}
+.js:not(.static) .stepline.in li{opacity:1;transform:none}
+.stepline li:nth-child(2){transition-delay:.12s}.stepline li:nth-child(3){transition-delay:.24s}.stepline li:nth-child(4){transition-delay:.36s}
+.stepline.mini{position:relative;max-width:620px;margin:28px 0 64px}
+.stepline.mini>.cut{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* Sisältöosiot luunvalkoisella. Kuvien kulmat leikataan samassa 39° kulmassa (64 px × 52 px). */
+.sec{position:relative;background:var(--bone);padding:clamp(64px,11vh,140px) var(--gut)}
+.sec .lead{color:var(--lead-b)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,88px);align-items:center}
+.split.flip .txt{order:2}
+.shot{margin:0;position:relative}
+.shot img,.join{display:block;width:100%;height:auto;clip-path:polygon(64px 0,100% 0,100% calc(100% - 52px),calc(100% - 64px) 100%,0 100%,0 52px)}
+.shot.tall{width:100%;max-width:460px;justify-self:center}
+.shot .mark,.join .mark,.join+.mark{position:static;display:block;margin-top:10px;color:var(--lead-b);white-space:normal}
+.js:not(.static) .shot,.js:not(.static) .join{clip-path:polygon(0 0,0 0,-60% 100%,-60% 100%);transition:clip-path 1.2s var(--ease)}
+.js:not(.static) .shot.in,.js:not(.static) .join.in{clip-path:polygon(0 0,160% 0,100% 100%,-60% 100%)}
+.join-sec .txt{margin-bottom:40px}
+.join{position:relative;aspect-ratio:2200/1376;max-width:1100px}
+.join img{position:absolute;inset:0;width:100%;height:100%}
+.join .old{clip-path:polygon(0 0,85.9% 0,14.1% 100%,0 100%)}
+.join .new{clip-path:polygon(85.9% 0,100% 0,100% 100%,14.1% 100%)}
+.join .cut{position:absolute;inset:0;width:100%;height:100%}
+.join.small{max-width:640px}
+figure.join{margin:0}
+.join .mark{position:absolute;left:auto;right:0;top:100%}
+.join-sec figure.join{margin-bottom:40px}
+.need-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin:40px 0 0;max-width:1100px}
+.need-l dt{font:700 clamp(28px,2.8vw,42px)/1 var(--head);margin:0 0 8px}
+.need-l dd{margin:0;color:var(--lead-b)}
+.end .t2{max-width:16ch}
+.faq-sec{padding-top:0}
+.faq{max-width:860px;margin-top:24px}
+.faq details{border-top:1.5px solid rgba(11,12,14,.35)}
+.faq details:last-child{border-bottom:1.5px solid rgba(11,12,14,.35)}
+.faq summary{cursor:pointer;list-style:none;font:600 21px/1.3 var(--body);padding:20px 44px 20px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:18px;height:2px;background:currentColor;box-shadow:none;transform:translateY(-50%) rotate(-39deg);transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(0)}
+.faq details p{margin:0 0 22px;max-width:62ch;color:var(--lead-b)}
+.t3{font:700 clamp(34px,3.4vw,52px)/.95 var(--head);margin:0}
+.form-sec form{max-width:780px;margin-top:28px;display:grid;gap:22px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.f label{display:block;font:600 17px/1.3 var(--body);margin-bottom:8px}
+.f input,.f textarea{width:100%;font:400 18px/1.4 var(--body);padding:14px;border:2px solid var(--night);background:transparent;color:var(--night);border-radius:0}
+.f textarea{min-height:140px;resize:vertical}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:18px}
+.chk input{width:22px;height:22px;margin-top:3px;accent-color:var(--night)}
+.form-sec .btn{justify-self:start;border:0;cursor:pointer;background:var(--night);color:var(--bone)}
+.form-sec form>p{margin:0;color:var(--lead-b)}
+.sec .btn,.end .btn{background:var(--night);color:var(--bone)}
+.foot{background:var(--bone);padding:40px var(--gut) 56px;color:var(--night)}
+.foot nav{display:flex;flex-wrap:wrap;gap:10px 28px;font:600 18px/1.3 var(--body);margin-bottom:18px}
+.foot nav a{text-decoration:none}
+.foot p{margin:0;max-width:62ch;color:var(--lead-b);font-size:18px}
+.can a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 3px no-repeat;transition:background-size .35s var(--ease)}
+.can a:hover,.can a:focus-visible{background-size:100% 3px}
+
+@media (max-width:899px){
+  .split{grid-template-columns:minmax(0,1fr)}
+  .split.flip .txt{order:0}
+  .need-l{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:767px){
+  .cuthero .ht{top:calc(var(--bar) + 26px);width:auto;right:var(--gut)}
+  .f2{grid-template-columns:minmax(0,1fr)}
+  .shot img,.join{clip-path:polygon(32px 0,100% 0,100% calc(100% - 26px),calc(100% - 32px) 100%,0 100%,0 26px)}
+  .hero-text{top:calc(var(--bar) + 26px);width:auto;right:var(--gut)}
+  .t1{font-size:clamp(44px,12.4vw,60px)}
+  .slab{left:var(--gut);right:var(--gut);width:auto;top:calc(100svh - 44px)}
+  .mark{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Kuva, jonka kulmassa on sisältöä: oma reunaväri reunukseksi, jotta vino kulma leikkaa vain reunusta. */
+/* content-box: kuvasuhde pysyy samana ennen ja jälkeen latauksen (ei asettelun hyppäystä) */
+.shot.pad img{--p:clamp(18px,3vw,40px);box-sizing:content-box;width:calc(100% - 2 * var(--p));padding:var(--p);background:var(--pad-bg)}

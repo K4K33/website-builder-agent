@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H6 jättityyppi ja viivapiirros, malli</title>
+<meta name="description" content="Yleinen malli: valtava otsikko ja ohut viivapiirros, joka piirtyy vierittäessä.">
+<style>
+/* PARAMETRIT: --len = vierityskorkeus, jokaisella viivalla --i = järjestys (0..N), N=12 jos nopeus-kerroin on 13 */
+:root{--ink:#0d0e12;--paper:#f4f5f8;--line:#7f89ff;--len:230svh;--gut:clamp(20px,5vw,64px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ink);color:var(--paper);font:400 18px/1.55 system-ui,sans-serif}
+.h6{position:relative;height:var(--len)}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden;padding:clamp(92px,15vh,150px) var(--gut) 0}
+h1{position:relative;z-index:2;font:700 clamp(46px,12vw,188px)/.9 system-ui,sans-serif;letter-spacing:-.05em;text-shadow:0 0 28px var(--ink),0 0 3px var(--ink)}
+h1 span{display:block}
+.sub{position:relative;z-index:2;margin-top:20px;max-width:30ch;opacity:.8}
+.wire{position:absolute;z-index:1;right:var(--gut);bottom:4vh;width:min(66vw,960px,calc(100svh*1.1));height:auto}
+/* Viiva piirtyy: pathLength=1 + dashoffset riippuu --p:stä ja viivan järjestyksestä --i */
+.w{fill:none;stroke:var(--line);stroke-width:2.4;stroke-dasharray:1;stroke-dashoffset:calc(1 - clamp(0,calc(var(--p,0)*13 - var(--i,0)),1))}
+@media(max-width:700px){.wire{width:calc(100% - 2*var(--gut))}.w{stroke-width:4.5}h1{font-size:clamp(44px,15vw,80px)}}
+@media(prefers-reduced-motion:reduce){.h6{height:auto;--p:1}.pin{position:relative;height:auto;padding-bottom:64px}.wire{position:relative;right:auto;bottom:auto;margin:32px 0 0 auto}}
+.after{padding:20vh 24px;max-width:60ch;margin:auto}
+</style>
+<body>
+<section class="h6" id="h6" aria-labelledby="t"><div class="pin">
+  <h1 id="t"><span>Iso otsikko</span><span>kahdella rivillä.</span></h1>
+  <p class="sub">Yksi lyhyt rivi, joka kertoo aiheen.</p>
+  <svg class="wire" viewBox="0 0 1200 760" aria-hidden="true" focusable="false">
+    <rect class="w" pathLength="1" style="--i:0" x="2" y="2" width="1196" height="756" rx="18"/>
+    <path class="w" pathLength="1" style="--i:1" d="M2 56H1198"/>
+    <rect class="w" pathLength="1" style="--i:2" x="48" y="94" width="110" height="30" rx="6"/>
+    <rect class="w" pathLength="1" style="--i:3" x="48" y="190" width="560" height="46" rx="6"/>
+    <rect class="w" pathLength="1" style="--i:4" x="48" y="252" width="470" height="46" rx="6"/>
+    <rect class="w" pathLength="1" style="--i:6" x="700" y="170" width="452" height="360" rx="10"/>
+    <path class="w" pathLength="1" style="--i:7" d="M700 170L1152 530M1152 170L700 530"/>
+    <path class="w" pathLength="1" style="--i:9" d="M48 640H560M48 668H500"/>
+  </svg>
+</div></section>
+<main class="after"><h2>Seuraava osio</h2><p>Natiivi vieritys, ei scroll-jackia.</p></main>
+<script>
+(()=>{const h=document.getElementById('h6');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+let t=false;const f=()=>{t=false;const r=h.getBoundingClientRect();h.style.setProperty('--p',Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight))).toFixed(4))};
+addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(f)}},{passive:true});addEventListener('resize',f);f()})();
+</script>

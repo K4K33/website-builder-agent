@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kuura · esimerkkisivu, kuvitteellinen ravintola</title>
+<meta name="description" content="Esimerkkisivu kuvitteelliselle ravintola Kuuralle: talven ruokalista, sali, pöytävaraus ja aukioloajat. Kaurivon tekemä demo.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js');(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('xp-js')})(document.documentElement)</script>
+<link rel="stylesheet" href="../engine/experience/xp.css">
+<style>
+@font-face{font-family:Fraunces;src:url(../fonts/fraunces-latin-opsz-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(../fonts/public-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--role-base:#18231F;--role-surface:#21302A;--role-ink:#EEF2F1;--role-accent:#9B2335;--koivu:#C9B79C}
+*{box-sizing:border-box;margin:0;padding:0}html{-webkit-text-size-adjust:100%}
+body{background:var(--role-base);color:var(--role-ink);font:400 18px/1.6 "Public Sans",sans-serif}@media(min-width:1024px){body{font-size:20px}}
+a{color:inherit}:focus-visible{outline:3px solid var(--koivu);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}figure{margin:0}
+h1,h2,h3,.ft b{font-family:Fraunces,serif;font-weight:600;font-style:normal;font-variation-settings:"opsz" 144;line-height:1}
+h1{font-size:clamp(60px,10vw,150px);letter-spacing:-.02em}
+h2{font-size:clamp(40px,5vw,80px);letter-spacing:-.01em}
+h3{font-size:clamp(23px,2vw,30px);line-height:1.15;font-variation-settings:"opsz" 36}
+.fic{background:#0E1613;color:#DCE3E0;font:500 18px/1.3 "Public Sans",sans-serif;padding:12px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.fic a{font-weight:600}
+.w{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.btn{display:inline-block;background:var(--role-accent);color:#fff;font:600 20px/1 "Public Sans",sans-serif;text-decoration:none;padding:20px 32px;border:0;border-radius:99px;cursor:pointer}
+.cap{font-size:18px;padding-top:10px;color:var(--koivu)}
+section{padding:clamp(56px,7vw,120px) 0}
+
+/* hero H16: paikka ja tunne ensin; panoraama vain omassa leveydessään (1493 px), tiedot kuvan alla */
+#koti{padding:0 0 clamp(36px,4vw,64px)}
+.pano{max-width:1493px;margin:0 auto;overflow:hidden}
+.pano img{width:100%;height:max(260px,min(calc(min(100vw,1493px) * .4287),calc(100vh - 330px)));object-fit:cover;object-position:50% 55%}
+.xp-js .pano img{transform:scale(1.06);transition:transform 6s cubic-bezier(.22,1,.36,1)}.xp-js .pano.on img{transform:none}
+.pano figcaption{max-width:1360px;margin:0 auto;padding:10px clamp(20px,4vw,56px) 0;font-size:18px;color:var(--koivu)}
+.info{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 48px;margin-top:clamp(18px,2.4vw,36px)}
+.info p{font-size:clamp(20px,1.6vw,24px);margin-top:10px}
+
+/* ruokalista: rivit ja kaksi annoskuvaa */
+#ruoka .w{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(28px,5vw,88px);align-items:center}
+.menu{list-style:none;margin-top:clamp(24px,3vw,44px);display:grid;gap:clamp(20px,2.2vw,32px)}
+.menu li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:baseline}
+.menu p{grid-column:1}.menu .h{grid-column:2;grid-row:1;color:var(--koivu);font-weight:600;white-space:nowrap}
+.dish{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.dish figure:nth-child(2){margin-top:10%}
+.dish img,.tila img{border-radius:14px}
+.dcap{grid-column:1/-1;font-size:18px;color:var(--koivu)}.dish figcaption{font-size:18px;padding-top:8px;color:var(--koivu)}
+@media(max-width:860px){#ruoka .w{grid-template-columns:1fr}}@media(max-width:600px){.dish figure:nth-child(2){margin-top:0}.menu li{grid-template-columns:1fr}.menu .h{grid-column:1;grid-row:auto}}
+
+/* tila */
+.tila{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:end}
+.tila .pics{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:end}
+.tila p{margin-top:16px;font-size:clamp(20px,1.6vw,24px)}
+.tila figcaption{grid-column:1/-1;font-size:18px;color:var(--koivu)}
+@media(max-width:860px){.tila{grid-template-columns:1fr}}
+
+/* pöytävaraus: päivä, seurue, aika */
+#varaus{background:var(--role-surface)}
+#varaus .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,80px)}
+#varaus .note{margin-top:14px}
+.bk{display:grid;gap:26px}
+.bk fieldset{border:0;display:grid;gap:10px}.bk legend{font-weight:600;margin-bottom:10px}
+.days,.times{display:flex;flex-wrap:wrap;gap:10px}
+.bk .ch{font:500 18px/1.2 "Public Sans",sans-serif;color:inherit;background:transparent;border:2px solid #5E6E67;border-radius:12px;padding:12px 14px;min-width:88px;text-align:center;cursor:pointer}
+.bk .ch[aria-pressed=true],.times input:checked+span{background:var(--role-ink);color:var(--role-base);border-color:var(--role-ink)}
+.bk .ch:disabled{cursor:not-allowed;opacity:1;color:#AEBBB6;border-style:dashed}
+.bk .ch small{display:block;font-size:18px}
+.times label{position:relative}.times input{position:absolute;opacity:0;inset:0}.times span{display:block}
+.times input:focus-visible+span{outline:3px solid var(--koivu);outline-offset:3px}
+.ps{display:flex;align-items:center;gap:16px}.ps button{width:56px;height:56px;border-radius:50%;font:600 28px/1 "Public Sans";color:inherit;background:transparent;border:2px solid #5E6E67;cursor:pointer}.ps output{font:600 28px/1 Fraunces,serif;min-width:5ch;text-align:center}
+.nj input,.nj select{font:400 20px/1.3 "Public Sans";color:inherit;background:transparent;border:2px solid #5E6E67;border-radius:12px;padding:14px;min-height:56px}
+.nj select option{color:#18231F}
+.js .nj{display:none}html:not(.js) .jsonly{display:none}
+.sum{font:600 clamp(24px,2.2vw,32px)/1.25 Fraunces,serif;color:var(--koivu)}
+.bk .btn{justify-self:start}
+@media(max-width:860px){#varaus .w{grid-template-columns:1fr}}
+
+/* sijainti ja aukiolo */
+#sijainti .w{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(28px,5vw,88px);align-items:center}
+.hours{margin-top:20px;border-collapse:collapse;font-size:clamp(20px,1.6vw,24px)}.hours th{text-align:left;font-weight:400;padding:4px 32px 4px 0}.hours td{font-weight:600}
+address{font-style:normal;margin-top:20px;font-size:clamp(20px,1.6vw,24px)}
+#sijainti img{border-radius:14px}#sijainti figcaption{font-size:18px;padding-top:8px;color:var(--koivu)}
+@media(max-width:860px){#sijainti .w{grid-template-columns:1fr}}
+
+.ft{text-align:center;padding:clamp(40px,5vw,80px) 0 clamp(28px,3vw,44px);border-top:1px solid var(--koivu)}
+.ft b{display:block;font-size:clamp(56px,9vw,130px)}.ft nav{display:flex;justify-content:center;gap:8px 32px;flex-wrap:wrap;margin:16px 0}
+.dn{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:#18231F;font:600 18px/1.3 "Public Sans";padding:14px 20px;border-radius:12px;z-index:50;max-width:calc(100% - 32px)}.dn[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="fic"><span>Esimerkkisivu: Ravintola Kuura on kuvitteellinen yritys, ja kuvat ovat havainnekuvia.</span><a href="../index.html">Takaisin Kaurivoon</a></div>
+<main>
+<section id="koti" data-hero="H16" data-hero-note="Paikka ja tunne ensin: koko leveä ikkunapöydän panoraama, nimi, päivän aukiolo ja varaus kuvan alla">
+<figure class="pano" data-depicts="kuva: kuvitteellisen ravintolan ikkunapöytä talvi-illassa">
+<img src="../img/ai/kuura-ikkunapoyta.webp" width="1493" height="640" alt="Havainnekuva, kuvitteellinen yritys: katettu ikkunapöytä, ulkona luminen talvi-ilta" data-ai data-text-free data-relates="Kuuran oma sali: ikkunapöytä, jonka voi varata">
+<figcaption>Havainnekuva, kuvitteellinen yritys</figcaption>
+</figure>
+<div class="w info">
+<div><h1>Kuura</h1><p id="today" data-source="research:E4">Auki ti–to 16–22, pe–la 16–23</p></div>
+<a class="btn" href="#varaus">Varaa pöytä</a>
+</div>
+</section>
+
+<section id="ruoka" data-section="S17" data-composition="lista ja kuvapari" data-need="Ravintolan kävijä haluaa nähdä ruokalistan ja hintatason ennen varausta.">
+<div class="w">
+<div>
+<h2 data-xp="rise" data-source="research:E5" data-depicts="teksti: osion otsikko">Talven ruokalista</h2>
+<ul class="menu" data-source="research:E5" data-depicts="teksti: ruokalistan rivit">
+<li data-xp="rise" style="--d:0"><h3>Ruisleipä ja voi</h3><span class="h">6 € esimerkkihinta</span><p>Talon ruisleipä ja kirnuvoi.</p></li>
+<li data-xp="rise" style="--d:1"><h3>Päivän keitto</h3><span class="h">14 € esimerkkihinta</span><p>Vaihtuva talvikeitto juureksista.</p></li>
+<li data-xp="rise" style="--d:2"><h3>Kauden pääruoka</h3><span class="h">29 € esimerkkihinta</span><p>Vaihtuva kala tai liha, uunijuurekset.</p></li>
+<li data-xp="rise" style="--d:3"><h3>Jälkiruoka</h3><span class="h">11 € esimerkkihinta</span><p>Puolukkaa, kauraa ja vaniljaa.</p></li>
+</ul>
+</div>
+<div class="dish" data-source="research:E5">
+<figure data-xp="rise" style="--d:1" data-depicts="kuva: päivän keitto"><img src="../img/ai/kuura-keitto.webp" width="895" height="1120" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: juureskeitto lautasella" data-ai data-text-free data-relates="Kuuran ruokalistan päivän keitto"><figcaption>Päivän keitto</figcaption></figure>
+<figure data-xp="rise" style="--d:2" data-depicts="kuva: kauden pääruoka"><img src="../img/ai/kuura-paaruoka.webp" width="895" height="1120" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: kala ja uunijuurekset lautasella" data-ai data-text-free data-relates="Kuuran ruokalistan kauden pääruoka"><figcaption>Kauden pääruoka</figcaption></figure>
+<p class="dcap">Havainnekuva, kuvitteellinen yritys</p>
+</div>
+</div>
+</section>
+
+<section id="tila" data-section="S05" data-composition="kuvapari ja teksti">
+<div class="w tila">
+<div><h2 data-xp="rise" data-depicts="teksti: osion otsikko">Sali</h2><p data-xp="rise" data-source="research:E6" data-depicts="teksti: paikkamäärä">Salissa on 40 paikkaa.</p></div>
+<div class="pics">
+<figure data-xp="rise" style="--d:0" data-depicts="kuva: ravintolan sali"><img src="../img/ai/kuura-sali.webp" width="1376" height="768" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: ravintolan sali illalla" data-ai data-text-free data-relates="Kuuran sali, jonne pöydän varaa"></figure>
+<figure data-xp="rise" style="--d:1" data-depicts="kuva: katettu pöytä"><img src="../img/ai/kuura-kattaus.webp" width="1024" height="1024" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: katettu pöytä" data-ai data-text-free data-relates="Kuuran kattaus"></figure>
+<figcaption>Havainnekuva, kuvitteellinen yritys</figcaption>
+</div>
+</div>
+</section>
+
+<section id="varaus" data-section="S09" data-composition="jako" data-need="Ravintola tarvitsee pöytävarauksen: päivä, seurueen koko ja kellonaika.">
+<div class="w">
+<div><h2>Varaa pöytä</h2><p class="note">Esimerkkilomake: tietoja ei lähetetä.</p></div>
+<form class="bk" onsubmit="return false" data-source="research:E6" data-demo-interaction="Valitse päivä, seurue ja aika">
+<fieldset><legend>Päivä</legend>
+<div class="days jsonly" id="days"></div>
+<label class="nj">Päivämäärä <input type="date" name="pv"></label>
+<p data-source="research:E4">Auki ti–to 16–22, pe–la 16–23. Su–ma suljettu.</p>
+</fieldset>
+<fieldset><legend>Seurue</legend>
+<div class="ps jsonly"><button type="button" data-n="-1" aria-label="Yksi henkilö vähemmän">–</button><output id="n" aria-live="polite">2 henkeä</output><button type="button" data-n="1" aria-label="Yksi henkilö enemmän">+</button></div>
+<label class="nj">Henkilömäärä <select name="hlo"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+</fieldset>
+<fieldset><legend>Aika</legend>
+<div class="times" id="times"><label><input type="radio" name="aika" value="16.30"><span class="ch">16.30</span></label><label><input type="radio" name="aika" value="17.00"><span class="ch">17.00</span></label><label><input type="radio" name="aika" value="17.30"><span class="ch">17.30</span></label><label><input type="radio" name="aika" value="18.00"><span class="ch">18.00</span></label><label><input type="radio" name="aika" value="18.30" checked><span class="ch">18.30</span></label><label><input type="radio" name="aika" value="19.00"><span class="ch">19.00</span></label><label><input type="radio" name="aika" value="19.30"><span class="ch">19.30</span></label><label><input type="radio" name="aika" value="20.00"><span class="ch">20.00</span></label><label><input type="radio" name="aika" value="20.30"><span class="ch">20.30</span></label></div>
+</fieldset>
+<p class="sum jsonly" id="sum" aria-live="polite"></p>
+<button class="btn" type="submit" data-demo-cta>Varaa pöytä</button>
+</form>
+</div>
+</section>
+
+<section id="sijainti" data-section="S14" data-composition="jako">
+<div class="w">
+<div>
+<h2 data-xp="rise" data-depicts="teksti: osion otsikko">Aukiolo ja sijainti</h2>
+<table class="hours" data-source="research:E4"><tbody><tr><th>Ti–to</th><td>16–22</td></tr><tr><th>Pe–la</th><td>16–23</td></tr><tr><th>Su–ma</th><td>suljettu</td></tr></tbody></table>
+<address data-source="research:E7">Esimerkkikatu 1, 00100 Kaupunki</address>
+</div>
+<figure data-xp="rise" data-depicts="kuva: ravintolan sisäänkäynti"><img src="../img/ai/kuura-sisaankaynti.webp" width="1248" height="832" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: ravintolan sisäänkäynti talvi-iltana" data-ai data-text-free data-relates="Kuuran sisäänkäynti, josta vieras tulee"><figcaption>Sisäänkäynti · havainnekuva, kuvitteellinen yritys</figcaption></figure>
+</div>
+</section>
+</main>
+<footer class="ft">
+<div class="w"><b>Kuura</b><nav aria-label="Kuura"><a href="#ruoka">Ruokalista</a><a href="#tila">Sali</a><a href="#varaus">Varaa pöytä</a></nav><p>Kuvitteellinen yritys. Sivu on Kaurivon tekemä esimerkki.</p></div>
+</footer>
+<p id="dn" class="dn" role="status" hidden>Esimerkkilomake: tässä esimerkkisivulla mitään ei lähetetä.</p>
+<script>
+(function(){
+var dn=document.getElementById('dn'),tm;document.querySelectorAll('[data-demo-cta]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();dn.hidden=false;clearTimeout(tm);tm=setTimeout(function(){dn.hidden=true},3500)})});
+// aukiolo E4: indeksi = getDay() (0 = su)
+var H=[null,null,'16–22','16–22','16–22','16–23','16–23'],W=['Su','Ma','Ti','Ke','To','Pe','La'];
+var now=new Date(),h=H[now.getDay()];
+document.getElementById('today').textContent=h?'Tänään auki '+h:'Tänään suljettu, auki ti–la';
+// paljastus: panoraaman rajaus asettuu hitaasti kerran
+var pano=document.querySelector('.pano');requestAnimationFrame(function(){requestAnimationFrame(function(){pano.classList.add('on')})});
+// ajat E6: 16.30–20.30, 30 min välein (radiot toimivat myös ilman päivävalitsinta)
+var T=document.getElementById('times');
+var st={d:null,n:2,t:'18.30'},D=document.getElementById('days'),days=[];
+for(var i=0;i<7;i++){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),o=H[d.getDay()];days.push(d);
+ var lab=W[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'.';
+ D.insertAdjacentHTML('beforeend','<button type="button" class="ch" data-i="'+i+'" aria-pressed="false"'+(o?'':' disabled')+'>'+lab+'<small>'+(o?'auki '+o:'suljettu')+'</small></button>');
+ if(o&&st.d===null)st.d=i}
+function sum(){var d=days[st.d];document.getElementById('sum').textContent=W[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'. klo '+st.t+', '+st.n+(st.n===1?' henkilö':' henkeä');
+ D.querySelectorAll('.ch').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.i===st.d))});document.getElementById('n').textContent=st.n+(st.n===1?' henkilö':' henkeä')}
+D.addEventListener('click',function(e){var b=e.target.closest('.ch');if(b&&!b.disabled){st.d=+b.dataset.i;sum()}});
+T.addEventListener('change',function(e){st.t=e.target.value;sum()});
+document.querySelectorAll('.ps button').forEach(function(b){b.addEventListener('click',function(){st.n=Math.max(1,Math.min(8,st.n+ +b.dataset.n));sum()})});
+sum();
+})();
+</script>
+<script src="../engine/experience/xp.js" defer></script>
+</body>
+</html>
