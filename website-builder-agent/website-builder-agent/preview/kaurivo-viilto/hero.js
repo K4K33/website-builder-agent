@@ -84,7 +84,7 @@
     const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); slab.appendChild(c);
     const mobile = innerWidth < 768;
     const big = slab.clientWidth * Math.min(devicePixelRatio, 2) > 900;
-    gl = await m.create(c, { oldSrc: 'img/siru-vanha' + (big ? '' : '-m') + '.webp', newSrc: 'img/siru-uusi' + (big ? '' : '-m') + '.webp', mobile });
+    gl = await m.create(c, { oldSrc: 'img/siru-vanha' + (big ? '' : '-m') + '.webp', newSrc: 'img/siru-uusi-t' + (big ? '' : '-m') + '.webp', mobile });
     gl.setSize(slab.clientWidth, slab.clientHeight); update(); gl.renderNow();
     requestAnimationFrame(() => { slab.classList.add('gl'); d.dataset.gl = 'ready'; });
     if (matchMedia('(pointer:fine)').matches) addEventListener('pointermove', e => gl.setTilt((e.clientX / innerWidth - .5) * .1, (e.clientY / innerHeight - .5) * .06), { passive: true });

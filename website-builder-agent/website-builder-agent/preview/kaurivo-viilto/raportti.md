@@ -1,3 +1,52 @@
+# Kierros 15 – Viisto viilto, vaihe 2b: avoimien kohtien korjaus
+
+Tila: **HOLD.** Omistaja valitsi "Jatka viiltosuuntaa".
+
+## 1. Mitä tehtiin
+- **3D-tekstuuri**: etusivun laatan uusi sivu on nyt `img/siru-uusi-t*.webp`. Demopalkki on rajattu pois ja kuvasuhde säilytetty, joten laatan mittoja ei tarvinnut muuttaa. Sama kuva on myös staattisessa varaversiossa.
+- **Palvelut-sivun kaksoiskuva poistettu**: Yrityssivu-osio näyttää nyt Ahvenen etusivun (`ahven-alku`), ja Sirun uusi sivu jää vain uudistusliitokseen.
+- **Porttien merkinnät**:
+  - `data-hero` jokaisen sivun heroon;
+  - `data-need` UKK:lle ja lomakkeelle sivukohtaisella perustelulla;
+  - `data-depicts` kuville, liitoksille, laskureille, vaiheille ja nouseville teksteille;
+  - `role="banner"` yläpalkille.
+
+## 2. Mitä havaittiin
+- Portti `experience k` ei hyväksy pelkkää viivaa minkään sisältölajin (kuva, sivu, muutos, teksti, logo, eteneminen) kuvaukseksi, koska rakentajan säännöt kieltävät abstraktit viivapiirrokset.
+  - K15:n viilto on briefin tietoinen poikkeama tästä säännöstä. Sitä **ei merkitty väärällä lajilla** porttia kiertääkseen.
+  - Siksi viivat ja heron korkeutta muuttava `section.cuthero` jäävät hylkäyksiksi (30 näkymää).
+- Yläpalkki hylätään edelleen kohdassa k. Portin animaatiopolku ei vapauta `role="banner"`ia.
+
+## 3. Mitä testattiin
+Tämä ajo on tälle versiolle:
+- **page_rules**: 1376 läpi / 80 hylätty (ennen 1315 / 141).
+- **experience**: 200 / 136 (ennen 167 / 169). Kohtien a ja c hylkäykset ovat nyt 0. Jäljellä:
+  - b 56: tyhjää ja keskeneräistä vierityspysähdyksissä;
+  - d 30: useampi kesto ja käyrä;
+  - e 20: koboltti ja kolmio isoina pintoina;
+  - k 30: viiva ja palkki.
+- **Päällekkäisyys**: PASS 60/60, 4 826 mittausta.
+- **Muut portit** ajettiin ennen viimeisiä merkintämuutoksia (vain attribuutteja, ei asettelua):
+  - text_stage 282 / 36;
+  - typography_hierarchy 462 / 51;
+  - page_hierarchy 220 / 76;
+  - layout_rules 46 / 3;
+  - composition 294 / 41;
+  - details 55 / 0;
+  - load 24 / 0.
+- **Kuvakaappaukset**: 3D-hero kahdessa vierityskohdassa, ei konsolivirheitä.
+- **Ei testattu**: oikea laite, muut selaimet, ruudunlukija.
+
+## 4. Mitä jäi tekemättä
+- Lopetusosioiden visuaalinen kohde: odottaa omistajan päätöstä.
+- Fonttien säilytys.
+- Riippumaton arvio.
+
+## 5. Suositus
+Päätä lopetusosioiden ratkaisu, ja sen jälkeen ajetaan riippumaton arvio luvallasi.
+
+---
+
 # Kierros 15 – Viisto viilto, vaihe 2: raportti
 
 Tila: **HOLD, ei julkaistu.** Ei julkaisua, ei viestejä, ei maksullisia kutsuja eikä npm-asennuksia. `preview/kaurivo-uusi`, `preview/kaurivo-claude`, rakentajan koodi ja portit ovat koskemattomia (K14 vain luettiin ja kaapattiin, portteja vain ajettiin).
