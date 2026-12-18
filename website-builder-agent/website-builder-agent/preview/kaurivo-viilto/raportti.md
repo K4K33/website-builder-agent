@@ -30,7 +30,7 @@ Valinnat (omistaja hyväksyi "Jatka vaiheeseen 2"): otsikot New Title Bold, sana
   - CSS:n `min-height:100svh` kumosi lyhennetyn heron, jolloin viiva ja luukolmio eivät kohdanneet;
   - etusivun vaihenimi "Kartoitus" osui linkkiin "Näin työ etenee";
   - yhteyssivun sähköpostilohko oli kiinni reunassa 390 px:ssä;
-  - reunuksellinen kuva muutti korkeuttaan latautuessaan, mikä siirsi UKK:ta (portti experience a havaitsi);
+  - pystykuvan kehys kutistui ennen kuvan latautumista (ei leveyttä keskitetyssä ruudukossa), ja lataus siirsi UKK:ta 125–186 px (portti experience a havaitsi). Korjaus: `width:100%`, ja kuville lisättiin eksplisiittinen kuvasuhde;
   - sama kuva (kuura-varaus) oli kolmella sivulla;
   - sanamerkiltä puuttui `data-logo`.
 - **Avoimet huomiot**:
@@ -46,7 +46,7 @@ Valinnat (omistaja hyväksyi "Jatka vaiheeseen 2"): otsikot New Title Bold, sana
 
 ## 3. Mitä testattiin (ja mitä ei)
 **Päällekkäisyys** (`node tools/paallekkaisyys.js`, 6 sivua × 390, 768, 1100, 1440, 1920 × liike päällä ja vähennetty liike, askel 4 % näkymästä)
-- Tulos: **PASS 60/60, nolla päällekkäisyyttä**, MITTAUKSET mittausta.
+- Tulos: **PASS 60/60, nolla päällekkäisyyttä**, 4 826 mittausta.
 - Negatiiviset testit kaatuvat, eli tarkistin havaitsee virheet:
   - viiva siirrettiin tekstin päälle: FAIL 10/10;
   - vanha minivaiheviivan väli palautettiin: FAIL 10/10 ("Kartoitus" × "Näin työ etenee").
@@ -64,7 +64,20 @@ Valinnat (omistaja hyväksyi "Jatka vaiheeseen 2"): otsikot New Title Bold, sana
 
 **Portit mittarina** (rakentajan `engine/scroll/test`, ei muutettu, ajettu tälle versiolle; tiiviste `scratchpad/k15/g/sha.txt`)
 
-PORTTITAULUKKO
+| Portti | K15 PASS / FAIL | K14 PASS / FAIL (vertailu) |
+|---|---|---|
+| page_rules | 1315 / 141 | 1379 / 133 |
+| text_stage | 282 / 36 | 324 / 30 |
+| typography_hierarchy | 462 / 51 | 468 / 41 |
+| page_hierarchy | 220 / 76 | 219 / 77 |
+| layout_rules | 46 / 3 | 45 / 4 |
+| composition | 294 / 41 | 316 / 51 |
+| details | 55 / 0 | 45 / 0 |
+| experience | 167 / 169 | 254 / 82 |
+| load | 24 / 0 | 24 / 0 |
+
+- layout_rules: kolme jäljellä olevaa hylkäystä ovat A3-kontrasti luukolmion päällä (väärä hälytys, ks. kohta 2).
+- experience: takaisinkelaus (a) on nyt 0. Sanamerkki "KAURIVO" 13 px kaatuu kohdassa c, koska portti ei vapauta `data-logo`a.
 
 - Hylkäysten pääryhmät:
   - page_rules:
@@ -111,6 +124,7 @@ PORTTITAULUKKO
 - **Demon yläpalkki** ("Takaisin Kaurivoon") rajataan pois kuvista, joita leikataan tai yhdistetään.
 - **3D vasta julisteen jälkeen**: lataa three.js `load`-tapahtuman ja joutoajan jälkeen. Ensipiirto pysyy samana kuin ilman 3D:tä.
 - **ITF Free Font License -fontit** (Fontshare): ei julkiseen repoon, ei asiakkaan mallieditoriin, ei osajoukkoja.
+- **Keskitetty kuva ruudukossa tarvitsee leveyden** (`width:100%` + `max-width`): ilman sitä kehys kutistuu ennen latausta ja sivu hyppää.
 - **Chromiumin koko sivun kuvakaappaus** voi jättää isoja kuvia tyhjiksi. Tarkista epäilyttävät kohdat näkymäkaappauksella ennen kuin korjaat koodia.
 
 ---
