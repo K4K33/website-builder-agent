@@ -1,6 +1,6 @@
 # Kierros 15 "Viisto viilto": sivujen generaattori. Aja: python3 gen.py (kansiossa preview/kaurivo-viilto)
 # Tekstit ja faktat K14:stä (preview/kaurivo-claude). Ei keksittyjä lukuja, referenssejä eikä ihmisiä.
-import json, html
+import json, html, re
 
 NAV = [('palvelut.html', 'Palvelut'), ('prosessi.html', 'Työprosessi'), ('hinnat.html', 'Hinnat'), ('yhteys.html', 'Yhteys')]
 K = '<svg viewBox="28 22 428 300" aria-hidden="true" focusable="false"><path d="M106 27H211V107L106 216Z"/><path class="br" d="M30 314L324 24L454 25Z"/><path d="M208 222L293 170L452 319H296Z"/></svg>'
@@ -75,6 +75,11 @@ def page(fn, title, desc, main, cur=None, extra_head='', scripts='<script src="s
 </body>
 </html>
 '''
+    # Lopetus: koboltti viilto osion vasemmasta alakulmasta Pyydä demo -painikkeeseen (site.js laskee pisteet, piirtyy kerran).
+    out = re.sub(r'(<section class="sec end"[^>]*>)', r'\1\n  <svg class="cut endcut" aria-hidden="true" focusable="false"><line pathLength="1"/></svg>', out)
+    # Vaiheiden numerot 1–4: nouseva viiva luetaan muuten ylhäältä alas väärin päin.
+    for i, k in enumerate(['kartoitus', 'demo', 'toteutus', 'julkaisu'], 1):
+        out = re.sub(rf'(<li><a href="(?:prosessi\.html)?#{k}">)', rf'\1<span class="n" aria-hidden="true">{i}</span>', out)
     open(fn, 'w').write(out)
 
 

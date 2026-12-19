@@ -1,6 +1,14 @@
 # Fontit (ITF Free Font License, Fontshare)
 
-Tiedostoja ei commitoida: lisenssi kieltää jakelun julkisen repositorion kautta. Hae ne paikallisesti tähän kansioon:
+Tiedostoja ei commitoida. Tarkistettu uudelleen 19.12.2026 (ITF FFL 2.0, 17.8.2026, kopio LICENSE-ITF-FFL.txt):
+- Sallittu: itse hostaus omalla palvelimella omalle sivustolle (@font-face), kohta 01.
+- Sallittu: tallennus ja jakaminen organisaation sisällä, kohta 01.
+- Kielletty: jakelu repositorion tai julkisesti saatavilla olevan palvelimen kautta, kohta 02. Tämä repo on julkinen.
+- Kielletty: osajoukotus ja muotomuunnos ilman lupaa, kohdat 02 ja 05.
+
+Omistajan vaihtoehdot: (1) pidä fontit poissa reposta ja lataa ne julkaisuvaiheessa suoraan Fontsharesta tuotantopalvelimelle; (2) siirrä fontit yksityiseen repoon tai muuhun sisäiseen tallennukseen; (3) pyydä ITF:ltä kirjallinen lupa julkiseen repoon.
+
+Hae tiedostot paikallisesti tähän kansioon:
 
 ```
 tanker-regular https://cdn.fontshare.com/wf/ATKS7EHYU4PKFTXRA4UFAHPY7XS75QMY/OYTCFLQCR7FVKK7FIO7TCJPY4YG22I3S/GKSURDSYOFIC3Y6F5SMWSENDSAB2YMKC

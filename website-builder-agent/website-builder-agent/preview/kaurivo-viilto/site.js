@@ -15,8 +15,8 @@
   if (ch) addEventListener('scroll', () => bar.classList.toggle('on-bone', ch.getBoundingClientRect().bottom < innerHeight * .35 || scrollY > ch.offsetHeight * .55), { passive: true });
 
   // Tekstiliikkeet kerran
-  const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); if (e.target.matches('[data-stepline]')) e.target.classList.add('drawn'); } }), { rootMargin: '0px 0px -12% 0px' });
-  if (io) $$('.rise,.rise-list,.shot,.join,[data-stepline]:not([data-follow-hero])').forEach(el => io.observe(el));
+  const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); if (e.target.matches('[data-stepline],.end')) e.target.classList.add('drawn'); } }), { rootMargin: '0px 0px -12% 0px' });
+  if (io) $$('.rise,.rise-list,.shot,.join,.end,[data-stepline]:not([data-follow-hero])').forEach(el => io.observe(el));
 
   // Viiltohero: viiva heron vasemmasta alakulmasta ylös oikealle. Heron korkeus kasvaa niin, että teksti jää yöpuolelle
   // ja objekti luupuolelle (luvut lasketaan, ei arvata). Kapealla objekti siirtyy heron alle.
@@ -69,10 +69,12 @@
   // Pieni vaiheviiva (etusivu): oma laatikko, viiva vasemmasta alakulmasta.
   function layoutMini() {
     $$('.stepline.mini').forEach(sl => {
-      const W = sl.clientWidth, lis = [...sl.querySelectorAll('li')], step = 64;
-      const H = lis.length * step * Math.sin(39 * Math.PI / 180) + 40 + 60;
+      // Vaakaväli niin leveä kuin laatikko sallii (kapealla vähintään 50 px): portaat luetaan vasemmalta oikealle.
+      const W = sl.clientWidth, lis = [...sl.querySelectorAll('li')], n = lis.length, cs = Math.cos(39 * Math.PI / 180);
+      const maxW = Math.max(...lis.map(li => li.offsetWidth)), dx = Math.min(140, Math.max(64 * cs, (W - maxW - 40) / (n - 1)));
+      const step = dx / cs, H = (30 / cs + (n - 1) * step) * Math.sin(39 * Math.PI / 180) + 100;
       sl.style.height = H + 'px';
-      const ln = sl.querySelector('line'), x2 = Math.min(W * .7, H / T), y2 = H - x2 * T;
+      const ln = sl.querySelector('line'), x2 = Math.min(W, H / T), y2 = H - x2 * T;
       ln.setAttribute('x1', 0); ln.setAttribute('y1', H); ln.setAttribute('x2', x2); ln.setAttribute('y2', Math.max(0, y2));
       sl.querySelector('svg').setAttribute('viewBox', `0 0 ${W} ${H}`);
       const len = Math.hypot(x2, H - y2), ux = x2 / len, uy = -(H - y2) / len;
@@ -80,7 +82,21 @@
       sl.classList.add('placed');
     });
   }
-  const all = () => { layoutHero(); layoutMini(); };
+  // Lopetus: viiva vasemmasta alakulmasta painikkeen vasempaan alakulmaan tasan 39°:ssa (alareunan tila säädetään).
+  function layoutEnd() {
+    $$('.end').forEach(sec => {
+      const btn = sec.querySelector('.btn'), svg = sec.querySelector('.endcut'); if (!btn || !svg) return;
+      sec.style.paddingBottom = '';
+      let s = sec.getBoundingClientRect(), b = btn.getBoundingClientRect();
+      const x = b.left - s.left, need = x * T - (s.bottom - b.bottom);
+      sec.style.paddingBottom = (parseFloat(getComputedStyle(sec).paddingBottom) + need) + 'px';
+      s = sec.getBoundingClientRect(); b = btn.getBoundingClientRect();
+      const ln = svg.querySelector('line');
+      svg.setAttribute('viewBox', `0 0 ${s.width} ${s.height}`);
+      ln.setAttribute('x1', 0); ln.setAttribute('y1', s.height); ln.setAttribute('x2', x); ln.setAttribute('y2', b.bottom - s.top);
+    });
+  }
+  const all = () => { layoutHero(); layoutMini(); layoutEnd(); };
   all(); addEventListener('resize', all);
   if (document.fonts) document.fonts.ready.then(all);
 

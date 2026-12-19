@@ -1,3 +1,92 @@
+# Kierros 15 – Viisto viilto, vaihe 2c: lasi ja teräs, viileä väri, vaiheet 1 → 4, lopetusviiva
+
+Tila: **HOLD.** Ei julkaisua. Portteja ei muutettu. Riippumatonta arviota ei tehty.
+
+## 1. Mitä tehtiin
+- **Hero-esine (omistajan valinta "Uusi edessä")**: `hero3d.js` kirjoitettu uudelleen.
+  - Ensinäkymässä edessä on lasilaatta, jonka sisällä on Sirun uusi sivu.
+  - Takana näkyy viistossa vanha sivu himmeänä teräslevynä.
+  - Vierityksessä viilto halkaisee teräslevyn, puolikkaat liukuvat pois ja himmenevät, ja lasilaatta tulee eteen ja suoristuu.
+  - Materiaalit:
+    - ympäristökartta three.js:n RoomEnvironmentista ja koboltti valolista;
+    - lasin etupinta on heijastava kerros sivun päällä (Fresnel);
+    - reunat ovat pyöristettyä, vihertävää lasia;
+    - takaa tuleva reunavalo piirtää reunat;
+    - teräksen reunat ovat metallia (metalness 1, roughness 0,2).
+  - Uudet tiedostot: `vendor/RoomEnvironment.js` ja `vendor/RoundedBoxGeometry.js` (three.js r160 -lisäosat, MIT, import korjattu paikalliseksi).
+  - Julisteet `img/poster-1440/390.webp` renderöity uudelleen: ne näyttävät nyt uuden sivun edessä. Staattinen varaversio näytti jo uuden sivun.
+- **Vaalea väri**: kaksi viileää vaihtoehtoa testattu kolmessa näkymässä (`vertailu/vari-vaihtoehdot-1440.webp`).
+  - Käyttöön otettu A "teräsvalkoinen":
+    - `--bone #e9ebed`;
+    - `--lead-b #3a3e45`;
+    - `--lead-n #b3b8c0` (vanha harmaa oli lämmin).
+  - Muutos on yksi rivi kohdassa `site.css :root`, joten sen voi perua.
+- **Tyhjä tila**:
+  - Osioiden väli tiivistetty 198 px:stä 126–144 px:iin: `.sec`-padding on nyt `clamp(48px, 6.5vh, 72px)`.
+  - Etusivun "Demo ensin" -osiossa vaiheviiva siirtyi leveällä tyhjälle oikealle puoliskolle.
+- **Vaiheet 1 → 4**:
+  - Kartoitus, Demo, Tarjous ja Julkaisu saivat numerot sekä prosessisivun heroviivalla että etusivulla.
+  - Etusivun vaiheet porrastuvat nyt vasemmalta oikealle niin leveästi kuin laatikko sallii, eivätkä enää pinoudu päällekkäin.
+- **Lopetusosiot** (etusivu, palvelut, prosessi, hinnat):
+  - Koboltti viilto nousee 39°:ssa osion vasemmasta alakulmasta Pyydä demo -painikkeen vasempaan alakulmaan.
+  - Painike porrastuu oikealle.
+  - `site.js` säätää osion alareunan niin, että kulma on tarkka.
+  - Viilto piirtyy kerran, kun osio tulee näkyviin.
+- **Fontit**: lisenssi tarkistettu uudelleen. Fontteja ei commitoitu, ks. kohta 2.
+
+## 2. Mitä havaittiin
+- **Fonttilisenssi** (ITF FFL 2.0, 17.8.2026, repossa oleva kopio):
+  - Itse hostaus omalla palvelimella omalle sivustolle on sallittu.
+  - Jakelu "repository"- tai "publicly accessible servers" -kanavan kautta on kielletty (kohta 02).
+  - Repo on julkinen (tarkistettu GitHub API:sta 19.12.).
+  - Siksi `.woff2`-tiedostoja ei tallennettu repoon.
+  - Elävää lisenssisivua ei saatu luettua: se renderöityy selaimessa, ja Playwright sai vain sivupohjan. Tarkistus perustuu 17.12. tallennettuun tekstiin.
+  - Omistajan vaihtoehdot ovat `fonts/README.md`:ssä:
+    1. Lataa fontit julkaisuvaiheessa suoraan Fontsharesta.
+    2. Säilytä ne yksityisessä repossa tai muussa sisäisessä tallennuksessa.
+    3. Pyydä ITF:ltä kirjallinen lupa.
+- **Ilman näytönohjainta** (SwiftShader, ohjelmistorenderöijä):
+  - 3D renderöityy oikein: heijastukset, reunavalo ja ympäristökartta näkyvät.
+  - Yksi kuva vie noin 1,3–1,7 s, joten liike nykii. Todellisella näytönohjaimella sitä ei ole mitattu.
+  - Ilman WebGL:ää, heikolla laitteella tai säästötilassa näkyy juliste.
+  - Rajoitus: lasissa ei ole todellista läpinäkyvyyttä eikä taittumista (transmission), koska se vaatisi toisen renderöintikierroksen ja sumentaisi sivun tekstin. Lasi on heijastava kerros sivun päällä.
+- **Lasilaatan sivu on suurimmaksi osaksi valkoinen**, joten heijastukset näkyvät siinä vain heikosti. Ne näkyvät selvimmin reunoissa ja lasin kehyksessä.
+- **Lopetusviiva on lyhyt puhelimessa**, noin 70 px. Kulma on sidottu 39°:een, ja painikkeen sisennys on vain noin 47 px.
+- **Experience-portti**:
+  - Lopetusviiva ja osio, jonka alareunaa skripti säätää, tulevat k-kohtaan, kuten omistaja ennakoi (rakentajan abstraktien viivojen kielto).
+  - k-hylkäysten määrä pysyi 25:ssä, koska sama sivu ja leveys oli jo hylätty heroviivan takia.
+
+## 3. Mitä testattiin (ajettu tälle versiolle)
+- **Päällekkäisyys** (`tools/paallekkaisyys.js`, kaikki 6 sivua, 5 leveyttä, normaali ja reduced motion): **60/60 PASS**, 4 422 mittausta, nolla päällekkäisyyttä. Mukana ovat uudet lopetusviivat ja numeroidut vaiheet.
+- **experience.test.mjs** mittarina (5 sivua, tietosuoja ei mukana): 162 PASS / 119 FAIL.
+  - Ilman tietosuojaa jakauma on b 49, d 25, e 20, k 25.
+  - Edellinen versio samoilla sivuilla: b 50, d 25, e 20, k 25.
+- **Kuvakaappaukset**:
+  - 3D-stillit SwiftShaderilla vierityksen kohdissa 0, 0,3 ja 1;
+  - etusivun vierityssarja 1440 (`vertailu/hero-uusi-edessa-1440.webp`);
+  - hero 390;
+  - "Demo ensin", lopetukset ja prosessin hero 1440 ja 390;
+  - värivertailu.
+  - Katsottu itse.
+- **Kontrastit**:
+  - A: yö luulla 16,4:1, lead 9,0:1, koboltti 4,3:1.
+  - B: 15,7 / 8,9 / 4,15.
+- Konsolivirheitä ei tullut kaappauksissa.
+- **Ei ajettu**:
+  - muut portit (page_rules, text_stage, typografia, sivuhierarkia, layout_rules, composition, details, load);
+  - kuristettu latausmittaus. 3D lataa nyt kaksi uutta pientä tiedostoa (noin 3,7 kt ja 5 kt), mutta tätä ei mitattu.
+
+## 4. Mitä jäi tekemättä
+- Fontteja ei ole repossa: lisenssi estää julkisen repon. Omistajan päätös.
+- Väri B:tä ei otettu käyttöön. Vaihto on yksi rivi.
+- Muita portteja ja latausmittausta ei ajettu tälle versiolle.
+- Riippumatonta arviota ei tehty (omistajan ohje).
+
+## 5. Suositus
+- Hyväksy väri A tai pyydä B, ja valitse fonteille vaihtoehto 1 tai 2.
+- Katso etusivun hero oikealla laitteella. SwiftShader ei kerro liikkeen sujuvuudesta.
+- Sen jälkeen aja täydet portit ja latausmittaus mittarina samalle versiolle.
+
 # Kierros 15 – Viisto viilto, vaihe 2b: avoimien kohtien korjaus
 
 Tila: **HOLD.** Omistaja valitsi "Jatka viiltosuuntaa".
