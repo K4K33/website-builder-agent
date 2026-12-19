@@ -54,7 +54,7 @@
     ha.style.transform = off(-1); hb.style.transform = off(1);
     if (gl) gl.setProgress(s);
     bar.classList.toggle('on-bone', s > .45);
-    if (s > .7 && !opened) { opened = true; hero.classList.add('opened'); }
+    if (s > .7 && !opened) { opened = true; hero.classList.add('opened'); if (!gl) { const im = slab.querySelector('.poster'); im.srcset = im.srcset.replace(/poster-/g, 'poster-uusi-'); im.src = im.src.replace('poster-', 'poster-uusi-'); } } // ilman 3D:tä juliste vaihtuu uuteen sivuun
     if (landed) return;
     const st = stage.getBoundingClientRect(), from = ends.map((v, i) => v + (i % 2 ? st.top : st.left)), to = branch(), k = inOut(f);
     setLine(from.map((v, i) => v + (to[i] - v) * k), 2.5 - k * .5);

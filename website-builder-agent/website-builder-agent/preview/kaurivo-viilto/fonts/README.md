@@ -6,7 +6,9 @@ Tiedostoja ei commitoida. Tarkistettu uudelleen 19.12.2026 (ITF FFL 2.0, 17.8.20
 - Kielletty: jakelu repositorion tai julkisesti saatavilla olevan palvelimen kautta, kohta 02. Tämä repo on julkinen.
 - Kielletty: osajoukotus ja muotomuunnos ilman lupaa, kohdat 02 ja 05.
 
-Omistajan vaihtoehdot: (1) pidä fontit poissa reposta ja lataa ne julkaisuvaiheessa suoraan Fontsharesta tuotantopalvelimelle; (2) siirrä fontit yksityiseen repoon tai muuhun sisäiseen tallennukseen; (3) pyydä ITF:ltä kirjallinen lupa julkiseen repoon.
+**Omistajan päätös 19.12.2026: vaihtoehto 1.** Julkaisuvaiheessa fontit ladataan suoraan Fontsharesta tuotantopalvelimelle. Repoon niitä ei commitoida; tämän kansion paikallinen kopio on vain esikatselua varten (`.gitignore`: `*.woff2`).
+
+Vaihtoehdot olivat: (1) pidä fontit poissa reposta ja lataa ne julkaisuvaiheessa suoraan Fontsharesta tuotantopalvelimelle; (2) siirrä fontit yksityiseen repoon tai muuhun sisäiseen tallennukseen; (3) pyydä ITF:ltä kirjallinen lupa julkiseen repoon.
 
 Hae tiedostot paikallisesti tähän kansioon:
 
