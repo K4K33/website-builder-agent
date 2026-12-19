@@ -1,3 +1,91 @@
+# Kierros 15 – Viisto viilto, vaihe 2d: tumma teksti, K-lento, latausmittaus, täydet portit
+
+Tila: **HOLD.** Ei julkaisua. Portteja ei muutettu. Riippumatonta arviota ei tehty.
+
+## 1. Mitä tehtiin
+- **Omistajan päätökset kirjattu:**
+  - väri A `#e9ebed` on käytössä;
+  - fonttien vaihtoehto 1 kirjattu `fonts/README.md`:hen: ladataan julkaisuvaiheessa Fontsharesta;
+  - paikallinen kopio on gitignoratussa kansiossa (`*.woff2`), ei repossa.
+- **Leipäteksti tummaksi:**
+  - `--lead-b` on nyt `#0b0c0e`, eli sama musta kuin otsikoissa;
+  - koskee johdantoja, UKK-vastauksia, listoja, alatunnistetta ja lomakkeen ohjetta;
+  - lomakkeen kenttien nimet nostettu 17 px:stä 18 px:iin.
+- **Uusi tarkistin `tools/teksti.js`** (vaaleat osiot, 4 leveyttä, 6 sivua):
+  - koko vähintään 18 px leveillä ja vähintään 17 px puhelimessa ja tabletilla;
+  - värin luminanssi enintään 0,012, eli tumma;
+  - poikkeuksena vain "Havainnekuva, kuvitteellinen yritys".
+- **Ilman 3D:tä** juliste vaihtuu avautumisen jälkeen uuteen sivuun (`img/poster-uusi-*.webp`, ladataan vasta silloin). Aiemmin juliste näytti vielä vanhan levyn otsikon "Sama yritys, uusi sivu" vieressä.
+
+## 2. Mitä havaittiin
+- **K-haaran lento toteutuu**, mitattu 1440 ja 390:
+  - Viiva irtoaa heron viillosta noin 40 %:n kohdalla heron vierityksestä.
+  - Se lentää yläpalkin K-haaran kohdalle: viivan päät 87,43 → 115,20 osuvat haaran laatikkoon 87,20–120,43.
+  - Palkki saa luokat `landed pop` ja poksahdus soi kerran.
+  - Ylös vieritys ja uusi alas vieritys eivät toista poksahdusta: animaatiolaskuri pysyy 1:ssä.
+  - Reduced motion: logo ilmestyy palkkiin ilman lentoa ja poksahdusta, kun sanamerkki poistuu näkyvistä (koodi tarkistettu, ei erikseen kuvattu).
+- **Lataus, kuristettu** (150 ms RTT, 1,6 Mbit/s, CPU 4x, paikallinen palvelin ilman pakkausta):
+
+| Sivu | Leveys | FCP | LCP | Ensilataus (load) | Kaikki 1,5 s jälkeen | 3D valmis |
+|---|---|---|---|---|---|---|
+| Etusivu ilman 3D:tä | 390 | 756 ms | 756 ms | 89 kt | 131 kt | – |
+| Etusivu + 3D | 390 | 728 ms | 728 ms | 89 kt | 841 kt | 6,4 s |
+| Etusivu ilman 3D:tä | 1440 | 808 ms | 832 ms | 105 kt | 147 kt | – |
+| Etusivu + 3D | 1440 | 796 ms | 812 ms | 105 kt | 856 kt | 6,6 s |
+| Hinnat | 390 / 1440 | 596 / 588 ms | 596 / 588 ms | 69 kt | 111 kt | – |
+| Palvelut | 390 / 1440 | 580 / 596 ms | 1448 / 1500 ms | 72 kt | 159 kt | – |
+
+  - 3D ei hidasta ensinäkymää: se latautuu vasta `load`-tapahtuman jälkeen, ja juliste näkyy siihen asti.
+  - 3D tuo kuitenkin noin 710 kt lisää. Tästä three.js on 655 kt pakkaamattomana ja 162 kt gzipattuna. Tekstuurit ovat 37–91 kt.
+  - Tuotannossa gzip- tai brotli-pakkauksella lisä on noin 210–260 kt.
+- **Kompromissiehdotus** (ei toteutettu, odottaa päätöstä):
+  1. Tuotantopalvelimelle brotli/gzip (pakollinen joka tapauksessa).
+  2. 3D vain leveillä näytöillä ja hiirellä (`pointer:fine` ja leveys ≥ 900 px). Puhelin saa kaksi julistetta (noin 22 kt) ja säästää noin 700 kt.
+  3. Myöhemmin karsittu three.js-koonti (vaatii rakennustyökalun, eli npm-asennuksen luvalla), arviolta 90–120 kt gzip.
+
+## 3. Mitä testattiin (lopullinen versio, porttikoodi muuttamatta)
+- **`tools/teksti.js`:** PASS, 512 tekstisolmua, 0 virhettä.
+  - Negatiivinen testi: vanhalla harmaalla `#3a3e45` ja 16 px:n kenttänimillä FAIL, 208 virhettä.
+- **Päällekkäisyys:** PASS, 4 424 mittausta, nolla päällekkäisyyttä.
+- **K-lento:** mitattu vieritysaskelin 1440 ja 390, sekä kuvasarja.
+- **Lataus:** `tools/lataus.js`, taulukko yllä.
+- **Täydet portit** mittarina (6 sivua, samat argumentit kuin `run_gates.mjs`):
+
+| Portti | PASS | FAIL | Huomio |
+|---|---|---|---|
+| page_rules | 1661 | 82 | |
+| hero_dna | 76 | 27 | yhteys/tietosuoja-heroilla ei syvää DNA:ta, ei `--role-*`-tokeneita, `data-relates` puuttuu liitoskuvilta |
+| experience (a–l, 6 leveyttä) | 241 | 162 | b 66, d 36, e 24, k 36 (k: heron ja lopetuksen viivat, kuten ennakoitu) |
+| layout_rules | 68 | 5 | A3: teksti luunvalkoisella kolmiolla luetaan tummaksi taustaksi (pseudo-elementti, väärä hälytys) |
+| design_notes | 11 | 12 | design-notes.md puuttuu tältä esikatselulta |
+| no_forms | 22 | 2 | kuura-varaus.webp (Kuuran varauslomakkeen kuva) palveluissa ja hinnoissa |
+| load | 24 | 0 | |
+| composition | 790 | 54 | |
+| typography_hierarchy | 575 | 66 | |
+| page_hierarchy | 220 | 76 | |
+| details | 66 | 0 | |
+| nav_menu | – | – | portti kaatui: `getComputedStyle` sai elementin tilalle tyhjän arvon. Tulosta ei saatu. |
+| decor_shadow | 24 | 0 | |
+| text_stage | 282 | 36 | |
+| signature | 0 | 1 | `data-signature`-hetkeä ei ole merkitty |
+| proof | 18 | 0 | |
+| demo_shots | 0 | 0 | ei demokuvia `img/shots` |
+
+  - Vertailu edelliseen ajoon ei ole suora: nyt mukana on myös tietosuoja ja run_gatesin täydet leveydet.
+
+## 4. Mitä jäi tekemättä
+- 3D-kompromissia ei toteutettu (odottaa päätöstä).
+- nav_menu-portin kaatumisen syytä ei selvitetty: porttiin ei kosketa.
+- Porttien FAIL-kohtia ei korjattu tällä kierroksella; tehtävä oli mitata.
+- Riippumatonta arviota ei tehty.
+
+## 5. Suositus
+- Hyväksy kompromissin kohdat 1 ja 2.
+- Sen jälkeen päätä, korjataanko seuraavaksi:
+  - signature-merkintä, eli viiva → K-lento hetkeksi;
+  - no_forms: Kuuran varauskuva vaihdetaan;
+  - hero_dna-tokenit, vai pidetäänkö portit vain mittarina tälle esikatselulle.
+
 # Kierros 15 – Viisto viilto, vaihe 2c: lasi ja teräs, viileä väri, vaiheet 1 → 4, lopetusviiva
 
 Tila: **HOLD.** Ei julkaisua. Portteja ei muutettu. Riippumatonta arviota ei tehty.
