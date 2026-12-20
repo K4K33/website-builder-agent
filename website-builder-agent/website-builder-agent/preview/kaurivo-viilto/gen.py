@@ -10,7 +10,8 @@ DEMO = '../kaurivo-claude/demot/'
 
 def nav(cur):
     a = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == cur else ""}>{t}</a>' for h, t in NAV)
-    return a + '<a class="btn" href="yhteys.html">Pyydä demo</a>'
+    # Yhteyssivulla lomake on jo ensimmäisessä näkymässä: toinen kehotus samaan paikkaan olisi turha.
+    return a + ('' if cur == 'yhteys.html' else '<a class="btn" href="yhteys.html">Pyydä demo</a>')
 
 
 def faq(qs, need='Kävijä kysyy nämä ennen kuin pyytää demoa; vastaus sivulla säästää yhteydenoton.'):
@@ -45,7 +46,7 @@ def shot(src, w, h, alt, cls=''):
             f'loading="lazy" decoding="async">{LABEL}</figure>')
 
 
-def page(fn, title, desc, main, cur=None, extra_head='', scripts='<script src="site.js" defer></script>', landed=True):
+def page(fn, title, desc, main, cur=None, extra_head='', scripts='<script src="site.js" defer></script>', landed=True, bone=False):
     out = f'''<!doctype html>
 <html lang="fi">
 <head>
@@ -59,7 +60,7 @@ def page(fn, title, desc, main, cur=None, extra_head='', scripts='<script src="s
 </head>
 <body>
 <a class="skip" href="#sisalto">Siirry sisältöön</a>
-<header role="banner" class="bar{' landed' if landed else ''}" id="bar">
+<header role="banner" class="bar{' landed' if landed else ''}{' on-bone' if bone else ''}" id="bar">
   <a class="logo" data-logo href="index.html" aria-label="Kaurivo, etusivu">{K}<span>KAURIVO</span></a>
   <nav class="nav" aria-label="Päävalikko">{nav(cur)}</nav>
   <button class="burger" type="button" aria-expanded="false" aria-controls="valikko"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="21" y2="16"/></svg>Valikko</button>
@@ -84,15 +85,10 @@ def page(fn, title, desc, main, cur=None, extra_head='', scripts='<script src="s
     open(fn, 'w').write(out)
 
 
-def cuthero(hid, h1, lead, obj='', mode='', extra=''):
-    # Viilto kulkee heron vasemmasta alakulmasta 39° kulmassa: yöpuoli vasemmalla ylhäällä, luupuoli oikealla alhaalla.
-    return f'''<section class="cuthero{(' ' + mode) if mode else ''}" id="alku" data-hero="viilto-{mode or 'kohde'}" aria-labelledby="h-alku">
-  <div class="ht">
-    <h1 class="t1" id="h-alku">{h1}</h1>
-    <p class="lead">{lead}</p>{extra}
-  </div>
-  {obj}
-  <svg class="cut" aria-hidden="true" focusable="false"><line pathLength="1"/></svg>
+def phero(kind, tone, inner, attrs=''):
+    # Jokaisella alasivulla oma ensimmäinen näkymä sivun omasta tehtävästä (riippumaton arvio 2j: viisi samaa diagonaaliheroa).
+    return f'''<section class="phero {tone} {kind}" id="alku" data-hero="{kind}" aria-labelledby="h-alku"{attrs}>
+{inner}
 </section>'''
 
 
@@ -130,8 +126,13 @@ page('index.html', 'Kaurivo – näe uusi sivusi ennen kuin päätät',
 
 # ---------------- palvelut ----------------
 page('palvelut.html', 'Palvelut – Kaurivo', 'Kaurivo suunnittelee, kirjoittaa ja rakentaa pienen yrityksen sivut sen omista palveluista: yrityssivu, laajempi sivusto, uudistus ja ylläpito.',
-     cuthero('alku', 'Sivu, joka kertoo, mitä teet.', 'Suunnittelemme, kirjoitamme ja rakennamme pienen yrityksen sivut sen omista palveluista.',
-             f'<div class="ho" data-depicts="kuva: palvelusivu kuvitteellisen kampaamon demossa">{shot("siru-palvelut.webp", 1600, 903, "Palvelusivu kuvitteellisen kampaamon demossa: palvelut, kestot ja esimerkkihinnat")}</div>') + f'''
+     phero('hakemisto', 'night', '''  <div class="ph-t">
+    <h1 class="t1" id="h-alku">Sivu, joka kertoo, mitä teet.</h1>
+    <p class="lead">Suunnittelemme, kirjoitamme ja rakennamme pienen yrityksen sivut sen omista palveluista.</p>
+  </div>
+  <ul class="svc" aria-label="Palvelut tällä sivulla">
+    <li><a href="#yrityssivu">Yrityssivu</a></li><li><a href="#laajempi">Laajempi sivusto</a></li><li><a href="#uudistus">Vanhan sivun uudistus</a></li><li><a href="#yllapito">Ylläpito</a></li>
+  </ul>''') + f'''
 <section class="sec split" id="yrityssivu" aria-labelledby="h-yrityssivu">
   <div class="txt"><h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-yrityssivu">Yrityssivu.</h2>
   <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Etusivu, palvelut ja yhteystiedot. Pienelle yritykselle, jolla ei ole omaa markkinointia.</p></div>
@@ -175,9 +176,14 @@ page('palvelut.html', 'Palvelut – Kaurivo', 'Kaurivo suunnittelee, kirjoittaa 
 
 # ---------------- työprosessi ----------------
 page('prosessi.html', 'Työprosessi – Kaurivo', 'Demo ensin, päätös sitten. Kartoitus, maksuton demo, kirjallinen kiinteä tarjous ja julkaisu omissa nimissäsi olevaan verkkotunnukseen.',
-     cuthero('alku', 'Demo ensin. Päätös sitten.', 'Demo on ilmainen, ja kirjallinen tarjous tulee vasta sen jälkeen.', '''<div class="stepline hero-steps" data-stepline data-depicts="teksti: työn vaiheiden nimet kartoituksesta julkaisuun" data-follow-hero aria-label="Työn vaiheet">
-    <ol><li><a href="#kartoitus">Kartoitus</a></li><li><a href="#demo">Demo</a></li><li><a href="#toteutus">Tarjous</a></li><li><a href="#julkaisu">Julkaisu</a></li></ol>
-  </div>''', mode='steps') + f'''
+     phero('aikajana', 'bone', '''  <div class="ph-t">
+    <h1 class="t1" id="h-alku">Demo ensin. Päätös sitten.</h1>
+    <p class="lead">Demo on ilmainen, ja kirjallinen tarjous tulee vasta sen jälkeen.</p>
+  </div>
+  <div class="tl" data-stepline data-xp-line data-depicts="eteneminen: työn vaiheet kartoituksesta julkaisuun" aria-label="Työn vaiheet">
+    <svg class="cut" aria-hidden="true" focusable="false"><line class="xp-fill" pathLength="1"/></svg>
+    <ol><li data-xp-step><a href="#kartoitus">Kartoitus</a></li><li data-xp-step><a href="#demo">Demo</a></li><li data-xp-step><a href="#toteutus">Tarjous</a></li><li data-xp-step><a href="#julkaisu">Julkaisu</a></li></ol>
+  </div>''') + f'''
 <section class="sec split" id="kartoitus" aria-labelledby="h-kartoitus">
   <div class="txt"><h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-kartoitus">Ensin kartoitus.</h2>
   <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Luemme nykyisen sivusi ja selvitämme, mitä asiakkaasi sieltä etsivät.</p></div>
@@ -215,15 +221,20 @@ page('prosessi.html', 'Työprosessi – Kaurivo', 'Demo ensin, päätös sitten.
     ('Maksaako demo jotain?', 'Ei. Demo on maksuton eikä sido sinua mihinkään.'),
     ('Milloin saan tarjouksen?', 'Kun olet nähnyt demon. Saat kirjallisen kiinteän tarjouksen, ja loput sivut tehdään vasta hyväksytyn tarjouksen jälkeen.'),
     ('Kenen nimissä verkkotunnus on?', 'Sinun. Sivusto julkaistaan verkkotunnukseen, joka on omissa nimissäsi.'),
-], need='Prosessista kysytään hintaa, tarjouksen ajankohtaa ja verkkotunnuksen omistusta ennen kuin demo pyydetään.'), cur='prosessi.html')
+], need='Prosessista kysytään hintaa, tarjouksen ajankohtaa ja verkkotunnuksen omistusta ennen kuin demo pyydetään.'), cur='prosessi.html', bone=True)
 
 # ---------------- hinnat ----------------
 page('hinnat.html', 'Hinnat – Kaurivo', 'Yrityssivu alkaen 990 € ja laajempi sivusto 1 900–3 500 € (+ alv). Kiinteä kirjallinen tarjous demon jälkeen.',
-     cuthero('alku', '<span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="990">990</span> €', 'Yrityssivu alkaen. Etusivu, palvelut ja yhteystiedot.',
-             '''<div class="ho price-b" id="laajempi" data-depicts="teksti: laajemman sivuston hinta">
-    <p class="t1 price" aria-label="1 900–3 500 euroa"><span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="1900">1 900</span>–<span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="3500">3 500</span> €</p>
-    <p class="lead">Laajempi sivusto. 4–8 sivua, työnäytteet ja oma päivitys.</p>
-  </div>''', mode='prices') + f'''
+     phero('hintapari', 'night', '''  <div class="pp">
+    <div>
+      <h1 class="t1" id="h-alku"><span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="990">990</span> €</h1>
+      <p class="lead">Yrityssivu alkaen. Etusivu, palvelut ja yhteystiedot.</p>
+    </div>
+    <div id="laajempi" data-depicts="teksti: laajemman sivuston hinta">
+      <p class="t1" aria-label="1 900–3 500 euroa"><span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="1900">1 900</span>–<span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="3500">3 500</span> €</p>
+      <p class="lead">Laajempi sivusto. 4–8 sivua, työnäytteet ja oma päivitys.</p>
+    </div>
+  </div>''') + f'''
 <section class="sec split" id="yksilollinen" aria-labelledby="h-yksilollinen">
   <div class="txt"><h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-yksilollinen">Lisätoiminnot sovitaan etukäteen.</h2>
   <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Ajanvaraus, verkkokauppa, integraatiot ja animaatio hinnoitellaan kirjallisesti ennen työn alkua.</p></div>
@@ -251,11 +262,12 @@ page('hinnat.html', 'Hinnat – Kaurivo', 'Yrityssivu alkaen 990 € ja laajempi
 
 # ---------------- yhteys ----------------
 page('yhteys.html', 'Pyydä oma demo – Kaurivo', 'Pyydä Kaurivolta ilmainen demo: kerro yrityksesi kolme tärkeintä palvelua. Tarjous tulee vasta demon jälkeen.',
-     cuthero('alku', 'Kerro, mitä teet. Me teemme demon.', 'Kolme tärkeintä palveluasi riittää alkuun.',
-             '<div class="ho mail" data-depicts="teksti: sähköpostiosoite"><p class="lead">Suoraan sähköpostilla</p><p class="addr"><a href="mailto:hello@kaurivo.com">hello@kaurivo.com</a></p></div>', mode='contact') + '''
-<section class="sec form-sec" id="lomake" data-need="Demopyyntö on sivuston ainoa yhteydenottotapa, joten lomake kysyy vain demoon tarvittavat tiedot." aria-labelledby="h-lomake">
-  <h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-lomake">Demopyyntö.</h2>
-  <form class="ask" action="mailto:hello@kaurivo.com" method="post" enctype="text/plain" aria-labelledby="h-lomake">
+     phero('lomake-heti', 'bone', '''  <div class="ph-t">
+    <h1 class="t1" id="h-alku">Kerro, mitä teet. Me teemme demon.</h1>
+    <p class="lead">Kolme tärkeintä palveluasi riittää alkuun.</p>
+    <p class="mail">Tai suoraan sähköpostilla: <a href="mailto:hello@kaurivo.com">hello@kaurivo.com</a></p>
+  </div>
+  <form class="ask" action="mailto:hello@kaurivo.com" method="post" enctype="text/plain" aria-labelledby="h-alku">
     <div class="f2">
       <div class="f"><label for="nimi">Nimi</label><input id="nimi" name="nimi" autocomplete="name" required></div>
       <div class="f"><label for="sposti">Sähköposti</label><input id="sposti" name="sposti" type="email" autocomplete="email" required></div>
@@ -268,8 +280,7 @@ page('yhteys.html', 'Pyydä oma demo – Kaurivo', 'Pyydä Kaurivolta ilmainen d
     <label class="chk"><input type="checkbox" id="lupa" name="lupa" required> <span>Ymmärrän, että tietoja käytetään vain pyyntööni vastaamiseen. <a href="tietosuoja.html">Tietosuojaseloste</a></span></label>
     <button class="btn" type="submit" aria-describedby="lahetys-ohje">Lähetä demopyyntö</button>
     <p id="lahetys-ohje">Painike avaa sähköpostisi valmiilla viestillä. Viesti lähtee vasta, kun lähetät sen.</p>
-  </form>
-</section>
+  </form>''', ' data-need="Demopyyntö on sivuston ainoa yhteydenottotapa, joten lomake kysyy vain demoon tarvittavat tiedot."') + '''
 <section class="sec split" id="jalkeen" aria-labelledby="h-jalkeen">
   <div class="txt"><h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-jalkeen">Kun viesti on lähtenyt.</h2>
   <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Luemme kertomasi ja nykyisen sivusi. Teemme etusivustasi demon ja kerromme, kun se on valmis. Tarjous tulee vasta demon jälkeen.</p></div>
@@ -284,11 +295,11 @@ page('yhteys.html', 'Pyydä oma demo – Kaurivo', 'Pyydä Kaurivolta ilmainen d
     ('Mitä lomakkeeseen kannattaa kirjoittaa?', 'Lyhyt kuvaus yrityksestäsi, nykyisestä sivustasi ja tavoitteistasi riittää.'),
     ('Miten lähetettyjä tietoja käsitellään?', 'Vain pyyntöösi vastaamiseen. Viesti lähtee sähköpostiohjelmastasi vasta, kun lähetät sen.'),
     ('Voinko kysyä ensin hinnasta?', 'Voit. Kerro, millaista sivua mietit, niin vastaamme jo ennen demoa.'),
-], need='Lomakkeen vieressä kävijä kysyy, mitä kirjoittaa ja miten tietoja käsitellään, ennen kuin lähettää.'), cur='yhteys.html')
+], need='Lomakkeen vieressä kävijä kysyy, mitä kirjoittaa ja miten tietoja käsitellään, ennen kuin lähettää.'), cur='yhteys.html', bone=True)
 
 # ---------------- tietosuoja ----------------
 page('tietosuoja.html', 'Tietosuojaseloste – Kaurivo', 'Kaurivon tietosuojaseloste: mitä demopyynnön tietoja käsittelemme ja miten. Luonnos omistajan tarkistettavaksi.',
-     cuthero('alku', 'Tietosuoja\u00adseloste.', 'Luonnos omistajan tarkistettavaksi: hakasulkeissa olevat kohdat täydennetään ennen julkaisua.', mode='legal') + faq([
+     phero('tekstisivu', 'bone', '  <h1 class="t1" id="h-alku">Tietosuoja\u00adseloste.</h1>\n  <p class="lead">Luonnos omistajan tarkistettavaksi: hakasulkeissa olevat kohdat täydennetään ennen julkaisua.</p>') + faq([
     ('Kuka käsittelee tietojasi?', 'Rekisterinpitäjä on [Omistaja täydentää: yrityksen nimi, Y-tunnus ja osoite]. Tietosuoja-asioissa tavoitat meidät yhteyssivun sähköpostiosoitteesta.'),
     ('Mitä tietoja käsittelemme?', 'Demopyynnön tiedot: nimesi, sähköpostiosoitteesi, yrityksesi, nykyisen verkkosivusi osoitteen ja kolme tärkeintä palveluasi.'),
     ('Mihin tietoja käytetään?', 'Vain demopyyntöösi vastaamiseen ja demon tekemiseen. Käsittelyn peruste: [Omistaja täydentää: peruste].'),
@@ -296,5 +307,5 @@ page('tietosuoja.html', 'Tietosuojaseloste – Kaurivo', 'Kaurivon tietosuojasel
     ('Kauanko tietoja säilytetään?', '[Omistaja täydentää: säilytysaika ja poistotapa].'),
     ('Käytämmekö evästeitä?', 'Emme. Sivustolla ei ole evästeitä eikä kävijäseurantaa, ja fontit ja kuvat tulevat omalta palvelimeltamme.'),
     ('Mitä oikeuksia sinulla on?', 'Voit pyytää nähdä, korjata tai poistaa tietosi kirjoittamalla meille sähköpostia. Voit myös tehdä valituksen tietosuojavaltuutetulle.'),
-], need='Lomake kerää nimen ja sähköpostin, joten käsittelyn kuvaus kuuluu sivustolle lain ja luottamuksen vuoksi.').replace('Usein kysyttyä.', 'Tietosi ja niiden käyttö.'), cur=None)
+], need='Lomake kerää nimen ja sähköpostin, joten käsittelyn kuvaus kuuluu sivustolle lain ja luottamuksen vuoksi.').replace('Usein kysyttyä.', 'Tietosi ja niiden käyttö.'), cur=None, bone=True)
 print('ok')

@@ -1,4 +1,4 @@
-// Yhteinen: valikko, kerran tapahtuvat tekstiliikkeet, alasivujen viiltoherot, vaiheviiva, laskurit, demopyyntö.
+// Yhteinen: valikko, kerran tapahtuvat tekstiliikkeet, vaiheviiva, laskurit, demopyyntö.
 (() => {
   const d = document.documentElement, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -20,62 +20,15 @@
   });
   matchMedia('(min-width:768px)').addEventListener('change', e => { if (e.matches && !sheet.hidden) setMenu(false); });
 
-  // Palkki luunvalkoiseksi, kun yöpuoli on vieritetty sen alta (alasivut; etusivulla hero.js hoitaa).
-  const ch = $('.cuthero'), bar = $('#bar');
-  if (ch) addEventListener('scroll', () => bar.classList.toggle('on-bone', ch.getBoundingClientRect().bottom < innerHeight * .35 || scrollY > ch.offsetHeight * .55), { passive: true });
+  // Palkki luunvalkoiseksi, kun tumma ensimmäinen näkymä on vieritetty sen alta (alasivut; etusivulla hero.js hoitaa).
+  const ph = $('.phero.night'), bar = $('#bar');
+  if (ph) addEventListener('scroll', () => bar.classList.toggle('on-bone', ph.getBoundingClientRect().bottom < bar.offsetHeight), { passive: true });
 
   // Tekstiliikkeet kerran
   const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); if (e.target.matches('[data-stepline],.end')) e.target.classList.add('drawn'); } }), { rootMargin: '0px 0px -12% 0px' });
-  if (io) $$('.rise,.rise-list,.shot,.join,.end,[data-stepline]:not([data-follow-hero])').forEach(el => io.observe(el));
+  // Ensimmäisessä näkymässä jo näkyvä teksti on valmis heti (lyhyiden herojen alta näkyy seuraava osio); muu paljastuu kerran.
+  if (io) $$('.rise,.rise-list,.shot,.join,.end,[data-stepline]').forEach(el => { if (el.getBoundingClientRect().top < innerHeight) { el.classList.add('in', 'now'); if (el.matches('[data-stepline],.end')) el.classList.add('drawn'); } else io.observe(el); });
 
-  // Viiltohero: viiva heron vasemmasta alakulmasta ylös oikealle. Heron korkeus kasvaa niin, että teksti jää yöpuolelle
-  // ja objekti luupuolelle (luvut lasketaan, ei arvata). Kapealla objekti siirtyy heron alle.
-  function layoutHero() {
-    if (!ch) return;
-    const ht = ch.querySelector('.ht'), ho = ch._ho || (ch._ho = ch.querySelector('.ho')), sl = ch.querySelector('[data-follow-hero]');
-    const W = ch.clientWidth, gut = parseFloat(getComputedStyle(ht).left) || 20, bar = 64;
-    ch.style.height = ''; if (ho) { ho.classList.remove('below'); ho.style.cssText = ''; if (ho.parentNode !== ch) ch.insertBefore(ho, ch.querySelector(':scope > .cut')); }
-    const r = ht.getBoundingClientRect(), top = ch.getBoundingClientRect().top;
-    const px = Math.min(W, r.right + 40), py = r.bottom - top + 40;
-    // Viiva kulkee tekstilohkon oikean alakulman ohi: y = c - x*T (vasemman reunan leikkaus c).
-    const c = py + px * T;
-    let H = Math.max(innerHeight, c + 24);
-    if (ho) {
-      const ar = ho.offsetWidth / ho.offsetHeight;
-      // vasen yläkulma vähintään 40 px viivan alapuolella: H-32-h >= c - ox*T + 40
-      let w = Math.min(ho.offsetWidth, (H - 72 - c + (W - gut) * T) / (T + 1 / ar));
-      if (w < Math.min(260, W * .5)) { ho.classList.add('below'); ch.after(ho); } // kapealla heron alle
-      else {
-        const h = w / ar, ox = W - gut - w;
-        H = Math.max(H, bar + 72 + h);
-        ho.style.cssText = `position:absolute;left:${ox}px;top:${H - 32 - h}px;width:${w}px`;
-      }
-    }
-    // Ilman heron sisäistä kohdetta tai vaiheita koko näytön korkeus jättäisi tyhjän luukolmion.
-    if ((!ho || ho.classList.contains('below')) && !sl) H = Math.max(c + 24, innerHeight * .6);
-    ch.style.height = H + 'px'; ch.style.minHeight = '0'; // CSS:n 100svh on vain ilman JS:ää
-    const ln = ch.querySelector(':scope > .cut line');
-    const x1 = c > H ? (c - H) / T : 0, y1 = Math.min(c, H);
-    const xTop = c / T, x2 = Math.min(W, xTop), y2 = xTop <= W ? 0 : c - W * T;
-    ln.setAttribute('x1', x1); ln.setAttribute('y1', y1); ln.setAttribute('x2', x2); ln.setAttribute('y2', y2);
-    ch.style.setProperty('--tri', `polygon(${x2}px ${y2}px, ${W}px ${y2}px, ${W}px ${H}px, ${x1 > 0 ? x1 + 'px' : 0} ${H}px${x1 > 0 ? '' : `, 0 ${y1}px`})`);
-    ch.querySelector(':scope > .cut').setAttribute('viewBox', `0 0 ${W} ${H}`);
-    if (sl) placeSteps(sl, [x1, y1], [x2, y2], W, gut);
-  }
-  // Vaiheet viivan varrelle, luupuolelle (siirto viivan normaalin suuntaan).
-  function placeSteps(sl, a, b, W, gut) {
-    const lis = [...sl.querySelectorAll('li')], len = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / len, uy = (b[1] - a[1]) / len;
-    const nx = -uy, ny = ux; // alas oikealle
-    const maxW = Math.max(...lis.map(li => li.offsetWidth));
-    // käytettävä osuus: alku 8 % ja loppu niin, että nimi mahtuu leveyteen
-    let sEnd = Math.min(len * .62, (W - gut - maxW - 30) / ux);
-    const s0 = Math.min(len * .1, sEnd * .2), gap = (sEnd - s0) / (lis.length - 1);
-    lis.forEach((li, i) => {
-      const s = s0 + gap * i, x = a[0] + ux * s + nx * 22, y = a[1] + uy * s + ny * 22;
-      li.style.left = x + 'px'; li.style.top = y + 'px'; li.style.setProperty('--tx', `${(a[0] + ux * s).toFixed(1)}px`);
-    });
-    sl.classList.add('placed', 'in', 'drawn');
-  }
   // Pieni vaiheviiva (etusivu): oma laatikko, viiva vasemmasta alakulmasta.
   function layoutMini() {
     $$('.stepline.mini').forEach(sl => {
@@ -106,7 +59,12 @@
       ln.setAttribute('x1', 0); ln.setAttribute('y1', s.height); ln.setAttribute('x2', x); ln.setAttribute('y2', b.bottom - s.top);
     });
   }
-  const all = () => { layoutHero(); layoutMini(); layoutEnd(); };
+  // Työprosessin aikajana: viiva pikseleinä vasemmasta alakulmasta oikeaan yläkulmaan (venytetty viewBox rikkoisi viivan paksuuden).
+  function layoutTl() {
+    $$('.tl').forEach(tl => { const svg = tl.querySelector('svg'), W = svg.clientWidth, H = svg.clientHeight, ln = svg.querySelector('line');
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`); ln.setAttribute('x1', 0); ln.setAttribute('y1', H); ln.setAttribute('x2', W); ln.setAttribute('y2', 0); });
+  }
+  const all = () => { layoutTl(); layoutMini(); layoutEnd(); };
   all(); addEventListener('resize', all);
   if (document.fonts) document.fonts.ready.then(all);
 
