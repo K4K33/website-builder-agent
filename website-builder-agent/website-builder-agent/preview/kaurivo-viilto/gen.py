@@ -166,40 +166,20 @@ page('palvelut.html', 'Palvelut – Kaurivo', 'Kaurivo suunnittelee, kirjoittaa 
   <ul class="svc" aria-label="Palvelut tällä sivulla">
     <li><a href="#yrityssivu">Yrityssivu</a></li><li><a href="#laajempi">Laajempi sivusto</a></li><li><a href="#uudistus">Vanhan sivun uudistus</a></li><li><a href="#yllapito">Ylläpito</a></li>
   </ul>''') + f'''
-<section class="sec split" id="yrityssivu" aria-labelledby="h-yrityssivu">
-  <div class="txt"><h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-yrityssivu">Yrityssivu.</h2>
-  <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Etusivu, palvelut ja yhteystiedot. Pienelle yritykselle, jolla ei ole omaa markkinointia.</p></div>
+<section class="sec cmp-sec" id="vertailu" aria-labelledby="h-vertailu">
+  <h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-vertailu">Mikä näistä sopii sinulle?</h2>
   {shot('ahven-alku', 0, 0, 'Yrityssivun etusivu kuvitteellisen remonttiyrityksen demossa: kylpyhuone ennen ja jälkeen, nimi ja Pyydä tarjous -painike', slot='leveä')}
+  <ul class="cmp rise-list" data-depicts="teksti: osion teksti tulee esiin kerran">
+    <li id="yrityssivu"><h3 class="nm">Yrityssivu</h3><p>Etusivu, palvelut ja yhteystiedot.</p></li>
+    <li id="laajempi"><h3 class="nm">Laajempi sivusto</h3><p>4–8 sivua, työnäytteet ja tarjouspyyntö tai ajanvaraus.</p></li>
+    <li id="uudistus"><h3 class="nm">Vanhan sivun uudistus</h3><p>Nimi ja värit säilyvät, muu uudistuu.</p></li>
+    <li id="yllapito"><h3 class="nm">Ylläpito</h3><p>Muutokset, kun palvelut, hinnat tai aukioloajat muuttuvat.</p></li>
+  </ul>
 </section>
-<section class="sec split flip" id="laajempi" aria-labelledby="h-laajempi">
-  <div class="txt"><h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-laajempi">Laajempi sivusto.</h2>
-  <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Neljästä kahdeksaan sivua, työnäytteet ja esimerkiksi tarjouspyyntö tai ajanvaraus.</p></div>
-  {shot('ahven-jalki', 0, 0, 'Laajemman sivuston alasivu: kuvitteellisen remonttiyrityksen työnäyte vaihe vaiheelta', slot='kapea')}
-</section>
-<section class="sec join-sec" id="uudistus" aria-labelledby="h-uudistus">
-  <div class="txt"><h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-uudistus">Vanhan sivun uudistus.</h2>
-  <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Nimi ja värit säilyvät, kaikki muu uudistuu.</p></div>
-  <figure class="join" data-depicts="muutos: vanha sivu ja siitä tehty demo viillon kahta puolta" aria-label="Havainnekuva: kuvitteellisen kampaamon vanha ja uusi sivu viillon kahta puolta">
-    <img class="old" src="img/siru-vanha-j.webp" srcset="img/siru-vanha-j-m.webp 1100w, img/siru-vanha-j.webp 2200w" sizes="(max-width: 1100px) 90vw, 1100px" width="2200" height="1424" alt="Vanha sivu: sininen yläpalkki, linkkilista ja pieni teksti" loading="lazy">
-    <img class="new" src="img/siru-uusi-j.webp" srcset="img/siru-uusi-j-m.webp 1100w, img/siru-uusi-j.webp 2200w" sizes="(max-width: 1100px) 90vw, 1100px" width="2200" height="1424" alt="Uusi sivu: nimi ja kuva salongista" loading="lazy">
-    <svg class="cut" aria-hidden="true" focusable="false" viewBox="0 0 100 64.7" preserveAspectRatio="none"><line x1="10.05" y1="64.7" x2="89.95" y2="0" vector-effect="non-scaling-stroke"/></svg>
-    {LABEL}
-  </figure>
-</section>
-<section class="sec split" id="yllapito" aria-labelledby="h-yllapito">
-  <div class="txt"><h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-yllapito">Ylläpito.</h2>
-  <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Muutamme sivua, kun palvelusi, hintasi tai aukioloaikasi muuttuvat.</p></div>
-  {shot('kuura-ruoka', 0, 0, 'Ruokalista kuvitteellisen ravintolan demossa: talven annokset ja esimerkkihinnat', slot='leveä')}
-</section>
-<section class="sec split flip" id="toiminnot" aria-labelledby="h-toiminnot">
-  <div class="txt"><h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-toiminnot">Jokaiseen demoon yksi oma toiminto.</h2>
+<section class="sec mid" id="toiminnot" aria-labelledby="h-toiminnot">
+  <h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-toiminnot">Jokaiseen demoon yksi oma toiminto.</h2>
   <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Ravintolalle pöytävaraus, kampaamolle ajanvaraus, remonttiyritykselle tarjouspyyntö ja ennen ja jälkeen -vertailu.</p>
-  <p class="rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:2"><a class="go" href="{DEMO}kuura.html#varaus">Kokeile pöytävarausta</a></p></div>
-  {shot('kuura-ikkunapoyta.webp', 1493, 640, 'Katettu pöytä kahdelle talvi-ikkunan ääressä kuvitteellisessa ravintolassa')}
-</section>
-<section class="sec end" id="aloita" aria-labelledby="h-aloita">
-  <h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-aloita">Selvitetään demolla, mikä näistä sopii sinulle.</h2>
-  <p class="rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1"><a class="btn" href="yhteys.html">Pyydä demo</a></p>
+  <p class="acts rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:2"><a class="go" href="{DEMO}kuura.html#varaus">Kokeile pöytävarausta</a> <a class="btn" href="yhteys.html">Pyydä demo</a></p>
 </section>
 ''' + faq([
     ('Mikä ero on yrityssivulla ja laajemmalla sivustolla?', 'Yrityssivussa on etusivu, palvelut ja yhteystiedot. Laajemmassa sivustossa on neljästä kahdeksaan sivua, työnäytteet ja esimerkiksi tarjouspyyntö tai ajanvaraus.'),
@@ -217,25 +197,24 @@ page('prosessi.html', 'Työprosessi – Kaurivo', 'Demo ensin, päätös sitten.
     <svg class="cut" aria-hidden="true" focusable="false"><line class="xp-fill" pathLength="1"/></svg>
     <ol><li data-xp-step><a href="#kartoitus">Kartoitus</a></li><li data-xp-step><a href="#demo">Demo</a></li><li data-xp-step><a href="#toteutus">Tarjous</a></li><li data-xp-step><a href="#julkaisu">Julkaisu</a></li></ol>
   </div>''') + f'''
-<section class="sec split" id="kartoitus" aria-labelledby="h-kartoitus">
-  <div class="txt"><h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-kartoitus">Ensin kartoitus.</h2>
-  <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Luemme nykyisen sivusi ja selvitämme, mitä asiakkaasi sieltä etsivät.</p></div>
-  {shot('siru-vanha-c.webp', 2200, 1280, 'Kuvitteellisen kampaamon vanha sivu: sininen yläpalkki, linkkilista ja pieni teksti')}
-</section>
-<section class="sec split flip" id="demo" aria-labelledby="h-demo">
-  <div class="txt"><h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-demo">Sitten demo.</h2>
-  <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Rakennamme etusivustasi demon omista palveluistasi ja väreistäsi. Se on maksuton.</p></div>
-  {shot('siru-uusi-j.webp', 2200, 1424, 'Saman kampaamon demo: nimi ja kuva salongista')}
-</section>
-<section class="sec split" id="toteutus" aria-labelledby="h-toteutus">
-  <div class="txt"><h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-toteutus">Tarjous ja loput sivut.</h2>
-  <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Jos demo miellyttää, saat kirjallisen kiinteän tarjouksen. Hyväksytyn tarjouksen jälkeen teemme loput sivut, kuten ruokalistan.</p></div>
-  {shot('kuura-ruoka', 0, 0, 'Loput sivut: kuvitteellisen ravintolan ruokalista ja esimerkkihinnat', slot='leveä')}
-</section>
-<section class="sec split flip" id="julkaisu" aria-labelledby="h-julkaisu">
-  <div class="txt"><h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-julkaisu">Lopuksi julkaisu.</h2>
-  <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Sivusto julkaistaan omin kuvin verkkotunnukseen, joka on omissa nimissäsi.</p></div>
-  {shot('ahven-alku', 0, 0, 'Julkaistava etusivu: kuvitteellisen remonttiyrityksen kylpyhuone ennen ja jälkeen', slot='kapea')}
+<section class="sec walk" id="vaiheet" aria-labelledby="h-vaiheet">
+  <h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-vaiheet">Vanhasta sivusta uuteen.</h2>
+  <div class="walk-in">
+    <ol class="steps">
+      <li id="kartoitus" class="rise" data-depicts="teksti: osion teksti tulee esiin kerran"><h3 class="nm">Kartoitus</h3><p>Luemme nykyisen sivusi ja selvitämme, mitä asiakkaasi etsivät.</p></li>
+      <li id="demo" class="rise" data-depicts="teksti: osion teksti tulee esiin kerran"><h3 class="nm">Demo</h3><p>Teemme etusivustasi maksuttoman demon omista palveluistasi.</p></li>
+      <li id="toteutus" class="rise" data-depicts="teksti: osion teksti tulee esiin kerran"><h3 class="nm">Tarjous</h3><p>Jos demo miellyttää, saat kiinteän kirjallisen tarjouksen.</p></li>
+      <li id="julkaisu" class="rise" data-depicts="teksti: osion teksti tulee esiin kerran"><h3 class="nm">Julkaisu</h3><p>Sivusto julkaistaan verkkotunnukseen, joka on omissa nimissäsi.</p></li>
+    </ol>
+    <div class="walk-stage">
+      <figure class="join" data-depicts="muutos: vanha sivu ja siitä tehty demo viillon kahta puolta" aria-label="Havainnekuva: kuvitteellisen kampaamon vanha sivu ja siitä tehty demo viillon kahta puolta">
+        <img class="old" src="img/siru-vanha-j.webp" srcset="img/siru-vanha-j-m.webp 1100w, img/siru-vanha-j.webp 2200w" sizes="(max-width: 899px) 90vw, 56vw" width="2200" height="1424" alt="Vanha sivu: sininen yläpalkki, linkkilista ja pieni teksti" loading="lazy">
+        <img class="new" src="img/siru-uusi-j.webp" srcset="img/siru-uusi-j-m.webp 1100w, img/siru-uusi-j.webp 2200w" sizes="(max-width: 899px) 90vw, 56vw" width="2200" height="1424" alt="Siitä tehty demo: nimi ja kuva salongista" loading="lazy">
+        <svg class="cut" aria-hidden="true" focusable="false" viewBox="0 0 100 64.7" preserveAspectRatio="none"><line x1="10.05" y1="64.7" x2="89.95" y2="0" vector-effect="non-scaling-stroke"/></svg>
+        {LABEL}
+      </figure>
+    </div>
+  </div>
 </section>
 <section class="sec need" id="tarvitsemme" aria-labelledby="h-tarvitsemme">
   <h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-tarvitsemme">Mitä tarvitsemme sinulta.</h2>
@@ -246,15 +225,16 @@ page('prosessi.html', 'Työprosessi – Kaurivo', 'Demo ensin, päätös sitten.
     <div><dt>Verkkotunnus</dt><dd>Omissa nimissäsi. Kulut näet <a href="hinnat.html#ehdot">hintasivulta</a>.</dd></div>
   </dl>
 </section>
-<section class="sec end" id="sitoumus" aria-labelledby="h-sitoumus">
-  <h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-sitoumus">Demo ei sido sinua mihinkään.</h2>
-  <p class="rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1"><a class="btn" href="yhteys.html">Pyydä demo</a></p>
-</section>
 ''' + faq([
     ('Maksaako demo jotain?', 'Ei. Demo on maksuton eikä sido sinua mihinkään.'),
     ('Milloin saan tarjouksen?', 'Kun olet nähnyt demon. Saat kirjallisen kiinteän tarjouksen, ja loput sivut tehdään vasta hyväksytyn tarjouksen jälkeen.'),
     ('Kenen nimissä verkkotunnus on?', 'Sinun. Sivusto julkaistaan verkkotunnukseen, joka on omissa nimissäsi.'),
-], need='Prosessista kysytään hintaa, tarjouksen ajankohtaa ja verkkotunnuksen omistusta ennen kuin demo pyydetään.'), cur='prosessi.html', bone=True)
+], need='Prosessista kysytään hintaa, tarjouksen ajankohtaa ja verkkotunnuksen omistusta ennen kuin demo pyydetään.') + '''
+<section class="sec close-row" id="sitoumus" aria-labelledby="h-sitoumus">
+  <h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-sitoumus">Demo ei sido sinua mihinkään.</h2>
+  <p class="rise" data-depicts="teksti: osion teksti tulee esiin kerran"><a class="btn" href="yhteys.html">Pyydä demo</a></p>
+</section>
+''', cur='prosessi.html', bone=True)
 
 # ---------------- hinnat ----------------
 page('hinnat.html', 'Hinnat – Kaurivo', 'Yrityssivu alkaen 990 € ja laajempi sivusto 1 900–3 500 € (+ alv). Kiinteä kirjallinen tarjous demon jälkeen.',

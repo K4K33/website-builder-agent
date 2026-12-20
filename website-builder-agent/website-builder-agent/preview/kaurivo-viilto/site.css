@@ -184,6 +184,29 @@ figure.join{margin:0}
 .need-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin:40px 0 0;max-width:1100px}
 .need-l dt{font:700 clamp(28px,2.8vw,42px)/1 var(--head);margin:0 0 8px}
 .need-l dd{margin:0;color:var(--lead-b)}
+/* 2n (arvio 2j, vika 8): palvelut yhtenä vertailuna ja yhdellä isolla demokuvalla, ei kuva/teksti-vuorottelua. */
+.cmp{list-style:none;margin:48px 0 0;padding:0;max-width:1180px}
+.cmp li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:6px clamp(24px,3vw,48px);align-items:baseline;padding:16px 0;scroll-margin-top:calc(var(--bar) + 24px)}
+.nm{font:700 22px/1.3 var(--body);margin:0} /* listan nimi: samaa tasoa kuin UKK-kysymys (21 px, ero < 1,1) ja ≥ 1,15 × leipä 19 px */
+.cmp p{margin:0}
+@media (min-width:900px){
+.cmp-sec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,5vw,88px);align-items:start}
+.cmp-sec>.cmp{grid-column:1/-1}}
+.mid{text-align:center}
+.mid .t2,.mid .lead{margin-left:auto;margin-right:auto}
+.mid .t2{max-width:18ch}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px 36px;margin:0}
+/* Prosessi: vaiheet kulkevat yhden kiinnitetyn kuvan ohi (natiivi vieritys, ei kaappausta). */
+.walk-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,88px);margin-top:28px}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{min-height:40svh;scroll-margin-top:calc(var(--bar) + 24px)}
+.steps li:last-child{min-height:min(31vw,70svh)} /* kuva pysyy kokonaan näkyvissä viimeisen vaiheen ajan */
+.steps p{margin:10px 0 0;max-width:34ch}
+.walk-stage{position:sticky;top:calc(var(--bar) + 32px);align-self:start;padding-bottom:40px}
+/* Prosessin lopetus UKK:n jälkeen: otsikko ja painike yhdellä rivillä, ilman viiltoa. */
+.close-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px}
+.close-row .t2{margin:0;max-width:16ch}
+.close-row p{margin:0}
 .end .t2{max-width:16ch}
 /* Lopetus: painike porrastuu oikealle ja viilto nousee 39° osion vasemmasta alakulmasta sen alakulmaan (site.js tarkentaa). */
 .end{--ml:clamp(40px,12vw,200px);padding-bottom:calc((var(--gut) + var(--ml)) * .81)}
@@ -223,6 +246,11 @@ form.ask>p{margin:0;color:var(--lead-b)}
   .split{grid-template-columns:minmax(0,1fr)}
   .split.flip .txt{order:0}
   .need-l{grid-template-columns:minmax(0,1fr)}
+  .cmp li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .walk-in{grid-template-columns:minmax(0,1fr)}
+  .walk-stage{position:static;order:-1;padding-bottom:24px}
+  .close-row .t2{font-size:36px} /* lopetus ≤ 0,75 × hero puhelimella (page_hierarchy) */
+  .steps li,.steps li:last-child{min-height:0;padding-top:24px}
 }
 @media (max-width:767px){
   .f2{grid-template-columns:minmax(0,1fr)}

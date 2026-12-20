@@ -1,3 +1,62 @@
+# Kierros 15 – Viisto viilto, vaihe 2n: palvelut ja työprosessi ilman vuorottelua
+
+Tila: **HOLD.** Ei julkaisua. Portteja ei muutettu. Korjaa riippumattoman arvion (2j) merkittävän vian 8: Palvelut ja Työprosessi olivat sama kuva/teksti-vuorottelu 4–5 kertaa, ja jokainen sivu päättyi samaan kaavaan (lopetus, vino painike, viiva, UKK).
+
+## 1. Mitä tehtiin
+- **Palvelut yhdeksi vertailuksi** (`#vertailu`). Neljä palvelua on yhdessä typografisessa listassa: nimi | mitä sisältää. Rivit ovat leveällä samoissa sarakkeissa, joten niitä voi verrata silmällä; puhelimella rivi pinoutuu.
+  - Yksi iso demokuva (Ahvenen etusivu) osion otsikon vieressä, lista sen alla koko leveydellä.
+  - Rivien ankkurit `#yrityssivu`, `#laajempi`, `#uudistus` ja `#yllapito` säilyivät, joten heron ja etusivun linkit toimivat.
+  - Viisi kuvaa vaihtui yhteen. Vanhan sivun vertailupari on nyt prosessisivulla, ikkunapöytäkuva hintasivulla.
+- **Työprosessin vaiheet kulkevat yhden kuvan ohi** (`#vaiheet`). Leveällä Sirun vanha ja uusi sivu viillon kahta puolta pysyy paikallaan oikealla (`position:sticky`, natiivi vieritys), ja neljä vaihetta vierivät sen vieritse vasemmalla. Puhelimella kuva on ensin ja vaiheet sen alla.
+  - Ankkurit `#kartoitus`, `#demo`, `#toteutus` ja `#julkaisu` säilyivät heron aikajanaa varten.
+  - Viimeinen vaihe on leveällä kuvan korkuinen, jotta kuva pysyy kokonaan näkyvissä sen ajan.
+  - Vaiheiden lauseet lyhennettiin yhteen lauseeseen (sama sisältö kuin ennen; "loput sivut tehdään tarjouksen jälkeen" on yhä UKK:ssa).
+- **Lopetukset vaihtelevat sivuittain:**
+  - Etusivu ja Hinnat: entinen vino viilto painikkeeseen.
+  - Palvelut: keskitetty kutsu "Jokaiseen demoon yksi oma toiminto" kahdella valinnalla (kokeile pöytävarausta / pyydä demo), sitten UKK.
+  - Työprosessi: UKK ensin, viimeisenä otsikko ja painike yhdellä rivillä ilman viivaa.
+  - Yhteys ja Tietosuoja: kuten ennen.
+- Listan nimet ovat samaa tasoa kuin UKK-kysymykset (22 px lihavoitu), lopetuksen otsikko puhelimella 36 px.
+
+## 2. Mitä havaittiin
+- Ensimmäinen versio kaatoi page_hierarchyn 70 → 78: listan nimet (29 px) olivat oma taso UKK-kysymysten (21 px) ja osio-otsikon välissä, eikä 1366 px:n leveydellä mikään välikoko täytä 1,5-portaita molempiin suuntiin. Korjattu tekemällä nimistä UKK-kysymyksen taso (ero alle 1,1) ja ≥ 1,15 × leipäteksti. Lisäksi prosessin uusi lopetus oli puhelimella yli 0,75 × hero; rajattu 36 px:iin.
+- Ensimmäinen versio nosti text_stagen näkymäkohtaista sanamäärää: tiivis lista heti heron alla (palvelut 768 ja 1440: 57–75 sanaa näkymässä, raja 55) ja pinotut vaiheet puhelimella. Korjattu karsimalla "Kun …"-sarake, lyhentämällä vaiheiden lauseet ja siirtämällä kuva otsikon viereen, jolloin lista alkaa vasta ensimmäisen näkymän jälkeen.
+- Viimeisen vaiheen minimikorkeus jäi aluksi voimaan myös kapealla (213 px tyhjää 768:lla, page_rules). Korjattu.
+- Kiinnitetyn kuvan luokka `.stage` törmäsi etusivun heron samannimiseen luokkaan (100svh). Nimetty `.walk-stage`.
+- `img/siru-vanha-c.webp` jäi käyttämättömäksi. Ei poistettu ilman lupaa.
+- Lopetusportin (hero_dna: "closing section S11 ends at most half") FAIL pysyy: portti laskee vain osioita, joilla on `data-section`-koodi, ja näillä sivuilla koodi on vain UKK:lla. Silmämääräisesti lopetukset eroavat nyt; portin mukaista korjausta ei tehty, koska se vaatisi osiokoodit kaikkiin osioihin.
+- Vertailukuvien ennen-puolella osa laiskasti latautuvista kuvista näkyy tyhjänä laatikkona (kaappausartefakti, ei sivun vika).
+- Vertailu: `vertailu/vuorottelu-2n/palvelut-1440-ennen-jalkeen.webp`, `-390-`, `prosessi-1440-…` ja `prosessi-390-…`.
+
+## 3. Mitä testattiin
+- Kuvakaappaukset 390, 768 ja 1440 (koko sivu) ja prosessin kiinnitetty kuva vierityksen aikana (`#toteutus`, `#julkaisu`), katsottu silmin.
+- Hinnat ja K liikkuvat kerran: PASS. Heikko laite: PASS kaikki. Reduced motion: aikajana näkyy.
+- Täydet portit lopulliselle versiolle (g16d) verrattuna lähtötasoon g15 (FAIL-rivit, porttikoodia ei muutettu):
+
+  | Portti | g15 | g16d |
+  |---|---|---|
+  | composition | 40 | 34 |
+  | experience | 135 | 122 |
+  | hero_dna | 26 | 19 |
+  | text_stage | 35 | 31 |
+  | typography_hierarchy | 56 | 41 |
+  | page_hierarchy | 70 | 70 |
+  | page_rules | 75 | 75 |
+  | nav_menu | 48 | 48 |
+  | design_notes | 12 | 12 |
+  | muut 8 (layout_rules, details, decor_shadow, load, no_forms, proof, signature, demo_shots) | 0 | 0 |
+
+  page_rules: samat rivit kuin lähtötasossa. Palveluiden keskitetty "oma toiminto" -osio on tyhjempi kuin ennen (86–89 % leveällä), mutta se kaatui tyhjyysrajaan jo ennen.
+- Päällekkäisyys ja teksti ajettiin uudelleen lopulliselle versiolle: 0 / 2901 ja 552 solmua, 0 virhettä. demoteksti 41 PASS, terävyys PASS (9 kuvaa).
+
+## 4. Mitä jäi tekemättä
+- Ei riippumatonta arviota (vaatii luvan). Ei fyysistä puhelintestiä.
+- Arvion 2j pienet viat (viilto "Salonki Siru" -otsikon päällä heron alkutilassa, Hinnat-h1, ristiriitainen hintalause, palkin logo ilman JS:ää, 390 reduced motion -merkinnän rajaus) ja tietosuojaselosteen omistajan tiedot ovat yhä auki.
+- `img/siru-vanha-c.webp` odottaa poistolupaa.
+
+## 5. Suositus
+Seuraavaksi arvion pienet viat yhdellä kierroksella ja sen jälkeen uusi riippumaton arvio, kun annat siihen luvan.
+
 # Kierros 15 – Viisto viilto, vaihe 2m: demokuvien teksti luettavaksi
 
 Tila: **HOLD.** Ei julkaisua. Portteja ei muutettu. Korjaa riippumattoman arvion (2j) merkittävän vian 7: demokuvien teksti oli alle 14 px:n kokoista (hinnasto, ruokalista, Työnäyte-kuvatekstit). Arvion kohta 6 (alasivut puhelimella) oli jo korjautunut 2k:ssa; tarkistettu 2l:n jälkeen, ei muutoksia.
