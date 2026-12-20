@@ -8,7 +8,7 @@
   // Valikko alle 768 px
   const burger = $('.burger'), sheet = $('#valikko');
   // Avattu valikko peittää ruudun: fokus valikkoon, Tab kiertää painikkeen ja linkkien välillä, Esc sulkee.
-  const setMenu = o => { sheet.hidden = !o; burger.setAttribute('aria-expanded', o); if (o) sheet.querySelector('a').focus(); };
+  const setMenu = o => { sheet.hidden = !o; burger.setAttribute('aria-expanded', o); d.classList.toggle('menu-open', o); $$('main, footer, .skip').forEach(e => { e.inert = o; }); /* ruudunlukija ei pääse valikon taakse */ if (o) sheet.querySelector('a').focus(); };
   burger.addEventListener('click', () => setMenu(sheet.hidden));
   addEventListener('keydown', e => {
     if (sheet.hidden) return;

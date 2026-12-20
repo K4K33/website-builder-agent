@@ -39,6 +39,8 @@ a{color:inherit}
 .burger{display:none;margin-left:auto;font:600 17px/1 var(--body);color:inherit;background:none;border:2px solid currentColor;padding:10px 14px}
 .sheet{position:fixed;inset:var(--bar) 0 0;z-index:29;overflow-y:auto;background:var(--night);color:var(--bone);display:flex;flex-direction:column;padding:12px var(--gut) 28px;font:600 28px/1 var(--body)}
 .sheet[hidden]{display:none}
+html.menu-open{overflow:hidden} /* tausta ei vieri avoimen valikon alla */
+.menu-open body{overflow:hidden}
 .sheet a{padding:14px 0;text-decoration:none}
 .sheet .btn{margin-top:12px;align-self:flex-start;font-size:24px;padding:16px 34px 16px 20px}
 .burger svg{stroke:currentColor;stroke-width:2.4;stroke-linecap:square;flex:none}

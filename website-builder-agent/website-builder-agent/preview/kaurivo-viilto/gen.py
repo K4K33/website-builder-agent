@@ -266,8 +266,8 @@ page('yhteys.html', 'Pyydä oma demo – Kaurivo', 'Pyydä Kaurivolta ilmainen d
     </div>
     <div class="f"><label for="palvelut">Kolme tärkeintä palveluasi</label><textarea id="palvelut" name="palvelut" required></textarea></div>
     <label class="chk"><input type="checkbox" id="lupa" name="lupa" required> <span>Ymmärrän, että tietoja käytetään vain pyyntööni vastaamiseen. <a href="tietosuoja.html">Tietosuojaseloste</a></span></label>
-    <button class="btn" type="submit">Lähetä demopyyntö</button>
-    <p>Painike avaa sähköpostisi valmiilla viestillä. Viesti lähtee vasta, kun lähetät sen.</p>
+    <button class="btn" type="submit" aria-describedby="lahetys-ohje">Lähetä demopyyntö</button>
+    <p id="lahetys-ohje">Painike avaa sähköpostisi valmiilla viestillä. Viesti lähtee vasta, kun lähetät sen.</p>
   </form>
 </section>
 <section class="sec split" id="jalkeen" aria-labelledby="h-jalkeen">
