@@ -26,17 +26,18 @@ a{color:inherit}
 .logo span{font:600 13px/1 var(--mark);letter-spacing:.2em}
 .js .bar .logo{visibility:hidden}
 .bar.landed .logo{visibility:visible}
+html:not(.js) .logo{visibility:visible} /* ilman JS:ää ei lentoa: logo heti näkyviin (arvio 2j kohta 13) */
 .bar.landed.pop .logo svg{animation:pop .42s var(--ease) 1}
 @keyframes pop{0%{transform:scale(.86)}45%{transform:scale(1.14)}100%{transform:scale(1)}}
-.nav{margin-left:auto;display:flex;align-items:center;gap:clamp(16px,2.2vw,34px);font:500 17px/1 var(--body)}
+.nav{margin-left:auto;display:flex;align-items:center;gap:clamp(16px,2.2vw,34px);font:500 18px/1 var(--body)}
 .nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;background:linear-gradient(currentColor,currentColor) 0 calc(50% + .75em)/0 2px no-repeat;transition:background-size .35s var(--ease)} /* osuma-alue ≥ 44 px, alleviiva tekstin alla */
 .nav a:hover,.nav a:focus-visible{background-size:100% 2px}
 .btn{display:inline-block;font:600 18px/1 var(--body);padding:16px 24px;text-decoration:none;background:var(--bone);color:var(--night);clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
-.bar .btn{padding:14px 20px 14px 16px;font-size:16px}
+.bar .btn{padding:14px 20px 14px 16px;font-size:18px}
 .bar.on-bone .btn,.under .btn,.next .btn{background:var(--night);color:var(--bone)}
 .nav a.btn{background:var(--bone);color:var(--night)}
 .bar.on-bone .nav a.btn{background:var(--night);color:var(--bone)}
-.burger{display:none;margin-left:auto;font:600 17px/1 var(--body);color:inherit;background:none;border:2px solid currentColor;padding:10px 14px}
+.burger{display:none;margin-left:auto;font:600 18px/1 var(--body);color:inherit;background:none;border:2px solid currentColor;padding:10px 14px}
 .sheet{position:fixed;inset:var(--bar) 0 0;z-index:29;overflow-y:auto;background:var(--night);color:var(--bone);display:flex;flex-direction:column;padding:12px var(--gut) 28px;font:600 28px/1 var(--body)}
 .sheet[hidden]{display:none}
 html.menu-open{overflow:hidden} /* tausta ei vieri avoimen valikon alla */
@@ -72,6 +73,8 @@ html.menu-open{overflow:hidden} /* tausta ei vieri avoimen valikon alla */
 .mark{position:absolute;right:0;top:100%;margin-top:8px;font:500 15px/1.2 var(--body);color:var(--lead-n);white-space:nowrap}
 .under{order:1;position:relative;background:var(--bone);color:var(--night);padding:calc(12vw + 56px) var(--gut) 72px;clip-path:polygon(0 12vw,100% 0,100% 100%,0 100%);margin-top:-12vw}
 .under .lead{color:var(--lead-b)}
+/* Staattinen tila: laatta ja merkintä kokonaan viiston reunan yläpuolelle (arvio 2j kohta 14). */
+html:not(.js) .slab,.static .slab{top:calc(100svh - 12vw - 48px)}
 .static-new{display:block;width:min(100%,900px);height:auto;margin:0 0 40px auto;clip-path:polygon(9% 0,100% 0,91% 100%,0 100%)}
 .under-text{max-width:620px}
 

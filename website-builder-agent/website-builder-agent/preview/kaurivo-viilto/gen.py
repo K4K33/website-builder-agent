@@ -240,11 +240,11 @@ page('prosessi.html', 'Työprosessi – Kaurivo', 'Demo ensin, päätös sitten.
 page('hinnat.html', 'Hinnat – Kaurivo', 'Yrityssivu alkaen 990 € ja laajempi sivusto 1 900–3 500 € (+ alv). Kiinteä kirjallinen tarjous demon jälkeen.',
      phero('hintapari', 'night', '''  <div class="pp">
     <div>
-      <h1 class="t1" id="h-alku"><span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="990">990</span> €</h1>
+      <h1 class="t1" id="h-alku"><span role="img" aria-label="Hinnat: 990 €"><span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="990">990</span> €</span></h1>
       <p class="lead">Yrityssivu alkaen. Etusivu, palvelut ja yhteystiedot.</p>
     </div>
     <div id="laajempi" data-depicts="teksti: laajemman sivuston hinta">
-      <p class="t1" aria-label="1 900–3 500 euroa"><span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="1900">1 900</span>–<span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="3500">3 500</span> €</p>
+      <p class="t1"><span role="img" aria-label="1 900–3 500 €"><span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="1900">1 900</span>–<span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="3500">3 500</span> €</span></p>
       <p class="lead">Laajempi sivusto. 4–8 sivua, työnäytteet ja oma päivitys.</p>
     </div>
   </div>''') + f'''
@@ -258,12 +258,12 @@ page('hinnat.html', 'Hinnat – Kaurivo', 'Yrityssivu alkaen 990 € ja laajempi
   <dl class="need-l rise-list" data-depicts="teksti: osion teksti tulee esiin kerran">
     <div><dt>+ alv</dt><dd>Hinnat ilman arvonlisäveroa.</dd></div>
     <div><dt>Demon jälkeen</dt><dd>Kiinteä kirjallinen tarjous, kun olet nähnyt demon.</dd></div>
-    <div><dt><span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="10">10</span>–<span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="30">30</span> €/v</dt><dd>Verkkotunnus omissa nimissäsi.</dd></div>
-    <div><dt><span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="5">5</span>–<span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="20">20</span> €/kk</dt><dd>Palvelintila omissa nimissäsi.</dd></div>
+    <div><dt><span role="img" aria-label="10–30 €/v"><span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="10">10</span>–<span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="30">30</span> €/v</span></dt><dd>Verkkotunnus omissa nimissäsi.</dd></div>
+    <div><dt><span role="img" aria-label="5–20 €/kk"><span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="5">5</span>–<span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="20">20</span> €/kk</span></dt><dd>Palvelintila omissa nimissäsi.</dd></div>
   </dl>
 </section>
 <section class="sec end" id="aloita" aria-labelledby="h-aloita">
-  <h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-aloita">Hinta selviää demon jälkeen.</h2>
+  <h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-aloita">Lopullinen hinta selviää demon jälkeen.</h2>
   <p class="rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1"><a class="btn" href="yhteys.html">Pyydä demo</a></p>
 </section>
 ''' + faq([

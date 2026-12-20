@@ -5,7 +5,7 @@
 import { create } from '../hero3d.js';
 const q = new URLSearchParams(location.search), c = document.getElementById('c');
 if (q.has('t')) document.documentElement.classList.add('t');
-const h = await create(c, { oldSrc: '../img/siru-vanha.webp', newSrc: '../img/siru-uusi-t.webp', concept: q.get('c') || 'a', mobile: q.has('m') });
+const h = await create(c, { oldSrc: '../img/siru-vanha.webp', newSrc: '../img/siru-uusi-t.webp', concept: q.get('c') || 'a', mobile: q.has('m'), cut: !q.has('nocut') });
 h.setSize(innerWidth, innerHeight); h.setProgress(+(q.get('p') || 0)); h.renderNow();
 document.title = 'valmis';
 </script></html>

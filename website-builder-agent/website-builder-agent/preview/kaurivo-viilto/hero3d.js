@@ -45,7 +45,7 @@ function envMap(renderer) {
   return t;
 }
 
-export async function create(canvas, { oldSrc, newSrc, mobile = false } = {}) {
+export async function create(canvas, { oldSrc, newSrc, mobile = false, cut = true } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: mobile ? 'low-power' : 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); // 2l: puhelimellakin 2, muuten laatan teksti suttaantuu 3x-näytöllä
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -70,7 +70,7 @@ export async function create(canvas, { oldSrc, newSrc, mobile = false } = {}) {
   const oldRig = new THREE.Group(); world.add(oldRig);
   const dir = new THREE.Vector3(Math.cos(ANGLE), Math.sin(ANGLE), 0), nrm = new THREE.Vector3(dir.y, -dir.x, 0);
   const cutLen = Math.min(W / Math.cos(ANGLE), H / Math.sin(ANGLE));
-  const cutMat = new THREE.MeshBasicMaterial({ color: COBALT, toneMapped: false, transparent: true });
+  const cutMat = new THREE.MeshBasicMaterial({ color: COBALT, toneMapped: false, transparent: true, visible: cut }); // juliste ilman viivaa: ilman JS:ää irrallinen viivanpätkä (arvio 2j kohta 15)
   const halves = [-1, 1].map(side => {
     const face = new THREE.MeshPhysicalMaterial({ map: oldTex, color: 0x6c7079, metalness: 0.75, roughness: 0.36, clearcoat: 0.6, clearcoatRoughness: 0.12, envMapIntensity: 0.75, transparent: true });
     const edge = steelEdge.clone(); edge.transparent = true;
@@ -110,9 +110,9 @@ export async function create(canvas, { oldSrc, newSrc, mobile = false } = {}) {
     cutMat.opacity = 1 - clamp((k - 0.45) / 0.5);
     // Lasilaatta: viistosta asennosta eteen ja suoraksi.
     const s = inOut(clamp((p - 0.1) / 0.8));
-    newRig.position.set(mix(0.15, 0, s), mix(-0.1, 0, s), mix(0.08, 0, s));
+    newRig.position.set(mix(0.0, 0, s), mix(0.13, 0, s), mix(0.08, 0, s)); // 2o: otsikko viillon vasemmalle puolelle (arvio 2j kohta 9)
     newRig.rotation.set(mix(0.03, 0, s), mix(-0.24, 0, s), 0);
-    newRig.scale.setScalar(mix(0.8, 1, s));
+    newRig.scale.setScalar(mix(0.74, 1, s));
     // 2l: additiivinen heijastus pesi suoran sivun harmaaksi; se hiipuu laatan kääntyessä eteen, reunat kantavat lasin.
     glassFace.envMapIntensity = mix(faceEnv, faceEnv * 0.08, s);
     world.rotation.set(0.04 + ty, -0.08 + tx, 0);
