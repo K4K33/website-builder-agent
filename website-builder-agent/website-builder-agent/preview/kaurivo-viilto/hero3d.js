@@ -47,7 +47,7 @@ function envMap(renderer) {
 
 export async function create(canvas, { oldSrc, newSrc, mobile = false } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: mobile ? 'low-power' : 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); // 2l: puhelimellakin 2, muuten laatan teksti suttaantuu 3x-näytöllä
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   const scene = new THREE.Scene();
@@ -87,7 +87,8 @@ export async function create(canvas, { oldSrc, newSrc, mobile = false } = {}) {
   const page = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: newTex, toneMapped: false }));
   newRig.add(page);
   // Etupinta: musta, heijastava ja additiivinen → vain heijastus lisätään sivun päälle (Fresnel kasvaa viistossa kulmassa).
-  const glassFace = new THREE.MeshPhysicalMaterial({ color: 0x000000, metalness: 0, roughness: 0.03, clearcoat: 1, clearcoatRoughness: 0.03, specularIntensity: 1, envMapIntensity: mobile ? 1.8 : 2.2, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
+  const faceEnv = mobile ? 1.8 : 2.2;
+  const glassFace = new THREE.MeshPhysicalMaterial({ color: 0x000000, metalness: 0, roughness: 0.03, clearcoat: 1, clearcoatRoughness: 0.03, specularIntensity: 1, envMapIntensity: faceEnv, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
   // Reunat: vihertävä paksu lasi, voimakas ympäristöheijastus.
   const glassEdge = new THREE.MeshPhysicalMaterial({ color: 0xa9c6c4, metalness: 0.1, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 2.0, transparent: true, opacity: 0.9 });
   // Takapinta: savulasi, jotta sivun ympärille jäävä lasireuna näyttää läpikuultavalta.
@@ -112,6 +113,8 @@ export async function create(canvas, { oldSrc, newSrc, mobile = false } = {}) {
     newRig.position.set(mix(0.15, 0, s), mix(-0.1, 0, s), mix(0.08, 0, s));
     newRig.rotation.set(mix(0.03, 0, s), mix(-0.24, 0, s), 0);
     newRig.scale.setScalar(mix(0.8, 1, s));
+    // 2l: additiivinen heijastus pesi suoran sivun harmaaksi; se hiipuu laatan kääntyessä eteen, reunat kantavat lasin.
+    glassFace.envMapIntensity = mix(faceEnv, faceEnv * 0.08, s);
     world.rotation.set(0.04 + ty, -0.08 + tx, 0);
   };
   const frame = () => {

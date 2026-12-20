@@ -1,3 +1,41 @@
+# Kierros 15 – Viisto viilto, vaihe 2l: 3D-laatan terävyys ja puhelimen tyhjä väli
+
+Tila: **HOLD.** Ei julkaisua. Portteja ei muutettu. Korjaa riippumattoman arvion (2j) merkittävät viat 4 ja 5.
+
+## 1. Mitä tehtiin
+- **Laatan pesty ilme (vika 4).** Lasin etupinta lisäsi koko ympäristöheijastuksen sivun päälle (additiivinen sekoitus, voimakkuus 2,2). Se nosti mustat ja harmaat ja hävitti pienet rivit. Nyt heijastus hiipuu 8 %:iin, kun laatta kääntyy suoraksi (`hero3d.js`, `pose`). Viistossa asennossa lasi kiiltää kuten ennen, ja reunat kantavat lasin tunnun.
+- **Puhelimen terävyys.** WebGL:n pikselisuhde oli puhelimella enintään 1,5. Se on nyt 2 kaikilla laitteilla.
+- **Puhelimen tyhjä väli (vika 5).** Alle 768 px:n leveydellä:
+  - Hero on 200svh (ennen 260svh), joten vieritysmatka on noin 844 px (ennen noin 1350 px).
+  - Viilto lentää palkkiin heron edistymällä 28–45 % (ennen 30–55 %).
+  - Uusi teksti tulee edelleen vasta, kun viiva on laskeutunut, joten viiva ei ylitä tekstiä.
+  - Työpöydän ajoitus ei muuttunut.
+
+## 2. Mitä havaittiin
+- 1440:llä "Tänään auki 10–18" ja "Havainnekuva, kuvitteellinen yritys" ovat nyt luettavia laatan sisällä. Kuva ja tekstit ovat kontrastikkaampia. Vertailu: `vertailu/hero-3d-2l/laatta-1440-55-100-ennen.webp` ja `-jalkeen.webp`.
+- 390:llä teksti on näkyvissä 48 %:sta alkaen (ennen 55 %). Tyhjä vaihe kestää nyt noin 130 px vieritystä, ennen noin 340 px. Vertailu: `puhelin-390-30-40-48-55-100-ennen.webp` ja `-jalkeen.webp`.
+- 40 %:n kohdalla puhelimen ruutu on yhä enimmäkseen tyhjä. Se on lennon keskikohta, jossa viiva on liikkeessä. Tätä ei saa pois ilman, että teksti tulee ennen laskeutumista, ja silloin viiva ylittäisi otsikon.
+- Puhelimella laatan pienet rivit (aukioloaika) ovat yhä hyvin pieniä, koska koko laatta on noin 320 px leveä. Ne ovat havainnekuvan yksityiskohtia, eivät sivun tekstiä.
+
+## 3. Mitä testattiin
+- Kehyssarja 3D pakotettuna (swiftshader, 8 ydintä / 8 Gt) 1440 ja 390, 11 vierityskohtaa, ennen ja jälkeen: katsottu silmin.
+- K liikkuu kerran ja hinnat laskevat kerran (`kerran.js`): PASS, liike ja reduced motion.
+- Heikon laitteen matriisi (`heikko.js`): PASS kaikki. 3D:n latauspäätös ei muuttunut.
+- Päällekkäisyys (`tools/paallekkaisyys.js`): 0 päällekkäisyyttä, 3570 mittausta.
+- Teksti (`tools/teksti.js`): 548 solmua, 0 virhettä.
+- Täydet portit (17): FAIL-määrät täsmälleen samat kuin 2k:ssa.
+  - Etusivun 390 b -rivin pysähdykset osuvat heron alapuolisiin osioihin (2532 ja 2903 px). Ne ovat samat vanhat kohdat, jotka siirtyivät ylemmäs heron lyhennyttyä.
+- Ei testattu:
+  - Oikea puhelin.
+  - GPU-kuorma pikselisuhteella 2 keskitason puhelimessa. Swiftshader ei kerro sitä.
+
+## 4. Mitä jäi tekemättä
+- Arvion muut viat: 6 (alasivujen sisältö taitteen alla puhelimella), 7 (demokuvien pieni teksti) ja 8 (Palvelut- ja Prosessi-sivujen sama kuva/teksti-vuorottelu), sekä pienet viat.
+- Tietosuojan omistajatiedot.
+
+## 5. Suositus
+Testaa hero oikealla puhelimella: erityisesti 3D-laatan sujuvuus pikselisuhteella 2. Jos se nykii, palauta puhelimelle 1,5; heijastuskorjaus pitää terävyyden silti paremmana kuin ennen.
+
 # Kierros 15 – Viisto viilto, vaihe 2k: alasivujen omat ensimmäiset näkymät
 
 Tila: **HOLD.** Ei julkaisua. Portteja ei muutettu. Korjaa riippumattoman arvion (2j) kriittisen vian 1: viisi alasivua jakoi saman diagonaaliheron.
