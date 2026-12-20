@@ -47,8 +47,9 @@
     if (isStatic) { setLine(ends, 2.5); return; } // svg on heron sisällä, koordinaatit näyttämöön nähden
     const top = hero.getBoundingClientRect().top, span = hero.offsetHeight - innerHeight;
     maxP = Math.max(maxP, clamp(-top / span));
-    // Järjestys: puolikkaat erilleen → viilto lentää palkkiin → vasta sitten uusi teksti (viiva ei koskaan ylitä tekstiä).
-    const s = inOut(clamp((maxP - .02) / .55)), f = clamp((maxP - .5) / .25);
+    // Järjestys: puolikkaat erilleen → viilto lähtee jo avautuessa ja lentää palkkiin → heti perään uusi teksti
+    // (viiva ei koskaan ylitä tekstiä; 2h: lento .30–.55, ennen .50–.75, jotta luupuoli ei jää tyhjäksi).
+    const s = inOut(clamp((maxP - .02) / .55)), f = clamp((maxP - .3) / .25);
     const D = Math.hypot(W, H);
     const off = (sg) => `translate3d(${(sg * (n[0] * .55 - dir[0] * .9) * D * s).toFixed(1)}px,${(sg * (n[1] * .55 - dir[1] * .9) * D * s).toFixed(1)}px,0)`;
     ha.style.transform = off(-1); hb.style.transform = off(1);
