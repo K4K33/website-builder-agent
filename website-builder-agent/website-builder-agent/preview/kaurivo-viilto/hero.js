@@ -78,8 +78,10 @@
 
   // 3D ladataan vasta ensimmäisen piirron jälkeen; juliste on näkyvissä siihen asti.
   const canGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
-  const weak = (navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory || 4) <= 2 || (navigator.connection && navigator.connection.saveData);
-  if (!canGL || weak || new URLSearchParams(location.search).has('no3d')) return;
+  // Heikko laite (omistaja 19.12.): ≤ 4 Gt muistia tai ≤ 4 ydintä tai säästötila → juliste jää. Puuttuva arvo (Safari, Firefox: deviceMemory) ei ole heikko.
+  const nav = navigator, mem = nav.deviceMemory, cpu = nav.hardwareConcurrency;
+  const weak = (mem !== undefined && mem <= 4) || (cpu !== undefined && cpu <= 4) || !!(nav.connection && nav.connection.saveData);
+  if (!canGL || weak || new URLSearchParams(location.search).has('no3d')) { d.dataset.gl = weak ? 'weak' : 'off'; return; }
   const start = () => import('./hero3d.js').then(async m => {
     const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); slab.appendChild(c);
     const mobile = innerWidth < 768;
