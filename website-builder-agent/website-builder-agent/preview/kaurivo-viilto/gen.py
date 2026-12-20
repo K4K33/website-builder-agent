@@ -38,12 +38,45 @@ def corner_pad(src):
     return ' style="--pad-bg:#%02x%02x%02x"' % tuple(med)
 
 
-def shot(src, w, h, alt, cls=''):
+# 2m: demokuvat näyttökoon mukaan. Kaappaukset (CSS-leveys): m 390, s 580, d 800; demon pienin teksti 18 px.
+# Paikka 'leveä' ≈ 48 vw ja 'kapea' ≈ 35 vw (≥ 900 px), alle 900 px kuva on koko palstan levyinen.
+# Lähde valitaan niin, että näyttö/kaappaus ≈ 0,85–1,3, jolloin teksti näkyy ≥ 14 px:n kokoisena.
+CAPS = {'ahven-alku': {'m': (780, 1096), 's': (1160, 1196), 'd': (1600, 1380)},
+        'ahven-jalki': {'m': (780, 794), 's': (1160, 1038), 'd': (1400, 1186)},  # d 700: 800:lla asettelu on kollaasi
+        'kuura-ruoka': {'m': (780, 1060), 's': (1160, 1062), 'd': (1600, 848)}}
+SLOTS = {'leveä': [(767, 'm'), (899, 'd'), (1049, 'm'), (1429, 's'), (None, 'd')],
+         'kapea': [(767, 'm'), (899, 'd'), (1439, 'm'), (None, 's')]}
+
+
+def shot(src, w, h, alt, cls='', slot=None):
     # siru-vanha: kulma osuu vain harmaaseen reunaan ja kehyksen viivaan, ei tekstiin
     # valokuvassa ei ole tekstiä, jota kulma leikkaisi
+    if slot:
+        base = src; caps = CAPS[src]
+        pick = [(mx, k if k in caps else 's') for mx, k in SLOTS[slot]]
+        srcs = ''.join(f'<source media="(max-width: {mx}px)" srcset="img/{src}-{k}.webp" width="{caps[k][0]}" height="{caps[k][1]}">' for mx, k in pick[:-1])
+        k = pick[-1][1]; src, (w, h) = f'{src}-{k}.webp', caps[k]
     pad = '' if src.startswith(('siru-vanha', 'kuura-ikkunapoyta')) else corner_pad(src)
-    return (f'<figure class="shot {cls}{" pad" if pad else ""}"{pad} data-depicts="kuva: {html.escape(alt)}"><img src="img/{src}" width="{w}" height="{h}" style="aspect-ratio:{w}/{h}" alt="{html.escape(alt)}" '
-            f'loading="lazy" decoding="async">{LABEL}</figure>')
+    img = f'<img src="img/{src}" width="{w}" height="{h}" alt="{html.escape(alt)}" loading="lazy" decoding="async">'
+    if slot:
+        img = f'<picture>{srcs}{img}</picture>'
+        cls = f'{cls} cap-{base}-{slot}'.strip()
+    return f'<figure class="shot {cls}{" pad" if pad else ""}"{pad} data-depicts="kuva: {html.escape(alt)}">{img}{LABEL}</figure>'
+
+
+def cap_css():
+    # Leveys pysyy 100 % (ei siirtymää ennen latausta); max-width = 70svh × kulloisenkin lähteen leveys/korkeus.
+    out = []
+    for base, caps in CAPS.items():
+        for slot, rules in SLOTS.items():
+            lo = 0
+            for mx, k in rules:
+                k = k if k in caps else 's'; r = round(caps[k][0] / caps[k][1], 4)
+                q = ' and '.join(x for x in (f'(min-width: {lo}px)' if lo else '', f'(max-width: {mx}px)' if mx else '') if x)
+                rule = f'.cap-{base}-{slot}{{--r:{r}}}'
+                out.append(f'@media {q}{{{rule}}}' if q else rule)
+                lo = (mx or 0) + 1
+    return '<style>' + ''.join(out) + '</style>'
 
 
 def page(fn, title, desc, main, cur=None, extra_head='', scripts='<script src="site.js" defer></script>', landed=True, bone=False):
@@ -56,7 +89,7 @@ def page(fn, title, desc, main, cur=None, extra_head='', scripts='<script src="s
 <meta name="description" content="{desc}">
 <link rel="preload" href="fonts/new-title-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
-<script>document.documentElement.classList.add('js')</script>{extra_head}
+<script>document.documentElement.classList.add('js')</script>{cap_css()}{extra_head}
 </head>
 <body>
 <a class="skip" href="#sisalto">Siirry sisältöön</a>
@@ -105,7 +138,7 @@ page('index.html', 'Kaurivo – näe uusi sivusi ennen kuin päätät',
       <li><a href="{DEMO}kuura.html#varaus">Pöytä- ja ajanvaraus</a></li><li><a href="{DEMO}ahven.html#tarjous">Tarjouspyyntö</a></li><li><a href="{DEMO}ahven.html">Ennen ja jälkeen</a></li><li><a href="palvelut.html#laajempi">Laajempi sivusto</a></li><li><a href="palvelut.html#uudistus">Vanhan sivun uudistus</a></li><li><a href="palvelut.html#yllapito">Ylläpito</a></li>
     </ul>
   </div>
-  {shot('ahven-jalki.webp', 1600, 774, 'Ennen ja jälkeen -toiminto kuvitteellisen remonttiyrityksen demossa: kylpyhuoneen työ vaihe vaiheelta')}
+  {shot('ahven-jalki', 0, 0, 'Ennen ja jälkeen -toiminto kuvitteellisen remonttiyrityksen demossa: kylpyhuoneen työ vaihe vaiheelta', slot='leveä')}
 </section>
 <section class="sec steps-sec" id="ensin" aria-labelledby="h-ensin">
   <h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-ensin">Demo ensin. Tarjous vasta sen jälkeen.</h2>
@@ -136,27 +169,27 @@ page('palvelut.html', 'Palvelut – Kaurivo', 'Kaurivo suunnittelee, kirjoittaa 
 <section class="sec split" id="yrityssivu" aria-labelledby="h-yrityssivu">
   <div class="txt"><h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-yrityssivu">Yrityssivu.</h2>
   <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Etusivu, palvelut ja yhteystiedot. Pienelle yritykselle, jolla ei ole omaa markkinointia.</p></div>
-  {shot('ahven-alku.webp', 1600, 882, 'Yrityssivun etusivu kuvitteellisen remonttiyrityksen demossa: kylpyhuone ennen ja jälkeen, nimi ja Pyydä tarjous -painike')}
+  {shot('ahven-alku', 0, 0, 'Yrityssivun etusivu kuvitteellisen remonttiyrityksen demossa: kylpyhuone ennen ja jälkeen, nimi ja Pyydä tarjous -painike', slot='leveä')}
 </section>
 <section class="sec split flip" id="laajempi" aria-labelledby="h-laajempi">
   <div class="txt"><h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-laajempi">Laajempi sivusto.</h2>
   <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Neljästä kahdeksaan sivua, työnäytteet ja esimerkiksi tarjouspyyntö tai ajanvaraus.</p></div>
-  {shot('ahven-jalki.webp', 1600, 774, 'Laajemman sivuston alasivu: kuvitteellisen remonttiyrityksen työnäyte vaihe vaiheelta')}
+  {shot('ahven-jalki', 0, 0, 'Laajemman sivuston alasivu: kuvitteellisen remonttiyrityksen työnäyte vaihe vaiheelta', slot='kapea')}
 </section>
 <section class="sec join-sec" id="uudistus" aria-labelledby="h-uudistus">
   <div class="txt"><h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-uudistus">Vanhan sivun uudistus.</h2>
   <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Nimi ja värit säilyvät, kaikki muu uudistuu.</p></div>
   <figure class="join" data-depicts="muutos: vanha sivu ja siitä tehty demo viillon kahta puolta" aria-label="Havainnekuva: kuvitteellisen kampaamon vanha ja uusi sivu viillon kahta puolta">
-    <img class="old" src="img/siru-vanha-c.webp" width="2200" height="1280" alt="Vanha sivu: sininen yläpalkki, linkkilista ja pieni teksti" loading="lazy">
-    <img class="new" src="img/siru-uusi-c.webp" width="2200" height="1280" alt="Uusi sivu: nimi, kuva salongista ja aukioloaika" loading="lazy">
-    <svg class="cut" aria-hidden="true" focusable="false" viewBox="0 0 100 58.2" preserveAspectRatio="none"><line x1="14.1" y1="58.2" x2="85.9" y2="0" vector-effect="non-scaling-stroke"/></svg>
+    <img class="old" src="img/siru-vanha-j.webp" srcset="img/siru-vanha-j-m.webp 1100w, img/siru-vanha-j.webp 2200w" sizes="(max-width: 1100px) 90vw, 1100px" width="2200" height="1424" alt="Vanha sivu: sininen yläpalkki, linkkilista ja pieni teksti" loading="lazy">
+    <img class="new" src="img/siru-uusi-j.webp" srcset="img/siru-uusi-j-m.webp 1100w, img/siru-uusi-j.webp 2200w" sizes="(max-width: 1100px) 90vw, 1100px" width="2200" height="1424" alt="Uusi sivu: nimi ja kuva salongista" loading="lazy">
+    <svg class="cut" aria-hidden="true" focusable="false" viewBox="0 0 100 64.7" preserveAspectRatio="none"><line x1="10.05" y1="64.7" x2="89.95" y2="0" vector-effect="non-scaling-stroke"/></svg>
     {LABEL}
   </figure>
 </section>
 <section class="sec split" id="yllapito" aria-labelledby="h-yllapito">
   <div class="txt"><h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-yllapito">Ylläpito.</h2>
   <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Muutamme sivua, kun palvelusi, hintasi tai aukioloaikasi muuttuvat.</p></div>
-  {shot('kuura-ruoka.webp', 1600, 637, 'Ruokalista kuvitteellisen ravintolan demossa: talven annokset ja kaksi annoskuvaa')}
+  {shot('kuura-ruoka', 0, 0, 'Ruokalista kuvitteellisen ravintolan demossa: talven annokset ja esimerkkihinnat', slot='leveä')}
 </section>
 <section class="sec split flip" id="toiminnot" aria-labelledby="h-toiminnot">
   <div class="txt"><h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-toiminnot">Jokaiseen demoon yksi oma toiminto.</h2>
@@ -192,17 +225,17 @@ page('prosessi.html', 'Työprosessi – Kaurivo', 'Demo ensin, päätös sitten.
 <section class="sec split flip" id="demo" aria-labelledby="h-demo">
   <div class="txt"><h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-demo">Sitten demo.</h2>
   <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Rakennamme etusivustasi demon omista palveluistasi ja väreistäsi. Se on maksuton.</p></div>
-  {shot('siru-uusi-c.webp', 2200, 1280, 'Saman kampaamon demo: nimi, kuva salongista ja aukioloaika')}
+  {shot('siru-uusi-j.webp', 2200, 1424, 'Saman kampaamon demo: nimi ja kuva salongista')}
 </section>
 <section class="sec split" id="toteutus" aria-labelledby="h-toteutus">
   <div class="txt"><h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-toteutus">Tarjous ja loput sivut.</h2>
   <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Jos demo miellyttää, saat kirjallisen kiinteän tarjouksen. Hyväksytyn tarjouksen jälkeen teemme loput sivut, kuten ruokalistan.</p></div>
-  {shot('kuura-ruoka.webp', 1600, 637, 'Loput sivut: kuvitteellisen ravintolan ruokalista ja kaksi annoskuvaa')}
+  {shot('kuura-ruoka', 0, 0, 'Loput sivut: kuvitteellisen ravintolan ruokalista ja esimerkkihinnat', slot='leveä')}
 </section>
 <section class="sec split flip" id="julkaisu" aria-labelledby="h-julkaisu">
   <div class="txt"><h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-julkaisu">Lopuksi julkaisu.</h2>
   <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Sivusto julkaistaan omin kuvin verkkotunnukseen, joka on omissa nimissäsi.</p></div>
-  {shot('ahven-alku.webp', 1600, 882, 'Julkaistava etusivu: kuvitteellisen remonttiyrityksen kylpyhuone ennen ja jälkeen')}
+  {shot('ahven-alku', 0, 0, 'Julkaistava etusivu: kuvitteellisen remonttiyrityksen kylpyhuone ennen ja jälkeen', slot='kapea')}
 </section>
 <section class="sec need" id="tarvitsemme" aria-labelledby="h-tarvitsemme">
   <h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-tarvitsemme">Mitä tarvitsemme sinulta.</h2>
@@ -285,9 +318,9 @@ page('yhteys.html', 'Pyydä oma demo – Kaurivo', 'Pyydä Kaurivolta ilmainen d
   <div class="txt"><h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-jalkeen">Kun viesti on lähtenyt.</h2>
   <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Luemme kertomasi ja nykyisen sivusi. Teemme etusivustasi demon ja kerromme, kun se on valmis. Tarjous tulee vasta demon jälkeen.</p></div>
   <div class="join small" data-depicts="muutos: vanha sivu ja siitä tehty demo viillon kahta puolta" aria-label="Havainnekuva: kuvitteellisen kampaamon vanha sivu ja siitä tehty demo">
-    <img class="old" src="img/siru-vanha-c-m.webp" srcset="img/siru-vanha-c-m.webp 1100w, img/siru-vanha-c.webp 2200w" sizes="(max-width: 700px) 90vw, 640px" width="1100" height="640" alt="Vanha sivu" loading="lazy">
-    <img class="new" src="img/siru-uusi-c-m.webp" srcset="img/siru-uusi-c-m.webp 1100w, img/siru-uusi-c.webp 2200w" sizes="(max-width: 700px) 90vw, 640px" width="1100" height="640" alt="Siitä tehty demo" loading="lazy">
-    <svg class="cut" aria-hidden="true" focusable="false" viewBox="0 0 100 58.2" preserveAspectRatio="none"><line x1="14.1" y1="58.2" x2="85.9" y2="0" vector-effect="non-scaling-stroke"/></svg>
+    <img class="old" src="img/siru-vanha-j-m.webp" srcset="img/siru-vanha-j-m.webp 1100w, img/siru-vanha-j.webp 2200w" sizes="(max-width: 700px) 90vw, 640px" width="1100" height="712" alt="Vanha sivu" loading="lazy">
+    <img class="new" src="img/siru-uusi-j-m.webp" srcset="img/siru-uusi-j-m.webp 1100w, img/siru-uusi-j.webp 2200w" sizes="(max-width: 700px) 90vw, 640px" width="1100" height="712" alt="Siitä tehty demo" loading="lazy">
+    <svg class="cut" aria-hidden="true" focusable="false" viewBox="0 0 100 64.7" preserveAspectRatio="none"><line x1="10.05" y1="64.7" x2="89.95" y2="0" vector-effect="non-scaling-stroke"/></svg>
     <p class="mark" data-allow-small>Havainnekuva, kuvitteellinen yritys</p>
   </div>
 </section>

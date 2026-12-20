@@ -1,3 +1,46 @@
+# Kierros 15 – Viisto viilto, vaihe 2m: demokuvien teksti luettavaksi
+
+Tila: **HOLD.** Ei julkaisua. Portteja ei muutettu. Korjaa riippumattoman arvion (2j) merkittävän vian 7: demokuvien teksti oli alle 14 px:n kokoista (hinnasto, ruokalista, Työnäyte-kuvatekstit). Arvion kohta 6 (alasivut puhelimella) oli jo korjautunut 2k:ssa; tarkistettu 2l:n jälkeen, ei muutoksia.
+
+## 1. Mitä tehtiin
+- **Uudet kaappaukset näyttökoon mukaan.** Kuvat kaapattiin demoista (`preview/kaurivo-uusi/demot`, DPR 2) samalla leveydellä, jolla ne näytetään: puhelin 390, kapea paikka 580, leveä paikka 700–800 px. Demon pienin teksti on 18 px, joten se näkyy nyt vähintään 14,4 px:n kokoisena.
+- **Rajaukset kokonaisista elementeistä:**
+  - Ruokalistasta näytetään lista hintoineen, ei annoskuvia.
+  - Työnäytteestä otsikko, johdanto ja ensimmäinen kuva kuvateksteineen.
+  - Ahvenen etusivusta koko ensimmäinen näkymä.
+  - Alareuna lasketaan kaappaushetkellä 16 px ennen seuraavaa kuvaa, joten mikään rivi tai kuva ei katkea reunaan.
+- **Oikea kuva oikeaan kokoon** (`gen.py`, `shot(..., slot=…)` ja `CAPS`/`SLOTS`).
+  - `<picture>`-lähteet valitaan leveysvälin ja kuvapaikan mukaan: leveä paikka on noin 48 vw, kapea noin 35 vw ja alle 900 px:n leveydellä palsta on täysi.
+  - Jokaisella välillä mittakaava on noin 0,8–1,3.
+- **Sirun vertailupari** (vanha ja uusi viillon kahta puolta) rajattiin niin, että uudessa sivussa näkyy vain nimi ja kaarikuva. Pieniä rivejä ei ole, joten pari toimii kaikilla leveyksillä.
+  - Viillon kulma laskettiin uudelle mittasuhteelle (39°, 2200 × 1424).
+  - Vanhan sivun pieni teksti on tarkoituksellista: se esittää vanhentunutta sivua.
+- **Korkeus enintään 70 % ruudusta:** `max-width = 70svh × lähteen leveys/korkeus`. Mittasuhde (`--r`) tulee sivun `<style>`-lohkosta lähdekohtaisin media-ehdoin, ja leveys pysyy 100 %:ssa, joten sivu ei hypi ennen kuvan latausta.
+- Uudet työkalut: `tools/demokuvat.js` (kaappaus) ja `tools/demoteksti.js` (tehollinen koko ja korkeus).
+
+## 2. Mitä havaittiin
+- Vanhoissa kuvissa demon 18 px:n teksti näkyi puhelimella noin 6–8 px:n ja 1440:llä 7–11 px:n kokoisena. Syy: koko leveän demonäkymän kaappaus kutistettiin 340–700 px:n paikkaan.
+- Ensimmäinen versio rajasi korkeuden asetuksella `width:auto`. Silloin laiskasti latautuvalla kuvalla ei ollut kokoa ennen latausta, ja sivu hyppi ylös vieritettäessä: experience +18 FAIL ja page_rules +4 FAIL. Korjattu lopulliseen versioon.
+- Vertailu: `vertailu/demokuvat-2m/palvelut-laajempi-390-ennen-jalkeen.webp` ja `-1440-ennen-jalkeen.webp`.
+- Käyttämättömiksi jäivät `img/ahven-alku.webp`, `ahven-jalki.webp`, `kuura-ruoka.webp`, `siru-uusi-c.webp`, `siru-uusi-c-m.webp` ja `siru-vanha-c-m.webp`. Niitä ei poistettu.
+
+## 3. Mitä testattiin
+- `tools/demoteksti.js`: 90 mittausta (5 sivua; leveydet 390, 768, 900, 1000, 1100, 1200, 1366, 1440, 1600 ja 1920). PASS kaikki: pienin tehollinen koko 14,4 px, suurin korkeus 70 %.
+- Terävyys DPR 2: PASS 390 ja 1440, 16 kuvaa.
+- Päällekkäisyys: 0 päällekkäisyyttä 3895 mittauksessa. Teksti: 548 solmua, 0 virhettä. Reduced motion: aikajana näkyy.
+- Täydet portit (17): FAIL-määrät samat kuin 2l:ssä.
+- Uudet kuvat ovat 13–121 kt, kaikki alle 160 kt:n rajan.
+- Silmin: kaikki demokuvat 390:llä ja 1440:llä; ennen/jälkeen-vertailu.
+- Ei testattu: oikea puhelin.
+
+## 4. Mitä jäi tekemättä
+- Arvion vika 8 (Palvelut- ja Prosessi-sivujen sama kuva/teksti-vuorottelu) ja pienet viat.
+- Vertailuparissa uuden sivun nimi jää vanhan puolikkaan alle, joten uudesta puolesta näkyy kaarikuva. Sama oli jo ennen.
+- Käyttämättömien kuvien poisto odottaa lupaa.
+
+## 5. Suositus
+Seuraavaksi vika 8. Käyttämättömät kuusi kuvaa voi poistaa, kun annat luvan.
+
 # Kierros 15 – Viisto viilto, vaihe 2l: 3D-laatan terävyys ja puhelimen tyhjä väli
 
 Tila: **HOLD.** Ei julkaisua. Portteja ei muutettu. Korjaa riippumattoman arvion (2j) merkittävät viat 4 ja 5.

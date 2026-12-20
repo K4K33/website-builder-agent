@@ -165,15 +165,17 @@ html:not(.js) .cut.fly{display:none}
 .split.flip .txt{order:2}
 .shot{margin:0;position:relative}
 .shot img,.join{display:block;width:100%;height:auto;clip-path:polygon(64px 0,100% 0,100% calc(100% - 52px),calc(100% - 64px) 100%,0 100%,0 52px)}
+/* 2m: kuva enintään 70 % ruudun korkeudesta: --r = lähteen leveys/korkeus (gen.py cap_css) */
+.shot img{max-width:calc(70svh * var(--r,99))}
 .shot.tall{width:100%;max-width:460px;justify-self:center}
 .shot .mark,.join .mark,.join+.mark{position:static;display:block;margin-top:10px;color:var(--lead-b);white-space:normal}
 .js:not(.static) .shot,.js:not(.static) .join{clip-path:polygon(0 0,0 0,-60% 100%,-60% 100%);transition:clip-path 1.2s var(--ease)}
 .js:not(.static) .shot.in,.js:not(.static) .join.in{clip-path:polygon(0 0,160% 0,100% 100%,-60% 100%)}
 .join-sec .txt{margin-bottom:40px}
-.join{position:relative;aspect-ratio:2200/1376;max-width:1100px}
+.join{position:relative;aspect-ratio:2200/1424;max-width:min(1100px,108svh)} /* 2m: ≤ 70 % ruudun korkeudesta */
 .join img{position:absolute;inset:0;width:100%;height:100%}
-.join .old{clip-path:polygon(0 0,85.9% 0,14.1% 100%,0 100%)}
-.join .new{clip-path:polygon(85.9% 0,100% 0,100% 100%,14.1% 100%)}
+.join .old{clip-path:polygon(0 0,89.95% 0,10.05% 100%,0 100%)}
+.join .new{clip-path:polygon(89.95% 0,100% 0,100% 100%,10.05% 100%)}
 .join .cut{position:absolute;inset:0;width:100%;height:100%}
 .join.small{max-width:640px}
 figure.join{margin:0}
@@ -233,4 +235,4 @@ form.ask>p{margin:0;color:var(--lead-b)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* Kuva, jonka kulmassa on sisältöä: oma reunaväri reunukseksi, jotta vino kulma leikkaa vain reunusta. */
 /* content-box: kuvasuhde pysyy samana ennen ja jälkeen latauksen (ei asettelun hyppäystä) */
-.shot.pad img{--p:clamp(18px,3vw,40px);box-sizing:content-box;width:calc(100% - 2 * var(--p));padding:var(--p);background:var(--pad-bg)}
+.shot.pad img{--p:clamp(18px,3vw,40px);box-sizing:content-box;width:calc(100% - 2 * var(--p));max-width:calc((70svh - 2 * var(--p)) * var(--r,99));padding:var(--p);background:var(--pad-bg)}
