@@ -5,7 +5,7 @@ import json, html, re
 NAV = [('palvelut.html', 'Palvelut'), ('prosessi.html', 'Työprosessi'), ('hinnat.html', 'Hinnat'), ('yhteys.html', 'Yhteys')]
 K = '<svg viewBox="28 22 428 300" aria-hidden="true" focusable="false"><path d="M106 27H211V107L106 216Z"/><path class="br" d="M30 314L324 24L454 25Z"/><path d="M208 222L293 170L452 319H296Z"/></svg>'
 LABEL = '<figcaption class="mark" data-allow-small>Havainnekuva, kuvitteellinen yritys</figcaption>'
-DEMO = '../kaurivo-claude/demot/'
+DEMO = 'demot/'
 
 
 def nav(cur):
@@ -97,13 +97,14 @@ def page(fn, title, desc, main, cur=None, extra_head='', scripts='<script src="s
   <a class="logo" data-logo href="index.html" aria-label="Kaurivo, etusivu">{K}<span>KAURIVO</span></a>
   <nav class="nav" aria-label="Päävalikko">{nav(cur)}</nav>
   <button class="burger" type="button" aria-expanded="false" aria-controls="valikko"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="21" y2="16"/></svg>Valikko</button>
+  <a class="burger nojs-menu" href="#alavalikko"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="21" y2="16"/></svg>Valikko</a>
 </header>
 <nav class="sheet" id="valikko" aria-label="Valikko" hidden>{nav(cur)}</nav>
 <main id="sisalto">
 {main}
 </main>
 <footer class="foot">
-  <nav aria-label="Alatunniste"><a href="index.html">Etusivu</a>{''.join(f'<a href="{h}">{t}</a>' for h, t in NAV)}<a href="tietosuoja.html">Tietosuoja</a></nav>
+  <nav aria-label="Alatunniste" id="alavalikko"><a href="index.html">Etusivu</a>{''.join(f'<a href="{h}">{t}</a>' for h, t in NAV)}<a href="tietosuoja.html">Tietosuoja</a></nav>
   <p>Kaurivo on suomalainen itsenäinen verkkosivustudio. Sivujen esimerkkiyritykset ovat kuvitteellisia, ja niiden kuvat ovat havainnekuvia.</p>
 </footer>
 {scripts}

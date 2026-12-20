@@ -37,6 +37,9 @@ html:not(.js) .logo{visibility:visible} /* ilman JS:채채 ei lentoa: logo heti n�
 .bar.on-bone .btn,.under .btn,.next .btn{background:var(--night);color:var(--bone)}
 .nav a.btn{background:var(--bone);color:var(--night)}
 .bar.on-bone .nav a.btn{background:var(--night);color:var(--bone)}
+/* Ilman JS:채채 valikkopainike on linkki alatunnisteen valikkoon (arvio 2p P5). */
+.js .nojs-menu,html:not(.js) button.burger{display:none!important}
+.nojs-menu{text-decoration:none}
 .burger{display:none;margin-left:auto;font:600 18px/1 var(--body);color:inherit;background:none;border:2px solid currentColor;padding:10px 14px}
 .sheet{position:fixed;inset:var(--bar) 0 0;z-index:29;overflow-y:auto;background:var(--night);color:var(--bone);display:flex;flex-direction:column;padding:12px var(--gut) 28px;font:600 28px/1 var(--body)}
 .sheet[hidden]{display:none}
@@ -87,6 +90,8 @@ html:not(.js) .slab,.static .slab{top:calc(100svh - 12vw - 48px)}
 .js:not(.static) .under{position:absolute;inset:0;margin:0;clip-path:none;padding-top:calc(var(--bar) + 7vh)}
 .js:not(.static) .static-new{display:none}
 .js:not(.static) .slab{z-index:3}
+.js:not(.static) .half{z-index:1} /* .under on DOMissa h1:n j채lkeen (otsikkoj채rjestys), mutta piirret채채n puolikkaiden alle */
+.js:not(.static) .under{z-index:0}
 .js:not(.static) .mark{transition:color .5s var(--ease)}
 .js:not(.static) .hero.opened .mark{color:var(--lead-b)}
 
@@ -210,7 +215,7 @@ figure.join{margin:0}
 .close-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px}
 .close-row .t2{margin:0;max-width:16ch}
 .close-row p{margin:0}
-.end .t2{max-width:16ch}
+.end .t2{max-width:22ch} /* pidempi otsikko kahdelle riville (arvio 2p P7) */
 /* Lopetus: painike porrastuu oikealle ja viilto nousee 39째 osion vasemmasta alakulmasta sen alakulmaan (site.js tarkentaa). */
 .end{--ml:clamp(40px,12vw,200px);padding-bottom:calc((var(--gut) + var(--ml)) * .81)}
 .end .btn{margin-left:var(--ml)}

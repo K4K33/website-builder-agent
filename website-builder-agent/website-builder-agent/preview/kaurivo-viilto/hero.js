@@ -59,7 +59,7 @@
     if (landed) return;
     const st = stage.getBoundingClientRect(), from = ends.map((v, i) => v + (i % 2 ? st.top : st.left)), to = branch(), k = inOut(f);
     setLine(from.map((v, i) => v + (to[i] - v) * k), 2.5 - k * .5);
-    if (f >= 1) { landed = true; svg.classList.add('gone'); bar.classList.add('landed', 'pop'); under.classList.add('in'); }
+    if (f >= 1) { landed = true; svg.classList.add('gone'); bar.classList.add('landed', 'pop'); under.classList.add('in'); under.inert = false; }
   }
   function setLine(c, w) { line.setAttribute('x1', c[0]); line.setAttribute('y1', c[1]); line.setAttribute('x2', c[2]); line.setAttribute('y2', c[3]); line.style.strokeWidth = w; }
 
@@ -71,6 +71,7 @@
     const io2 = new IntersectionObserver(es => es.forEach(e => bar.classList.toggle('on-bone', e.isIntersecting && e.boundingClientRect.top < 64)), { rootMargin: '0px 0px -95% 0px' });
     io2.observe(under); measure(); addEventListener('resize', measure); return;
   }
+  under.inert = true; // piilossa puolikkaiden alla: ei fokusta eikä ruudunlukijaa ennen paljastusta (arvio 2p M3)
 
   let raf = 0;
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); }, { passive: true });

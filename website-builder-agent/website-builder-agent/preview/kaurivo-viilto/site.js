@@ -25,9 +25,11 @@
   if (ph) addEventListener('scroll', () => bar.classList.toggle('on-bone', ph.getBoundingClientRect().bottom < bar.offsetHeight), { passive: true });
 
   // Tekstiliikkeet kerran
-  const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); if (e.target.matches('[data-stepline],.end')) e.target.classList.add('drawn'); } }), { rootMargin: '0px 0px -12% 0px' });
+  // Kuvallinen paljastus vasta, kun kuva on purettu: ei tyhjää harmaata laatikkoa hitaalla yhteydellä (arvio 2p M4).
+  const reveal = (el, ...c) => { const im = el.matches('.shot,.join') ? [...el.querySelectorAll('img')] : []; if (!im.length) return el.classList.add(...c); Promise.all(im.map(i => { i.loading = 'eager'; return i.decode().catch(() => {}); })).then(() => el.classList.add(...c)); };
+  const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { reveal(e.target, 'in'); io.unobserve(e.target); if (e.target.matches('[data-stepline],.end')) e.target.classList.add('drawn'); } }), { rootMargin: '0px 0px -12% 0px' });
   // Ensimmäisessä näkymässä jo näkyvä teksti on valmis heti (lyhyiden herojen alta näkyy seuraava osio); muu paljastuu kerran.
-  if (io) $$('.rise,.rise-list,.shot,.join,.end,[data-stepline]').forEach(el => { if (el.getBoundingClientRect().top < innerHeight) { el.classList.add('in', 'now'); if (el.matches('[data-stepline],.end')) el.classList.add('drawn'); } else io.observe(el); });
+  if (io) $$('.rise,.rise-list,.shot,.join,.end,[data-stepline]').forEach(el => { if (el.getBoundingClientRect().top < innerHeight) { reveal(el, 'in', 'now'); if (el.matches('[data-stepline],.end')) el.classList.add('drawn'); } else io.observe(el); });
 
   // Pieni vaiheviiva (etusivu): oma laatikko, viiva vasemmasta alakulmasta.
   function layoutMini() {
