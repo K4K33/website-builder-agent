@@ -29,18 +29,18 @@ a{color:inherit}
 .bar.landed.pop .logo svg{animation:pop .42s var(--ease) 1}
 @keyframes pop{0%{transform:scale(.86)}45%{transform:scale(1.14)}100%{transform:scale(1)}}
 .nav{margin-left:auto;display:flex;align-items:center;gap:clamp(16px,2.2vw,34px);font:500 17px/1 var(--body)}
-.nav a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding:6px 0;transition:background-size .35s var(--ease)}
+.nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;background:linear-gradient(currentColor,currentColor) 0 calc(50% + .75em)/0 2px no-repeat;transition:background-size .35s var(--ease)} /* osuma-alue ≥ 44 px, alleviiva tekstin alla */
 .nav a:hover,.nav a:focus-visible{background-size:100% 2px}
 .btn{display:inline-block;font:600 18px/1 var(--body);padding:16px 24px;text-decoration:none;background:var(--bone);color:var(--night);clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
-.bar .btn{padding:12px 20px 12px 16px;font-size:16px}
+.bar .btn{padding:14px 20px 14px 16px;font-size:16px}
 .bar.on-bone .btn,.under .btn,.next .btn{background:var(--night);color:var(--bone)}
 .nav a.btn{background:var(--bone);color:var(--night)}
 .bar.on-bone .nav a.btn{background:var(--night);color:var(--bone)}
 .burger{display:none;margin-left:auto;font:600 17px/1 var(--body);color:inherit;background:none;border:2px solid currentColor;padding:10px 14px}
-.sheet{position:fixed;inset:var(--bar) 0 auto;z-index:29;background:var(--night);color:var(--bone);display:flex;flex-direction:column;padding:12px var(--gut) 28px;font:600 22px/1 var(--body)}
+.sheet{position:fixed;inset:var(--bar) 0 0;z-index:29;overflow-y:auto;background:var(--night);color:var(--bone);display:flex;flex-direction:column;padding:12px var(--gut) 28px;font:600 28px/1 var(--body)}
 .sheet[hidden]{display:none}
 .sheet a{padding:14px 0;text-decoration:none}
-.sheet .btn{margin-top:12px;align-self:flex-start}
+.sheet .btn{margin-top:12px;align-self:flex-start;font-size:24px;padding:16px 34px 16px 20px}
 .burger svg{stroke:currentColor;stroke-width:2.4;stroke-linecap:square;flex:none}
 .burger line{transform-box:view-box;transform-origin:12px 12px;transition:transform .25s cubic-bezier(.2,0,0,1)}
 .burger[aria-expanded="true"] line:first-child{transform:translateY(4px) rotate(45deg)}

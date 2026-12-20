@@ -7,8 +7,18 @@
 
   // Valikko alle 768 px
   const burger = $('.burger'), sheet = $('#valikko');
-  burger.addEventListener('click', () => { const o = sheet.hidden; sheet.hidden = !o; burger.setAttribute('aria-expanded', o); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) { sheet.hidden = true; burger.setAttribute('aria-expanded', false); burger.focus(); } });
+  // Avattu valikko peittää ruudun: fokus valikkoon, Tab kiertää painikkeen ja linkkien välillä, Esc sulkee.
+  const setMenu = o => { sheet.hidden = !o; burger.setAttribute('aria-expanded', o); if (o) sheet.querySelector('a').focus(); };
+  burger.addEventListener('click', () => setMenu(sheet.hidden));
+  addEventListener('keydown', e => {
+    if (sheet.hidden) return;
+    if (e.key === 'Escape') { setMenu(false); burger.focus(); return; }
+    if (e.key !== 'Tab') return;
+    const f = [burger, ...sheet.querySelectorAll('a')], i = f.indexOf(document.activeElement);
+    const n = i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + f.length) % f.length;
+    e.preventDefault(); f[n].focus();
+  });
+  matchMedia('(min-width:768px)').addEventListener('change', e => { if (e.matches && !sheet.hidden) setMenu(false); });
 
   // Palkki luunvalkoiseksi, kun yöpuoli on vieritetty sen alta (alasivut; etusivulla hero.js hoitaa).
   const ch = $('.cuthero'), bar = $('#bar');
