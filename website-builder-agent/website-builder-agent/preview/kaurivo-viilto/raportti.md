@@ -22,7 +22,7 @@ Tila: **HOLD.** Ei julkaisua. Portteja ei muutettu. Korjaa riippumattoman arvion
 - Vanhoissa kuvissa demon 18 px:n teksti näkyi puhelimella noin 6–8 px:n ja 1440:llä 7–11 px:n kokoisena. Syy: koko leveän demonäkymän kaappaus kutistettiin 340–700 px:n paikkaan.
 - Ensimmäinen versio rajasi korkeuden asetuksella `width:auto`. Silloin laiskasti latautuvalla kuvalla ei ollut kokoa ennen latausta, ja sivu hyppi ylös vieritettäessä: experience +18 FAIL ja page_rules +4 FAIL. Korjattu lopulliseen versioon.
 - Vertailu: `vertailu/demokuvat-2m/palvelut-laajempi-390-ennen-jalkeen.webp` ja `-1440-ennen-jalkeen.webp`.
-- Käyttämättömiksi jäivät `img/ahven-alku.webp`, `ahven-jalki.webp`, `kuura-ruoka.webp`, `siru-uusi-c.webp`, `siru-uusi-c-m.webp` ja `siru-vanha-c-m.webp`. Niitä ei poistettu.
+- Käyttämättömiksi jäivät `img/ahven-alku.webp`, `ahven-jalki.webp`, `kuura-ruoka.webp`, `siru-uusi-c.webp`, `siru-uusi-c-m.webp` ja `siru-vanha-c-m.webp`. Ne poistettiin omistajan luvalla repo- ja Artifact-versiosta; git-historiassa ne säilyvät. Ennen poistoa tarkistettu, ettei mikään sivu, tyyli tai skripti viittaa niihin, ja poiston jälkeen, että kaikki sivujen kuvaviittaukset löytyvät.
 
 ## 3. Mitä testattiin
 - `tools/demoteksti.js`: 90 mittausta (5 sivua; leveydet 390, 768, 900, 1000, 1100, 1200, 1366, 1440, 1600 ja 1920). PASS kaikki: pienin tehollinen koko 14,4 px, suurin korkeus 70 %.
@@ -36,10 +36,9 @@ Tila: **HOLD.** Ei julkaisua. Portteja ei muutettu. Korjaa riippumattoman arvion
 ## 4. Mitä jäi tekemättä
 - Arvion vika 8 (Palvelut- ja Prosessi-sivujen sama kuva/teksti-vuorottelu) ja pienet viat.
 - Vertailuparissa uuden sivun nimi jää vanhan puolikkaan alle, joten uudesta puolesta näkyy kaarikuva. Sama oli jo ennen.
-- Käyttämättömien kuvien poisto odottaa lupaa.
 
 ## 5. Suositus
-Seuraavaksi vika 8. Käyttämättömät kuusi kuvaa voi poistaa, kun annat luvan.
+Seuraavaksi vika 8.
 
 # Kierros 15 – Viisto viilto, vaihe 2l: 3D-laatan terävyys ja puhelimen tyhjä väli
 
