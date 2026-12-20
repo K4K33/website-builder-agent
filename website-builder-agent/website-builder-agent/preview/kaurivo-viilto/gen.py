@@ -39,7 +39,8 @@ def corner_pad(src):
 
 def shot(src, w, h, alt, cls=''):
     # siru-vanha: kulma osuu vain harmaaseen reunaan ja kehyksen viivaan, ei tekstiin
-    pad = '' if src.startswith('siru-vanha') else corner_pad(src)
+    # valokuvassa ei ole tekstiä, jota kulma leikkaisi
+    pad = '' if src.startswith(('siru-vanha', 'kuura-ikkunapoyta')) else corner_pad(src)
     return (f'<figure class="shot {cls}{" pad" if pad else ""}"{pad} data-depicts="kuva: {html.escape(alt)}"><img src="img/{src}" width="{w}" height="{h}" style="aspect-ratio:{w}/{h}" alt="{html.escape(alt)}" '
             f'loading="lazy" decoding="async">{LABEL}</figure>')
 
@@ -61,7 +62,7 @@ def page(fn, title, desc, main, cur=None, extra_head='', scripts='<script src="s
 <header role="banner" class="bar{' landed' if landed else ''}" id="bar">
   <a class="logo" data-logo href="index.html" aria-label="Kaurivo, etusivu">{K}<span>KAURIVO</span></a>
   <nav class="nav" aria-label="Päävalikko">{nav(cur)}</nav>
-  <button class="burger" type="button" aria-expanded="false" aria-controls="valikko">Valikko</button>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="valikko"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="21" y2="16"/></svg>Valikko</button>
 </header>
 <nav class="sheet" id="valikko" aria-label="Valikko" hidden>{nav(cur)}</nav>
 <main id="sisalto">
@@ -160,7 +161,7 @@ page('palvelut.html', 'Palvelut – Kaurivo', 'Kaurivo suunnittelee, kirjoittaa 
   <div class="txt"><h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-toiminnot">Jokaiseen demoon yksi oma toiminto.</h2>
   <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Ravintolalle pöytävaraus, kampaamolle ajanvaraus, remonttiyritykselle tarjouspyyntö ja ennen ja jälkeen -vertailu.</p>
   <p class="rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:2"><a class="go" href="{DEMO}kuura.html#varaus">Kokeile pöytävarausta</a></p></div>
-  {shot('kuura-varaus.webp', 1150, 974, 'Pöytävaraus kuvitteellisen ravintolan demossa: päivä, aika, nimi, henkilömäärä ja Varaa pöytä -painike', 'tall')}
+  {shot('kuura-ikkunapoyta.webp', 1493, 640, 'Katettu pöytä kahdelle talvi-ikkunan ääressä kuvitteellisessa ravintolassa')}
 </section>
 <section class="sec end" id="aloita" aria-labelledby="h-aloita">
   <h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-aloita">Selvitetään demolla, mikä näistä sopii sinulle.</h2>
@@ -226,7 +227,7 @@ page('hinnat.html', 'Hinnat – Kaurivo', 'Yrityssivu alkaen 990 € ja laajempi
 <section class="sec split" id="yksilollinen" aria-labelledby="h-yksilollinen">
   <div class="txt"><h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-yksilollinen">Lisätoiminnot sovitaan etukäteen.</h2>
   <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Ajanvaraus, verkkokauppa, integraatiot ja animaatio hinnoitellaan kirjallisesti ennen työn alkua.</p></div>
-  {shot('kuura-varaus.webp', 1150, 974, 'Lisätoiminto: pöytävaraus kuvitteellisen ravintolan demossa', 'tall')}
+  {shot('kuura-ikkunapoyta.webp', 1493, 640, 'Lisätoiminto pöytävaraus: katettu pöytä kahdelle kuvitteellisessa ravintolassa')}
 </section>
 <section class="sec need" id="ehdot" aria-labelledby="h-ehdot">
   <h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-ehdot">Hinnan ehdot.</h2>

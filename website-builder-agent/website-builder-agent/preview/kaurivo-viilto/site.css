@@ -41,7 +41,12 @@ a{color:inherit}
 .sheet[hidden]{display:none}
 .sheet a{padding:14px 0;text-decoration:none}
 .sheet .btn{margin-top:12px;align-self:flex-start}
-@media (max-width:767px){.nav{display:none}.burger{display:block}}
+.burger svg{stroke:currentColor;stroke-width:2.4;stroke-linecap:square;flex:none}
+.burger line{transform-box:view-box;transform-origin:12px 12px;transition:transform .25s cubic-bezier(.2,0,0,1)}
+.burger[aria-expanded="true"] line:first-child{transform:translateY(4px) rotate(45deg)}
+.burger[aria-expanded="true"] line:last-child{transform:translateY(-4px) rotate(-45deg)}
+@media (prefers-reduced-motion:reduce){.burger line{transition:none}}
+@media (max-width:767px){.nav{display:none}.burger{display:flex;align-items:center;gap:8px;min-height:44px}}
 
 /* Typografia */
 .t1{font:700 clamp(54px,7.4vw,118px)/.9 var(--head);margin:0 0 22px;letter-spacing:-.005em}
