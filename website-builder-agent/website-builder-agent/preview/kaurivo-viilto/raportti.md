@@ -1,3 +1,103 @@
+# Kierros 15 – Viisto viilto, vaihe 2e: heikon laitteen varmistus, tunnushetki, nav_menu-selvitys
+
+Tila: **HOLD.** Ei julkaisua. Portteja ei muutettu. Riippumatonta arviota ei tehty.
+
+## 1. Mitä tehtiin
+- **3D pysyy kaikilla laitteilla, myös puhelimella.** Kompromissia (3D vain työpöydälle) ei toteutettu.
+- **Heikon laitteen varmistus `hero.js`:ään.** 3D:tä ei ladata, ja juliste jää näkyviin, jos jokin näistä pitää:
+  - `navigator.deviceMemory` ≤ 4;
+  - `navigator.hardwareConcurrency` ≤ 4;
+  - `navigator.connection.saveData` on päällä;
+  - `prefers-reduced-motion` (tämä palaa jo ennen 3D-koodia staattiseen tilaan).
+  - Silloin sivu saa merkinnän `data-gl="weak"`, ja three.js:ää tai `hero3d.js`:ää ei pyydetä lainkaan.
+  - Puuttuva arvo ei tarkoita heikkoa laitetta. Safari ja Firefox eivät kerro `deviceMemory`-arvoa, joten niillä ratkaisee ydinmäärä ja säästötila.
+  - Ilman 3D:tä toimii sama juliste kuin ennenkin: avautumisen jälkeen se vaihtuu uuteen sivuun (`poster-uusi-*.webp`).
+- **K:n lento on merkitty tunnushetkeksi** (`parts/index-hero.html`, lentävä viiva):
+  - `data-signature="viilto lentää yläpalkin K-logoksi"`;
+  - `data-depicts="logo: viilto irtoaa herosta ja lentää yläpalkin K-haaraksi"`;
+  - sivut generoitu uudelleen (`gen.py`). Merkintä on vain etusivulla, kerran.
+- **Pakkaus:** ei toteutettu, julkaisuohje kohdassa 5.
+
+## 2. Mitä havaittiin
+- **Ehto "≤ 4" rajaa paljon puhelimia pois 3D:stä.**
+  - Chrome Androidilla `deviceMemory` on pyöristetty ja enintään 8. Monet keskitason puhelimet ilmoittavat 4, osa ytimistään 4.
+  - Safari ilmoittaa ydinmäärän rajattuna. Osa iPhoneista voi siksi jäädä julisteelle (ei mitattu oikeilla laitteilla).
+  - Ehto on tehty pyydetysti. Jos 3D:n halutaan näkyvän useammalla puhelimella, rajaksi voi myöhemmin vaihtaa ≤ 2 (aiempi arvo). Se on omistajan päätös.
+- **nav_menu-portin kaatuminen: sivun vika, jonka portti raportoi huonosti.**
+  - Portti kaatuu virheeseen `getComputedStyle … parameter 1 is not of type 'Element'`.
+  - Syy: valikkopainike `<button class="burger" …>Valikko</button>` on pelkkä tekstipainike ilman svg-ikonia.
+  - Portin apufunktio `__iconColor` etsii painikkeesta svg:tä (`svg path, svg line, svg rect` tai `svg`). Kun sitä ei ole, se saa `null`in ja kaatuu.
+  - Sivun vika: portin sääntö N2 vaatii hampurilaispainikkeelta piirretyn ikonin (svg), ja N4 vaatii ikonin vaihtuvan avattaessa (viivat → X). Viilto-sivu ei täytä tätä, joten portti olisi joka tapauksessa FAIL.
+  - Portin heikkous: puuttuva svg pitäisi raportoida FAIL-rivinä (N2), ei kaatumisena, koska kaatuminen piilottaa muut tarkistukset (N1, N4–N6). Porttia ei muutettu.
+  - Korjaus sivulle olisi pieni: lisätään painikkeeseen svg-ikoni (kaksi viivaa, avattuna X) tekstin "Valikko" viereen. Ei tehty, koska sitä ei pyydetty. Odottaa päätöstä.
+- **Kuuran varauskuva** (`kuura-varaus.webp` palvelut-sivulla "toiminnot" ja hinnat-sivulla "yksilöllinen") on demon oma lomakekuva. Siksi no_forms kaatuu kahdesti. Myös `kuura-ruoka.webp` on demon käyttöliittymää (ruokalista ja hinnat), joten se ei käy korvaajaksi. Ehdotus kohdassa 5.
+
+## 3. Mitä testattiin
+- **Heikon laitteen matriisi**, Playwright, WebGL päällä (swiftshader), 390 ja 1440. Laitteen arvot asetettiin `addInitScript`illä. Tulos: **12/12 PASS**.
+
+| Tila | 3D-pyyntö | data-gl | Canvas | Juliste näkyy | Juliste vaihtuu uuteen sivuun |
+|---|---|---|---|---|---|
+| Vahva 8 Gt / 8 ydintä | kyllä | ready | kyllä | 3D:n alla | – |
+| deviceMemory 4 | ei | weak | ei | kyllä | kyllä |
+| hardwareConcurrency 4 | ei | weak | ei | kyllä | kyllä |
+| saveData | ei | weak | ei | kyllä | kyllä |
+| Reduced motion | ei | – (staattinen) | ei | kyllä | ei (staattinen juliste, uusi sivu edessä) |
+| deviceMemory puuttuu (Safari), 8 ydintä | kyllä | ready | kyllä | 3D:n alla | – |
+
+  - Ensimmäinen ajo kaatui kaikilla: uusi muuttuja `n` oli jo käytössä `hero.js`:ssä, ja koko skripti kaatui syntaksivirheeseen. Muuttuja nimettiin uudelleen (`nav`) ja `node --check` ajettiin ennen uutta ajoa. Virhe ei päätynyt committiin.
+  - Testiskripti: scratchpadin `k15/g5/heikko.js` (ei repossa).
+- **signature-portti** kuudelle sivulle: **ALL PASS**. S1 löytää yhden tunnushetken (index.html), S2 sekä aiheen että depicts-kuvauksen.
+- **Täydet portit mittarina** uudelle versiolle (samat argumentit kuin `run_gates.mjs`, porttikoodiin ei koskettu):
+
+| Portti | PASS / FAIL nyt | 2d:ssä | Muutos |
+|---|---|---|---|
+| signature | 3 / 0 | 0 / 1 | korjautui |
+| page_rules | 1661 / 82 | 1661 / 82 | sama |
+| hero_dna | 76 / 27 | 76 / 27 | sama |
+| experience | 241 / 162 | 241 / 162 | sama |
+| layout_rules | 68 / 5 | 68 / 5 | sama |
+| design_notes | 11 / 12 | 11 / 12 | sama |
+| no_forms | 22 / 2 | 22 / 2 | sama (Kuuran varauskuva) |
+| load | 24 / 0 | 24 / 0 | sama |
+| composition | 790 / 54 | 790 / 54 | sama |
+| typography_hierarchy | 575 / 66 | 575 / 66 | sama |
+| page_hierarchy | 220 / 76 | 220 / 76 | sama |
+| details | 66 / 0 | 66 / 0 | sama |
+| nav_menu | kaatuu | kaatuu | sama, syy kohdassa 2 |
+| decor_shadow | 24 / 0 | 24 / 0 | sama |
+| text_stage | 282 / 36 | 282 / 36 | sama |
+| proof | 18 / 0 | 18 / 0 | sama |
+| demo_shots | 0 / 0 | 0 / 0 | ei demokuvia tarkistettavana |
+
+  - Tunnushetken merkintä ei lisännyt experience-portin hylkäyksiä (162 kuten ennen).
+
+## 4. Mitä jäi tekemättä
+- Pakkausta ei toteutettu (pyynnön mukaan).
+- nav_menu-korjaus (svg-ikoni valikkopainikkeeseen) odottaa päätöstä.
+- Kuuran kuvaa ei vaihdettu, vain ehdotus.
+- Testit ajettiin Chromiumilla emuloiduilla laitearvoilla. Oikeilla puhelimilla tai Safarilla ei testattu.
+- Riippumatonta arviota ei tehty.
+
+## 5. Suositukset
+- **Julkaisuohje: pakkaus tuotantoon.**
+  - Palvelin pakkaa tekstitiedostot: `js`, `mjs`, `css`, `html`, `svg`, `json`. Brotli ensisijainen, gzip varalle (`Content-Encoding` ja `Vary: Accept-Encoding`).
+  - Kuvia (`webp`) ja fontteja (`woff2`) ei pakata uudelleen, ne ovat jo pakattuja.
+  - Mitattu gzip -9 (brotli on yleensä 15–20 % pienempi, sitä ei mitattu, koska työkalua ei ole asennettu):
+    - three.module.min.js 655 kt → 162 kt;
+    - hero3d.js 8,3 → 3,4 kt; hero.js 7,0 → 3,1 kt; site.css 15,4 → 4,8 kt; site.js 8,5 → 3,5 kt; index.html 7,4 → 2,5 kt.
+  - Lisäksi pitkä välimuisti versioiduille tiedostoille (`vendor/`, `img/`): `Cache-Control: public, max-age=31536000, immutable`.
+  - Tarkistus julkaisun jälkeen: `curl -sI -H 'Accept-Encoding: br, gzip' <osoite>/vendor/three.module.min.js` näyttää `content-encoding`-rivin.
+- **Kuuran varauskuva, ehdotus:**
+  - Korvataan `kuura-varaus.webp` molemmilla sivuilla Kuuran demon kuvalla `kuura-ikkunapoyta.webp` (tekoälyllä tehty kuvitettu valokuva, sama kuin demossa): katettu kahden hengen pöytä kynttilällä talvi-ikkunan ääressä. Ei käyttöliittymää, ei lomaketta, ei tekstiä.
+  - Kuva kertoo varauksen tuloksen (pöytä odottaa) eikä lomaketta. Teksti ja linkki "Kokeile pöytävarausta" vievät edelleen demon varausosioon, joten toiminnon voi kokeilla itse.
+  - Merkintä "Havainnekuva, kuvitteellinen yritys" säilyy. Kuva on 54 kt (1493 × 640), raja alittuu.
+  - Kuvateksti esimerkiksi: "Pöytävaraus: kävijä valitsee päivän ja henkilömäärän, ravintola saa varauksen." (vain jos kuvatekstiä tarvitaan, portti i).
+  - Hinnat-sivulla vaihtoehtona on jättää kuva kokonaan pois: osio on lyhyt ehtolause, ja ilman kuvaa se on rauhallisempi.
+  - Odottaa hyväksyntää.
+- **nav_menu:** jos hampurilaisvalikon portti halutaan läpi, lisätään valikkopainikkeeseen svg-ikoni. Pieni muutos.
+
+---
+
 # Kierros 15 – Viisto viilto, vaihe 2d: tumma teksti, K-lento, latausmittaus, täydet portit
 
 Tila: **HOLD.** Ei julkaisua. Portteja ei muutettu. Riippumatonta arviota ei tehty.
