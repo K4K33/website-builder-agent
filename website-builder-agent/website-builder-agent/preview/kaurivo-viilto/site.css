@@ -82,9 +82,8 @@ html:not(.js) .slab,.static .slab{top:calc(100svh - 12vw - 48px)}
 .under-text{max-width:620px}
 
 /* Animoitu tila: tarra-näyttämö natiivin vierityksen päällä (ei scroll-jackia). */
-.js:not(.static) .hero{height:260svh}
-@media (max-width:767px){.js:not(.static) .hero{height:200svh}}
-@media (min-width:1050px){.js:not(.static) .hero{height:200svh}} /* 2s: työpöytä 260 → 200 svh; hero.js pitää liikkeen pikselipituuden ennallaan */
+.js:not(.static) .hero{height:178svh} /* 2t: 260 → 178 svh (puhelin 200 → 158); hero.js pitää liikkeen pikselipituuden ennallaan, valmista vieritystä noin 28 svh */
+@media (max-width:767px){.js:not(.static) .hero{height:158svh}}
 .js:not(.static) .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:block}
 .js:not(.static) .half{position:absolute;inset:0;min-height:0;will-change:transform}
 .js:not(.static) .half.b{display:block;background:var(--night)}
