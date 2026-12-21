@@ -1,0 +1,267 @@
+/* Kaurivo, kierros 15 "Viisto viilto" – esikatselu vaihe 1 */
+@font-face{font-family:NewTitle;src:url(fonts/new-title-bold.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Panchang;src:url(fonts/panchang-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Satoshi;src:url(fonts/satoshi-variable.woff2) format('woff2');font-weight:300 900;font-display:swap}
+
+:root{
+  --night:#0b0c0e; --bone:#e9ebed; --lead-n:#b3b8c0; --lead-b:#0b0c0e; /* K15 2c: viileä teräsvalkoinen, ks. vertailu/vari-vaihtoehdot */
+  --cut:#2f5bff;                  /* vain viilto */
+  --bar:64px; --gut:clamp(20px,6vw,88px);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --head:NewTitle,'Arial Narrow',sans-serif; --body:Satoshi,system-ui,sans-serif; --mark:Panchang,ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;background:var(--bone);color:var(--night);font:400 19px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cut);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;z-index:50;background:var(--bone);color:var(--night);padding:10px 14px}
+.skip:focus{left:8px}
+
+/* Yläpalkki: umpinainen, tumma heron päällä ja luu luun päällä. Logo tulee vasta, kun viilto laskeutuu. */
+.bar{position:fixed;inset:0 0 auto;height:var(--bar);z-index:30;display:flex;align-items:center;gap:24px;padding:0 var(--gut);background:var(--night);color:var(--bone);transition:background .5s var(--ease),color .5s var(--ease)}
+.bar.on-bone{background:var(--bone);color:var(--night)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;visibility:hidden}
+.logo svg{width:34px;height:24px;fill:currentColor}
+.logo span{font:600 13px/1 var(--mark);letter-spacing:.2em}
+.js .bar .logo{visibility:hidden}
+.bar.landed .logo{visibility:visible}
+html:not(.js) .logo{visibility:visible} /* ilman JS:ää ei lentoa: logo heti näkyviin (arvio 2j kohta 13) */
+.bar.landed.pop .logo svg{animation:pop .42s var(--ease) 1}
+@keyframes pop{0%{transform:scale(.86)}45%{transform:scale(1.14)}100%{transform:scale(1)}}
+.nav{margin-left:auto;display:flex;align-items:center;gap:clamp(16px,2.2vw,34px);font:500 18px/1 var(--body)}
+.nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;background:linear-gradient(currentColor,currentColor) 0 calc(50% + .75em)/0 2px no-repeat;transition:background-size .35s var(--ease)} /* osuma-alue ≥ 44 px, alleviiva tekstin alla */
+.nav a:hover,.nav a:focus-visible{background-size:100% 2px}
+.btn{display:inline-block;font:600 18px/1 var(--body);padding:16px 24px;text-decoration:none;background:var(--bone);color:var(--night);clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.bar .btn{padding:14px 20px 14px 16px;font-size:18px}
+.bar.on-bone .btn,.under .btn,.next .btn{background:var(--night);color:var(--bone)}
+.nav a.btn{background:var(--bone);color:var(--night)}
+.bar.on-bone .nav a.btn{background:var(--night);color:var(--bone)}
+/* Ilman JS:ää valikkopainike on linkki alatunnisteen valikkoon (arvio 2p P5). */
+.js .nojs-menu,html:not(.js) button.burger{display:none!important}
+.nojs-menu{text-decoration:none}
+.burger{display:none;margin-left:auto;font:600 18px/1 var(--body);color:inherit;background:none;border:2px solid currentColor;padding:10px 14px}
+.sheet{position:fixed;inset:var(--bar) 0 0;z-index:29;overflow-y:auto;background:var(--night);color:var(--bone);display:flex;flex-direction:column;padding:12px var(--gut) 28px;font:600 28px/1 var(--body)}
+.sheet[hidden]{display:none}
+html.menu-open{overflow:hidden} /* tausta ei vieri avoimen valikon alla */
+.menu-open body{overflow:hidden}
+.sheet a{padding:14px 0;text-decoration:none}
+.sheet .btn{margin-top:12px;align-self:flex-start;font-size:24px;padding:16px 34px 16px 20px}
+.burger svg{stroke:currentColor;stroke-width:2.4;stroke-linecap:square;flex:none}
+.burger line{transform-box:view-box;transform-origin:12px 12px;transition:transform .25s cubic-bezier(.2,0,0,1)}
+.burger[aria-expanded="true"] line:first-child{transform:translateY(4px) rotate(45deg)}
+.burger[aria-expanded="true"] line:last-child{transform:translateY(-4px) rotate(-45deg)}
+@media (prefers-reduced-motion:reduce){.burger line{transition:none}}
+@media (max-width:767px){.nav{display:none}.burger{display:flex;align-items:center;gap:8px;min-height:44px}}
+
+/* Typografia */
+.t1{font:700 clamp(54px,7.4vw,118px)/.9 var(--head);margin:0 0 22px;letter-spacing:-.005em}
+.t2{font:700 clamp(44px,5.4vw,88px)/.92 var(--head);margin:0 0 18px}
+.lead{margin:0 0 26px;font-size:clamp(19px,1.5vw,22px);max-width:30ch}
+.wordmark{font:600 clamp(20px,2.4vw,36px)/1 var(--mark);letter-spacing:.16em;margin:0 0 clamp(18px,3vh,34px)}
+.go{font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat;padding-bottom:3px}
+
+/* Elokuvakokeilu: koko ruudun näyttämö, jota vierityksen mukainen kuvajono A → B → C ohjaa (elokuva.js).
+   Oletus = staattinen juliste C (ei JS:ää, vähennetty liike, heikko laite). */
+.mark{position:absolute;right:0;top:100%;margin-top:8px;font:500 15px/1.2 var(--body);color:var(--lead-n);white-space:nowrap}
+.hero.film{position:relative;background:#06080a;color:var(--bone)}
+.film .stage{position:relative;padding:calc(var(--bar) + 6vh) var(--gut) 56px}
+.film .moments{position:relative;display:grid;gap:clamp(18px,3vh,32px);max-width:min(760px,100%)}
+.film .moment .t1{margin:0}
+.film .moment p{margin:20px 0 0}
+.static .film .m-b .t1,.static .film .m-c .t1,html:not(.js) .film .m-b .t1,html:not(.js) .film .m-c .t1{font-size:clamp(36px,4.4vw,64px)}
+.film-box{position:relative;margin:40px 0 0 auto;width:min(100%,1100px);aspect-ratio:3/2}
+.film-box img,.film-box canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.film-box canvas{display:none}
+.film-mark{position:static;display:block;margin:10px 0 0 auto;width:max-content;max-width:100%;white-space:normal}
+
+/* Liiketila: tarra-näyttämö natiivin vierityksen päällä (ei scroll-jackia). Liike 0–85 %, sen jälkeen valmista näkymää noin 30 svh. */
+.js:not(.static) .hero.film{height:300svh}
+@media (max-aspect-ratio:11/10){.js:not(.static) .hero.film{height:260svh}}
+.js:not(.static) .film .stage{position:sticky;top:0;height:100svh;overflow:hidden;padding:0;display:block;background:radial-gradient(70% 70% at 62% 58%,#111417 0,#06080a 80%)}
+.js:not(.static) .film-box{position:absolute;margin:0;right:1vw;top:calc(50% + var(--bar) / 2);transform:translateY(-50%);width:min(66vw,(100svh - var(--bar)) * 1.5);
+  --fx:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);--fy:linear-gradient(transparent,#000 16%,#000 84%,transparent);
+  -webkit-mask:var(--fx),var(--fy);-webkit-mask-composite:source-in;mask:var(--fx),var(--fy);mask-composite:intersect} /* reunat liukuvat näyttämön taustaan */
+.js:not(.static) .film-box canvas{display:block;opacity:0;transition:opacity .4s linear}
+.js:not(.static) .film.ready canvas{opacity:1}
+.js:not(.static) .film-mark{position:absolute;right:var(--gut);top:auto;bottom:18px;margin:0}
+.js:not(.static) .moments{position:absolute;left:var(--gut);top:calc(var(--bar) + 12vh);width:min(34vw,560px);display:block}
+.js:not(.static) .moment{position:absolute;inset:0 0 auto;opacity:0;transform:translateY(24px);visibility:hidden;transition:opacity .6s var(--ease),transform .6s var(--ease),visibility 0s linear .6s}
+.js:not(.static) .moment.on{opacity:1;transform:none;visibility:visible;transition:opacity .9s var(--ease) .25s,transform .9s var(--ease) .25s,visibility 0s}
+/* Pysty (puhelin, pystytabletti): teksti ylös, kuva koko leveydeltä alas. */
+@media (max-aspect-ratio:11/10){
+  .js:not(.static) .film-box{right:auto;left:50%;top:60%;transform:translate(-50%,-50%);width:124vw}
+  .js:not(.static) .moments{top:calc(var(--bar) + 4svh);right:var(--gut);width:auto}
+}
+
+/* Tekstiliike 2: rivi nousee maskin alta. Tekstiliike 3: lista liukuu viillon suuntaan porrastettuna. */
+.js:not(.static) .rise{transform:translateY(.5em);opacity:0;transition:transform 1s var(--ease) calc(var(--i,0)*140ms),opacity .8s var(--ease) calc(var(--i,0)*140ms)}
+.js:not(.static) .now,.js:not(.static) .now li{transition:none!important}
+.js:not(.static) .rise.in{transform:none;opacity:1}
+.js:not(.static) .rise-list li{transform:translate(-.6em,.48em);opacity:0;transition:transform .9s var(--ease),opacity .7s var(--ease)}
+.js:not(.static) .rise-list.in li{transform:none;opacity:1}
+.rise-list li:nth-child(2){transition-delay:60ms}.rise-list li:nth-child(3){transition-delay:120ms}.rise-list li:nth-child(4){transition-delay:180ms}.rise-list li:nth-child(5){transition-delay:240ms}.rise-list li:nth-child(6){transition-delay:300ms}
+
+/* Viilto: yksi kirkas viiva, myöhemmin K-haara yläpalkissa. */
+.cut.fly{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:31;overflow:visible}
+.cut line{stroke:var(--cut);stroke-width:2.5;stroke-linecap:square}
+.cut.gone{display:none}
+html:not(.js) .cut.fly{display:none}
+.js:not(.static) .cut line[pathLength]{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s var(--ease) .15s forwards}
+.js:not(.static) [data-stepline]:not(.drawn) line[pathLength]{animation:none}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+
+/* Alasivujen ensimmäiset näkymät: kukin sivun omasta tehtävästä (2j). Ei koko ruudun korkeutta: sisältö alkaa heti. */
+.phero{background:var(--bone);color:var(--night);padding:calc(var(--bar) + clamp(40px,7vh,72px)) var(--gut) clamp(40px,6vh,72px)}
+.phero.night{background:var(--night);color:var(--bone)}
+.phero.night .lead{color:var(--lead-n)}
+.phero .lead{max-width:34ch}
+/* Palvelut: otsikko vasemmalla, palvelujen nimet oikealla hakemistona */
+.hakemisto{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:12px clamp(40px,6vw,120px);align-items:start}
+.svc{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:clamp(12px,2vh,22px)}
+.svc a{font:700 clamp(30px,3.2vw,48px)/1.05 var(--head);text-decoration:none;background:linear-gradient(var(--cut),var(--cut)) 0 100%/0 3px no-repeat;padding-bottom:4px;transition:background-size .35s var(--ease)}
+.svc a:hover,.svc a:focus-visible{background-size:100% 3px}
+/* Työprosessi: vaiheet nousevan viillon alla vasemmalta oikealle */
+.tl{position:relative;--h:clamp(150px,15vw,230px);height:calc(var(--h) + 1.6em);margin-top:clamp(28px,5vh,56px);font:700 clamp(22px,2.4vw,34px)/1 var(--head)}
+.tl>.cut{position:absolute;left:0;top:0;width:100%;height:var(--h);overflow:visible}
+.tl ol{list-style:none;margin:0;padding:0}
+.tl li{position:absolute;left:calc(var(--k) * 100%);top:calc((1 - var(--k)) * var(--h) + 14px);white-space:nowrap}
+.tl li:nth-child(2){--k:.25}.tl li:nth-child(3){--k:.5}.tl li:nth-child(4){--k:.75}.tl li:first-child{--k:0}
+.tl a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .35s var(--ease)}
+.tl a:hover,.tl a:focus-visible{background-size:100% 2px}
+/* Hinnat: kaksi hintaa rinnakkain typografisena taulukkona */
+.pp{display:grid;grid-template-columns:repeat(2,max-content);gap:32px clamp(56px,9vw,160px);align-items:start}
+.pp .t1{margin:0 0 14px}
+.pp .lead{max-width:26ch;margin:0}
+.num{display:inline-block;text-align:right;font-variant-numeric:tabular-nums}
+/* Yhteys: lomake heti ensimmäisessä näkymässä */
+.lomake-heti{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px clamp(40px,6vw,110px);align-items:start}
+.lomake-heti form.ask{margin-top:6px}
+.mail a{font-weight:600}
+@media (max-width:899px){.pp{grid-template-columns:minmax(0,1fr)}.hakemisto,.lomake-heti{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:767px){.tl{--h:150px}}
+
+/* Vaiheet viivan varrella */
+.stepline ol{list-style:none;margin:0;padding:0}
+.stepline li{position:absolute;font:700 clamp(24px,2.4vw,34px)/1 var(--head);white-space:nowrap}
+.stepline li a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .35s var(--ease)}
+.stepline li a:hover,.stepline li a:focus-visible{background-size:100% 2px}
+.stepline:not(.placed) li{position:static;display:inline-block;margin-right:1em}
+.js:not(.static) .stepline li{opacity:0;transform:translate(-.4em,.32em);transition:opacity .7s var(--ease),transform .9s var(--ease)}
+.js:not(.static) .stepline.in li{opacity:1;transform:none}
+.stepline li:nth-child(2){transition-delay:.12s}.stepline li:nth-child(3){transition-delay:.24s}.stepline li:nth-child(4){transition-delay:.36s}
+.stepline.mini{position:relative;max-width:620px;margin:28px 0 64px}
+.stepline.mini>.cut{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* 2c: leveällä vaiheviiva osion tyhjälle oikealle puoliskolle; vaiheet porrastuvat vasemmalta oikealle 1 → 4. */
+@media (min-width:900px){
+.steps-sec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,5vw,88px);align-content:start}
+.steps-sec>.t2{grid-column:1/-1}
+.steps-sec>.lead{grid-column:1;grid-row:2}
+.steps-sec>p:last-child{grid-column:1;grid-row:3;align-self:start}
+.steps-sec>.stepline.mini{grid-column:2;grid-row:2/5;margin:8px 0 40px;max-width:none}}
+
+/* Sisältöosiot luunvalkoisella. Kuvien kulmat leikataan samassa 39° kulmassa (64 px × 52 px). */
+.sec{position:relative;background:var(--bone);padding:clamp(48px,6.5vh,72px) var(--gut)} /* 2c: osioväli 198 → enintään 144 px */
+.sec .lead{color:var(--lead-b)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,88px);align-items:center}
+.split.flip .txt{order:2}
+.shot{margin:0;position:relative}
+.shot img,.join{display:block;width:100%;height:auto;clip-path:polygon(64px 0,100% 0,100% calc(100% - 52px),calc(100% - 64px) 100%,0 100%,0 52px)}
+/* 2m: kuva enintään 70 % ruudun korkeudesta: --r = lähteen leveys/korkeus (gen.py cap_css) */
+.shot img{max-width:calc(70svh * var(--r,99))}
+.shot.tall{width:100%;max-width:460px;justify-self:center}
+.shot .mark,.join .mark,.join+.mark{position:static;display:block;margin-top:10px;color:var(--lead-b);white-space:normal}
+.js:not(.static) .shot,.js:not(.static) .join{clip-path:polygon(0 0,0 0,-60% 100%,-60% 100%);transition:clip-path 1.2s var(--ease)}
+.js:not(.static) .shot.in,.js:not(.static) .join.in{clip-path:polygon(0 0,160% 0,100% 100%,-60% 100%)}
+.join-sec .txt{margin-bottom:40px}
+.join{position:relative;aspect-ratio:2200/1424;max-width:min(1100px,108svh)} /* 2m: ≤ 70 % ruudun korkeudesta */
+.join img{position:absolute;inset:0;width:100%;height:100%}
+.join .old{clip-path:polygon(0 0,89.95% 0,10.05% 100%,0 100%)}
+.join .new{clip-path:polygon(89.95% 0,100% 0,100% 100%,10.05% 100%)}
+.join .cut{position:absolute;inset:0;width:100%;height:100%}
+.join.small{max-width:640px}
+figure.join{margin:0}
+.join .mark{position:absolute;left:auto;right:0;top:100%}
+.join-sec figure.join{margin-bottom:40px}
+.need-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin:40px 0 0;max-width:1100px}
+.need-l dt{font:700 clamp(28px,2.8vw,42px)/1 var(--head);margin:0 0 8px}
+.need-l dd{margin:0;color:var(--lead-b)}
+/* 2n (arvio 2j, vika 8): palvelut yhtenä vertailuna ja yhdellä isolla demokuvalla, ei kuva/teksti-vuorottelua. */
+.cmp{list-style:none;margin:48px 0 0;padding:0;max-width:1180px}
+.cmp li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:6px clamp(24px,3vw,48px);align-items:baseline;padding:16px 0;scroll-margin-top:calc(var(--bar) + 24px)}
+.nm{font:700 22px/1.3 var(--body);margin:0} /* listan nimi: samaa tasoa kuin UKK-kysymys (21 px, ero < 1,1) ja ≥ 1,15 × leipä 19 px */
+.cmp p{margin:0}
+@media (min-width:900px){
+.cmp-sec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,5vw,88px);align-items:start}
+.cmp-sec>.cmp{grid-column:1/-1}}
+.mid{text-align:center}
+.mid .t2,.mid .lead{margin-left:auto;margin-right:auto}
+.mid .t2{max-width:18ch}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px 36px;margin:0}
+/* Prosessi: vaiheet kulkevat yhden kiinnitetyn kuvan ohi (natiivi vieritys, ei kaappausta). */
+.walk-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,88px);margin-top:28px}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{min-height:40svh;scroll-margin-top:calc(var(--bar) + 24px)}
+.steps li:last-child{min-height:min(31vw,70svh)} /* kuva pysyy kokonaan näkyvissä viimeisen vaiheen ajan */
+.steps p{margin:10px 0 0;max-width:34ch}
+.walk-stage{position:sticky;top:calc(var(--bar) + 32px);align-self:start;padding-bottom:40px}
+/* Prosessin lopetus UKK:n jälkeen: otsikko ja painike yhdellä rivillä, ilman viiltoa. */
+.close-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px}
+.close-row .t2{margin:0;max-width:16ch}
+.close-row p{margin:0}
+.end .t2{max-width:22ch} /* pidempi otsikko kahdelle riville (arvio 2p P7) */
+/* Lopetus: painike porrastuu oikealle ja viilto nousee 39° osion vasemmasta alakulmasta sen alakulmaan (site.js tarkentaa). */
+.end{--ml:clamp(40px,12vw,200px);padding-bottom:calc((var(--gut) + var(--ml)) * .81)}
+.end .btn{margin-left:var(--ml)}
+.end p:last-of-type{margin-bottom:0}
+.endcut{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.js:not(.static) .end:not(.drawn) .endcut line{animation:none}
+.stepline .n,.tl .n{font-size:max(18px,.6em);vertical-align:.3em;margin-right:.35em}
+.faq-sec{padding-top:0}
+.faq{max-width:860px;margin-top:24px}
+.faq details{border-top:1.5px solid rgba(11,12,14,.35)}
+.faq details:last-child{border-bottom:1.5px solid rgba(11,12,14,.35)}
+.faq summary{cursor:pointer;list-style:none;font:600 21px/1.3 var(--body);padding:20px 44px 20px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:18px;height:2px;background:currentColor;box-shadow:none;transform:translateY(-50%) rotate(-39deg);transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(0)}
+.faq details p{margin:0 0 22px;max-width:62ch;color:var(--lead-b)}
+.t3{font:700 clamp(34px,3.4vw,52px)/.95 var(--head);margin:0}
+form.ask{max-width:780px;margin-top:28px;display:grid;gap:22px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.f label{display:block;font:600 18px/1.3 var(--body);margin-bottom:8px}
+.f input,.f textarea{width:100%;font:400 18px/1.4 var(--body);padding:14px;border:2px solid var(--night);background:transparent;color:var(--night);border-radius:0}
+.f textarea{min-height:140px;resize:vertical}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:18px}
+.chk input{width:22px;height:22px;margin-top:3px;accent-color:var(--night)}
+form.ask .btn{justify-self:start;border:0;cursor:pointer;background:var(--night);color:var(--bone)}
+form.ask>p{margin:0;color:var(--lead-b)}
+.sec .btn,.end .btn{background:var(--night);color:var(--bone)}
+.foot{background:var(--bone);padding:40px var(--gut) 56px;color:var(--night)}
+.foot nav{display:flex;flex-wrap:wrap;gap:10px 28px;font:600 18px/1.3 var(--body);margin-bottom:18px}
+.foot nav a{text-decoration:none}
+.foot p{margin:0;max-width:62ch;color:var(--lead-b);font-size:18px}
+.can a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 3px no-repeat;transition:background-size .35s var(--ease)}
+.can a:hover,.can a:focus-visible{background-size:100% 3px}
+
+@media (max-width:899px){
+  .split{grid-template-columns:minmax(0,1fr)}
+  .split.flip .txt{order:0}
+  .need-l{grid-template-columns:minmax(0,1fr)}
+  .cmp li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .walk-in{grid-template-columns:minmax(0,1fr)}
+  .walk-stage{position:static;order:-1;padding-bottom:24px}
+  .close-row .t2{font-size:36px} /* lopetus ≤ 0,75 × hero puhelimella (page_hierarchy) */
+  .steps li,.steps li:last-child{min-height:0;padding-top:24px}
+}
+@media (max-width:767px){
+  .f2{grid-template-columns:minmax(0,1fr)}
+  .shot img,.join{clip-path:polygon(32px 0,100% 0,100% calc(100% - 26px),calc(100% - 32px) 100%,0 100%,0 26px)}
+  .t1{font-size:clamp(44px,12.4vw,60px)}
+  .mark{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Kuva, jonka kulmassa on sisältöä: oma reunaväri reunukseksi, jotta vino kulma leikkaa vain reunusta. */
+/* content-box: kuvasuhde pysyy samana ennen ja jälkeen latauksen (ei asettelun hyppäystä) */
+.shot.pad img{--p:clamp(18px,3vw,40px);box-sizing:content-box;width:calc(100% - 2 * var(--p));max-width:calc((70svh - 2 * var(--p)) * var(--r,99));padding:var(--p);background:var(--pad-bg)}
