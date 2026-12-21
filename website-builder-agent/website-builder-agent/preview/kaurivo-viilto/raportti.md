@@ -1,3 +1,54 @@
+# Kierros 15 – Viisto viilto, vaihe 2t: hero 178 svh (puhelin 158 svh)
+
+Tila: **HOLD.** Ei julkaisua eikä riippumatonta arviota.
+
+## 1. Mitä tehtiin
+- `site.css`: Animoidun heron korkeus on nyt 178 svh työpöydällä ja tabletilla (ennen 200 ja 260 svh) ja 158 svh puhelimella (ennen 200 svh). Tabletin oma 260 svh:n sääntö poistui, koska tabletti käyttää nyt samaa arvoa kuin työpöytä.
+- `hero.js`: Aikajana lasketaan alkuperäisen vierityspituuden mukaan: työpöytä ja tabletti 160/78 × nykyinen pituus, puhelin 100/58 × nykyinen pituus. Liike kestää siksi yhtä monta pikseliä kuin ennen. Puhelimen raja (767 px) on sama kuin CSS:ssä.
+- Muuta ei lisätty.
+
+## 2. Mitä havaittiin
+Näkyvä liike päättyy samaan kohtaan kuin ennen. Valmista vieritystä jää nyt 27–30 svh.
+
+| Leveys | Hero | Näkyvä liike päättyy | Valmis vieritys | Seuraavan osion yläreuna liikkeen lopussa |
+|---|---|---|---|---|
+| 390 px | 158 svh | 31 svh | 27 svh | 1069 px (ruutu 844) |
+| 768 px | 178 svh | 50 svh | 28 svh | 1312 px (ruutu 1024) |
+| 1024 px (vaaka) | 178 svh | 50 svh | 28 svh | 984 px (ruutu 768) |
+| 1100 px | 178 svh | 48 svh | 30 svh | 907 px (ruutu 700) |
+| 1440 px | 178 svh | 50 svh | 28 svh | 1153 px (ruutu 900) |
+| 1920 px | 178 svh | 50 svh | 28 svh | 1383 px (ruutu 1080) |
+
+- Seuraava osio on liikkeen päättyessä vielä kokonaan ruudun alapuolella kaikilla leveyksillä. Se ei siis peitä heron valmista näkymää liian aikaisin, vaan alkaa nousta vasta valmiin vierityksen aikana.
+
+## 3. Mitä testattiin
+- Heron aikajana 0,25 %:n välein leveyksillä 390, 768, 1024, 1100, 1440 ja 1920: viiva ei ylitä tekstiä millään leveydellä.
+- Tekstittömän hetken pikselikesto on ennallaan. Ero on enintään 1 px, mikä johtuu näytevälistä.
+
+| Leveys | Nyt | Ennen |
+|---|---|---|
+| 390 px | 17–32 px | 17–31 px |
+| 768 px | 30–62 px | 29–61 px |
+| 1024 px | 24–47 px | ei aiempaa mittausta |
+| 1100 px | 22–43 px | 21–42 px |
+| 1440 px | 28–55 px | 27–54 px |
+| 1920 px | 29–66 px | 29–65 px |
+
+- Näkyvän liikkeen loppukohta ja seuraavan osion paikka (`k15/m2/loppu.js`): taulukko kohdassa 2.
+- Päällekkäisyys: PASS, 0 päällekkäisyyttä, 2807 mittausta. Mittauksia on vähemmän kuin ennen, koska lyhyempi hero vaatii vähemmän vieritysaskelia.
+- Heikko laite: PASS kaikki.
+- Portit mittarina (17 kpl, porttikoodia ei muutettu): FAIL-määrät ovat samat kuin 2s:ssä kaikissa porteissa.
+  - Ainoa ero on experience-portin yksi b-rivi ("viewport ≤ N % empty at every scroll stop"). Rivi on yhä sama FAIL, mutta se luettelee nyt kaksi pysähdyskohtaa kolmen sijaan, koska lyhyempi hero tuottaa vähemmän pysähdyksiä.
+- Ei testattu: oikea laite, oikea näytönohjain ja ruudunlukija.
+
+## 4. Mitä jäi tekemättä
+- Omistajan päätöstä odottavat yhä K1, M5, M8, P1 ja `img/siru-vanha-c.webp`. Niihin ei koskettu.
+
+## 5. Suositus
+- Selaa hero läpi oikealla puhelimella ja tabletilla ja katso, tuntuuko 27–28 svh:n valmis vieritys riittävältä lepohetkeltä ennen seuraavaa osiota.
+
+---
+
 # Kierros 15 – Viisto viilto, vaihe 2s: työpöydän hero 260 → 200 svh
 
 Tila: **HOLD.** Ei julkaisua eikä riippumatonta arviota. Puhelimen ja tabletin heron korkeus on ennallaan.
