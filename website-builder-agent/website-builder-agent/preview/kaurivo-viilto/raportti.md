@@ -1,3 +1,52 @@
+# Kierros 15 – Viisto viilto, vaihe 2s: työpöydän hero 260 → 200 svh
+
+Tila: **HOLD.** Ei julkaisua eikä riippumatonta arviota. Puhelimen ja tabletin heron korkeus on ennallaan.
+
+## 1. Mitä tehtiin
+- `site.css`: Työpöydällä (≥ 1050 px) animoidun heron korkeus on nyt 200 svh (ennen 260 svh). Raja on sama kuin M7:n tablettiasettelun yläraja. Tabletin (768–1049 px) 260 svh ja puhelimen (≤ 767 px) 200 svh ovat ennallaan.
+- `hero.js`: Työpöydällä aikajana lasketaan vanhan vierityspituuden mukaan (nykyinen pituus × 1,6). Viilto, lento, puolikkaiden poistuminen, uuden tekstin tulo ja 3D-muutos kestävät siksi yhtä monta pikseliä kuin ennen, ja niiden keskinäinen järjestys on ennallaan.
+
+## 2. Mitä havaittiin
+- Aikajanan kaavan mukaan liike päättyy uudessa herossa 67 %:ssa (67 svh), ja valmista näkymää jää 33 svh.
+- Näkyvä liike päättyy kuitenkin jo 50 svh:ssa. Mittasin kohdan, jonka jälkeen kuvakaappaus ei enää muutu. Syy: hero3d.js:n inOut-käyrän loppu on niin pieni, ettei se muuta pikseleitä. Näin oli jo ennen muutosta (ennen noin 51 svh). Valmista näkymää jää siksi työpöydällä todellisuudessa 50 svh, ei tavoitteen 25–30 svh.
+- Mitatut luvut (näkyvä liike, sitten valmis vieritys):
+
+| Leveys | Hero | Näkyvä liike | Valmis vieritys |
+|---|---|---|---|
+| 1100, 1440, 1920 px | 200 svh | 50 svh | 50 svh (ennen 109 svh) |
+| 768 px | 260 svh, ei muutettu | 51 svh | 109 svh |
+| 390 px | 200 svh, ei muutettu | 32 svh | 68 svh |
+
+- Puhelimella ja tabletilla on yhtä lailla turhaa vieritystä. Tabletin tilanne on sama kuin työpöydän ennen muutosta. Korkeuksia en muuttanut, koska ohje oli kertoa mitattu luku ensin.
+
+## 3. Mitä testattiin
+- Heron aikajana 0,25 %:n välein leveyksillä 390, 768, 1100, 1440 ja 1920: viiva ei ylitä tekstiä millään leveydellä.
+- Tekstittömän hetken pikselikesto on ennallaan (pieni ero johtuu 0,25 %:n näytevälistä):
+
+| Leveys | Nyt | Ennen |
+|---|---|---|
+| 1100 px | 21–42 px | 22–41 px |
+| 1440 px | 27–54 px | 26–53 px |
+| 1920 px | 29–65 px | 31–64 px |
+| 390 ja 768 px | muuttumaton | |
+
+- Näkyvän liikkeen loppukohta (`k15/m2/loppu.js`, 2 %:n välein): taulukko yllä.
+- Päällekkäisyys: PASS, 0 päällekkäisyyttä, 2856 mittausta. Mittauksia on vähemmän kuin ennen (2901), koska lyhyempi hero vaatii vähemmän vieritysaskelia.
+- Heikko laite: PASS kaikki.
+- Portit mittarina (17 kpl, porttikoodia ei muutettu): FAIL-määrät ja -rivit ovat samat kuin 2r:ssä kaikissa porteissa.
+- Ei testattu: oikea laite, oikea näytönohjain ja ruudunlukija.
+
+## 4. Mitä jäi tekemättä
+- Tavoitetta 25–30 svh valmista näkymää ei saavutettu. Todellinen arvo on 50 svh.
+- Puhelimen ja tabletin korkeuksiin ei koskettu.
+
+## 5. Suositus
+Tavoite 25–30 svh saavutetaan kahdella tavalla:
+- Lyhennetään työpöydän heroa edelleen noin 175–180 svh:iin.
+- Tai rajataan aikajanan 3D-osuus näkyvän liikkeen mukaan.
+
+Samalla laskulla puhelin voisi olla noin 155–160 svh ja tabletti noin 175–180 svh. Nämä odottavat päätöstäsi.
+
 # Kierros 15 – Viisto viilto, vaihe 2r: heron välivaiheet (M2) ja 768 px:n hero (M7)
 
 Tila: **HOLD.** Ei julkaisua. Ei uutta riippumatonta arviota. Heron alkutila on ennallaan: uusi sivu on edessä alusta asti (omistajan valinta "Uusi edessä"). M5, K1 ja `img/siru-vanha-c.webp` ovat koskemattomia.
