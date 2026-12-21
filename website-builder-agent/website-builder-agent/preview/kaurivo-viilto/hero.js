@@ -9,6 +9,7 @@
   const svg = $('.cut.fly'), line = $('#cutline'), bar = $('#bar'), br = $('.logo .br'), wordmark = $('.wordmark');
   const clamp = v => Math.max(0, Math.min(1, v)), ease = t => 1 - Math.pow(1 - t, 3), inOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const isStatic = rm || !('IntersectionObserver' in window);
+  const desk = matchMedia('(min-width:1050px)'); // sama raja kuin site.cssin 200 svh:n työpöytäsääntö
 
   let W, H, C, ends, maxP = 0, landed = false, gl = null, opened = false;
 
@@ -45,8 +46,10 @@
 
   function update() {
     if (isStatic) { setLine(ends, 2.5); return; } // svg on heron sisällä, koordinaatit näyttämöön nähden
-    const top = hero.getBoundingClientRect().top, span = hero.offsetHeight - innerHeight;
-    maxP = Math.max(maxP, clamp(-top / span));
+    // 2s: työpöydän hero lyheni 260 → 200 svh (vierityspituus 160 → 100 svh). Aikajana lasketaan vanhan pituuden mukaan,
+    // joten liike kestää yhtä monta pikseliä kuin ennen ja päättyy uudessa herossa noin 67 %:ssa. Puhelin ja tabletti ennallaan.
+    const top = hero.getBoundingClientRect().top, span = hero.offsetHeight - innerHeight, den = desk.matches ? span * 1.6 : span;
+    maxP = Math.max(maxP, clamp(-top / den));
     // Järjestys: puolikkaat erilleen → viilto lähtee jo avautuessa ja lentää palkkiin → heti perään uusi teksti
     // (viiva ei koskaan ylitä tekstiä).
     // 2r (arvio 2p M2): puolikkaat ja lento lyhyemmiksi ja uusi teksti jo lennon loppuvaiheessa, jotta jokaisessa kohdassa on kuva ja teksti.
