@@ -1,3 +1,20 @@
+## Päätös 21.12.2026: Sirun demon ilme on oikea
+Omistaja päätti, että oikean Siru-demon (`demot/siru.html`) ilme on oikea. Kuva C ei vastaa sitä, joten se tehdään uudelleen. Pilotin juliste ja kuvajono käyttävät nykyistä kuvaa C siihen asti. Kuviin ei koskettu.
+
+**Uuden kuvan C sisältö demon mukaan** (mitattu demon ensimmäisestä näkymästä 1440 px:llä):
+- Nimi "Salonki Siru" isolla groteskilla (demo: Familjen Grotesk), keskitetty. Ei serifiä eikä alaotsikkoa.
+- Valikko: Palvelut, Varaa aika, Aukiolo.
+- Kaarikehyksinen kuva, jossa luumunvärinen tuoli ja suora peili vaalealla seinällä.
+- Kuvan alla rivi "Tänään suljettu, auki ti–la".
+- Värit: tausta #fbfbf9 (lähes valkoinen), teksti #231a26 (tumma luumu). "Varaa aika" -painike on kullankeltainen #e2b33c ja sen teksti tumma. Ei sinistä painiketta, koska sininen on Kaurivon oma viivaväri.
+- Ei hintoja, palveluluetteloa eikä muuta tekstiä, jota demossa ei ole.
+- Koko 2880 × 1920. Sama kamera, laite ja valaistus kuin kuvissa A ja B, jotta välikuvat voidaan tehdä myöhemmin.
+- Merkintää "Havainnekuva, kuvitteellinen yritys" ei tarvita kuvaan, koska sivu näyttää sen kuvan vieressä.
+
+Kun uusi kuva tulee, vaihdetaan `img/elokuva/alkuperaiset/c.webp` sekä siitä tehdyt `c-800`- ja `juliste`-versiot. Koodia ei tarvitse muuttaa.
+
+---
+
 # Elokuvakokeilu: hero kuvajonona (pilotti)
 
 Tila: **HOLD.** Tämä on pilotti, joka todistaa rakenteen. Laatua ei ole hyväksytty. Ei julkaisua, ei maksullisia kutsuja, ei riippumatonta arviota. `preview/kaurivo-viilto/` on ennallaan.
