@@ -1,3 +1,53 @@
+# Kierros 15 – Viisto viilto, vaihe 2r: heron välivaiheet (M2) ja 768 px:n hero (M7)
+
+Tila: **HOLD.** Ei julkaisua. Ei uutta riippumatonta arviota. Heron alkutila on ennallaan: uusi sivu on edessä alusta asti (omistajan valinta "Uusi edessä"). M5, K1 ja `img/siru-vanha-c.webp` ovat koskemattomia.
+
+## 1. Mitä tehtiin
+- **M2 (`hero.js`):** Heron aikajana on uudistettu. Ennen puolikkaat, viilto ja uusi teksti olivat yhtä aikajanaa, ja niiden väliin jäi pitkä tyhjä vaihe. Nyt:
+  - Puolikkaat lähtevät heti ja poistuvat ruudusta noin 13 %:ssa. Ne erkanevat viillosta kaksi kertaa nopeammin kohtisuoraan, jolloin liike on lähes pystysuora (vasen puolikas ylös, oikea alas). Näin kulmat eivät jää uuden tekstin päälle eikä H1 työnny ruudun sivureunan yli.
+  - Viilto lentää yläpalkin K:ksi välillä 0,5–3,2 %.
+  - Uusi teksti ("Sama yritys, uusi sivu.") pyyhkäistään esiin heti, kun viiva on yläpalkin tasolla ja puolikkaat ovat poistuneet tekstin päältä.
+  - Laatan 3D-muutos (vanha sivu kääntyy uudeksi) on erotettu omaksi käyräkseen välille 2–42 %. Se jatkuu uuden tekstin rinnalla, joten jokaisessa kohdassa on kuva, teksti ja käynnissä oleva muutos.
+  - Ilman 3D:tä juliste vaihtuu uuteen samalla käyrällä.
+- **M7 (`site.css` ja `parts/index-hero.html`):** Pystytabletilla (768–1049 px, kuvasuhde enintään 4/5) heroteksti ja laatta käyttävät koko leveyttä, kuten puhelimella. Laatan leveys 768 px:llä nousi 384 px:stä 676 px:iin. Julisteen `sizes`-arvo päivitettiin vastaamaan uutta leveyttä. Vaakatabletti ja työpöytä ovat ennallaan.
+- Vertailukuvat ovat kansiossa `vertailu/hero-2r/` (390, 768, 1440 px; ennen ja jälkeen kohdissa 0, 25, 30, 40, 50, 75, 100 %).
+
+## 2. Mitä havaittiin
+Kehykset heron vierityskohdissa, kun 3D on käytössä:
+
+| Kohta | 390 px | 768 px | 1440 px |
+|---|---|---|---|
+| 0 % | Tumma näyttö: KAURIVO, H1 "Näe uusi sivusi ennen kuin päätät.", johdanto ja painike. Laatassa uusi sivu edessä, vanha takana ja viilto halki. | Sama sisältö pinottuna koko leveydelle: H1 yhdellä rivillä, laatta 676 px leveä alhaalla. | H1 vasemmalla, laatta oikealla. |
+| 25 % | Vaalea pohja, yläpalkissa K-logo, H2 "Sama yritys, uusi sivu.", kuvaus ja linkki "Avaa esimerkkidemo". Laatta kääntyy uudeksi sivuksi, ja Salonki Sirun nimi ja kuva näkyvät. | Sama, laatta koko leveydellä. | Sama, teksti vasemmalla ja laatta oikealla. |
+| 50 % | Valmis näkymä: H2, kuvaus ja linkki. Laatassa uusi sivu suorana ja havainnekuvamerkintä. | Sama. | Sama. |
+| 75 % | Sama valmis näkymä. Mikään ei kelaudu takaisin. | Sama. | Sama. |
+| 100 % | Sama, ja heron jälkeinen osio alkaa nousta. | Sama. | Sama. |
+
+- **Ennen korjausta:** tekstitön jakso kattoi 26–54 % heron vieritysmatkasta, eli 236–403 px. 30–40 %:ssa ruudulla oli irrallisia mustia kolmioita ja leijuva viivanpätkä.
+- **Korjauksen jälkeen jäljellä oleva tekstitön hetki:** noin 1,8–3,8 % vieritysmatkasta (390 px: 17–31 px; 1440 px: 26–53 px; 1920 px: 31–64 px). Hetki osuu kohtaan, jossa vanha otsikko on juuri noussut pois ja viiva lentää yläpalkkiin. Ruudulla on silloin laatta ja havainnekuvamerkintä.
+- **Miksi hetkeä ei saatu kokonaan pois:** mittasin aikataulut, joissa uusi teksti tulee aiemmin. Niissä lentävä viiva ylittää joko vanhan tai uuden tekstin, ja päällekkäisyystarkistus estää sen. Valitsin aikataulun, jossa viiva ei koskaan ylitä tekstiä.
+- **Uusi havainto:** heron koko vierityskohtaus on nyt valmis noin 42 %:ssa. Loppu heron korkeudesta (260 svh) on valmista, liikkumatonta näkymää; ennen samaa näkymää oli noin 43 %. Puhelimella näkymä vierii valmiina pidempään kuin ennen. Heron korkeutta en muuttanut, koska sitä ei pyydetty.
+
+## 3. Mitä testattiin
+- **Heron aikajana** (`k15/m2/aika.js`, 0,25 %:n välein, 0–6 %): leveydet 390, 768, 1100, 1366, 1440 ja 1920. Viiva tekstin yli: 0 kaikilla leveyksillä. Tekstitön hetki on mitattu yllä. Työkalu tulostaa FAIL, koska se laskee jokaisen tekstittömän näytteen virheeksi. Tämä on oma mittarini, ei portti.
+- **Kehyskuvat** 390, 768 ja 1440 px:llä:
+  - kohdissa 0, 25, 50, 75 ja 100 %
+  - välivaiheet 1, 2, 3, 4, 5, 8 ja 10 %
+  - tarkistin kuvat itse.
+- **Päällekkäisyys** (`tools/paallekkaisyys.js`, kaikki sivut ja leveydet): PASS, 0 päällekkäisyyttä, 2901 mittausta.
+- **Heikko laite** (`k15/g5/heikko.js`): PASS kaikki. Vahva laite saa 3D:n; muisti 4 Gt, 4 ydintä, säästötila ja reduced motion saavat julisteen ja vaihdon; puuttuva deviceMemory saa 3D:n.
+- **Matkan pidentäminen 1,6-kertaiseksi kokeiltiin ensin ja hylättiin.** page_rules nousi 75 → 79: H1 päätyi ruudun oikean reunan yli, kun portti mittasi alkunäkymää vierityksen jälkeen. Pystysuoralla erkanemisella etusivun page_rules on 1 FAIL vähemmän kuin ennen (vanha "teksti katkeaa" -rivi poistui).
+- **Portit mittarina** (17 kpl, porttikoodia ei muutettu): FAIL-määrät ovat samat kuin ennen kaikissa porteissa, paitsi page_rules, joka parani 75 → 74. Uusia FAIL-rivejä ei tullut. text_stage-portin rivit eroavat vain 2q:ssa vaihdetun linkkitekstin osalta.
+- Ei testattu: oikea puhelin, oikea tabletti, oikea näytönohjain (3D ajettiin ohjelmistorenderöinnillä) ja ruudunlukija.
+
+## 4. Mitä jäi tekemättä
+- Tekstitön hetki (17–64 px vieritystä) jäi, koska viiva ei saa ylittää tekstiä.
+- Heron korkeutta ei lyhennetty.
+- K1, M5, M8 ja P1 sekä `img/siru-vanha-c.webp` odottavat omistajan päätöstä.
+
+## 5. Suositus
+Katso vertailukuvat `vertailu/hero-2r/`. Päätä sitten, lyhennetäänkö heron korkeutta (esimerkiksi 260 → 200 svh työpöydällä), jotta valmis näkymä ei viivy liian kauan. Sen jälkeen hero kannattaa tarkistaa oikealla puhelimella ja tabletilla.
+
 # Kierros 15 – Viisto viilto, vaihe 2q: arvion 2p itsenäiset viat
 
 Tila: **HOLD.** Ei julkaisua. Ei uutta riippumatonta arviota.
