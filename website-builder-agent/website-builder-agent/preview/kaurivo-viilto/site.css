@@ -268,6 +268,12 @@ form.ask>p{margin:0;color:var(--lead-b)}
   .slab{left:var(--gut);right:var(--gut);width:auto;top:calc(100svh - 44px)}
   .mark{font-size:14px}
 }
+/* 2r (arvio 2p M7): pystytabletilla hero pinotaan kuten puhelimella: teksti koko leveydelle, laatta koko leveydelle alas. */
+@media (min-width:768px) and (max-width:1049px) and (max-aspect-ratio:4/5){
+  .hero-text{width:auto;right:var(--gut)}
+  .hero-text .lead{max-width:34ch}
+  .slab{left:var(--gut);right:var(--gut);width:auto}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* Kuva, jonka kulmassa on sisältöä: oma reunaväri reunukseksi, jotta vino kulma leikkaa vain reunusta. */
 /* content-box: kuvasuhde pysyy samana ennen ja jälkeen latauksen (ei asettelun hyppäystä) */

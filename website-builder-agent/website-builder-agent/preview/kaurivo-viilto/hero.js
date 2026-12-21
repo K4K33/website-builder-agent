@@ -48,18 +48,21 @@
     const top = hero.getBoundingClientRect().top, span = hero.offsetHeight - innerHeight;
     maxP = Math.max(maxP, clamp(-top / span));
     // Järjestys: puolikkaat erilleen → viilto lähtee jo avautuessa ja lentää palkkiin → heti perään uusi teksti
-    // (viiva ei koskaan ylitä tekstiä; 2h: lento .30–.55, ennen .50–.75, jotta luupuoli ei jää tyhjäksi).
-    const s = inOut(clamp((maxP - .02) / .55)), f = innerWidth < 768 ? clamp((maxP - .28) / .17) : clamp((maxP - .3) / .25); // 2l: puhelimella lyhyempi lento, ettei ruutu jää tyhjäksi
+    // (viiva ei koskaan ylitä tekstiä).
+    // 2r (arvio 2p M2): puolikkaat ja lento lyhyemmiksi ja uusi teksti jo lennon loppuvaiheessa, jotta jokaisessa kohdassa on kuva ja teksti.
+    const s = ease(clamp((maxP - .01) / .12)), f = clamp((maxP - .005) / .027), g = inOut(clamp((maxP - .02) / .40)); // g: laatan 3D-muutos jatkuu uuden tekstin rinnalla
     const D = Math.hypot(W, H);
-    const off = (sg) => `translate3d(${(sg * (n[0] * .55 - dir[0] * .9) * D * s).toFixed(1)}px,${(sg * (n[1] * .55 - dir[1] * .9) * D * s).toFixed(1)}px,0)`;
+    // 2r: kohtisuora erkaneminen tuplana (1,1), jotta puolikkaiden kulmat väistyvät tekstin päältä ennen uutta tekstiä; pystysuunta, joten teksti ei työnny ruudun sivureunan yli
+    const off = (sg) => `translate3d(${(sg * (n[0] * 1.1 - dir[0] * .9) * D * s).toFixed(1)}px,${(sg * (n[1] * 1.1 - dir[1] * .9) * D * s).toFixed(1)}px,0)`;
     ha.style.transform = off(-1); hb.style.transform = off(1);
-    if (gl) gl.setProgress(s);
+    if (gl) gl.setProgress(g);
     bar.classList.toggle('on-bone', s > .45);
-    if (s > .7 && !opened) { opened = true; hero.classList.add('opened'); if (!gl) { const im = slab.querySelector('.poster'); im.srcset = im.srcset.replace(/poster-/g, 'poster-uusi-'); im.src = im.src.replace('poster-', 'poster-uusi-'); } } // ilman 3D:tä juliste vaihtuu uuteen sivuun
+    if (g > .7 && !opened) { opened = true; hero.classList.add('opened'); if (!gl) { const im = slab.querySelector('.poster'); im.srcset = im.srcset.replace(/poster-/g, 'poster-uusi-'); im.src = im.src.replace('poster-', 'poster-uusi-'); } } // ilman 3D:tä juliste vaihtuu uuteen sivuun
+    if (f >= .9 && s >= .55 && !under.classList.contains('in')) { under.classList.add('in'); under.inert = false; } // viiva on jo yläpalkin tasolla eivätkä puolikkaat peitä tekstiä
     if (landed) return;
     const st = stage.getBoundingClientRect(), from = ends.map((v, i) => v + (i % 2 ? st.top : st.left)), to = branch(), k = inOut(f);
     setLine(from.map((v, i) => v + (to[i] - v) * k), 2.5 - k * .5);
-    if (f >= 1) { landed = true; svg.classList.add('gone'); bar.classList.add('landed', 'pop'); under.classList.add('in'); under.inert = false; }
+    if (f >= 1) { landed = true; svg.classList.add('gone'); bar.classList.add('landed', 'pop'); }
   }
   function setLine(c, w) { line.setAttribute('x1', c[0]); line.setAttribute('y1', c[1]); line.setAttribute('x2', c[2]); line.setAttribute('y2', c[3]); line.style.strokeWidth = w; }
 
