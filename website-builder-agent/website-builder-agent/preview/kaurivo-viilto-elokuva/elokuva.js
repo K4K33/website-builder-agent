@@ -1,7 +1,7 @@
 // Elokuvakokeilu: vierityksen mukainen kuvajono A → B → C tarra-näyttämön canvasilla.
 // Natiivi vieritys; GSAP ScrollTrigger (vendor/) vain mittaa etenemän. Etenemä kulkee yhteen suuntaan (ei takaisinkelausta, experience a).
 // Kuvajono ja GSAP ladataan vasta sivun latauksen jälkeen; heikko laite, saveData ja vähennetty liike saavat julisteen C.
-// C = Sirun demon kaappaus alkuperäisen C:n näytöllä (tools/liita-siru.py); alkuperäinen C on muuttamaton kansiossa alkuperaiset/.
+// C = Sirun demon kaappaus C:n tyhjällä näytöllä (tools/liita-siru.py); kuva C on muuttamaton kansiossa alkuperaiset/.
 (() => {
   const d = document.documentElement, hero = document.querySelector('.hero.film'), bar = document.getElementById('bar');
   if (!hero) return;
@@ -12,9 +12,9 @@
 
   // Kuva A on jo ladattu ensikuva (.poster): sama elementti piirretään canvasille, joten A:ta ei haeta toista kertaa.
   const poster = [...hero.querySelectorAll('.poster')].find(i => i.currentSrc || i.srcset);
-  // Muut avainkuvat. Kun oikeat välikuvat tulevat, ne lisätään tähän listaan järjestyksessä; piirto pysyy samana.
-  const phone = matchMedia('(max-width:767px)').matches;
-  const FRAMES = ['b', 'c'].map(k => phone ? `img/elokuva/${k === 'c' ? 'c-siru' : k}-800.webp` : (k === 'c' ? 'img/elokuva/c-siru.webp' : `img/elokuva/alkuperaiset/${k}.webp`));
+  // Muut kuvat samassa leveydessä ja muodossa (AVIF tai WebP) kuin selaimen valitsema A, jotta terävyys ei vaihdu kesken liikkeen.
+  // Välikuvat lisätään tähän järjestyksessä, kun omistaja toimittaa ne; silloin avainkuvat b ja c-siru ladataan ensin ja puhelimen raja 180 kt tarkistetaan uudelleen.
+  const FRAMES = () => ['b', 'c-siru'].map(k => `img/elokuva/${k}-${poster.currentSrc.match(/-(\d+\.\w+)$/)[1]}`);
   // Kuvajonon kohta etenemän mukaan: A pysyy 0–15 %, A→B 15–45 %, B pysyy 45–55 %, B→C 55–85 %, C pysyy loppuun.
   const KEYS = [[0, 0], [.15, 0], [.45, 1], [.55, 1], [.85, 2], [1, 2]];
   const frameAt = p => { for (let i = 1; i < KEYS.length; i++) if (p <= KEYS[i][0]) { const [p0, f0] = KEYS[i - 1], [p1, f1] = KEYS[i]; const t = (p - p0) / (p1 - p0 || 1); return f0 + (f1 - f0) * (t * t * (3 - 2 * t)); } return 2; };
@@ -39,7 +39,7 @@
     const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
     Promise.all([
       load('vendor/gsap.min.js').then(() => load('vendor/ScrollTrigger.min.js')),
-      Promise.all([poster.decode().then(() => poster), ...FRAMES.map(src => { const im = new Image(); im.src = src; return im.decode().then(() => im); })])
+      Promise.all([poster.decode().then(() => poster), ...FRAMES().map(src => { const im = new Image(); im.src = src; return im.decode().then(() => im); })])
     ]).then(([, ims]) => {
       bmp = ims; const gsap = window.gsap; gsap.registerPlugin(window.ScrollTrigger);
       const st = { p: 0 };

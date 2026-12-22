@@ -80,7 +80,7 @@ html.menu-open{overflow:hidden} /* tausta ei vieri avoimen valikon alla */
 @media (max-aspect-ratio:11/10){.js:not(.static) .hero.film{height:260svh}}
 .js:not(.static) .film .stage{position:sticky;top:0;height:100svh;overflow:hidden;padding:0;display:block;background:radial-gradient(70% 70% at 62% 58%,#111417 0,#06080a 80%)}
 .js:not(.static) .film-box{position:absolute;margin:0;right:1vw;top:calc(50% + var(--bar) / 2);transform:translateY(-50%);width:min(66vw,(100svh - var(--bar)) * 1.5);
-  --fx:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);--fy:linear-gradient(transparent,#000 16%,#000 84%,transparent);
+  --fx:linear-gradient(90deg,transparent,#000 6.5%,#000 93.5%,transparent);--fy:linear-gradient(transparent,#000 16%,#000 84%,transparent);
   -webkit-mask:var(--fx),var(--fy);-webkit-mask-composite:source-in;mask:var(--fx),var(--fy);mask-composite:intersect} /* reunat liukuvat näyttämön taustaan */
 .js:not(.static) .film-box canvas{display:block;opacity:0;transition:opacity .4s linear}
 .js:not(.static) .film.ready canvas{opacity:1}

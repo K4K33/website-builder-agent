@@ -158,12 +158,13 @@ page('index.html', 'Kaurivo – näe uusi sivusi ennen kuin päätät',
      early_head='''
 <script>
 // Elokuva: liike (ensikuva A) vai juliste C päätetään kerran ennen kuin kuvaa haetaan; esilataus vain valitulle kuvalle. Heikko laite ei hae kuvaa A.
+// Ydinmäärä ratkaisee vain, kun selain kertoo myös muistin: Safari ilmoittaa iPhonessa aina 2 ydintä, vaikka laite on nopea.
 (() => { const d = document.documentElement, n = navigator, c = n.connection || {};
-  const s = matchMedia('(prefers-reduced-motion: reduce)').matches || (n.deviceMemory && n.deviceMemory <= 4) || (n.hardwareConcurrency && n.hardwareConcurrency <= 4) || c.saveData || !('IntersectionObserver' in window);
+  const s = matchMedia('(prefers-reduced-motion: reduce)').matches || (n.deviceMemory && n.deviceMemory <= 4) || (n.deviceMemory && n.hardwareConcurrency <= 4) || c.saveData || !('IntersectionObserver' in window);
   if (s) d.classList.add('static');
-  const l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high';
+  const l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high'; l.type = 'image/avif'; // ilman AVIF-tukea selain ohittaa esilatauksen ja hakee WebP:n heron picture-elementistä
   l.imageSizes = s ? '(max-aspect-ratio: 11/10) 100vw, 64vw' : '(max-aspect-ratio: 11/10) 124vw, 64vw';
-  l.imageSrcset = s ? 'img/elokuva/juliste-siru-800.webp 800w, img/elokuva/juliste-siru-1248.webp 1248w' : 'img/elokuva/a-800.webp 800w, img/elokuva/a-juliste-1248.webp 1248w';
+  l.imageSrcset = [800, 1248].map(w => `img/elokuva/${s ? 'juliste-siru' : 'a'}-${w}.avif ${w}w`).join();
   document.head.append(l); })();
 </script>''',
      extra_head='\n<link rel="preload" href="fonts/panchang-600.woff2" as="font" type="font/woff2" crossorigin>\n<meta name="claude:search" content="Kaurivon oma sivusto, elokuvakokeilu: vierittäessä suljettu lasilevy avautuu kerroksiksi ja kokoutuu kuvitteellisen kampaamon uudeksi sivuksi. Alasivuilla palvelut, työprosessi, hinnat ja yhteydenotto.">',

@@ -1,3 +1,40 @@
+# Elokuvakokeilu, kierros 5: omistajan uudet A, B ja C
+
+Tila: **HOLD.** Ei julkaisua eikä riippumatonta arviota. Yksityinen kokeiluversio: https://claude.ai/artifact/F6N65S8Y3WnhSvuDoGXbto
+
+## 1. Mitä tehtiin
+- **Uudet kuvat** (1248 × 832) ovat muuttamattomina kansiossa `img/elokuva/alkuperaiset/`. Edelliset on siirretty kansioon `alkuperaiset/pilotti-1/`.
+- **C-liitos** (`tools/liita-siru.py`): demo piirretään tyhjälle näytölle. C:n oma heijastus erotetaan kermasta ja lisätään demon päälle valona. Kerma korvautuu demon valkoisella. Näytön ulkopuoli on pikselilleen alkuperäinen ennen pakkausta. Vertailu: `vertailu/c-liitos-k5.webp`.
+- **Painorajat** (`tools/kehykset.py`, `gen.py`, `elokuva.js`): AVIF ja WebP-varaversio, leveydet 800 ja 1248 px. B ja C haetaan samassa leveydessä ja muodossa kuin selaimen valitsema A. Skripti kaatuu, jos jono ylittää 180 kt.
+- **Ei ylösskaalausta:** suurin tiedosto on alkuperäinen 1248 px. Siksi 2x-näytölle ei ole omaa kokoa.
+- **iPhone-korjaus:** heikon laitteen ehto katsoi ydinmäärää (enintään 4). Lähteiden mukaan Safari ilmoittaa iPhonessa enintään 2 ydintä, joten iPhone olisi saanut pelkän pysäytyskuvan. Ydinmäärä ratkaisee nyt vain, kun selain kertoo myös muistin.
+- **Reunahäivytys** kavennettu 14 %:sta 6,5 %:iin, koska se harmaannutti näytön vasemman ja oikean kulman.
+
+## 2. Levyn paikka
+Vaihekorrelaatio viidestä rungon kohdasta: suurin ero A–B ja A–C on 0,07 px. Levy on samassa paikassa.
+
+## 3. Mittaukset (150 ms, 1,6 Mbit/s, CPU 4x)
+| Näkymä | Kuvajono (raja) | Ensilataus (raja 100) | Liike valmis (raja) |
+|---|---|---|---|
+| 390, 1x | 42 kt (180) | 89 kt | 2,3 s (3 s) |
+| 390, 3x | 106 kt (180) | 99,6 kt | 2,6 s (3 s) |
+| 1440, 1x | 106 kt (400) | 99,6 kt | 2,7 s (4 s) |
+| 1440, 2x | 106 kt (900) | 99,6 kt | 2,7 s |
+
+- **Pysäytyskuvaversio** (heikko laite, saveData, vähennetty liike) ylittää 100 kt: 189 kt puhelimella, 258 kt työpöydällä. Herokuva on 10–20 kt. Loput tulevat Satoshi-fontista ja seuraavan osion demokuvasta, jonka selain hakee ennakkoon, koska hero on lyhyt. Tätä ei ole aiemmin mitattu.
+
+## 4. Testattu
+- 17 porttia: samat FAIL-rivit kuin kierroksella 4. Yksi uusi rivi (`hinnat.html@1440`, tekstin peittävyys) ei toistunut kahdessa uusinta-ajossa. `demo_variety` PASS.
+- Heikko laite 16/16 (uutena iPhone-tapaus), kuva A kerran 6/6, WebP-varaversio 390 ja 1440, päällekkäisyys 0 / 2861.
+- Ei testattu: oikea iPhone tai Android, Safari, Firefox, ruudunlukija. Artifactia ei ole avattu selaimessa, vain sen tiedostot on tarkistettu.
+
+## 5. Jäi
+- Liike A → B → C on ristikuva, koska välikuvia ei ole. 11 kuvan jonolle puhelimen raja 180 kt pitää mitata uudelleen.
+- 1248 px venyy 2x- ja 3x-näytöllä, joten kuva on niillä pehmeämpi kuin tekstit.
+- `c-800.webp`, `juliste-800.webp` ja `juliste-1248.webp` ovat käyttämättömiä vanhoja tiedostoja. Niitä ei poistettu.
+
+---
+
 # Elokuvakokeilu, kierros 4: uusi C-liitos hyväksytystä ensinäkymästä
 
 Tila: **HOLD.** Omistaja hyväksyi Sirun demon uuden ensinäkymän 22.12.2026. Omistaja hyväksyi myös tämän C-liitoksen pilottiin, kunnes uudet kuvat tulevat. Ei julkaisua eikä riippumatonta arviota.
