@@ -1,3 +1,19 @@
+# Etusivun loppu työpöydällä: kaksi ehdotusta, odottaa omistajan valintaa
+
+Sivustoa ei muutettu. Kuva: `vertailu/etusivun-loppu-1440.webp`. Tekstit ja linkit ennallaan, muutos koskisi vain leveyksiä ≥ 900 px.
+
+- **A (suositus):** "Demo ensin" ja "Pyydä oma demo" yhdeksi sommitelmaksi. Sama viiva lähtee Pyydä demo -painikkeesta ja nousee vaiheiden 1–4 läpi.
+- **B:** osiot erikseen, "Pyydä oma demo" tummalla pohjalla koko leveydellä.
+
+| 1440 px | Nyt | A | B |
+|---|---|---|---|
+| Lopun korkeus alatunnisteineen | 1389 px | 879 px | 1172 px |
+| Tyhjää viimeisessä näkymässä (experience b, raja 70 %) | 93 % | 84 % | 91 % |
+
+Kumpikaan ei alita tyhjyyden rajaa. Molemmat toisivat composition-porttiin 3 uutta FAIL-riviä (osion yläväli: A:ssa osiot ovat limittäin, B:ssä tumma pohja alkaa heti); ne pitää ratkaista toteutuksessa. Mitattu etusivulta leveyksillä 1100, 1440 ja 1920: composition, page_hierarchy, layout_rules sekä experience b, c, e, f, i, j, k.
+
+---
+
 # Kierros 9: puhelimen osio-otsikot 36 px
 
 **Omistajan valinta 22.12.2026: "Valitse C, 36 px".** Kaikki osio-otsikot, UKK-otsikko ja etusivun heron toinen ja kolmas teksti ovat alle 768 px:n leveydellä 36 px. Pääotsikko on ennallaan (48 px leveydellä 390). Tabletti ja työpöytä eivät muuttuneet.
