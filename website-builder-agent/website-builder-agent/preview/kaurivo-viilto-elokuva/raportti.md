@@ -1,3 +1,37 @@
+# Elokuvakokeilu, kierros 6: ensilataus alle 100 kt
+
+Tila: **HOLD.** Ei julkaisua eikä riippumatonta arviota.
+
+## Oikaisu kierroksiin 3–5
+Liikeversion ensilataukseksi ilmoitettiin 99–100 kt. **Luku oli väärä.** Mittari luki tavut siinä järjestyksessä kuin tapahtumat saapuivat, ja leipätekstin fontti (Satoshi, 42 kt) jäi pois. Aikaleimoista mitattuna fontti valmistui aina ennen load-tapahtumaa, eli todellinen luku oli 131–141 kt.
+
+## Mitä tehtiin
+- **Latausjärjestys etusivulla** (`gen.py`): Satoshi ja pysäytyskuvaversion seuraavan osion kuva haetaan vasta ensinäkymän jälkeen. Siihen asti leipäteksti näkyy järjestelmäfontilla. Samalla käynnillä toisella kerralla ne haetaan heti. Ilman JavaScriptiä mikään ei muutu.
+- **Kevennys** (`tools/kehykset.py`): kuva A 18 → 14 kt ja pysäytyskuva 20 → 15 kt (AVIF, 1248 px).
+- **Pysyvä tarkistus:** `tools/ensilataus.js` mittaa aikaleimoista ja kaatuu, jos raja ylittyy.
+- Fonttia ei pienennetty, koska Fontsharen lisenssi kieltää osajoukotuksen.
+
+## Mitattu (150 ms, 1,6 Mbit/s, CPU 4x, ei palvelimen pakkausta)
+| Versio | Ennen | Nyt | load ennen → nyt |
+|---|---|---|---|
+| Liike, puhelin 1x | 130,8 kt | 88,7 kt | 1,1 → 0,9 s |
+| Liike, puhelin 3x ja työpöytä | 141,4 kt | 96,2 kt | 1,2 → 0,9 s |
+| Pysäytyskuva, puhelin 1x | 189,3 kt | 89,3 kt | 1,4 → 0,9 s |
+| Pysäytyskuva, työpöytä | 257,7 kt | 96,6 kt | 1,8 → 0,9 s |
+
+- Kokonaismäärä pieneni vain 1–5 kt: fontti ja kuva ladataan yhä, mutta ensinäkymän jälkeen.
+- Liike valmis 2,3–2,7 s (rajat 3 s ja 4 s). LCP noin 0,8 s, CLS ≤ 0,001.
+
+## Testattu
+- 17 porttia: samat FAIL-rivit kuin kierroksella 4. `demo_variety` PASS. Heikko laite 16/16, kuva A kerran 6/6, WebP-varaversio, päällekkäisyys 0 / 2861.
+- Ei testattu: oikea laite, Safari, Firefox. WebP-varaversion ensilatausta ei mitattu erikseen.
+
+## Jäi
+- WebP-pysäytyskuva (vain selain ilman AVIF-tukea tai JavaScriptiä) on näkyvästi pehmeämpi pakkauksen takia.
+- Logon tekstin fontti (Panchang, 20 kt) ladataan vain sanaa KAURIVO varten. Sen korvaaminen SVG-logolla säästäisi noin 20 kt joka sivulla.
+
+---
+
 # Elokuvakokeilu, kierros 5: omistajan uudet A, B ja C
 
 Tila: **HOLD.** Ei julkaisua eikä riippumatonta arviota. Yksityinen kokeiluversio: https://claude.ai/artifact/F6N65S8Y3WnhSvuDoGXbto

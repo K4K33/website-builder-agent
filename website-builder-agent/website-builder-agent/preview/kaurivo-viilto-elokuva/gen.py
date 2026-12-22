@@ -162,12 +162,16 @@ page('index.html', 'Kaurivo – näe uusi sivusi ennen kuin päätät',
 (() => { const d = document.documentElement, n = navigator, c = n.connection || {};
   const s = matchMedia('(prefers-reduced-motion: reduce)').matches || (n.deviceMemory && n.deviceMemory <= 4) || (n.deviceMemory && n.hardwareConcurrency <= 4) || c.saveData || !('IntersectionObserver' in window);
   if (s) d.classList.add('static');
+  // ladattu: leipätekstin fontti ja pysäytyskuvaversion seuraava kuva haetaan vasta ensinäkymän jälkeen; samalla käynnillä ne ovat jo välimuistissa.
+  const go = () => d.classList.add('ladattu');
+  try { if (sessionStorage.ladattu) go(); } catch {}
+  addEventListener('load', () => { go(); try { sessionStorage.ladattu = 1; } catch {} });
   const l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high'; l.type = 'image/avif'; // ilman AVIF-tukea selain ohittaa esilatauksen ja hakee WebP:n heron picture-elementistä
   l.imageSizes = s ? '(max-aspect-ratio: 11/10) 100vw, 64vw' : '(max-aspect-ratio: 11/10) 124vw, 64vw';
   l.imageSrcset = [800, 1248].map(w => `img/elokuva/${s ? 'juliste-siru' : 'a'}-${w}.avif ${w}w`).join();
   document.head.append(l); })();
 </script>''',
-     extra_head='\n<link rel="preload" href="fonts/panchang-600.woff2" as="font" type="font/woff2" crossorigin>\n<meta name="claude:search" content="Kaurivon oma sivusto, elokuvakokeilu: vierittäessä suljettu lasilevy avautuu kerroksiksi ja kokoutuu kuvitteellisen kampaamon uudeksi sivuksi. Alasivuilla palvelut, työprosessi, hinnat ja yhteydenotto.">',
+     extra_head='\n<style>.js:not(.ladattu){--body:system-ui,sans-serif}.js.static:not(.ladattu) .shot img{display:none}.js.static:not(.ladattu) .shot picture{display:block;aspect-ratio:var(--r);max-width:calc(70svh * var(--r))}</style>\n<link rel="preload" href="fonts/panchang-600.woff2" as="font" type="font/woff2" crossorigin>\n<meta name="claude:search" content="Kaurivon oma sivusto, elokuvakokeilu: vierittäessä suljettu lasilevy avautuu kerroksiksi ja kokoutuu kuvitteellisen kampaamon uudeksi sivuksi. Alasivuilla palvelut, työprosessi, hinnat ja yhteydenotto.">',
      scripts='<script src="site.js" defer></script>\n<script src="elokuva.js" defer></script>')
 
 # ---------------- palvelut ----------------
