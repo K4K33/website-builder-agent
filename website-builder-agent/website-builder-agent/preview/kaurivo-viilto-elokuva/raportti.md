@@ -1,3 +1,17 @@
+# Otsikkovertailu puhelimelle: odottaa omistajan valintaa
+
+Sivustoa ei muutettu. Kuvat: `vertailu/otsikot-{index,palvelut,hinnat}-390.webp` (etusivun kuvasta puuttuu hero). Pääotsikko on kaikissa 48 px.
+
+| | Osio-otsikot | UKK-otsikko | FAIL-rivit 390 px (page_hierarchy + typography_hierarchy + composition) |
+|---|---|---|---|
+| A, nyt | 44 px | 34 px | 28 |
+| B | 38 px | 28 px | 25 |
+| C, suositus | 36 px | 36 px | 7 |
+
+C:n seitsemän riviä eivät johdu osio-otsikoiden koosta. Mitattu vain leveydellä 390 px ja vain näillä kolmella portilla.
+
+---
+
 # Kierros 8: porttien FAIL-rivien läpikäynti
 
 Tila: **HOLD.** Ei julkaisua eikä riippumatonta arviota. Portteihin ei koskettu.
