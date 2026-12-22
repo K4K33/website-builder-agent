@@ -1,3 +1,45 @@
+# Kierros 8: porttien FAIL-rivien läpikäynti
+
+Tila: **HOLD.** Ei julkaisua eikä riippumatonta arviota. Portteihin ei koskettu.
+
+## Korjattu
+1. **Pakollinen merkintä "Havainnekuva, kuvitteellinen yritys" ei näkynyt** Työprosessi- ja Yhteys-sivujen vertailukuvissa millään leveydellä. Se oli koodissa, mutta kuvan rajaus (`clip-path`) leikkasi sen pois. Näkyy nyt myös vähennetyllä liikkeellä ja ilman JavaScriptiä. Uusi tarkistus `tools/merkinnat.js` vertaa ruudun pikseleitä: ennen 18 FAIL, nyt kaikki PASS.
+2. Palvelut puhelimella: "-vertailu" katkesi väliviivan kohdalta kahdelle riville.
+3. Palvelut: liian suuri väli ennen "Jokaiseen demoon yksi oma toiminto" -osiota (126 → 110 px).
+4. Etusivun pysäytyskuvaversio: otsikko oli kiinni kuvan merkinnässä. Portit eivät tätä huomanneet; väliä lisättiin 28 px.
+
+Sama merkintävika on koodin perusteella myös vanhassa `preview/kaurivo-viilto/`-versiossa. Siihen ei koskettu.
+
+## Rivit: 425 → 417
+Kahdeksan riviä poistui, uusia ei tullut. Jäljelle jääneet 417 riviä luokiteltuna:
+
+| Luokka | Rivejä | Mitä |
+|---|---|---|
+| Suunnitteluvalinta, omistaja päättää | 238 | otsikkokoot 94, väljyys 67, tekstin määrä 51, liikkeen kestot 24, muut 2 |
+| Väärä hälytys | 125 | ks. alla |
+| Puuttuva kirjaus | 48 | `data-depicts` 18, hero-DNA, `data-relates` ja väriroolit 18, design-notes 12 |
+| Rajatapaus | 6 | yhdestä kahdeksaan pikseliä yli tai alle rajan |
+
+Väärät hälytykset:
+- nav_menu 48: hampurilaista haetaan leveyksiltä 768 ja 1440, joilla on hyväksytty linkkirivi.
+- experience b 30: viistottu painike ja kuva luetaan keskeneräiseksi paljastukseksi. Joukossa on kolme havaintoa vaiheen otsikosta, joka ei ollut vielä tullut esiin ruudun alareunassa.
+- page_rules 24: "Siirry sisältöön" -ohituslinkki luetaan toiseksi painiketekstiksi.
+- experience e 12: demokuvan kehyksen väri luetaan osion taustaksi.
+- composition 9: viiltoviiva, kiinnitetty kuva ja suljetut UKK-vastaukset sotkevat välin mittauksen.
+- page_rules 2: tyhjä tekstikenttä luetaan aukoksi.
+
+## Omistajan päätettävät
+- **Otsikkokoot (94).** Puhelimella pääotsikko on 48 px ja osio-otsikot 44 px, eli lähes samat. Hierarkia on heikko, ja tämä on aito suunnitteluheikkous. Suositus: pienemmät osio-otsikot puhelimella.
+- **Väljyys (67).** Työpöydällä etusivun kaksi viimeistä osiota ovat 90–96 % tyhjiä.
+- **Tekstin määrä (51).** Esimerkiksi etusivulla kuuden kohdan lista, raja 4.
+- **Liikkeen kestot (24).** 0,7–1,2 s; sivuston suunnitelmassa on kolme tekstiliikettä, portti sallii yhden.
+
+## Testattu
+- 17 porttia, `demo_variety` PASS, heikko laite 16/16, päällekkäisyys 0 / 2874, ensilataus 10/10 (71–83 kt), merkinnät kaikilla viidellä sivulla kolmella leveydellä ja kolmessa tilassa.
+- Ei testattu: oikea laite, Safari, Firefox. Luokittelu on tekijän oma, ei riippumaton arvio.
+
+---
+
 # Elokuvaversio on Kaurivon varsinainen sivusto
 
 **Omistajan päätös 22.12.2026: "Valitse elokuvaversio".** Jatkotyö tehdään tähän kansioon. `preview/kaurivo-viilto/` (3D-versio) ja vanhemmat versiot säilyvät koskemattomina. Tila on yhä **HOLD**: valinta ei ole julkaisulupa.

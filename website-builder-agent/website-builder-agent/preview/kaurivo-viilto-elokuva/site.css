@@ -71,7 +71,7 @@ html.menu-open{overflow:hidden} /* tausta ei vieri avoimen valikon alla */
 .film-box{position:relative;margin:40px 0 0 auto;width:min(100%,1100px);aspect-ratio:3/2}
 .film-box img,.film-box canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .film-box canvas{display:none}
-.film-mark{position:static;display:block;margin:10px 0 0 auto;width:max-content;max-width:100%;white-space:normal}
+.film-mark{position:static;display:block;margin:10px 0 28px auto;width:max-content;max-width:100%;white-space:normal}
 
 /* Liiketila: tarra-näyttämö natiivin vierityksen päällä (ei scroll-jackia). Liike 0–85 %, sen jälkeen valmista näkymää noin 30 svh. */
 .js:not(.static) .hero.film{height:300svh}
@@ -165,20 +165,22 @@ html:not(.js) .cut.fly{display:none}
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,88px);align-items:center}
 .split.flip .txt{order:2}
 .shot{margin:0;position:relative}
-.shot img,.join{display:block;width:100%;height:auto;clip-path:polygon(64px 0,100% 0,100% calc(100% - 52px),calc(100% - 64px) 100%,0 100%,0 52px)}
+.join{display:block;width:100%}
+.shot img{display:block;width:100%;height:auto;clip-path:polygon(64px 0,100% 0,100% calc(100% - 52px),calc(100% - 64px) 100%,0 100%,0 52px)}
 /* 2m: kuva enintään 70 % ruudun korkeudesta: --r = lähteen leveys/korkeus (gen.py cap_css) */
 .shot img{max-width:calc(70svh * var(--r,99))}
 .shot.tall{width:100%;max-width:460px;justify-self:center}
 .shot .mark,.join .mark,.join+.mark{position:static;display:block;margin-top:10px;color:var(--lead-b);white-space:normal}
 .js:not(.static) .shot,.js:not(.static) .join{clip-path:polygon(0 0,0 0,-60% 100%,-60% 100%);transition:clip-path 1.2s var(--ease)}
-.js:not(.static) .shot.in,.js:not(.static) .join.in{clip-path:polygon(0 0,160% 0,100% 100%,-60% 100%)}
+.js:not(.static) .shot.in{clip-path:polygon(0 0,160% 0,100% 100%,-60% 100%)}
+.js:not(.static) .join.in{clip-path:polygon(0 0,160% 0,100% calc(100% + 48px),-60% calc(100% + 48px))} /* havainnekuvamerkintä on kuvan alla: rajaus ei saa piilottaa sitä */
 .join-sec .txt{margin-bottom:40px}
 .join{position:relative;aspect-ratio:2200/1424;max-width:min(1100px,108svh)} /* 2m: ≤ 70 % ruudun korkeudesta */
 .join img{position:absolute;inset:0;width:100%;height:100%}
 .join .old{clip-path:polygon(0 0,89.95% 0,10.05% 100%,0 100%)}
 .join .new{clip-path:polygon(89.95% 0,100% 0,100% 100%,10.05% 100%)}
 .join .cut{position:absolute;inset:0;width:100%;height:100%}
-.join.small{max-width:640px}
+.join.small{max-width:640px;margin-bottom:28px} /* tila merkinnälle */
 figure.join{margin:0}
 .join .mark{position:absolute;left:auto;right:0;top:100%}
 .join-sec figure.join{margin-bottom:40px}
@@ -189,6 +191,7 @@ figure.join{margin:0}
 .cmp{list-style:none;margin:48px 0 0;padding:0;max-width:1180px}
 .cmp li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:6px clamp(24px,3vw,48px);align-items:baseline;padding:16px 0;scroll-margin-top:calc(var(--bar) + 24px)}
 .nm{font:700 22px/1.3 var(--body);margin:0} /* listan nimi: samaa tasoa kuin UKK-kysymys (21 px, ero < 1,1) ja ≥ 1,15 × leipä 19 px */
+.cmp li:last-child{padding-bottom:0}
 .cmp p{margin:0}
 @media (min-width:900px){
 .cmp-sec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,5vw,88px);align-items:start}
@@ -255,7 +258,7 @@ form.ask>p{margin:0;color:var(--lead-b)}
 }
 @media (max-width:767px){
   .f2{grid-template-columns:minmax(0,1fr)}
-  .shot img,.join{clip-path:polygon(32px 0,100% 0,100% calc(100% - 26px),calc(100% - 32px) 100%,0 100%,0 26px)}
+  .shot img{clip-path:polygon(32px 0,100% 0,100% calc(100% - 26px),calc(100% - 32px) 100%,0 100%,0 26px)}
   .t1{font-size:clamp(44px,12.4vw,60px)}
   .mark{font-size:14px}
 }
