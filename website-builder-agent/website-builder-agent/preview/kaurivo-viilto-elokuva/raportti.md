@@ -1,3 +1,20 @@
+# Riippumaton arvio k10-versiosta: 6/10
+
+Tehty omistajan luvalla 22.12.2026. Arvioija oli erillinen agentti, joka ei nähnyt rakennusta. AI-vaikutelma 5/10. Sivustoa ei muutettu arvion perusteella. Tila: HOLD.
+
+**Rakentajan tarkistus: pitää paikkansa**
+- Kriittinen: tietosuojaselosteessa on luonnosmerkintä ja neljä omistajan täydennettävää kohtaa.
+- Etusivun ensinäkymä ei sano "verkkosivut" eikä kenelle; puhelimen liikeversiossa painike ei näy heti.
+- Pysäytyskuvaversio ja reduced motion työpöydällä: pääotsikko jää ruudun alle (1440 × 900: 947 px; 1366 × 650: 932 px; 1100 × 800: 853 px). Puhelimella otsikko ja painike näkyvät.
+- Palvelut lupaa ajanvarauksen laajempaan sivustoon, Hinnat sanoo sen hinnoiteltavan erikseen (M5).
+- Salonki Siruun ei ole linkkiä yhdeltäkään pääsivulta; demolinkit näyttävät tavalliselta luettelolta.
+- Hinnat: viiva jää 10 px irti painikkeesta. Syy: viiva lasketaan painikkeen nousuanimaation alkuasennosta. Sama vika on etusivun uudessa lopussa (k10).
+- Tekijää, yritystietoja ja puhelinta ei ole. Lomake avaa sähköpostiohjelman.
+
+**Ristiriidassa omistajan aiempien päätösten kanssa:** heron ristikuva ("Ristikuva riittää") ja ensinäkymä ("Hyväksyn ensinäkymän"). Näitä ei muuteta ilman uutta päätöstä.
+
+---
+
 # Kierros 10: etusivun loppu, yksi viiva
 
 **Omistajan valinta 22.12.2026: "Toteuta A, yksi viiva".** Leveyksillä ≥ 900 px "Demo ensin" ja "Pyydä oma demo" ovat yksi sommitelma: viiva alkaa Pyydä demo -painikkeesta ja nousee vaiheiden 1–4 läpi. Alle 900 px ja ilman JavaScriptiä asettelu on ennallaan.
