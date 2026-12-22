@@ -1,6 +1,6 @@
 # Elokuvakokeilu, kierros 4: uusi C-liitos hyväksytystä ensinäkymästä
 
-Tila: **HOLD.** Omistaja hyväksyi Sirun demon uuden ensinäkymän 22.12.2026. Ei julkaisua eikä riippumatonta arviota.
+Tila: **HOLD.** Omistaja hyväksyi Sirun demon uuden ensinäkymän 22.12.2026. Omistaja hyväksyi myös tämän C-liitoksen pilottiin, kunnes uudet kuvat tulevat. Ei julkaisua eikä riippumatonta arviota.
 
 ## 1. Mitä tehtiin
 - **Uusi C-liitos** (`tools/kaappaa-siru.js`, `tools/liita-siru.py`): `c-siru*` ja `juliste-siru*` vaihdettu. Ei ilmoituspalkkia, aukiolo "Auki ti–pe 10–18, la 9–15". Vertailu: `vertailu/c-liitos-ennen-jalkeen.webp`.
