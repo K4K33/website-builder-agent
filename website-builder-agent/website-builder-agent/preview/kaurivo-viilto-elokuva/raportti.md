@@ -26,7 +26,8 @@ Vaihekorrelaatio viidestä rungon kohdasta: suurin ero A–B ja A–C on 0,07 px
 ## 4. Testattu
 - 17 porttia: samat FAIL-rivit kuin kierroksella 4. Yksi uusi rivi (`hinnat.html@1440`, tekstin peittävyys) ei toistunut kahdessa uusinta-ajossa. `demo_variety` PASS.
 - Heikko laite 16/16 (uutena iPhone-tapaus), kuva A kerran 6/6, WebP-varaversio 390 ja 1440, päällekkäisyys 0 / 2861.
-- Ei testattu: oikea iPhone tai Android, Safari, Firefox, ruudunlukija. Artifactia ei ole avattu selaimessa, vain sen tiedostot on tarkistettu.
+- Ei testattu: oikea iPhone tai Android, Safari, Firefox, ruudunlukija (rakentajan testit).
+- **Omistajan puhelinkokeilu 22.12.2026:** "Liike toimii". Laitetta ja selainta ei kerrottu.
 
 ## 5. Jäi
 - Liike A → B → C on ristikuva, koska välikuvia ei ole. 11 kuvan jonolle puhelimen raja 180 kt pitää mitata uudelleen.
