@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kaurivo – näe uusi sivusi ennen kuin päätät</title>
 <meta name="description" content="Kaurivo tekee yrityksellesi ilmaisen demon omista palveluistasi, väreistäsi ja kuvistasi. Näet uuden sivun ennen kuin päätät.">
+<script>
+// Elokuva: liike (ensikuva A) vai juliste C päätetään kerran ennen kuin kuvaa haetaan; esilataus vain valitulle kuvalle. Heikko laite ei hae kuvaa A.
+(() => { const d = document.documentElement, n = navigator, c = n.connection || {};
+  const s = matchMedia('(prefers-reduced-motion: reduce)').matches || (n.deviceMemory && n.deviceMemory <= 4) || (n.hardwareConcurrency && n.hardwareConcurrency <= 4) || c.saveData || !('IntersectionObserver' in window);
+  if (s) d.classList.add('static');
+  const l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high';
+  l.imageSizes = s ? '(max-aspect-ratio: 11/10) 100vw, 64vw' : '(max-aspect-ratio: 11/10) 124vw, 64vw';
+  l.imageSrcset = s ? 'img/elokuva/juliste-siru-800.webp 800w, img/elokuva/juliste-siru-1248.webp 1248w' : 'img/elokuva/a-800.webp 800w, img/elokuva/a-juliste-1248.webp 1248w';
+  document.head.append(l); })();
+</script>
 <link rel="preload" href="fonts/new-title-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add('js')</script><style>@media (max-width: 767px){.cap-ahven-alku-leveä{--r:0.7117}}@media (min-width: 768px) and (max-width: 899px){.cap-ahven-alku-leveä{--r:1.1594}}@media (min-width: 900px) and (max-width: 1049px){.cap-ahven-alku-leveä{--r:0.7117}}@media (min-width: 1050px) and (max-width: 1429px){.cap-ahven-alku-leveä{--r:0.9699}}@media (min-width: 1430px){.cap-ahven-alku-leveä{--r:1.1594}}@media (max-width: 767px){.cap-ahven-alku-kapea{--r:0.7117}}@media (min-width: 768px) and (max-width: 899px){.cap-ahven-alku-kapea{--r:1.1594}}@media (min-width: 900px) and (max-width: 1439px){.cap-ahven-alku-kapea{--r:0.7117}}@media (min-width: 1440px){.cap-ahven-alku-kapea{--r:0.9699}}@media (max-width: 767px){.cap-ahven-jalki-leveä{--r:0.9824}}@media (min-width: 768px) and (max-width: 899px){.cap-ahven-jalki-leveä{--r:1.1804}}@media (min-width: 900px) and (max-width: 1049px){.cap-ahven-jalki-leveä{--r:0.9824}}@media (min-width: 1050px) and (max-width: 1429px){.cap-ahven-jalki-leveä{--r:1.1175}}@media (min-width: 1430px){.cap-ahven-jalki-leveä{--r:1.1804}}@media (max-width: 767px){.cap-ahven-jalki-kapea{--r:0.9824}}@media (min-width: 768px) and (max-width: 899px){.cap-ahven-jalki-kapea{--r:1.1804}}@media (min-width: 900px) and (max-width: 1439px){.cap-ahven-jalki-kapea{--r:0.9824}}@media (min-width: 1440px){.cap-ahven-jalki-kapea{--r:1.1175}}@media (max-width: 767px){.cap-kuura-ruoka-leveä{--r:0.7358}}@media (min-width: 768px) and (max-width: 899px){.cap-kuura-ruoka-leveä{--r:1.8868}}@media (min-width: 900px) and (max-width: 1049px){.cap-kuura-ruoka-leveä{--r:0.7358}}@media (min-width: 1050px) and (max-width: 1429px){.cap-kuura-ruoka-leveä{--r:1.0923}}@media (min-width: 1430px){.cap-kuura-ruoka-leveä{--r:1.8868}}@media (max-width: 767px){.cap-kuura-ruoka-kapea{--r:0.7358}}@media (min-width: 768px) and (max-width: 899px){.cap-kuura-ruoka-kapea{--r:1.8868}}@media (min-width: 900px) and (max-width: 1439px){.cap-kuura-ruoka-kapea{--r:0.7358}}@media (min-width: 1440px){.cap-kuura-ruoka-kapea{--r:1.0923}}</style>
@@ -24,17 +34,16 @@
 <section class="hero film" id="alku" data-hero="lasielokuva" data-signature="lasilevy avautuu kerroksiksi ja kokoutuu uudeksi sivuksi" data-depicts="muutos: suljettu lasilevy avautuu kerroksiksi ja kokoutuu kuvitteellisen kampaamon uudeksi sivuksi" aria-labelledby="h-alku">
   <div class="stage">
     <div class="film-box">
-      <picture>
-        <source media="(prefers-reduced-motion: no-preference) and (scripting: enabled)" srcset="img/elokuva/a-800.webp 800w, img/elokuva/a-juliste-1248.webp 1248w" sizes="(max-aspect-ratio: 11/10) 118vw, 64vw">
-        <img class="poster" src="img/elokuva/juliste-1248.webp" srcset="img/elokuva/juliste-800.webp 800w, img/elokuva/juliste-1248.webp 1248w" sizes="(max-aspect-ratio: 11/10) 100vw, 64vw" alt="Lasilevyn kerrokset koottuna kuvitteellisen kampaamon Sirun sivuksi" width="1248" height="832">
-      </picture>
+      <img class="poster" alt="Lasilevyn kerrokset koottuna kuvitteellisen kampaamon Salonki Sirun esimerkkisivuksi" width="1248" height="832">
+      <script>(() => { const s = document.documentElement.classList.contains('static'), im = document.currentScript.previousElementSibling; im.sizes = s ? '(max-aspect-ratio: 11/10) 100vw, 64vw' : '(max-aspect-ratio: 11/10) 124vw, 64vw'; im.srcset = s ? 'img/elokuva/juliste-siru-800.webp 800w, img/elokuva/juliste-siru-1248.webp 1248w' : 'img/elokuva/a-800.webp 800w, img/elokuva/a-juliste-1248.webp 1248w'; })();</script>
+      <noscript><img class="poster" src="img/elokuva/juliste-siru-1248.webp" srcset="img/elokuva/juliste-siru-800.webp 800w, img/elokuva/juliste-siru-1248.webp 1248w" sizes="(max-aspect-ratio: 11/10) 100vw, 64vw" alt="Lasilevyn kerrokset koottuna kuvitteellisen kampaamon Salonki Sirun esimerkkisivuksi" width="1248" height="832"></noscript>
       <canvas aria-hidden="true"></canvas>
     </div>
     <p class="mark film-mark" data-allow-small>Havainnekuva, kuvitteellinen yritys</p>
     <div class="moments">
       <div class="moment m-a"><h1 class="t1" id="h-alku">Näe uusi sivusi ennen kuin päätät.</h1></div>
-      <div class="moment m-b"><h2 class="t1">Sama yritys, uusi sivu.</h2></div>
-      <div class="moment m-c"><h2 class="t1">Ilmainen demo ennen tarjousta.</h2><p><a class="btn" href="yhteys.html">Pyydä demo</a></p></div>
+      <div class="moment m-b"><h2 class="t2">Sama yritys, uusi sivu.</h2></div>
+      <div class="moment m-c"><h2 class="t2">Ilmainen demo ennen tarjousta.</h2><p><a class="btn" href="yhteys.html">Pyydä demo</a></p></div>
     </div>
   </div>
 </section>

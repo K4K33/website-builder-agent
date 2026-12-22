@@ -67,9 +67,9 @@ html.menu-open{overflow:hidden} /* tausta ei vieri avoimen valikon alla */
 .hero.film{position:relative;background:#06080a;color:var(--bone)}
 .film .stage{position:relative;padding:calc(var(--bar) + 6vh) var(--gut) 56px}
 .film .moments{position:relative;display:grid;gap:clamp(18px,3vh,32px);max-width:min(760px,100%)}
-.film .moment .t1{margin:0}
+.film .moment .t1,.film .moment .t2{margin:0}
+.film-box img.poster:not([src]):not([srcset]){display:none} /* kuvaton paikka, jonka skripti täyttää; ilman JS:ää noscript-kuva */
 .film .moment p{margin:20px 0 0}
-.static .film .m-b .t1,.static .film .m-c .t1,html:not(.js) .film .m-b .t1,html:not(.js) .film .m-c .t1{font-size:clamp(36px,4.4vw,64px)}
 .film-box{position:relative;margin:40px 0 0 auto;width:min(100%,1100px);aspect-ratio:3/2}
 .film-box img,.film-box canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .film-box canvas{display:none}

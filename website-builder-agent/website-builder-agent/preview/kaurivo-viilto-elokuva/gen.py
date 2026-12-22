@@ -79,14 +79,14 @@ def cap_css():
     return '<style>' + ''.join(out) + '</style>'
 
 
-def page(fn, title, desc, main, cur=None, extra_head='', scripts='<script src="site.js" defer></script>', landed=True, bone=False):
+def page(fn, title, desc, main, cur=None, extra_head='', early_head='', scripts='<script src="site.js" defer></script>', landed=True, bone=False):
     out = f'''<!doctype html>
 <html lang="fi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
-<meta name="description" content="{desc}">
+<meta name="description" content="{desc}">{early_head}
 <link rel="preload" href="fonts/new-title-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add('js')</script>{cap_css()}{extra_head}
@@ -155,6 +155,17 @@ page('index.html', 'Kaurivo – näe uusi sivusi ennen kuin päätät',
   <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Kolme tärkeintä palveluasi riittää alkuun.</p>
   <p class="rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:2"><a class="btn" href="yhteys.html">Pyydä demo</a></p>
 </section>''',
+     early_head='''
+<script>
+// Elokuva: liike (ensikuva A) vai juliste C päätetään kerran ennen kuin kuvaa haetaan; esilataus vain valitulle kuvalle. Heikko laite ei hae kuvaa A.
+(() => { const d = document.documentElement, n = navigator, c = n.connection || {};
+  const s = matchMedia('(prefers-reduced-motion: reduce)').matches || (n.deviceMemory && n.deviceMemory <= 4) || (n.hardwareConcurrency && n.hardwareConcurrency <= 4) || c.saveData || !('IntersectionObserver' in window);
+  if (s) d.classList.add('static');
+  const l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high';
+  l.imageSizes = s ? '(max-aspect-ratio: 11/10) 100vw, 64vw' : '(max-aspect-ratio: 11/10) 124vw, 64vw';
+  l.imageSrcset = s ? 'img/elokuva/juliste-siru-800.webp 800w, img/elokuva/juliste-siru-1248.webp 1248w' : 'img/elokuva/a-800.webp 800w, img/elokuva/a-juliste-1248.webp 1248w';
+  document.head.append(l); })();
+</script>''',
      extra_head='\n<link rel="preload" href="fonts/panchang-600.woff2" as="font" type="font/woff2" crossorigin>\n<meta name="claude:search" content="Kaurivon oma sivusto, elokuvakokeilu: vierittäessä suljettu lasilevy avautuu kerroksiksi ja kokoutuu kuvitteellisen kampaamon uudeksi sivuksi. Alasivuilla palvelut, työprosessi, hinnat ja yhteydenotto.">',
      scripts='<script src="site.js" defer></script>\n<script src="elokuva.js" defer></script>')
 

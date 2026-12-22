@@ -1,3 +1,111 @@
+# Elokuvakokeilu, kierros 2: Siru näytölle, painobudjetti, heikko laite, otsikot
+
+Tila: **HOLD.** Ei julkaisua eikä riippumatonta arviota. Kolmannen osapuolen asennuksia ei tehty: OpenCV:tä ei ole työtilassa, joten perspektiivimuunnos tehtiin Pillow'lla ja numpylla. AVIF tehtiin Pillow'n omalla tuella.
+
+## 1. Mitä tehtiin
+- **Kuva C, Siru näytölle** (`tools/kaappaa-siru.js`, `tools/liita-siru.py`):
+  - Kaappasin oikean Siru-demon (`demot/siru.html`) ensimmäisen näkymän kokoon 2880 × 1920 (1440 × 960, 2x).
+  - Asetin kaappauksen C:n näytön nelikulmioon perspektiivimuunnoksella. Kulmat mitattiin näytön kermanvärisen alueen ääripisteistä: (659, 164), (1139, 296), (628, 629) ja (115, 399).
+  - Työ tehtiin 2x-koossa, ja tuloksesta tehtiin Lanczos-pienennös 1248 px:iin.
+  - Maskin kulmat pyöristettiin näytön kulmien mukaisiksi. Reunavalo ja kehys tulevat alkuperäisestä C:stä koskemattomina.
+  - Alkuperäisen näytön matalataajuinen valaistus kerrottiin uuteen sisältöön. Sävy sovitettiin näytön kirkkaimpiin kohtiin (95. persentiili).
+  - Alkuperäinen `alkuperaiset/c.webp` on muuttamaton. Uudet tiedostot: `c-siru.webp` (60 kt), `c-siru-800.webp` (15 kt) ja `juliste-siru-800/1248.webp` (13 ja 27 kt). Kuvajono ja juliste käyttävät nyt niitä.
+  - Merkintä "Havainnekuva, kuvitteellinen yritys" näkyy kuten ennenkin. Lisäksi demon oma yläpalkki "Esimerkkisivu: Salonki Siru on kuvitteellinen yritys…" näkyy itse kuvassa.
+- **Heikko laite:**
+  - Päätös liikkeen ja julisteen välillä tehdään nyt kerran `<head>`-skriptissä ennen tyylitiedostoa. Skripti asettaa `static`-luokan ja esilataa vain valitun kuvan.
+  - Heron `<img>`-elementillä ei ole HTML:ssä osoitetta. Sen saa välittömästi ajettava skripti, ja ilman JS:ää näytetään `<noscript>`-juliste.
+  - `<picture>`-elementti poistettiin, eikä `elokuva.js` enää tee omaa heikkouspäätöstään.
+- **Otsikot:**
+  - B- ja C-tekstit ovat nyt otsikko 2 -kokoa (`t2`, 44–88 px). h1 on edelleen `t1` (54–118 px).
+  - Sama porras on Viillossa, jossa "Sama yritys, uusi sivu." on samaa kokoa. Staattisen tilan erillinen kokosääntö poistettiin tarpeettomana.
+
+## 2. Mitä havaittiin
+### Näyttääkö C liimatulta? Osittain kyllä.
+Vertailukuvat ovat scratchpadissa (`k15/elo/liitos/vertaa-32.png`, `aspektit.png`).
+- **Uskottavaa:**
+  - Perspektiivi ja kulmat osuvat näyttöön.
+  - Sininen reunavalo, kehys ja pyöristetyt kulmat säilyvät.
+  - Kuvaruudun koossa 1440 px:llä kokonaisuus näyttää näytöltä.
+- **Liimattua:**
+  - **Mittasuhteet vääristyvät.** 3:2-kaappauksella kaarikuva litistyy leveäksi ja otsikko vinoutuu. C:n näytön kuvattu geometria ei vastaa 3:2-näyttöä. Kokeilin 1:1- ja 3:4-kaappauksia, ja 3:4 (1920 × 2560) näyttää luonnollisimmalta. Pilotissa on silti pyydetty 2880 × 1920.
+  - **Valo on tasainen.** Alkuperäisen näytön usvamainen ikkunaheijastus ja kiilto puuttuvat, koska heijastusta ei voi erottaa alkuperäisestä sisällöstä.
+  - **Sisältö on terävämpää kuin ympäristö.** Teksti on piirretty eikä kuvattu.
+  - **Demon ensimmäinen näkymä on 1440 × 960 -koossa enimmäkseen valkoista.** Näyttö näyttää siksi tyhjemmältä ja kirkkaammalta kuin alkuperäisessä C:ssä.
+- **Paras ratkaisu** on, että omistaja tuottaa uuden C:n, jossa näyttö kuvataan suoraan demon näkymällä. Toinen vaihtoehto on 3:4-kaappaus ja heijastuskerros, mutta se on yhä kompromissi.
+
+### Painobudjetti
+Ajoin skriptin `k15/elo/budjetti/budjetti.py`. Jonossa on A, välikuvat, B, välikuvat ja C. Oikeita välikuvia ei ole, joten niiden sijaiskuvina käytettiin A↔B- ja B↔C-ristikuvia. Laatutasoja ei ole sovitettu WebP:n ja AVIF:n välillä silmämääräisesti samoiksi.
+
+| Taso | Muoto | kt/kuva (A / B / C) | 3 kuvaa | 7 kuvaa | 11 kuvaa |
+|---|---|---|---|---|---|
+| puhelin 900 px | WebP q72 | 11 / 16 / 18 | 45 kt | 106 kt | 168 kt |
+| puhelin 900 px | AVIF q50 | 11 / 15 / 13 | 39 kt | 93 kt | 148 kt |
+| työpöytä 1x 1248 px | WebP q78 | 25 / 35 / 38 | 98 kt | 232 kt | 365 kt |
+| työpöytä 1x 1248 px | AVIF q55 | 24 / 32 / 28 | 84 kt | 201 kt | 317 kt |
+| työpöytä 2x 2496 px* | WebP q72 | 64 / 80 / 75 | 219 kt | 520 kt | 822 kt |
+| työpöytä 2x 2496 px* | AVIF q50 | 59 / 75 / 61 | 194 kt | 464 kt | 736 kt |
+
+*2x on tehty Lanczos-ylösskaalauksella 1248 px:stä. Aidosti 2880 px:n tarkkuisessa kuvassa on enemmän yksityiskohtia, joten arvioin oikean koon 30–60 % suuremmaksi.
+
+- AVIF säästää näillä laatutasoilla 10–15 %. Säästö on suurin kuvassa C, jossa on tasaista valkoista.
+- Hitaalla yhteydellä (1,6 Mbit/s eli noin 200 kt/s) 11 kuvaa kestää puhelimella noin 1 s ja työpöydän 1x-versiona noin 2 s. Työpöydän 2x-versiona aika on 4 s tai enemmän.
+- Päälle tulee GSAP, joka on 116 kt pakkaamattomana. Gzip-koon arvioin noin 45 kt:ksi, mutta sitä ei ole mitattu.
+- **Ehdotetut rajat (omistaja päättää).** Ensilataus ≤ 100 kt pysyy kiinteänä.
+  - Puhelin: kuvajono ≤ 180 kt (11 × 900 px WebP tai AVIF) ja liike valmis ≤ 3 s.
+  - Työpöytä 1x: kuvajono ≤ 400 kt ja liike valmis ≤ 4 s.
+  - Työpöytä 2x: kuvajono ≤ 900 kt. Se ladataan vain, kun devicePixelRatio ≥ 2 eikä saveData ole päällä. Muuten käytetään 1x-versiota.
+  - Kaikilla tasoilla latausjärjestys on ensin avainkuvat A, B ja C ja sitten välikuvat. Ristikuva toimii, kunnes välikuva on ladattu. Näin liike alkaa yhtä nopeasti kuin nyt, vaikka kuvia on 11.
+  - Muotoehdotus: AVIF ja WebP-varaversio, jos selain ei tue AVIFia. Muutos on pieni, koska selainten AVIF-tuki on laaja.
+
+### Lataus (sama kuristus kuin aiemmin)
+| Leveys | Ensilataus | FCP | LCP | Liike valmis | Kaikki |
+|---|---|---|---|---|---|
+| 390 | 91 kt | 792 ms | 792 ms | 2253 ms | 277 kt |
+| 1440 | 99 kt | 864 ms | 864 ms | 3242 ms | 499 kt |
+
+- Ensimmäinen versio korjauksesta myöhästytti LCP:tä noin 150–200 ms: kuva haettiin vasta body-skriptissä, ja ensimmäinen `<head>`-skripti odotti tyylitiedostoa. Kun skripti siirrettiin tyylitiedoston edelle, LCP palasi entiselle tasolle.
+
+## 3. Mitä testattiin
+- **Heikko laite** (`k15/elo/heikko.js`, 390 ja 1440, 7 tapausta): **PASS kaikki 14.**
+  - Heikolla laitteella, saveDatalla, vähennetyllä liikkeellä ja ilman JS:ää ei ladata kuvaa A, GSAP:ia eikä kuvajonoa. Juliste on `juliste-siru`.
+  - Aiempi 10 kt:n turha lataus on poistunut.
+- **Kehykset** 0/25/50/75/100 % leveyksillä 390, 768 ja 1440 (koonti `k15/elo/kehykset2-koonti.png`): oikea kuva ja teksti joka kohdassa. C on nyt Sirun demo. Ei konsolivirheitä.
+- **Päällekkäisyys:** PASS, 0 päällekkäisyyttä 2861 mittauksessa. Kaikki 6 sivua, 5 leveyttä, liike ja vähennetty liike.
+- **Portit mittarina** (17 kpl, porttikoodia ei muutettu). FAIL-rivien määrät:
+
+| Portti | Viilto 2t | Elokuva k1 | Elokuva k2 |
+|---|---|---|---|
+| page_hierarchy | 70 | 75 | **70** |
+| composition | 34 | 26 | 30 |
+| page_rules | 74 | 64 | 64 |
+| experience | 122 | 116 | 116 |
+| typography_hierarchy | 41 | 35 | 35 |
+| hero_dna, design_notes, nav_menu, text_stage | 19 / 12 / 48 / 31 | samat | samat |
+| muut 8 | 0 | 0 | 0 |
+
+- **page_hierarchy palasi Viillon tasolle 70.**
+  - B ja C ovat nyt samalla h2-portaalla kuin Viillon "Sama yritys, uusi sivu.".
+  - Uudet rivit "level → [h2 Sama yritys]" ja "[h2#h-mita]" poistuivat.
+  - Tilalle tuli Viillossakin oleva rivi "N heading levels".
+- **composition 26 → 30:** neljä riviä "one dominant heading h1 vs h2 Sama yritys". Sama rivi on Viillossa, koska B-otsikko on nyt h2-kokoa samassa osiossa kuin h1.
+- **experience:** rivien määrä on sama.
+  - Leveydellä 768 tyhjän näkymän rivi luettelee 4 pysähdyskohtaa aiemman 2:n sijaan. Ne osuvat heron tarkoitukselliseen tekstittömään väliin, kun kuva vaihtuu.
+- **hero_dna:** data-relates-rivi nimeää nyt kuvan `IMG`, koska kuvalla ei ole HTML:ssä osoitetta.
+- **Ei testattu:** oikea laite, Safari ja Firefox (esim. `fetchPriority` ja `imageSrcset`), ruudunlukija. Gzipin kokoa ei mitattu.
+
+## 4. Mitä jäi tekemättä
+- C:n heijastuskerros ja 3:4-kaappaus. Pyyntö oli 2880 × 1920, joten pilotissa on se.
+- Painobudjetin toteutus (AVIF, 2x vain 2x-näytöille, välikuvien jälkilataus). Odottaa päätöstäsi rajoista.
+- Työpöydällä ensikuva A ladataan kahdesti: `a-juliste-1248` ensinäkymään ja alkuperäinen `a.webp` kuvajonoon (noin 87 kt lisää jälkilatauksessa). Tätä ei pyydetty, joten jätin sen ennalleen.
+- Uuden heron DNA-kortti ja design-notes-lohko.
+
+## 5. Suositus
+1. Päätä painorajat. Ehdotus on yllä.
+2. Käytä uudessa kuvatuotannossa C:lle demon oikeaa näkymää suoraan näytöllä. Jos liitos pidetään, tee kaappaus 3:4-suhteessa.
+3. Kun uudet kuvat tulevat, toteutan budjetin: AVIF, 2x vain 2x-näytöille ja välikuvat avainkuvien jälkeen.
+
+---
+
 ## Päätös 21.12.2026: Sirun demon ilme on oikea
 Omistaja päätti, että oikean Siru-demon (`demot/siru.html`) ilme on oikea. Kuva C ei vastaa sitä, joten se tehdään uudelleen. Pilotin juliste ja kuvajono käyttävät nykyistä kuvaa C siihen asti. Kuviin ei koskettu.
 
