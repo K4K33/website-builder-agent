@@ -1,6 +1,5 @@
 /* Kaurivo, kierros 15 "Viisto viilto" – esikatselu vaihe 1 */
 @font-face{font-family:NewTitle;src:url(fonts/new-title-bold.woff2) format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:Panchang;src:url(fonts/panchang-600.woff2) format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:Satoshi;src:url(fonts/satoshi-variable.woff2) format('woff2');font-weight:300 900;font-display:swap}
 
 :root{
@@ -8,7 +7,7 @@
   --cut:#2f5bff;                  /* vain viilto */
   --bar:64px; --gut:clamp(20px,6vw,88px);
   --ease:cubic-bezier(.16,1,.3,1);
-  --head:NewTitle,'Arial Narrow',sans-serif; --body:Satoshi,system-ui,sans-serif; --mark:Panchang,ui-monospace,monospace;
+  --head:NewTitle,'Arial Narrow',sans-serif; --body:Satoshi,system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{background:var(--night)}
@@ -23,11 +22,11 @@ a{color:inherit}
 .bar.on-bone{background:var(--bone);color:var(--night)}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;visibility:hidden}
 .logo svg{width:34px;height:24px;fill:currentColor}
-.logo span{font:600 13px/1 var(--mark);letter-spacing:.2em}
+.logo .w{width:106.26px;height:13px} /* sana KAURIVO polkuna (Panchang 600), jottei sen fonttia ladata: parts/sanamerkki.svg */
 .js .bar .logo{visibility:hidden}
 .bar.landed .logo{visibility:visible}
 html:not(.js) .logo{visibility:visible} /* ilman JS:ää ei lentoa: logo heti näkyviin (arvio 2j kohta 13) */
-.bar.landed.pop .logo svg{animation:pop .42s var(--ease) 1}
+.bar.landed.pop .logo svg:first-child{animation:pop .42s var(--ease) 1}
 @keyframes pop{0%{transform:scale(.86)}45%{transform:scale(1.14)}100%{transform:scale(1)}}
 .nav{margin-left:auto;display:flex;align-items:center;gap:clamp(16px,2.2vw,34px);font:500 18px/1 var(--body)}
 .nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;background:linear-gradient(currentColor,currentColor) 0 calc(50% + .75em)/0 2px no-repeat;transition:background-size .35s var(--ease)} /* osuma-alue ≥ 44 px, alleviiva tekstin alla */
@@ -58,7 +57,6 @@ html.menu-open{overflow:hidden} /* tausta ei vieri avoimen valikon alla */
 .t1{font:700 clamp(54px,7.4vw,118px)/.9 var(--head);margin:0 0 22px;letter-spacing:-.005em}
 .t2{font:700 clamp(44px,5.4vw,88px)/.92 var(--head);margin:0 0 18px}
 .lead{margin:0 0 26px;font-size:clamp(19px,1.5vw,22px);max-width:30ch}
-.wordmark{font:600 clamp(20px,2.4vw,36px)/1 var(--mark);letter-spacing:.16em;margin:0 0 clamp(18px,3vh,34px)}
 .go{font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat;padding-bottom:3px}
 
 /* Elokuvakokeilu: koko ruudun näyttämö, jota vierityksen mukainen kuvajono A → B → C ohjaa (elokuva.js).

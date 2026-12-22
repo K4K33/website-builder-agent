@@ -5,7 +5,7 @@ import sys, os
 from PIL import Image
 D = 'img/elokuva/'
 SRC = {'a': D + 'alkuperaiset/a.webp', 'b': D + 'alkuperaiset/b.webp', 'c-siru': sys.argv[1], 'juliste-siru': sys.argv[1]}  # juliste = sama kuva kevyempänä, koska se on ensilatauksessa
-Q = {'avif': dict(a=48, b=62, **{'c-siru': 66, 'juliste-siru': 42}), 'webp': dict(a=62, b=78, **{'c-siru': 80, 'juliste-siru': 28})}
+Q = {'avif': dict(a=50, b=62, **{'c-siru': 66, 'juliste-siru': 48}), 'webp': dict(a=62, b=78, **{'c-siru': 80, 'juliste-siru': 40})}
 kt = {}
 for n, src in SRC.items():
     im = Image.open(src).convert('RGB'); assert im.size == (1248, 832), im.size

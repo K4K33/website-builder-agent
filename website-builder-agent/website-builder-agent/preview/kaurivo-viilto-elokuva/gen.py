@@ -3,6 +3,7 @@
 import json, html, re
 
 NAV = [('palvelut.html', 'Palvelut'), ('prosessi.html', 'Työprosessi'), ('hinnat.html', 'Hinnat'), ('yhteys.html', 'Yhteys')]
+SANA = open('parts/sanamerkki.svg').read()
 K = '<svg viewBox="28 22 428 300" aria-hidden="true" focusable="false"><path d="M106 27H211V107L106 216Z"/><path class="br" d="M30 314L324 24L454 25Z"/><path d="M208 222L293 170L452 319H296Z"/></svg>'
 LABEL = '<figcaption class="mark" data-allow-small>Havainnekuva, kuvitteellinen yritys</figcaption>'
 DEMO = 'demot/'
@@ -94,7 +95,7 @@ def page(fn, title, desc, main, cur=None, extra_head='', early_head='', scripts=
 <body>
 <a class="skip" href="#sisalto">Siirry sisältöön</a>
 <header role="banner" class="bar{' landed' if landed else ''}{' on-bone' if bone else ''}" id="bar">
-  <a class="logo" data-logo href="index.html" aria-label="Kaurivo, etusivu">{K}<span>KAURIVO</span></a>
+  <a class="logo" data-logo href="index.html" aria-label="Kaurivo, etusivu">{K}{SANA}</a>
   <nav class="nav" aria-label="Päävalikko">{nav(cur)}</nav>
   <button class="burger" type="button" aria-expanded="false" aria-controls="valikko"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="21" y2="16"/></svg>Valikko</button>
   <a class="burger nojs-menu" href="#alavalikko"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="21" y2="16"/></svg>Valikko</a>
@@ -171,7 +172,7 @@ page('index.html', 'Kaurivo – näe uusi sivusi ennen kuin päätät',
   l.imageSrcset = [800, 1248].map(w => `img/elokuva/${s ? 'juliste-siru' : 'a'}-${w}.avif ${w}w`).join();
   document.head.append(l); })();
 </script>''',
-     extra_head='\n<style>.js:not(.ladattu){--body:system-ui,sans-serif}.js.static:not(.ladattu) .shot img{display:none}.js.static:not(.ladattu) .shot picture{display:block;aspect-ratio:var(--r);max-width:calc(70svh * var(--r))}</style>\n<link rel="preload" href="fonts/panchang-600.woff2" as="font" type="font/woff2" crossorigin>\n<meta name="claude:search" content="Kaurivon oma sivusto, elokuvakokeilu: vierittäessä suljettu lasilevy avautuu kerroksiksi ja kokoutuu kuvitteellisen kampaamon uudeksi sivuksi. Alasivuilla palvelut, työprosessi, hinnat ja yhteydenotto.">',
+     extra_head='\n<style>.js:not(.ladattu){--body:system-ui,sans-serif}.js.static:not(.ladattu) .shot img{display:none}.js.static:not(.ladattu) .shot picture{display:block;aspect-ratio:var(--r);max-width:calc(70svh * var(--r))}</style>\n<meta name="claude:search" content="Kaurivon oma sivusto, elokuvakokeilu: vierittäessä suljettu lasilevy avautuu kerroksiksi ja kokoutuu kuvitteellisen kampaamon uudeksi sivuksi. Alasivuilla palvelut, työprosessi, hinnat ja yhteydenotto.">',
      scripts='<script src="site.js" defer></script>\n<script src="elokuva.js" defer></script>')
 
 # ---------------- palvelut ----------------

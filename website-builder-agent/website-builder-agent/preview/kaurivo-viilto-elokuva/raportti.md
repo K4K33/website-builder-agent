@@ -1,3 +1,30 @@
+# Elokuvakokeilu, kierros 7: logon teksti SVG-muotoon
+
+Tila: **HOLD.** Ei julkaisua eikä riippumatonta arviota.
+
+## Mitä tehtiin
+- Logon sana KAURIVO on nyt vektoripolku (`parts/sanamerkki.svg`, 1,4 kt) kaikilla kuudella sivulla. Panchang-fonttia (20 kt) ei enää ladata, eikä sitä tarvitse hakea julkaisuvaiheessa tälle versiolle.
+- Polku tehtiin samasta fontista Chromiumin PDF-tulosteen ja `pdftocairo`n kautta. Asennuksia ei tehty. Fontin lisenssin kohta 01 sallii logon ja vektoripiirroksen teon.
+- Käyttämätön `.wordmark`-tyyli poistettiin. Fonttitiedosto on yhä paikallisessa `fonts/`-kansiossa (ei repossa).
+- Herokuvien laadut palautettiin kierroksen 5 tasolle, koska tilaa vapautui. Kierroksella 6 mainittu pehmeä WebP-pysäytyskuva korjaantui samalla.
+
+## Mitattu
+| Versio | Ensilataus k6 | Nyt (raja 100 kt) |
+|---|---|---|
+| Liike, puhelin 1x | 88,7 kt | 70,7 kt |
+| Liike, puhelin 3x ja työpöytä | 96,2 kt | 81,3 kt |
+| Pysäytyskuva, puhelin 1x | 89,3 kt | 72,3 kt |
+| Pysäytyskuva, työpöytä | 96,6 kt | 83,1 kt |
+
+- Liike valmis 2,3–2,7 s. LCP 0,7–0,8 s.
+- Logon paikka ja koko ovat samat kuin ennen (0,02 px:n tarkkuudella). Kirjainten reunoissa on alle pikselin eroja, 1x–3x.
+
+## Testattu
+- 17 porttia: samat FAIL-rivit kuin kierroksella 4. `demo_variety` PASS, heikko laite 16/16, kuva A kerran 6/6, päällekkäisyys 0 / 2861, `tools/ensilataus.js` 10/10.
+- Ei testattu: oikea laite, Safari, Firefox, ruudunlukija. Logolinkin nimi "Kaurivo, etusivu" on ennallaan.
+
+---
+
 # Elokuvakokeilu, kierros 6: ensilataus alle 100 kt
 
 Tila: **HOLD.** Ei julkaisua eikä riippumatonta arviota.
