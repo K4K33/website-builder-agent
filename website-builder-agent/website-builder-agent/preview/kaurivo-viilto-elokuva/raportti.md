@@ -1,6 +1,16 @@
-# Otsikkovertailu puhelimelle: odottaa omistajan valintaa
+# Kierros 9: puhelimen osio-otsikot 36 px
 
-Sivustoa ei muutettu. Kuvat: `vertailu/otsikot-{index,palvelut,hinnat}-390.webp` (etusivun kuvasta puuttuu hero). Pääotsikko on kaikissa 48 px.
+**Omistajan valinta 22.12.2026: "Valitse C, 36 px".** Kaikki osio-otsikot, UKK-otsikko ja etusivun heron toinen ja kolmas teksti ovat alle 768 px:n leveydellä 36 px. Pääotsikko on ennallaan (48 px leveydellä 390). Tabletti ja työpöytä eivät muuttuneet.
+
+- FAIL-rivit 417 → 396 (page_hierarchy 70 → 55, typography_hierarchy 35 → 30, composition 24 → 23). Muiden porttien määrät ennallaan.
+- Ei vaakavieritystä kuudella sivulla leveyksillä 320 ja 390. Merkinnät PASS, heikko laite 16/16, päällekkäisyys 0 / 2866, ensilataus 10/10, `demo_variety` PASS.
+- Ei testattu: oikea laite, Safari, Firefox.
+
+---
+
+# Otsikkovertailu puhelimelle
+
+Vertailuvaiheessa sivustoa ei muutettu. Kuvat: `vertailu/otsikot-{index,palvelut,hinnat}-390.webp` (etusivun kuvasta puuttuu hero). Pääotsikko on kaikissa 48 px.
 
 | | Osio-otsikot | UKK-otsikko | FAIL-rivit 390 px (page_hierarchy + typography_hierarchy + composition) |
 |---|---|---|---|
