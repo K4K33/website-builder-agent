@@ -1,3 +1,49 @@
+# Elokuvakokeilu, kierros 3: Sirun demon uusi ensinäkymä (odottaa hyväksyntää)
+
+Tila: **HOLD.** Uutta C-liitosta ei ole tehty; `c-siru*` ja `juliste-siru*` näyttävät yhä vanhan demon, kunnes omistaja hyväksyy ensinäkymän.
+
+## 1. Sirun demo (`demot/siru.html`)
+- Vertailukuvat: `vertailu/siru-ennen-jalkeen-390.webp` ja `vertailu/siru-ennen-jalkeen-1440.webp`.
+- Nimi: 115 → 236 px (1440) ja 56 → 105 px (390). Kaarikuva: 440 × 550 → 892 × 636 px (1440) ja 280 × 351 → 350 × 338 px (390).
+- Kuva on olemassa oleva `siru-pesu` (luumutuoli ja pesuallas). Peilikuva siirtyi sen paikalle Salongissa-osioon, kuvateksti "Työpiste". Ei uusia generointeja.
+- `img/ai/siru-pesu.webp` pakattiin uudelleen samasta alkuperäisestä PNG:stä laadulla 86 (29 → 58 kt), koska seinän liukuvärissä näkyi laatikoita isossa koossa.
+- Värit, fontit, kaarikehys, tekstit ja merkintä "Havainnekuva, kuvitteellinen yritys" ennallaan. "Varaa aika" näkyy nyt 1440 × 900 -ensinäkymässä; ennen se jäi alle.
+
+## 2. Liitosta varten
+- `tools/kaappaa-siru.js` poistaa kaappauksesta ilmoituspalkin ja käyttää sivun omaa kiinteää riviä "Auki ti–pe 10–18, la 9–15". Se pysähtyy virheeseen, jos kuvassa on "Tänään" tai merkintä puuttuu. Kokeiltu 2880 × 1920 -koossa.
+
+## 3. Kuvan A kaksoislataus korjattu
+- Canvas piirtää A:n samasta kuvaelementistä, joka on jo ensikuvana. Sama vika oli myös tarkkanäyttöisissä puhelimissa (3x).
+- Työpöydän kokonaislataus 499 → 414 kt, liike valmis 3242 → 2853 ms. Ensilataus 99 kt, puhelin 91 kt.
+- Ensikuvan ja alkuperäisen A:n ero: PSNR 40 dB, 2x-suurennoksessa silmämääräisesti sama.
+
+## 4. Kuvien todellinen koko ja 2x-raja (omistajan ohje 22.12.2026)
+- **Kuvat eivät ehkä ole 2880 px leveitä**, vaan Geministä 1K- tai 2K-kokoisia. Todellinen leveys mitataan tiedostosta, kun kuvat tulevat. Pienempää kuvaa ei suurenneta.
+- **Kuvajono ei saa ylittää 900 kt 2x-näytöillä aidolla leveydellä.** Jos raja ylittyy, suurinta leveyttä pienennetään, rajaa ei nosteta.
+- Arvio 11 kuvalle AVIF-muodossa, laskettu kierroksen 2 mittauksesta (736 kt / 2496 px) pinta-alan suhteessa ja lisättynä 30–60 % aitoa yksityiskohtaa. Ei mitattu:
+
+| Suurin leveys | Arvio | Raja 900 kt |
+|---|---|---|
+| 2880 px | 1270–1570 kt | ylittyy |
+| 2496 px | 960–1180 kt | ylittyy |
+| 2048 px | 640–790 kt | alittuu |
+| 1920 px | 570–700 kt | alittuu |
+
+- Lähtökohta on siis enintään 2048 px. 1440 px:n näytöllä (2x) kuva piirretään noin 1900 px leveänä, joten 2048 riittää siihen. 1920 px:n näytöllä (2x) tarvittaisiin noin 2530 px, joten siellä kuva on hieman pehmeä.
+- Tämä korvaa aiemman maininnan, että toteutus tehdään 2880 × 1920 -kuvilla.
+
+## 5. Testattu
+- Demo 9 näyttökoossa (360–1920 px, myös vaakapuhelin): ei vaakavieritystä eikä virheitä. 360 × 740 -puhelimessa painike jää osin ensinäkymän alle.
+- Kuva A haetaan kerran: 6/6 (390 1x ja 3x, 768, 1440 1x ja 2x, 1920). Heikko laite 14/14. Päällekkäisyys: 0 / 2861.
+- 17 porttia: täsmälleen samat FAIL-rivit kuin kierroksella 2. `demo_variety` (demot keskenään): PASS.
+- Ei testattu: oikea laite, Safari, Firefox, ruudunlukija.
+
+## 6. Jäi tekemättä
+- Uusi C-liitos ja juliste: odottaa hyväksyntää.
+- Palvelusivun ja etusivun vertailukuvat (`siru-uusi*`) näyttävät vielä vanhan ensinäkymän; ne pitää kaapata uudelleen hyväksynnän jälkeen. `preview/kaurivo-viilto/` on koskematon ja siinä on vanha demo.
+
+---
+
 # Päätös 22.12.2026: painorajat hyväksytty
 
 Omistaja hyväksyi kierroksen 2 ehdotuksen sellaisenaan:

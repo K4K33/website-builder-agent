@@ -10,9 +10,11 @@
   const moments = [...hero.querySelectorAll('.moment')];
   if (d.classList.contains('static')) return;
 
-  // Avainkuvat. Kun oikeat välikuvat tulevat, ne lisätään tähän listaan järjestyksessä; piirto pysyy samana.
+  // Kuva A on jo ladattu ensikuva (.poster): sama elementti piirretään canvasille, joten A:ta ei haeta toista kertaa.
+  const poster = [...hero.querySelectorAll('.poster')].find(i => i.currentSrc || i.srcset);
+  // Muut avainkuvat. Kun oikeat välikuvat tulevat, ne lisätään tähän listaan järjestyksessä; piirto pysyy samana.
   const phone = matchMedia('(max-width:767px)').matches;
-  const FRAMES = ['a', 'b', 'c'].map(k => phone ? `img/elokuva/${k === 'c' ? 'c-siru' : k}-800.webp` : (k === 'c' ? 'img/elokuva/c-siru.webp' : `img/elokuva/alkuperaiset/${k}.webp`));
+  const FRAMES = ['b', 'c'].map(k => phone ? `img/elokuva/${k === 'c' ? 'c-siru' : k}-800.webp` : (k === 'c' ? 'img/elokuva/c-siru.webp' : `img/elokuva/alkuperaiset/${k}.webp`));
   // Kuvajonon kohta etenemän mukaan: A pysyy 0–15 %, A→B 15–45 %, B pysyy 45–55 %, B→C 55–85 %, C pysyy loppuun.
   const KEYS = [[0, 0], [.15, 0], [.45, 1], [.55, 1], [.85, 2], [1, 2]];
   const frameAt = p => { for (let i = 1; i < KEYS.length; i++) if (p <= KEYS[i][0]) { const [p0, f0] = KEYS[i - 1], [p1, f1] = KEYS[i]; const t = (p - p0) / (p1 - p0 || 1); return f0 + (f1 - f0) * (t * t * (3 - 2 * t)); } return 2; };
@@ -22,9 +24,9 @@
   let bmp = [], maxP = 0, shown = 0, last = -1;
   const size = () => { const r = canvas.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2); canvas.width = Math.round(r.width * k); canvas.height = Math.round(r.height * k); last = -1; draw(); };
   function draw() {
-    if (bmp.length < FRAMES.length) return;
+    if (!bmp.length) return;
     const f = frameAt(shown); if (Math.abs(f - last) < .002) return; last = f;
-    const i = Math.min(Math.floor(f), FRAMES.length - 1), a = f - i, W = canvas.width, H = canvas.height;
+    const i = Math.min(Math.floor(f), bmp.length - 1), a = f - i, W = canvas.width, H = canvas.height;
     ctx.imageSmoothingQuality = 'high';
     ctx.globalAlpha = 1; ctx.drawImage(bmp[i], 0, 0, W, H);
     // shortcut: pehmeä ristikuva avainkuvien välillä, väliaikainen kunnes omistaja toimittaa välikuvat
@@ -37,7 +39,7 @@
     const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
     Promise.all([
       load('vendor/gsap.min.js').then(() => load('vendor/ScrollTrigger.min.js')),
-      Promise.all(FRAMES.map(src => { const im = new Image(); im.src = src; return im.decode().then(() => im); }))
+      Promise.all([poster.decode().then(() => poster), ...FRAMES.map(src => { const im = new Image(); im.src = src; return im.decode().then(() => im); })])
     ]).then(([, ims]) => {
       bmp = ims; const gsap = window.gsap; gsap.registerPlugin(window.ScrollTrigger);
       const st = { p: 0 };
