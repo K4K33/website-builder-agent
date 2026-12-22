@@ -1,3 +1,16 @@
+# Päätös 22.12.2026: painorajat hyväksytty
+
+Omistaja hyväksyi kierroksen 2 ehdotuksen sellaisenaan:
+- Ensilataus ≤ 100 kt (kiinteä).
+- Puhelin: kuvajono ≤ 180 kt, liike valmis ≤ 3 s.
+- Työpöytä 1x: kuvajono ≤ 400 kt, liike valmis ≤ 4 s.
+- Työpöytä 2x: kuvajono ≤ 900 kt, vain kun devicePixelRatio ≥ 2 eikä saveData ole päällä; muuten 1x.
+- Latausjärjestys: avainkuvat A, B, C ensin, välikuvat sen jälkeen (ristikuva, kunnes välikuva on ladattu). Muoto AVIF + WebP-varaversio.
+
+Mittaus samalla kuristuksella kuin ennenkin (150 ms RTT, 1,6 Mbit/s, CPU 4x). Toteutus tehdään, kun omistajan uudet 2880 × 1920 -kuvat tulevat.
+
+---
+
 # Elokuvakokeilu, kierros 2: Siru näytölle, painobudjetti, heikko laite, otsikot
 
 Tila: **HOLD.** Ei julkaisua eikä riippumatonta arviota. Kolmannen osapuolen asennuksia ei tehty: OpenCV:tä ei ole työtilassa, joten perspektiivimuunnos tehtiin Pillow'lla ja numpylla. AVIF tehtiin Pillow'n omalla tuella.
