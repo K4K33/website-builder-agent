@@ -142,6 +142,7 @@ page('index.html', 'Kaurivo – näe uusi sivusi ennen kuin päätät',
   </div>
   {shot('ahven-jalki', 0, 0, 'Ennen ja jälkeen -toiminto kuvitteellisen remonttiyrityksen demossa: kylpyhuoneen työ vaihe vaiheelta', slot='leveä')}
 </section>
+<div class="loppu">
 <section class="sec steps-sec" id="ensin" aria-labelledby="h-ensin">
   <h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-ensin">Demo ensin. Tarjous vasta sen jälkeen.</h2>
   <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Demo on maksuton eikä sido sinua mihinkään. Kiinteän tarjouksen saat, kun olet nähnyt demon.</p>
@@ -155,7 +156,8 @@ page('index.html', 'Kaurivo – näe uusi sivusi ennen kuin päätät',
   <h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-aloita">Pyydä oma demo.</h2>
   <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Kolme tärkeintä palveluasi riittää alkuun.</p>
   <p class="rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:2"><a class="btn" href="yhteys.html">Pyydä demo</a></p>
-</section>''',
+</section>
+</div>''',
      early_head='''
 <script>
 // Elokuva: liike (ensikuva A) vai juliste C päätetään kerran ennen kuin kuvaa haetaan; esilataus vain valitulle kuvalle. Heikko laite ei hae kuvaa A.

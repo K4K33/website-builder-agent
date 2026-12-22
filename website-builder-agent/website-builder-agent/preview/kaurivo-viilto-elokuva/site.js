@@ -32,8 +32,11 @@
   if (io) $$('.rise,.rise-list,.shot,.join,.end,[data-stepline]').forEach(el => { if (el.getBoundingClientRect().top < innerHeight) { reveal(el, 'in', 'now'); if (el.matches('[data-stepline],.end')) el.classList.add('drawn'); } else io.observe(el); });
 
   // Pieni vaiheviiva (etusivu): oma laatikko, viiva vasemmasta alakulmasta.
+  const wide = matchMedia('(min-width:900px)');
   function layoutMini() {
     $$('.stepline.mini').forEach(sl => {
+      if (wide.matches && sl.closest('.loppu')) return; // layoutLoppu
+      sl.style.cssText = '';
       // Vaakaväli niin leveä kuin laatikko sallii (kapealla vähintään 50 px): portaat luetaan vasemmalta oikealle.
       const W = sl.clientWidth, lis = [...sl.querySelectorAll('li')], n = lis.length, cs = Math.cos(39 * Math.PI / 180);
       const maxW = Math.max(...lis.map(li => li.offsetWidth)), dx = Math.min(140, Math.max(64 * cs, (W - maxW - 40) / (n - 1)));
@@ -52,6 +55,7 @@
     $$('.end').forEach(sec => {
       const btn = sec.querySelector('.btn'), svg = sec.querySelector('.endcut'); if (!btn || !svg) return;
       sec.style.paddingBottom = '';
+      if (wide.matches && sec.closest('.loppu')) return; // layoutLoppu
       let s = sec.getBoundingClientRect(), b = btn.getBoundingClientRect();
       const x = b.left - s.left, need = x * T - (s.bottom - b.bottom);
       sec.style.paddingBottom = (parseFloat(getComputedStyle(sec).paddingBottom) + need) + 'px';
@@ -61,14 +65,32 @@
       ln.setAttribute('x1', 0); ln.setAttribute('y1', s.height); ln.setAttribute('x2', x); ln.setAttribute('y2', b.bottom - s.top);
     });
   }
+  // Etusivun loppu leveällä: viiva alkaa painikkeen oikeasta alakulmasta 39°:ssa, vaiheet sen alla nousujärjestyksessä.
+  function layoutLoppu() {
+    const box = $('.loppu'); if (!box) return;
+    const top = box.querySelector('.steps-sec'), end = box.querySelector('.end'), btn = end.querySelector('.btn'), sl = box.querySelector('.stepline');
+    top.style.minHeight = ''; if (!wide.matches) return;
+    const css = getComputedStyle(top), W = box.clientWidth;
+    let B = box.getBoundingClientRect(), b = btn.getBoundingClientRect();
+    const x0 = b.right - B.left - 14, dx = Math.min(W - parseFloat(css.paddingRight) - x0, 800), dy = dx * T; // 14 px = painikkeen vino kulma
+    const text = Math.max(...[...top.querySelectorAll('h2,p')].map(e => e.offsetTop + e.offsetHeight));
+    top.style.minHeight = Math.max(text + 72 + end.offsetHeight, parseFloat(css.paddingTop) + dy + B.bottom - b.bottom) + 'px';
+    B = box.getBoundingClientRect(); b = btn.getBoundingClientRect();
+    Object.assign(sl.style, { left: x0 + 'px', top: b.bottom - B.top - dy + 'px', width: W - x0 + 'px', height: dy + 'px' });
+    const ln = sl.querySelector('line'); sl.querySelector('svg').setAttribute('viewBox', `0 0 ${W - x0} ${dy}`);
+    ln.setAttribute('x1', 0); ln.setAttribute('y1', dy); ln.setAttribute('x2', dx); ln.setAttribute('y2', 0);
+    sl.querySelectorAll('li').forEach((li, i) => { const q = .1 + i * .23; li.style.left = q * dx + 26 + 'px'; li.style.top = dy - q * dy + 12 + 'px'; });
+    sl.classList.add('placed');
+  }
   // Työprosessin aikajana: viiva pikseleinä vasemmasta alakulmasta oikeaan yläkulmaan (venytetty viewBox rikkoisi viivan paksuuden).
   function layoutTl() {
     $$('.tl').forEach(tl => { const svg = tl.querySelector('svg'), W = svg.clientWidth, H = svg.clientHeight, ln = svg.querySelector('line');
       svg.setAttribute('viewBox', `0 0 ${W} ${H}`); ln.setAttribute('x1', 0); ln.setAttribute('y1', H); ln.setAttribute('x2', W); ln.setAttribute('y2', 0); });
   }
-  const all = () => { layoutTl(); layoutMini(); layoutEnd(); };
+  const all = () => { layoutTl(); layoutMini(); layoutEnd(); layoutLoppu(); };
   all(); addEventListener('resize', all);
-  if (document.fonts) document.fonts.ready.then(all);
+  // Leipäfontti ladataan vasta sivun latauduttua, jolloin fonts.ready on voinut jo täyttyä: asettelu uudelleen jokaisesta fontista.
+  if (document.fonts) { document.fonts.ready.then(all); document.fonts.addEventListener('loadingdone', all); }
 
   // Hinnat liikkuvat: laskuri kerran, kun luku tulee näkyviin. Lopullinen arvo on HTML:ssä (toimii ilman JS:ää).
   const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');

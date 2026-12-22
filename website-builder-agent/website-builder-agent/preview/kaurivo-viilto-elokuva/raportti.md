@@ -1,6 +1,17 @@
-# Etusivun loppu työpöydällä: kaksi ehdotusta, odottaa omistajan valintaa
+# Kierros 10: etusivun loppu, yksi viiva
 
-Sivustoa ei muutettu. Kuva: `vertailu/etusivun-loppu-1440.webp`. Tekstit ja linkit ennallaan, muutos koskisi vain leveyksiä ≥ 900 px.
+**Omistajan valinta 22.12.2026: "Toteuta A, yksi viiva".** Leveyksillä ≥ 900 px "Demo ensin" ja "Pyydä oma demo" ovat yksi sommitelma: viiva alkaa Pyydä demo -painikkeesta ja nousee vaiheiden 1–4 läpi. Alle 900 px ja ilman JavaScriptiä asettelu on ennallaan.
+
+- FAIL-rivit 396 → 399. Uudet kolme ovat composition-portin "space above" #aloita-osiolle (−108, −121 ja −129 px leveyksillä 1100, 1440 ja 1920): portti olettaa osioiden olevan allekkain, mutta tässä vaihe 1 on tarkoituksella painikkeen rinnalla. Porttia ei muutettu.
+- Korjattu samalla: jos leipäfontti latautui vasta asettelun jälkeen, viiva jäi 38 px irti painikkeesta. Asettelu lasketaan nyt uudelleen jokaisen fonttilatauksen jälkeen (`loadingdone`); testattu hidastetulla fontilla ennen ja jälkeen.
+- Päällekkäisyys 0 / 2780, merkinnät PASS, heikko laite 16/16, ensilataus 10/10 (73,9–86,3 kt), load 0 FAIL, `demo_variety` PASS. Reduced motion, ilman JS:ää ja koon muutos 1440 → 390 → 1440 katsottu.
+- Ei testattu: oikea laite, Safari, Firefox.
+
+---
+
+# Etusivun loppu työpöydällä: kaksi ehdotusta
+
+Ehdotusvaiheessa sivustoa ei muutettu. Kuva: `vertailu/etusivun-loppu-1440.webp`. Tekstit ja linkit ennallaan, muutos koskisi vain leveyksiä ≥ 900 px.
 
 - **A (suositus):** "Demo ensin" ja "Pyydä oma demo" yhdeksi sommitelmaksi. Sama viiva lähtee Pyydä demo -painikkeesta ja nousee vaiheiden 1–4 läpi.
 - **B:** osiot erikseen, "Pyydä oma demo" tummalla pohjalla koko leveydellä.
