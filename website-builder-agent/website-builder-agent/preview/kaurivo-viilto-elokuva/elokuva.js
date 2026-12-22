@@ -13,7 +13,6 @@
   // Kuva A on jo ladattu ensikuva (.poster): sama elementti piirretään canvasille, joten A:ta ei haeta toista kertaa.
   const poster = [...hero.querySelectorAll('.poster')].find(i => i.currentSrc || i.srcset);
   // Muut kuvat samassa leveydessä ja muodossa (AVIF tai WebP) kuin selaimen valitsema A, jotta terävyys ei vaihdu kesken liikkeen.
-  // Välikuvat lisätään tähän järjestyksessä, kun omistaja toimittaa ne; silloin avainkuvat b ja c-siru ladataan ensin ja puhelimen raja 180 kt tarkistetaan uudelleen.
   const FRAMES = () => ['b', 'c-siru'].map(k => `img/elokuva/${k}-${poster.currentSrc.match(/-(\d+\.\w+)$/)[1]}`);
   // Kuvajonon kohta etenemän mukaan: A pysyy 0–15 %, A→B 15–45 %, B pysyy 45–55 %, B→C 55–85 %, C pysyy loppuun.
   const KEYS = [[0, 0], [.15, 0], [.45, 1], [.55, 1], [.85, 2], [1, 2]];
@@ -29,7 +28,7 @@
     const i = Math.min(Math.floor(f), bmp.length - 1), a = f - i, W = canvas.width, H = canvas.height;
     ctx.imageSmoothingQuality = 'high';
     ctx.globalAlpha = 1; ctx.drawImage(bmp[i], 0, 0, W, H);
-    // shortcut: pehmeä ristikuva avainkuvien välillä, väliaikainen kunnes omistaja toimittaa välikuvat
+    // Pehmeä ristikuva avainkuvien välillä on lopullinen ratkaisu (omistaja 22.12.2026).
     if (a > .001 && bmp[i + 1]) { ctx.globalAlpha = a; ctx.drawImage(bmp[i + 1], 0, 0, W, H); ctx.globalAlpha = 1; }
   }
   const setMoment = p => { const m = momentAt(p); moments.forEach((el, k) => el.classList.toggle('on', k === m)); };

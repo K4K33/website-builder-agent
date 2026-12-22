@@ -1,3 +1,5 @@
+**Omistajan päätös 22.12.2026: "Ristikuva riittää".** Liike A → B → C jää ristikuvaksi, eikä välikuvia tehdä. Alempana olevat maininnat odottavista välikuvista eivät ole enää voimassa. Muutos koski vain koodin kommentteja.
+
 # Elokuvakokeilu, kierros 7: logon teksti SVG-muotoon
 
 Tila: **HOLD.** Ei julkaisua eikä riippumatonta arviota.
