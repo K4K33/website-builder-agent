@@ -10,7 +10,7 @@ for(const pg of ['index','palvelut','prosessi','hinnat','yhteys']){await p.goto(
  const r=await p.evaluate(async H=>{const out=[];for(const i of document.querySelectorAll('main .shot img, main .join img')){
   if(/poster|siru-vanha|ikkunapoyta/.test(i.currentSrc))continue; await i.decode().catch(()=>{});
   const bm=await createImageBitmap(await (await fetch(i.currentSrc)).blob()); const r=i.getBoundingClientRect();
-  const fs=/siru-uusi-j/.test(i.currentSrc)?88:18;out.push({f:i.currentSrc.split('/').pop(),eff:+(fs*r.width/(bm.width/2)).toFixed(1),hp:Math.round(r.height/H*100)});}return out},h);
+  const fs=/siru-uusi-j/.test(i.currentSrc)?180:18;out.push({f:i.currentSrc.split('/').pop(),eff:+(fs*r.width/(bm.width/2)).toFixed(1),hp:Math.round(r.height/H*100)});}return out},h);
  for(const x of r){const ok=x.eff>=14&&x.hp<=70;if(!ok)fail++;console.log(ok?'PASS':'FAIL',w,pg,x.f,'teho',x.eff+'px','korkeus',x.hp+'%');}}
 await p.close();}
 console.log(fail?'FAIL '+fail:'PASS kaikki');await b.close();})();

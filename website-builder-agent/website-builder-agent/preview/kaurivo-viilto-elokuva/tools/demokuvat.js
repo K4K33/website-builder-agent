@@ -7,7 +7,8 @@ const hideMark = () => { const re = () => /\s*·?\s*havainnekuva( vanhentuneesta
   while (w.nextNode()) if (re().test(w.currentNode.data)) ns.push(w.currentNode);
   ns.forEach(t => { const e = t.parentElement; if (!e.textContent.replace(re(), '').trim()) e.style.color = 'transparent'; else t.data = t.data.replace(re(), ''); }); };
 const L = [
- ['siru-uusi-j', D + 'siru.html', '#koti', 1100, 0, 712],
+ // Siru tämän kansion uudesta demosta; 990 px:n näkymä rajataan kaaren alle, jotta kuvaan jää vain iso nimi ja kokonainen kaarikuva
+ ['siru-uusi-j', 'http://localhost:8771/kaurivo-viilto-elokuva/demot/siru.html', '#koti', 990, 0, 640.8, 880, 2200 / 990],
  ['siru-vanha-j', 'file:///home/user/website-builder-agent/build/kaurivo-v10/tools/mock/old-siru.html', 'body', 1100, 0, 712],
  ['kuura-ruoka-d', D + 'kuura.html', '#ruoka', 800, 30, ['#ruoka figure', 0]],
  ['kuura-ruoka-s', D + 'kuura.html', '#ruoka', 580, 30, ['#ruoka figure', 0]],
@@ -20,8 +21,8 @@ const L = [
  ['ahven-jalki-m', D + 'ahven.html', '#jalki', 390, 50, ['#jalki figure', 1]],
 ];
 (async () => { const b = await chromium.launch();
- for (let [n, url, sel, w, y0, y1] of L) { if (process.argv[3] && n !== process.argv[3]) continue;
-  const p = await b.newPage({ viewport: { width: w, height: 900 }, deviceScaleFactor: 2, reducedMotion: 'reduce', isMobile: w < 500, hasTouch: w < 500 });
+ for (let [n, url, sel, w, y0, y1, vh = 900, dpr = 2] of L) { if (process.argv[3] && n !== process.argv[3]) continue;
+  const p = await b.newPage({ viewport: { width: w, height: vh }, deviceScaleFactor: dpr, reducedMotion: 'reduce', isMobile: w < 500, hasTouch: w < 500 });
   await p.goto(url, { waitUntil: 'networkidle' }); await p.waitForTimeout(600); await p.evaluate(hideMark);
   const top = await p.evaluate(s => { const e = document.querySelector(s); e.scrollIntoView(); return e.getBoundingClientRect().top + scrollY; }, sel);
   await p.waitForTimeout(700);

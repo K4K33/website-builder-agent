@@ -1,3 +1,40 @@
+# Elokuvakokeilu, kierros 4: uusi C-liitos hyväksytystä ensinäkymästä
+
+Tila: **HOLD.** Omistaja hyväksyi Sirun demon uuden ensinäkymän 22.12.2026. Ei julkaisua eikä riippumatonta arviota.
+
+## 1. Mitä tehtiin
+- **Uusi C-liitos** (`tools/kaappaa-siru.js`, `tools/liita-siru.py`): `c-siru*` ja `juliste-siru*` vaihdettu. Ei ilmoituspalkkia, aukiolo "Auki ti–pe 10–18, la 9–15". Vertailu: `vertailu/c-liitos-ennen-jalkeen.webp`.
+  - Kaappaus on nyt 4:5 (1600 × 2000). Näytön kuvasuhteeksi laskettiin perspektiivistä noin 0,80, joten aiempi 3:2 litisti sisällön.
+  - Näytön reunat mitattiin uudelleen reunaviivoista (hajonta ≤ 0,2 px): (663,6, 161,1), (1142,3, 296,0), (629,4, 615,2), (111,9, 399,4).
+  - Harmaa läikkä poistui: vanha valaistuskerroin oli mukana alkuperäisen sivun valokuvasta, ei valosta.
+  - Skripti tarkistaa itse, että näytön ulkopuoli on pikselilleen alkuperäinen ennen pakkausta. `alkuperaiset/c.webp` on muuttamaton.
+- **Vertailukuva vanhasta uuteen** (`siru-uusi-j*`, sivut Työprosessi ja Yhteys) kaapattu uudesta demosta.
+- **Demon tabletti- ja keskileveydet (700–999 px):** kaarikuva täyttää korkeuden paremmin. Hyväksytyt 390 ja 1440 eivät muuttuneet.
+
+## 2. Oikaisu kierrokseen 2
+- Kierros 2 väitti reunavalon säilyvän koskemattomana. **Se ei pitänyt paikkaansa alakulmassa:** kulma oli mitattu 14 px liian alas, ja liitos peitti sinisen reunavalon ja kehyksen osittain. Nyt korjattu.
+
+## 3. Näyttääkö liimatulta?
+- Selvästi vähemmän kuin ennen: mittasuhteet, reunat, pyöristykset ja reunavalo täsmäävät.
+- Jäljellä: näytössä ei ole heijastusta, ja sisältö on hieman terävämpi kuin levy. Alkuperäisessä C:ssäkään lasissa ei näy erillistä heijastusta; pehmeä ikkunavalo kuului sen sivun valokuvaan.
+- Tuoli näyttää lojuvan kyljellään, koska kuva on kuvattu sivulta ja näyttö makaa pöydällä. Tämä on perspektiivin ominaisuus, ei virhe, mutta se voi hämmentää.
+
+## 4. Uutta C-kuvaa varten
+- Näytölle tuleva näkymä valmiina: `vertailu/siru-naytolle-4x5.webp`. Näyttö on pystysuuntainen 4:5.
+
+## 5. Testattu
+- 17 porttia: samat FAIL-rivit kuin kierroksilla 2 ja 3. `demo_variety` PASS.
+- Kuva A kerran 6/6, heikko laite 14/14, päällekkäisyys 0 / 2861, demokuvan teksti ≥ 14 px kaikilla leveyksillä.
+- Demo 7 koossa ilman vaakavieritystä ja virheitä.
+- Lataus: 390 ensilataus 91 kt, liike 2279 ms, kaikki 279 kt. 1440: 99 kt, 2836 ms, 421 kt.
+- Ei testattu: oikea laite, Safari, Firefox, ruudunlukija.
+
+## 6. Jäi tekemättä
+- Painorajojen toteutus (AVIF, 2x, välikuvat) odottaa uusia kuvia.
+- `preview/kaurivo-viilto/` on koskematon ja siinä on vanha demo.
+
+---
+
 # Elokuvakokeilu, kierros 3: Sirun demon uusi ensinäkymä (odottaa hyväksyntää)
 
 Tila: **HOLD.** Uutta C-liitosta ei ole tehty; `c-siru*` ja `juliste-siru*` näyttävät yhä vanhan demon, kunnes omistaja hyväksyy ensinäkymän.
