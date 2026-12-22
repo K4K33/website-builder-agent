@@ -1,3 +1,43 @@
+# Elokuvaversio on Kaurivon varsinainen sivusto
+
+**Omistajan päätös 22.12.2026: "Valitse elokuvaversio".** Jatkotyö tehdään tähän kansioon. `preview/kaurivo-viilto/` (3D-versio) ja vanhemmat versiot säilyvät koskemattomina. Tila on yhä **HOLD**: valinta ei ole julkaisulupa.
+
+## Tarkistettu valinnan yhteydessä (sivustoa ei muutettu)
+- Ei rikkinäisiä paikallisia viittauksia. Sivut ja demot käyttävät vain tämän kansion tiedostoja, joten sivusto on siirrettävissä kokonaisuutena.
+- Fontsharen fontit eivät ole repossa. Ne haetaan julkaisuvaiheessa (`fonts/README.md`).
+- 22 kuvatiedostoon (669 kt) ei ole viittausta. Ne eivät lataudu kävijälle. Poisto vaatii omistajan luvan.
+
+## Portit: 425 FAIL-riviä kierroksen 7 ajossa
+"Ei uusia FAIL-rivejä" ei tarkoita, että portit menisivät läpi. Yhdeksän porttia kaatuu ja kahdeksan menee läpi:
+
+| Portti | FAIL |
+|---|---|
+| experience | 116 |
+| page_hierarchy | 70 |
+| page_rules | 64 |
+| nav_menu | 48 |
+| typography_hierarchy | 35 |
+| text_stage | 31 |
+| composition | 30 |
+| hero_dna | 19 |
+| design_notes | 12 |
+
+Läpi: decor_shadow, demo_shots, details, layout_rules, load, no_forms, proof, signature.
+
+- Samat rivit toistuvat usealla leveydellä, joten erillisiä asioita on selvästi vähemmän.
+- nav_menu: etusivun rivit tulevat leveyksiltä 768 ja 1440, joilla näkyy omistajan hyväksymä linkkirivi eikä hampurilaista. 390 px menee läpi.
+- design_notes ja osa hero_dna-riveistä: suunnittelukirjaukset puuttuvat.
+- Muita rivejä ei ole käyty läpi yksitellen. Ne pitää jakaa ennen julkaisua kolmeen: aito vika, hyväksytty poikkeama ja puuttuva kirjaus.
+
+## Avoinna ennen julkaisua
+1. Tietosuojaseloste (K1): rekisterinpitäjä, Y-tunnus ja osoite, käsittelyn peruste, sähköpostipalvelu ja säilytysaika.
+2. Hinnat (M5): omistajan vahvistus. Ajanvaraus on Palvelut-sivulla osa laajempaa sivustoa ja Hinnat-sivulla erikseen hinnoiteltava.
+3. FAIL-rivien läpikäynti ja korjaukset.
+4. Riippumaton arvio (omistajan luvalla) sekä `demo_origin_gate` ja `release_safety` samalle versiolle.
+5. Kokeilu oikealla puhelimella: kierrosten 6 ja 7 muutokset.
+
+---
+
 **Omistajan päätös 22.12.2026: "Ristikuva riittää".** Liike A → B → C jää ristikuvaksi, eikä välikuvia tehdä. Alempana olevat maininnat odottavista välikuvista eivät ole enää voimassa. Muutos koski vain koodin kommentteja.
 
 # Elokuvakokeilu, kierros 7: logon teksti SVG-muotoon
