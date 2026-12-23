@@ -1,3 +1,11 @@
+# Kierros 12: ajanvaraus sisältyy laajempaan sivustoon
+
+**Omistajan päätös 23.12.2026: "Ajanvaraus sisältyy"** (M5 ratkaistu). Hinnat-sivulla laajempi sivusto: "4–8 sivua, työnäytteet, tarjouspyyntö tai ajanvaraus ja oma päivitys." Ajanvaraus poistettu lisätoiminnoista, ja kuvan kuvauksesta sana "lisätoiminto". Sama sisältö kuin Palvelut-sivulla.
+
+Tarkistettu Hinnat-sivulta 390, 768 ja 1440 px: 10 porttia ilman uusia FAIL-rivejä, päällekkäisyys 0 / 420, ei vaakavieritystä. Muut sivut eivät muuttuneet, eikä niitä ajettu uudelleen.
+
+---
+
 # Kierros 11: riippumattoman arvion korjaukset
 
 Omistajan lupa 23.12.2026: "Korjaa arvion viat" (neljä vikaa ja etusivun lause).

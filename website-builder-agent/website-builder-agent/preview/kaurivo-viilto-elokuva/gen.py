@@ -265,13 +265,13 @@ page('hinnat.html', 'Hinnat – Kaurivo', 'Yrityssivu alkaen 990 € ja laajempi
     </div>
     <div id="laajempi" data-depicts="teksti: laajemman sivuston hinta">
       <p class="t1"><span role="img" aria-label="1 900–3 500 €"><span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="1900">1 900</span>–<span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="3500">3 500</span> €</span></p>
-      <p class="lead">Laajempi sivusto. 4–8 sivua, työnäytteet ja oma päivitys.</p>
+      <p class="lead">Laajempi sivusto. 4–8 sivua, työnäytteet, tarjouspyyntö tai ajanvaraus ja oma päivitys.</p>
     </div>
   </div>''') + f'''
 <section class="sec split" id="yksilollinen" aria-labelledby="h-yksilollinen">
   <div class="txt"><h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-yksilollinen">Lisätoiminnot sovitaan etukäteen.</h2>
-  <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Ajanvaraus, verkkokauppa, integraatiot ja animaatio hinnoitellaan kirjallisesti ennen työn alkua.</p></div>
-  {shot('kuura-ikkunapoyta.webp', 1493, 640, 'Lisätoiminto pöytävaraus: katettu pöytä kahdelle kuvitteellisessa ravintolassa')}
+  <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Verkkokauppa, integraatiot ja animaatio hinnoitellaan kirjallisesti ennen työn alkua.</p></div>
+  {shot('kuura-ikkunapoyta.webp', 1493, 640, 'Katettu pöytä kahdelle kuvitteellisessa ravintolassa')}
 </section>
 <section class="sec need" id="ehdot" aria-labelledby="h-ehdot">
   <h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-ehdot">Hinnan ehdot.</h2>
