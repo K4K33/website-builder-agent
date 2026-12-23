@@ -20,6 +20,8 @@ Vanha ja uusi sivu ovat Työprosessissa sen vaiheen vieressä, jonka tulos ne ov
 - Ei vaakavieritystä 320–1920 px, 32 linkkiä ja ankkuria kunnossa, valikko Esc ja fokus, 3D estetty → pysäytyskuva.
 - Umpinainen kiinteä palkki kankaan päällä jätti Chromiumissa kankaan alareunan piirtämättä: palkki on heron kohdalla läpinäkyvä.
 
+Omistaja hyväksyi ilmeen koko sivustolle 23.12.2026. Julkaisulupaa ei ole.
+
 ## Avoinna
 - Portteja, koko sivuston lopputarkistusta ja riippumatonta arviota ei ajettu. Oikeaa puhelinta, Safaria ja Firefoxia ei testattu.
 - Tietosuojaseloste: osoite puuttuu. Lause selaimen muistista kuvaa pilottia; uusi sivusto muistaa vain demosivuilla sisäisen linkin klikkauksen välilehden ajan. Lause tarkistetaan, kun osoite lisätään.
