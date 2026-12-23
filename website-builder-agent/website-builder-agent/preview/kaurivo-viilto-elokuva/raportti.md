@@ -1,3 +1,9 @@
+# Puhelinkokeilu
+
+Omistaja 23.12.2026: "Toimii puhelimella" (yksityinen artifact, uusin versio ja demopyyntö). Laitetta ja selainta ei kerrottu. Ennen julkaisua: osoite tietosuojaselosteeseen, koko sivuston lopputarkistus ja erillinen julkaisulupa.
+
+---
+
 # Tekijäteksti yhteyssivulle
 
 Omistaja 23.12.2026: "Lisää teksti A". Uusi lyhyt osio `#kaarlo` kohdan "Kun viesti on lähtenyt" jälkeen: "Hei, olen Kaarlo. Vastaan itse jokaiseen yhteydenottoon ja olen mukana ensimmäisestä demosta julkaisuun asti." Lähde: omistajan oma teksti nykyisellä kaurivo.com-etusivulla.
