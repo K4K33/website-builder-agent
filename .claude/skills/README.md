@@ -12,8 +12,9 @@ Loaded by Claude when it works in this repository.
   added 2026-12-23. GSAP and Lenis, which it can use, are not installed and need the owner's permission.
 
 When each skill is used, and what wins when they disagree: `kaurivo-build/SKILL.md`, section 0b. The skills
-`emil-review-animations`, `emil-ask-emil`, `emil-learn-taste`, `emil-pick-ui-library` and `emil-prototype` can only be
-started by the owner (`/name`).
+`emil-ask-emil`, `emil-learn-taste`, `emil-pick-ui-library` and `emil-prototype` can only be
+started by the owner (`/name`). `emil-review-animations` had the same restriction; it was removed from this copy with the
+owner's permission on 2026-12-23.
 
 The builder itself (agents/builder.py) does not load skills; its distilled craft rules live in
 `website-builder-agent/website-builder-agent/utils/craft_brief.py`.

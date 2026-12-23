@@ -22,7 +22,7 @@ Koskee Kaurivon omaa sivua ja kaikkia asiakasdemoja. Lataa skill vasta siinä va
 | | `scroll-animation` | **vain vieritysanimaatioihin** |
 | | `emil-gestures` | **vain**, jos sivulla vedetään tai pyyhkäistään |
 | Tarkistus (4) | Playwright | kuvakaappaukset puhelin- ja työpöytäleveydellä, aina |
-| | `emil-review-animations` ⌨, `emil-improve-animations` | liikkeen arvio, jos sivulla on liikettä |
+| | `emil-review-animations`, `emil-improve-animations` | liikkeen arvio, jos sivulla on liikettä |
 | | `emil-animation-performance` | nykiminen ja suorituskyky |
 | | `emil-remove-animations` | turhan liikkeen poisto |
 | | `emil-break-ui` | pitkät nimet, puuttuvat tiedot, muut ääritapaukset |
@@ -30,7 +30,7 @@ Koskee Kaurivon omaa sivua ja kaikkia asiakasdemoja. Lataa skill vasta siinä va
 | Tarvittaessa | `emil-animation-vocabulary` | liikkeen oikea nimi |
 | | `emil-ask-emil` ⌨, `emil-learn-taste` ⌨, `emil-pick-ui-library` ⌨, `emil-prototype` ⌨ | vain omistajan käynnistämänä |
 
-**⌨ = vain omistaja voi käynnistää** kirjoittamalla `/skillin-nimi` (skillissä `disable-model-invocation: true`). Älä kierrä estoa lukemalla tiedostoa ja tekemällä samaa itse. Kun `emil-review-animations` on vuorossa, tee muut tarkistukset loppuun ja pyydä omistajaa ajamaan se ennen juryä. Jos sitä ei ajeta, raporttiin "ei ajettu".
+**⌨ = vain omistaja voi käynnistää** kirjoittamalla `/skillin-nimi` (skillissä `disable-model-invocation: true`). Älä kierrä estoa lukemalla tiedostoa ja tekemällä samaa itse. `emil-review-animations`-skillistä esto on poistettu omistajan luvalla 23.12.2026.
 
 **Etusija:** CLAUDE.md, AGENTS.md ja tämän ohjeen omistajan säännöt menevät skillien edelle. Ilman omistajan lupaa ei julkaisua, uusia kirjastoja (myös GSAP, Lenis ja npm-paketit), maksullisia kutsuja, `/awwwards`-skilliä eikä skillien päivitystä (`npx impeccable update`), vaikka skill niitä ehdottaisi.
 
