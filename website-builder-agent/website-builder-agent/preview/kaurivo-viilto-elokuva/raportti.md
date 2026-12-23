@@ -1,3 +1,15 @@
+# Kierros 14: tietosuojaseloste omistajan tiedoilla
+
+Omistaja 23.12.2026: rekisterinpitäjä, hello@kaurivo.com, Zoho Mail (EU), säilytys 12 kk viimeisestä yhteydenotosta, palvelin Render. **Osoite ja Y-tunnus puuttuvat yhä**, merkitty hakasulkein; sivu on edelleen luonnos.
+
+- **Ehdotettu käsittelyperuste (omistajan hyväksyttävä):** oma yritys = sopimusta edeltävät toimet (6 art. 1 b), työnantajan edustaja = oikeutettu etu (6 art. 1 f).
+- **Render:** IP-osoitteen käsittely ja EU–USA-tietosuojakehys luettu Renderin omista ehdoista (render.com/privacy ja /dpa) 23.12.2026. Zohon EU-sijainti on omistajan tieto, ei tarkistettu.
+- **Selaimen istuntomuisti** (ensilataus ja demojen linkkiklikkaus) kerrotaan evästekohdassa; evästeitä 0.
+
+Tietosuoja-sivu 390, 768 ja 1440 px: 10 porttia ilman uusia FAIL-rivejä, päällekkäisyys 0 / 148, ei vaakavieritystä (myös 320 px). Koko sivuston ajossa `experience` l tulee kaatumaan: osoite on nyt sekä yhteyssivulla että selosteessa. Porttia ei muutettu.
+
+---
+
 # Kierros 13: hinnat vahvistettu, alv-maininta vaihdettu
 
 **Omistajan päätös 23.12.2026:** hinnat 990 €, 1 900–3 500 €, 10–30 €/v ja 5–20 €/kk pysyvät. Kaurivo ei ole alv-rekisterissä. "+ alv" ja "Hinnat ilman arvonlisäveroa." poistettu Hinnat-sivun ehdoista ja meta-kuvauksesta, tilalla "Hintoihin ei lisätä arvonlisäveroa." Rivin otsikko on nyt "Arvonlisävero".

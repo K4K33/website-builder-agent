@@ -333,12 +333,15 @@ page('yhteys.html', 'Pyydä oma demo – Kaurivo', 'Pyydä Kaurivolta ilmainen d
 # ---------------- tietosuoja ----------------
 page('tietosuoja.html', 'Tietosuojaseloste – Kaurivo', 'Kaurivon tietosuojaseloste: mitä demopyynnön tietoja käsittelemme ja miten. Luonnos omistajan tarkistettavaksi.',
      phero('tekstisivu', 'bone', '  <h1 class="t1" id="h-alku">Tietosuoja\u00adseloste.</h1>\n  <p class="lead">Luonnos omistajan tarkistettavaksi: hakasulkeissa olevat kohdat täydennetään ennen julkaisua.</p>') + faq([
-    ('Kuka käsittelee tietojasi?', 'Rekisterinpitäjä on [Omistaja täydentää: yrityksen nimi, Y-tunnus ja osoite]. Tietosuoja-asioissa tavoitat meidät yhteyssivun sähköpostiosoitteesta.'),
-    ('Mitä tietoja käsittelemme?', 'Demopyynnön tiedot: nimesi, sähköpostiosoitteesi, yrityksesi, nykyisen verkkosivusi osoitteen ja kolme tärkeintä palveluasi.'),
-    ('Mihin tietoja käytetään?', 'Vain demopyyntöösi vastaamiseen ja demon tekemiseen. Käsittelyn peruste: [Omistaja täydentää: peruste].'),
-    ('Miten tiedot tulevat meille?', 'Lomake ei lähetä mitään itse. Painike avaa oman sähköpostisi valmiilla viestillä, ja tiedot tulevat meille vasta, kun lähetät sen. Sähköpostipalvelumme: [Omistaja täydentää: palvelu ja sijainti].'),
-    ('Kauanko tietoja säilytetään?', '[Omistaja täydentää: säilytysaika ja poistotapa].'),
-    ('Käytämmekö evästeitä?', 'Emme. Sivustolla ei ole evästeitä eikä kävijäseurantaa, ja fontit ja kuvat tulevat omalta palvelimeltamme.'),
-    ('Mitä oikeuksia sinulla on?', 'Voit pyytää nähdä, korjata tai poistaa tietosi kirjoittamalla meille sähköpostia. Voit myös tehdä valituksen tietosuojavaltuutetulle.'),
+    ('Kuka käsittelee tietojasi?', 'Rekisterinpitäjä on Kaarlo Kaukko (Kaurivo), [Omistaja täydentää: osoite], Y\u2060-\u2060tunnus [Omistaja täydentää: Y\u2060-\u2060tunnus]. Tietosuoja-asioissa kirjoita osoitteeseen hello@kaurivo.com.'),
+    ('Mitä tietoja käsittelemme?', 'Demopyynnön tiedot: nimesi, sähköpostiosoitteesi, yrityksesi, nykyisen verkkosivusi osoitteen ja kolme tärkeintä palveluasi. Ilman sähköpostiosoitetta emme voi vastata sinulle.'),
+    ('Mihin tietoja käytetään?', 'Vain demopyyntöösi vastaamiseen, demon tekemiseen ja siitä sopimiseen kanssasi.'),
+    ('Millä perusteella käsittelemme tietoja?', 'Kun pyydät demoa omalle yrityksellesi, teemme pyynnöstäsi sopimusta edeltävät toimet (tietosuoja-asetuksen 6 artiklan 1 b kohta). Kun edustat työnantajaasi, peruste on oikeutettu etumme vastata yhteydenottoosi (6 artiklan 1 f kohta).'),
+    ('Miten tiedot tulevat meille?', 'Lomake ei lähetä mitään itse. Painike avaa oman sähköpostisi valmiilla viestillä, ja tiedot tulevat meille vasta, kun lähetät sen.'),
+    ('Mitä sähköpostipalvelua käytämme?', 'Zoho Mailia, jonka tiedot säilytetään EU:ssa. Demopyyntösi tulee sinne sähköpostina.'),
+    ('Missä sivusto toimii?', 'Yhdysvaltalaisen Renderin palvelimilla. Kun avaat sivun, Render käsittelee teknisiä tietoja, kuten IP-osoitteesi, ja se on sitoutunut EU:n ja Yhdysvaltojen väliseen tietosuojakehykseen (Data Privacy Framework). Demopyyntösi ei kulje sen kautta.'),
+    ('Kauanko tietoja säilytetään?', 'Poistamme demopyynnön tiedot, kun viimeisestä yhteydenotosta on kulunut 12 kuukautta.'),
+    ('Käytämmekö evästeitä?', 'Emme, eikä sivustolla ole kävijäseurantaa. Selaimesi muistaa vain välilehden sulkemiseen asti, että olet jo käynyt sivustolla. Fontit ja kuvat ladataan samalta palvelimelta kuin sivusto.'),
+    ('Mitä oikeuksia sinulla on?', 'Voit pyytää nähdä, korjata, poistaa tai siirtää tietosi ja rajoittaa tai vastustaa niiden käsittelyä. Kirjoita meille sähköpostia. Voit myös tehdä valituksen tietosuojavaltuutetulle.'),
 ], need='Lomake kerää nimen ja sähköpostin, joten käsittelyn kuvaus kuuluu sivustolle lain ja luottamuksen vuoksi.').replace('Usein kysyttyä.', 'Tietosi ja niiden käyttö.'), cur=None, bone=True)
 print('ok')
