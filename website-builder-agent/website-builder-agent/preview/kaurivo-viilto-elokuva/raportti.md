@@ -2,7 +2,7 @@
 
 **Omistajan päätös 23.12.2026:** hinnat 990 €, 1 900–3 500 €, 10–30 €/v ja 5–20 €/kk pysyvät. Kaurivo ei ole alv-rekisterissä. "+ alv" ja "Hinnat ilman arvonlisäveroa." poistettu Hinnat-sivun ehdoista ja meta-kuvauksesta, tilalla "Hintoihin ei lisätä arvonlisäveroa." Rivin otsikko on nyt "Arvonlisävero".
 
-Tarkistettu Hinnat-sivulta 390, 768 ja 1440 px: 10 porttia, FAIL-rivit samat kuin ennen; päällekkäisyys 0 / 420; merkinnät PASS; ei vaakavieritystä (myös 320 px). Muut sivut eivät muuttuneet. Vanhoja versioita ja `docs/kaurivo`-sivustoa ei muutettu; niissä on yhä "+ alv".
+Tarkistettu Hinnat-sivulta 390, 768 ja 1440 px: 10 porttia, FAIL-rivit samat kuin ennen; päällekkäisyys 0 / 420; merkinnät PASS; ei vaakavieritystä (myös 320 px). Muut sivut eivät muuttuneet. Vanhoja versioita ja `docs/kaurivo`-sivustoa ei muutettu; vanhoissa versioissa on yhä vanha alv-maininta, ja `docs/kaurivo` (kaurivo.com) sanoo "alv 0 %" ja "ilman arvonlisäveroa".
 
 ---
 
