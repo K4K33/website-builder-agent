@@ -137,7 +137,7 @@ page('index.html', 'Kaurivo – näe uusi sivusi ennen kuin päätät',
     <h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-mita">Sivulle tulee se, mitä asiakkaasi tekevät.</h2>
     <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Jokaiseen demoon tulee yksi asiakkaidesi oma toiminto, jota voit kokeilla.</p>
     <ul class="can rise-list" data-depicts="teksti: osion teksti tulee esiin kerran">
-      <li><a href="{DEMO}kuura.html#varaus">Pöytä- ja ajanvaraus</a></li><li><a href="{DEMO}ahven.html#tarjous">Tarjouspyyntö</a></li><li><a href="{DEMO}ahven.html">Ennen ja jälkeen</a></li><li><a href="palvelut.html#laajempi">Laajempi sivusto</a></li><li><a href="palvelut.html#uudistus">Vanhan sivun uudistus</a></li><li><a href="palvelut.html#yllapito">Ylläpito</a></li>
+      <li><a href="{DEMO}kuura.html#varaus">Pöytävaraus</a></li><li><a href="{DEMO}siru.html#ajanvaraus">Ajanvaraus</a></li><li><a href="{DEMO}ahven.html#tarjous">Tarjouspyyntö</a></li><li><a href="{DEMO}ahven.html">Ennen ja jälkeen</a></li><li><a href="palvelut.html#laajempi">Laajempi sivusto</a></li><li><a href="palvelut.html#uudistus">Vanhan sivun uudistus</a></li><li><a href="palvelut.html#yllapito">Ylläpito</a></li>
     </ul>
   </div>
   {shot('ahven-jalki', 0, 0, 'Ennen ja jälkeen -toiminto kuvitteellisen remonttiyrityksen demossa: kylpyhuoneen työ vaihe vaiheelta', slot='leveä')}

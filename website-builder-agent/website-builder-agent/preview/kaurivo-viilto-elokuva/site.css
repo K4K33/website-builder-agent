@@ -72,6 +72,16 @@ html.menu-open{overflow:hidden} /* tausta ei vieri avoimen valikon alla */
 .film-box img,.film-box canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .film-box canvas{display:none}
 .film-mark{position:static;display:block;margin:10px 0 28px auto;width:max-content;max-width:100%;white-space:normal}
+.film .moment .lead{margin-top:14px;color:var(--lead-n)}
+@media (min-width:768px){.film .m-a .btn{display:none}} /* yläpalkissa on jo Pyydä demo; puhelimella se on valikon takana */
+html:not(.js) .film .m-c p,.static .film .m-c p{display:none} /* pysäytyskuvassa hetket ovat allekkain: yksi painike riittää */
+/* Pysäytyskuva leveällä: otsikko ja painike kuvan vieressä, eivät ruudun alla (riippumaton arvio 22.12.2026). */
+@media (min-aspect-ratio:11/10){
+  html:not(.js) .film .stage,.static .film .stage{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,54fr);column-gap:6%;align-items:center}
+  html:not(.js) .film .moments,.static .film .moments{grid-column:1;grid-row:1/3;align-self:start}
+  html:not(.js) .film-box,.static .film-box{grid-column:2;grid-row:1;margin:0;align-self:end}
+  html:not(.js) .film-mark,.static .film-mark{grid-column:2;grid-row:2;align-self:start;margin-bottom:0}
+}
 
 /* Liiketila: tarra-näyttämö natiivin vierityksen päällä (ei scroll-jackia). Liike 0–85 %, sen jälkeen valmista näkymää noin 30 svh. */
 .js:not(.static) .hero.film{height:300svh}
@@ -88,7 +98,7 @@ html.menu-open{overflow:hidden} /* tausta ei vieri avoimen valikon alla */
 .js:not(.static) .moment.on{opacity:1;transform:none;visibility:visible;transition:opacity .9s var(--ease) .25s,transform .9s var(--ease) .25s,visibility 0s}
 /* Pysty (puhelin, pystytabletti): teksti ylös, kuva koko leveydeltä alas. */
 @media (max-aspect-ratio:11/10){
-  .js:not(.static) .film-box{right:auto;left:50%;top:60%;transform:translate(-50%,-50%);width:124vw}
+  .js:not(.static) .film-box{right:auto;left:50%;top:max(60%,452px);transform:translate(-50%,-50%);width:124vw} /* 452 px: matalalla puhelimella laite jää painikkeen alle */
   .js:not(.static) .moments{top:calc(var(--bar) + 4svh);right:var(--gut);width:auto}
 }
 
@@ -243,8 +253,8 @@ form.ask>p{margin:0;color:var(--lead-b)}
 .foot nav{display:flex;flex-wrap:wrap;gap:10px 28px;font:600 18px/1.3 var(--body);margin-bottom:18px}
 .foot nav a{text-decoration:none}
 .foot p{margin:0;max-width:62ch;color:var(--lead-b);font-size:18px}
-.can a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 3px no-repeat;transition:background-size .35s var(--ease)}
-.can a:hover,.can a:focus-visible{background-size:100% 3px}
+.can a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.can a:hover,.can a:focus-visible{text-decoration-thickness:4px}
 
 @media (max-width:899px){
   .split{grid-template-columns:minmax(0,1fr)}

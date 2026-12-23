@@ -50,16 +50,18 @@
       sl.classList.add('placed');
     });
   }
+  // Painikkeen paikka nousuanimaation jälkeen: viiva ei jää irti, vaikka mitataan ennen paljastusta.
+  const restRect = el => { const r = el.getBoundingClientRect(), w = el.closest('.rise'), m = new DOMMatrix(w ? getComputedStyle(w).transform : 'none'); return new DOMRect(r.x - m.e, r.y - m.f, r.width, r.height); };
   // Lopetus: viiva vasemmasta alakulmasta painikkeen vasempaan alakulmaan tasan 39°:ssa (alareunan tila säädetään).
   function layoutEnd() {
     $$('.end').forEach(sec => {
       const btn = sec.querySelector('.btn'), svg = sec.querySelector('.endcut'); if (!btn || !svg) return;
       sec.style.paddingBottom = '';
       if (wide.matches && sec.closest('.loppu')) return; // layoutLoppu
-      let s = sec.getBoundingClientRect(), b = btn.getBoundingClientRect();
+      let s = sec.getBoundingClientRect(), b = restRect(btn);
       const x = b.left - s.left, need = x * T - (s.bottom - b.bottom);
       sec.style.paddingBottom = (parseFloat(getComputedStyle(sec).paddingBottom) + need) + 'px';
-      s = sec.getBoundingClientRect(); b = btn.getBoundingClientRect();
+      s = sec.getBoundingClientRect(); b = restRect(btn);
       const ln = svg.querySelector('line');
       svg.setAttribute('viewBox', `0 0 ${s.width} ${s.height}`);
       ln.setAttribute('x1', 0); ln.setAttribute('y1', s.height); ln.setAttribute('x2', x); ln.setAttribute('y2', b.bottom - s.top);
@@ -71,11 +73,11 @@
     const top = box.querySelector('.steps-sec'), end = box.querySelector('.end'), btn = end.querySelector('.btn'), sl = box.querySelector('.stepline');
     top.style.minHeight = ''; if (!wide.matches) return;
     const css = getComputedStyle(top), W = box.clientWidth;
-    let B = box.getBoundingClientRect(), b = btn.getBoundingClientRect();
+    let B = box.getBoundingClientRect(), b = restRect(btn);
     const x0 = b.right - B.left - 14, dx = Math.min(W - parseFloat(css.paddingRight) - x0, 800), dy = dx * T; // 14 px = painikkeen vino kulma
     const text = Math.max(...[...top.querySelectorAll('h2,p')].map(e => e.offsetTop + e.offsetHeight));
     top.style.minHeight = Math.max(text + 72 + end.offsetHeight, parseFloat(css.paddingTop) + dy + B.bottom - b.bottom) + 'px';
-    B = box.getBoundingClientRect(); b = btn.getBoundingClientRect();
+    B = box.getBoundingClientRect(); b = restRect(btn);
     Object.assign(sl.style, { left: x0 + 'px', top: b.bottom - B.top - dy + 'px', width: W - x0 + 'px', height: dy + 'px' });
     const ln = sl.querySelector('line'); sl.querySelector('svg').setAttribute('viewBox', `0 0 ${W - x0} ${dy}`);
     ln.setAttribute('x1', 0); ln.setAttribute('y1', dy); ln.setAttribute('x2', dx); ln.setAttribute('y2', 0);

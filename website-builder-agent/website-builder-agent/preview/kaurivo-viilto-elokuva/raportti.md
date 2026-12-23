@@ -1,3 +1,20 @@
+# Kierros 11: riippumattoman arvion korjaukset
+
+Omistajan lupa 23.12.2026: "Korjaa arvion viat" (neljä vikaa ja etusivun lause).
+
+- **Ensinäkymä:** otsikon alla "Teemme verkkosivut ravintoloille, kampaamoille ja remonttiyrityksille." Puhelimella myös Pyydä demo heti; ≥ 768 px painike on jo yläpalkissa. Matalalla pystypuhelimella laite siirtyy painikkeen alle.
+- **Pysäytyskuva, reduced motion ja ilman JS:ää:** vaakanäytöllä teksti on kuvan vieressä, otsikko näkyy heti (1440 × 900: 947 → 118 px).
+- **Demolinkit:** alleviivattu; "Pöytä- ja ajanvaraus" on nyt Pöytävaraus (Kuura) ja Ajanvaraus (Salonki Siru).
+- **Viiva ja painike:** paikka lasketaan painikkeen lopullisesta asennosta; rako 0 px paljastuksen jälkeen (etusivu ja Hinnat, 390 ja 1440).
+
+FAIL-rivit 399 → 404. Uudet viisi (390–1920 px) ovat samaa asiaa: uusi lause on heron neljäs tekstitaso, portti sallii kolme (havainnekuvamerkintä lasketaan yhdeksi). Portteja ei muutettu. Päällekkäisyys 0 / 2727, merkinnät PASS, heikko laite 16/16, ensilataus 10/10 (75,3–87,7 kt), load 0 FAIL, `demo_variety` PASS.
+
+Jäi: 320 × 568 -puhelimen pysäytyskuvassa painike on 63 px ruudun alla. Ei testattu: oikea laite, Safari, Firefox. Arvosanaa 6/10 ei ole arvioitu uudelleen.
+
+Odottaa omistajaa: tietosuojan tiedot, ajanvarauksen hinta (M5), tekijän ja yrityksen tiedot, lomakkeen lähetystapa.
+
+---
+
 # Riippumaton arvio k10-versiosta: 6/10
 
 Tehty omistajan luvalla 22.12.2026. Arvioija oli erillinen agentti, joka ei nähnyt rakennusta. AI-vaikutelma 5/10. Sivustoa ei muutettu arvion perusteella. Tila: HOLD.
