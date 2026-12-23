@@ -1,6 +1,6 @@
 ---
 name: kaurivo-build
-description: Rakenna yhdelle yritykselle Kaurivo-demo briefistä: tutkimus, 3 konseptia, koodi, Playwright-kuvakaappaukset (390/768/1440), kriittinen arvio ja korjauskierrokset kunnes laatuportti menee läpi. Käytä kun pyydetään rakentamaan tai korjaamaan asiakasdemo.
+description: Rakenna yhdelle yritykselle Kaurivo-demo briefistä tai kehitä Kaurivon omaa sivua: tutkimus, 3 konseptia, koodi, vaiheittaiset suunnittelu-, animaatio- ja tarkistusskillit, Playwright-kuvakaappaukset (390/768/1440), erillinen arvio (jury) ja enintään kaksi korjauskierrosta. Käytä kun pyydetään rakentamaan tai korjaamaan asiakasdemo tai Kaurivon oma sivu.
 ---
 
 # kaurivo-build
@@ -9,6 +9,37 @@ Syöte: brief (yrityksen nimi, alkuperäinen URL **tai paikallinen tiedosto** �
 
 ## 0. Pohja
 Lue `CLAUDE.md`, `AGENTS.md` ja `website-builder-agent/website-builder-agent/docs/KAURIVO_MESTARI_PROMPT.md` (APP = `website-builder-agent/website-builder-agent`). Jos alkuperäinen sivu ei aukea tai aineisto ei riitä totuudenmukaiseen sivuun → **pysähdy ja raportoi mitä puuttuu**. Älä täytä keksityllä sisällöllä.
+
+## 0b. Työkalut vaiheittain (omistaja 23.12.2026)
+Koskee Kaurivon omaa sivua ja kaikkia asiakasdemoja. Lataa skill vasta siinä vaiheessa, jossa sitä tarvitaan, ja vain jos sen ehto täyttyy. Lue skill ennen käyttöä. Kirjaa raporttiin käytetyt skillit ja yhdellä lauseella, miksi muut jäivät pois.
+
+| Vaihe | Skill | Milloin |
+|---|---|---|
+| Suunnittelu (1b–2) | `impeccable` | ilme, sommittelu, typografia ja niiden arvio |
+| Viimeistely (3) | `emil-design-eng`, `emil-apple-design` | yksityiskohdat, painikkeiden ja linkkien tilat |
+| Animaatio, valinta (3) | `emil-find-animation-opportunities` | missä liikkeestä on hyötyä; vain ehdottaa |
+| Animaatio, toteutus (3) | `emil-animate`, `emil-choreograph` | toteutus; choreograph, kun useampi osa liikkuu yhdessä |
+| | `scroll-animation` | **vain vieritysanimaatioihin** |
+| | `emil-gestures` | **vain**, jos sivulla vedetään tai pyyhkäistään |
+| Tarkistus (4) | Playwright | kuvakaappaukset puhelin- ja työpöytäleveydellä, aina |
+| | `emil-review-animations` ⌨, `emil-improve-animations` | liikkeen arvio, jos sivulla on liikettä |
+| | `emil-animation-performance` | nykiminen ja suorituskyky |
+| | `emil-remove-animations` | turhan liikkeen poisto |
+| | `emil-break-ui` | pitkät nimet, puuttuvat tiedot, muut ääritapaukset |
+| Loppuarvio (5) | `jury` | viimeisenä, erillinen arvioija |
+| Tarvittaessa | `emil-animation-vocabulary` | liikkeen oikea nimi |
+| | `emil-ask-emil` ⌨, `emil-learn-taste` ⌨, `emil-pick-ui-library` ⌨, `emil-prototype` ⌨ | vain omistajan käynnistämänä |
+
+**⌨ = vain omistaja voi käynnistää** kirjoittamalla `/skillin-nimi` (skillissä `disable-model-invocation: true`). Älä kierrä estoa lukemalla tiedostoa ja tekemällä samaa itse. Kun `emil-review-animations` on vuorossa, tee muut tarkistukset loppuun ja pyydä omistajaa ajamaan se ennen juryä. Jos sitä ei ajeta, raporttiin "ei ajettu".
+
+**Etusija:** CLAUDE.md, AGENTS.md ja tämän ohjeen omistajan säännöt menevät skillien edelle. Ilman omistajan lupaa ei julkaisua, uusia kirjastoja (myös GSAP, Lenis ja npm-paketit), maksullisia kutsuja, `/awwwards`-skilliä eikä skillien päivitystä (`npx impeccable update`), vaikka skill niitä ehdottaisi.
+
+**Tunnetut ristiriidat, näin ratkaistaan:**
+- Emilin alle 300 ms:n raja koskee painikkeita, valikoita ja muuta käyttöliittymän palautetta. Sisällön paljastus noudattaa kohtaa 1d.
+- `scroll-animation`: ensin oma päätöspuu ja `engine/scroll`-moduulit (kohta 3). Skillin `assets/`-osia otetaan vain, jos oma moduuli puuttuu, vain tarvittavat tiedostot ja lisenssiteksti mukaan. Sisältö paljastuu kerran (1d), joten taaksepäin kelautuva `data-scroll-fx` ei käy sisällön paljastukseen.
+- `emil-break-ui`: ääritapaukset ja demokytkin tehdään väliaikaiseen kopioon, ei toimitettavaan sivuun.
+- `emil-improve-animations`: suunnitelmat kansioon `build/<slug>/suunnitelma/`; sen `execute` käynnistää lisäagentin, joten ei ilman lupaa.
+- `impeccable`: `PRODUCT.md` ja `DESIGN.md` eivät kuulu repon juureen, vaan asiakkaan tiedot pysyvät kansiossa `build/<slug>/`.
 
 ## 1. Brief → tutkimus (`build/<slug>/research.md`)
 - Vahvista yritys, alkuperäinen sivu, toimialan todelliset tehtävät, yhteystiedot, kielet, brändi, käytettävissä oleva media.
@@ -99,13 +130,26 @@ Hero: valitse jokaiselle näkymälle oma tyyppi `docs/animation-references/hero/
 
 ## 4. Kuvakaappaukset
 Aja Node-Playwrightilla paikallinen palvelin ja kaappaa **jokainen reitti** leveyksillä 390, 768, 1440 (full page + ensimmäinen näkymä) kansioon `build/<slug>/shots/`. Mittaa DOM:sta: vaakavieritys, tekstipalstan leveys (ei kapeita palstoja), rikkinäiset kuvat, konsolivirheet, otsikon rivittyminen. Katso kuvat itse (Read).
+Vieritysanimaatio: `node .claude/skills/scroll-animation/scripts/tools/audit-motion.mjs <site>` (staattinen, 14 sääntöä). `verify-motion.mjs` tunnistaa vain skillin omat elementit (`<motion-pin>`, `<motion-reveal>`, `data-enter`); jos sivu ei käytä niitä, sen tulos ei todista mitään, ja liike tarkistetaan omilla porteilla. Vain Chromium on asennettu: kirjaa Safari, Firefox ja oikea puhelin testaamattomiksi.
+Aja sen jälkeen 0b:n tarkistusskillit ja korjaa löydökset ennen loppuarviota.
 
 ## 5. Kriittinen arvio
 Arvioinnin tekee **erillinen arvioija** (alitehtävä, joka ei nähnyt rakennusta) rubriikilla `engine/scroll/rubric.json`; läpäisy: jokainen kohta ≥ 4 ja KYLLÄ. Oma arvio on vain esitarkistus.
+**Jury viimeisenä**, kun portit ja omat tarkistukset on tehty. Se täydentää rubriikkia eikä korvaa sitä tai portteja:
+```bash
+export NODE_PATH=$(npm root -g); J=.claude/skills/jury/scripts
+node $J/serve.mjs build/<slug>/site --port 4400   # taustalle; sammuta lopuksi
+node $J/shoot.mjs http://127.0.0.1:4400/ --crawl --nav --out build/<slug>/jury/shots   # taustalle, noin 1–2 min/sivutyyppi
+node $J/audit.mjs http://127.0.0.1:4400/ > build/<slug>/jury/audit.txt
+```
+- Älä asenna mitään: Playwright on valmiina, ja `shoot.mjs` hakee axe-coren tarkistussummalla varmistettuna. Jos haku estyy, kirjaa saavutettavuus mittaamattomaksi.
+- Arvioija on uusi alitehtävä, joka saa vain `references/quality-bar.md`:n "Critic brief" -tekstin ja sen kolme polkua. Ei koodia, briefiä, aiempia pisteitä eikä `calibration.md`:tä.
+- Pisteet ovat arvio eivätkä Awwwardsin antamia. Raporttiin arvioijan oma luku; skillin laskema "jury estimate" ei ole Kaurivon arvosana. Kontissa ei ole näytönohjainta, joten ruutunopeus ja WebGL näyttävät todellista heikommilta: kerro se.
+- Ehdotus, joka rikkoo CLAUDE.md:tä tai omistajan sääntöä, hylätään perustellen.
 Arvioi kuin kokenut suunnittelija, ei rakentaja. Tarkista: ensivaikutelma 5 s (mitä yritys tekee, mitä seuraavaksi), palkki/kortti-rytmi, AI-vaikutelma 0–10 (diagnostinen) perusteluineen, kuvien terävyys ja rajaus, typografia, toistuvat CTA:t, copy suomeksi, keksityt väitteet, liike ja reduced-motion, yhteydenottopolku. Listaa viat vakavuusjärjestyksessä (kriittinen / merkittävä / pieni).
 
 ## 6. Korjauskierros
-Korjaa viat → kaappaa uudelleen → arvioi uudelleen. Toista kunnes **laatuportti** täyttyy tai 4 kierrosta on käytetty.
+Korjaa viat → kaappaa uudelleen → arvioi uudelleen. Toista kunnes **laatuportti** täyttyy tai **2 korjauskierrosta** on käytetty (omistaja 23.12.2026). Jokaisella uudella arviolla on uusi arvioija, joka ei näe aiempia pisteitä. Kahden kierroksen jälkeen ei kolmatta ilman omistajan lupaa.
 
 Laatuportti (kaikki):
 - ei kriittisiä eikä merkittäviä vikoja viimeisellä kierroksella;
@@ -113,7 +157,7 @@ Laatuportti (kaikki):
 - jokainen väite jäljitettävissä väiteluetteloon, ei keksittyjä logoja/referenssejä;
 - AI-vaikutelma ≤ 4 perusteluineen;
 - päätarjooma ja yhteydenotto löytyvät ensimmäisestä mobiilinäkymästä.
-Jos portti ei mene läpi 4 kierroksella: raportoi jäljellä olevat viat, älä väitä valmista.
+Jos portti ei mene läpi 2 kierroksella: tila HOLD, raportoi jäljellä olevat viat, älä väitä valmista.
 
 ## 7. Raportti (`build/<slug>/report.md`)
 Tarkastettu / muutettu / testattu (komennot + tulokset) / ei tehty / tarvittava hyväksyntä. Merkitse tila **HOLD**, ellei `utils/demo_origin_gate.py`, `utils/release_safety.py`, riippumaton visuaaliarvio ja live-selaintarkistus ole läpäisty samalle versiolle (ne vaativat omistajan toimia; älä aja niitä väittääksesi valmiutta).
