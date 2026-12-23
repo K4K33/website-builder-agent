@@ -1,4 +1,4 @@
-// Yhteinen: valikko, palkin sävy, otsikoiden nousu, hintalaskuri, demopyyntö.
+// Yhteinen: valikko, palkin sävy, otsikoiden nousu, demopyyntö.
 (() => {
   const d = document.documentElement, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -30,20 +30,6 @@
   if (!d.classList.contains('static')) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     $$('.rise').forEach(el => el.getBoundingClientRect().top < innerHeight ? el.classList.add('in') : io.observe(el));
-  }
-
-  // Hinnat liikkuvat: laskuri kerran, kun luku tulee näkyviin. Lopullinen arvo on HTML:ssä (toimii ilman JS:ää).
-  const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
-  const nums = $$('[data-count]');
-  if (!d.classList.contains('static') && nums.length) {
-    const cio = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return; cio.unobserve(e.target);
-      const el = e.target, to = +el.dataset.count, t0 = performance.now(), dur = 1100;
-      el.style.minWidth = el.offsetWidth + 'px';
-      const tick = t => { const k = Math.min(1, (t - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - k, 3))); el.textContent = fmt(v); if (k < 1) requestAnimationFrame(tick); };
-      requestAnimationFrame(tick);
-    }), { threshold: .6 });
-    nums.forEach(n => cio.observe(n));
   }
 
   // Demopyyntö: avaa oman sähköpostiohjelman valmiilla viestillä. Sivu ei lähetä mitään.

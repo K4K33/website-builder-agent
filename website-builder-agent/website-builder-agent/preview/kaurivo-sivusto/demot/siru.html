@@ -81,6 +81,9 @@ address{font-style:normal;margin-top:16px;font-size:clamp(20px,1.6vw,24px)}
 .ft b{font-size:clamp(36px,4vw,56px);grid-row:span 2}.ft nav{display:flex;gap:8px 28px;flex-wrap:wrap}
 @media(max-width:600px){.ft .w{grid-template-columns:1fr}.ft b{grid-row:auto}}
 .dn{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--role-ink);color:#fff;font:600 18px/1.3 Karla;padding:14px 20px;border-radius:12px;z-index:50;max-width:calc(100% - 32px)}.dn[hidden]{display:none}
+/* osoitin: jokainen painettava vastaa; valittu ja suljettu pysyvät ennallaan */
+.btn,.ch{transition:background-color .16s,color .16s,border-color .16s,transform .16s cubic-bezier(.2,0,0,1)}.btn:active,.ch:not(:disabled):active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:var(--luumu);color:#fff}#ajanvaraus .btn:hover{background:#F4EEF5;color:var(--role-surface)}a:not(.btn):hover{text-decoration-thickness:3px}.ch:not(:disabled):hover,label:hover .ch{border-color:#F4EEF5}label:hover :not(:checked)+.ch,.ch[aria-pressed=false]:not(:disabled):hover{background:#4A3A4E}}
 </style>
 </head>
 <body>

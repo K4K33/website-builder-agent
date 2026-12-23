@@ -50,7 +50,11 @@ Toinen kierros (alasivujen valo, demojen siirtymä) tehtiin pisteytyksen jälkee
 
 Mittaukset: ensilataus liike 84,5 kt, pysäytyskuva 94,8–99,6 kt (raja 100), 3D 447,9 kt (raja 500). Tabletti ei osu tekstiin 61 kohdassa leveyksillä 320, 390, 768, 844×390 ja 1440.
 
-Arvioijien muut löydökset, ei tehty: painikkeiden ja linkkien hover, "Pyydä demo" heron ensinäkymään, hintalaskuri näyttää hetken väärää hintaa, metatiedot ja 404-sivu (ks. `julkaisusuunnitelma.md`), lomake avaa sähköpostin.
+Omistajan pyynnöstä sen jälkeen ("Korjaa molemmat"):
+- **Hintalaskuri poistettu:** hinnat ovat oikein ensimmäisestä ruudusta alkaen.
+- **Hover:** Kaurivon painike kääntyy samalla pyyhkäisyllä kuin sivunvaihto, linkkien alleviivaus vahvistuu. Demojen painikkeet, valintanapit ja Ahvenen kentät vastaavat demon omilla väreillä. Ei kosketuslaitteilla. Tarkistettu 20 kohdetta; valittu nappi pysyy ennallaan.
+
+Arvioijien muut löydökset, ei tehty: "Pyydä demo" heron ensinäkymään, metatiedot ja 404-sivu (ks. `julkaisusuunnitelma.md`), lomake avaa sähköpostin.
 
 ## Avoinna
 - Portteja ja koko sivuston lopputarkistusta ei ajettu. Oikeaa puhelinta, Safaria ja Firefoxia ei testattu.
