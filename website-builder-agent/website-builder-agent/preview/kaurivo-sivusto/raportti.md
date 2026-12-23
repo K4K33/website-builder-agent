@@ -27,6 +27,8 @@ Omistaja hyväksyi ilmeen koko sivustolle 23.12.2026. Julkaisulupaa ei ole.
 - **Tyhjät kohdat herossa:** tekstin vaihto käynnistyy vierityksestä mutta kulkee ajassa loppuun (0,9 s). Raja pyyhkii ylhäältä alas: uusi teksti yläpuolella, vanha alapuolella. Pysähtyneellä ruudulla on aina tasan yksi kokonainen teksti. Mittarit: `tools/kuvasarja.js` (61 pysähdyskohtaa) ja `tools/vaihdot.js` (vierityksen joka ruutu, myös hypyt ja paluu); leveydet 320, 390, 768, 844×390 ja 1440.
 - **Zoho EU:ssa:** omistaja vahvisti (mail.zoho.eu). Selosteen teksti oli jo oikein.
 
+Omistaja hyväksyi €-merkin ja tekstin vaihdon 23.12.2026.
+
 ## Postiosoite vasta julkaisussa
 Osoite annetaan Renderin ympäristömuuttujana `KAURIVO_OSOITE`, ei koskaan repoon. `gen.py` lukee sen julkaisun rakennuksessa, kirjoittaa sen tietosuojaselosteeseen ja poistaa Luonnos-merkinnän. Suojaukset: paikallisesti asetettu osoite pysäyttää ajon ennen kirjoitusta, ja Renderissä puuttuva osoite pysäyttää julkaisun. Samassa rakennuksessa haetaan Fontshare-fontit (new-title-bold, satoshi-variable, osoitteet `fonts/README.md`). Julkaistulla sivulla osoite on luonnollisesti julkinen. Asetuksen tallennus vaatii Renderissä uuden rakennuksen ("Save, rebuild, and deploy"); Python vähintään 3.12. Renderin ohje lupaa muuttujat rakennukseen yleisesti, muttei mainitse staattisia sivustoja erikseen: varmista ensimmäisessä rakennuksessa, ettei selosteessa lue "Luonnos". Renderin asetuksia ei ole tehty.
 
