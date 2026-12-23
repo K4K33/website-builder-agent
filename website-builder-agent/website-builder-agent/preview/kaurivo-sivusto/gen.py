@@ -74,6 +74,7 @@ def page(fn, title, desc, main, cur=None, extra_head='', early_head='', scripts=
 <meta name="description" content="{desc}">
 {SIIRTYMA}{early_head}{'<meta name="robots" content="noindex">' if fn == '404.html' else jako(fn, title, desc)}
 <link rel="preload" href="fonts/new-title-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add('js')</script>{extra_head}
 </head>

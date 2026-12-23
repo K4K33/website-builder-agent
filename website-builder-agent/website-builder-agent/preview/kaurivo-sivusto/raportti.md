@@ -72,6 +72,21 @@ Omistajan pyynnöstä sen jälkeen ("Korjaa molemmat"):
 - Sanamuotoja, fontteja ja värejä ei muutettu.
 - Yhteys-lomakkeen verkkosivukenttä hyväksyy osoitteen ilman `https://`-alkua ("yritys.fi").
 
+## Lopputarkistus 24.12.2026
+**Korjattu:** pääsivuilta puuttui selainvälilehden kuvake (`img/favicon.svg` oli olemassa, mutta sitä ei käytetty). Demojen "Takaisin Kaurivoon" -linkin kosketusalue 23 → 29 px, ja demon ilmoituspalkki on nimetty alue ruudunlukijalle.
+
+**Toimivuus, kaikki läpi:** axe 4.14 (WCAG 2.2 AA ja hyvät käytännöt) 9 sivulla ja 2 leveydellä 0 vikaa; näppäimistö ja näkyvä kohdistus; valikko ja Esc; UKK; ei vaakavieritystä 320–1920; linkit; ilman JavaScriptiä; ei ulkoisia pyyntöjä; konsoli puhdas; CLS enintään 0,020; latausrajat; lomake jäljitellyillä vastauksilla; demojen varaus, ajanvaraus, liukusäädin ja tarjouspyyntö; hover; sivunvaihdot.
+
+**Portit (ajettu yksitellen, portteja ei muutettu): kokonaistulos FAIL, 5 porttia 18:sta läpi** (demo_shots, demo_variety, load, no_forms, proof). Muut kaatuvat. Syyt:
+- *Merkinnät puuttuvat:* hero_dna, design_notes, signature ja experience k vaativat merkintöjä ja muistiinpanoja, joita tälle sivustolle ei ole tehty.
+- *Hyväksytty ilme poikkeaa aiemmasta säännöstä:* otsikoiden porrastus ja kasvavat vaihenimet (page_hierarchy, typography_hierarchy, composition, details), kovat värinvaihdot ja 16 px havainnekuvamerkintä (layout_rules), tyhjä tila ja kaksi painiketta (page_rules), tekstimäärä (text_stage), tabletin valo (decor_shadow), valikon 21 px:n painike (raja 24) sekä puuttuva hampurilaisvalikko leveällä (nav_menu).
+- *Muuta:* sähköpostiosoite näkyy kolme kertaa (Yhteys kerran, tietosuojaseloste kahdesti), ja "FormSubmit-lomakepalvelun" jakautuu yhdysmerkin kohdalta. Kumpaakaan ei muutettu.
+- Porttien kontrasti-, ylivuoto- ja konsolirivit menivät läpi. page_rules keskeytyi omaan aikarajaan; puuttuneet neljä sivua leveydellä 1920 ajettiin erikseen.
+
+**Tila: HOLD.** Riippumatonta arviota ei tehty tälle versiolle (edellinen 6,7). `demo_origin_gate` ja `release_safety` vaativat konseptikuvat, riippumattoman arvion ja julkisen osoitteen, eikä niitä ajettu.
+
+**Huomio demosta:** Sirun ajanvaraus tarjoaa kuluvalle päivälle myös jo menneitä kellonaikoja.
+
 ## Avoinna
-- Portteja ja koko sivuston lopputarkistusta ei ajettu. Oikeaa puhelinta, Safaria ja Firefoxia ei testattu.
+- Oikeaa puhelinta, Safaria ja Firefoxia ei testattu.
 - Tietosuojaseloste: osoite puuttuu. Lause selaimen muistista korjattiin vastaamaan uutta sivustoa (omistaja hyväksyi 23.12.2026).
