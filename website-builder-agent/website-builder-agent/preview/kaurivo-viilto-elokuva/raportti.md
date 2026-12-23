@@ -1,3 +1,11 @@
+# Kierros 13: hinnat vahvistettu, alv-maininta vaihdettu
+
+**Omistajan päätös 23.12.2026:** hinnat 990 €, 1 900–3 500 €, 10–30 €/v ja 5–20 €/kk pysyvät. Kaurivo ei ole alv-rekisterissä. "+ alv" ja "Hinnat ilman arvonlisäveroa." poistettu Hinnat-sivun ehdoista ja meta-kuvauksesta, tilalla "Hintoihin ei lisätä arvonlisäveroa." Rivin otsikko on nyt "Arvonlisävero".
+
+Tarkistettu Hinnat-sivulta 390, 768 ja 1440 px: 10 porttia, FAIL-rivit samat kuin ennen; päällekkäisyys 0 / 420; merkinnät PASS; ei vaakavieritystä (myös 320 px). Muut sivut eivät muuttuneet. Vanhoja versioita ja `docs/kaurivo`-sivustoa ei muutettu; niissä on yhä "+ alv".
+
+---
+
 # Kierros 12: ajanvaraus sisältyy laajempaan sivustoon
 
 **Omistajan päätös 23.12.2026: "Ajanvaraus sisältyy"** (M5 ratkaistu). Hinnat-sivulla laajempi sivusto: "4–8 sivua, työnäytteet, tarjouspyyntö tai ajanvaraus ja oma päivitys." Ajanvaraus poistettu lisätoiminnoista, ja kuvan kuvauksesta sana "lisätoiminto". Sama sisältö kuin Palvelut-sivulla.

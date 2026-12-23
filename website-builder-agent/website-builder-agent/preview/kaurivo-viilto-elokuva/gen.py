@@ -257,7 +257,7 @@ page('prosessi.html', 'Työprosessi – Kaurivo', 'Demo ensin, päätös sitten.
 ''', cur='prosessi.html', bone=True)
 
 # ---------------- hinnat ----------------
-page('hinnat.html', 'Hinnat – Kaurivo', 'Yrityssivu alkaen 990 € ja laajempi sivusto 1 900–3 500 € (+ alv). Kiinteä kirjallinen tarjous demon jälkeen.',
+page('hinnat.html', 'Hinnat – Kaurivo', 'Yrityssivu alkaen 990 € ja laajempi sivusto 1 900–3 500 €. Hintoihin ei lisätä arvonlisäveroa. Kiinteä kirjallinen tarjous demon jälkeen.',
      phero('hintapari', 'night', '''  <div class="pp">
     <div>
       <h1 class="t1" id="h-alku"><span role="img" aria-label="Hinnat: 990 €"><span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="990">990</span> €</span></h1>
@@ -276,7 +276,7 @@ page('hinnat.html', 'Hinnat – Kaurivo', 'Yrityssivu alkaen 990 € ja laajempi
 <section class="sec need" id="ehdot" aria-labelledby="h-ehdot">
   <h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-ehdot">Hinnan ehdot.</h2>
   <dl class="need-l rise-list" data-depicts="teksti: osion teksti tulee esiin kerran">
-    <div><dt>+ alv</dt><dd>Hinnat ilman arvonlisäveroa.</dd></div>
+    <div><dt>Arvonlisävero</dt><dd>Hintoihin ei lisätä arvonlisäveroa.</dd></div>
     <div><dt>Demon jälkeen</dt><dd>Kiinteä kirjallinen tarjous, kun olet nähnyt demon.</dd></div>
     <div><dt><span role="img" aria-label="10–30 €/v"><span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="10">10</span>–<span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="30">30</span> €/v</span></dt><dd>Verkkotunnus omissa nimissäsi.</dd></div>
     <div><dt><span role="img" aria-label="5–20 €/kk"><span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="5">5</span>–<span class="num" data-depicts="teksti: hinta laskee kerran lopulliseen lukuun" data-count="20">20</span> €/kk</span></dt><dd>Palvelintila omissa nimissäsi.</dd></div>
