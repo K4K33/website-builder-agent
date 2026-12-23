@@ -83,9 +83,24 @@ Omistajan pyynnöstä sen jälkeen ("Korjaa molemmat"):
 - *Muuta:* sähköpostiosoite näkyy kolme kertaa (Yhteys kerran, tietosuojaseloste kahdesti), ja "FormSubmit-lomakepalvelun" jakautuu yhdysmerkin kohdalta. Kumpaakaan ei muutettu.
 - Porttien kontrasti-, ylivuoto- ja konsolirivit menivät läpi. page_rules keskeytyi omaan aikarajaan; puuttuneet neljä sivua leveydellä 1920 ajettiin erikseen.
 
-**Tila: HOLD.** Riippumatonta arviota ei tehty tälle versiolle (edellinen 6,7). `demo_origin_gate` ja `release_safety` vaativat konseptikuvat, riippumattoman arvion ja julkisen osoitteen, eikä niitä ajettu.
+**Tila: HOLD.** Riippumaton arvio tehtiin tälle versiolle, ks. alla. `demo_origin_gate` ja `release_safety` vaativat konseptikuvat, riippumattoman arvion ja julkisen osoitteen, eikä niitä ajettu.
 
 **Huomio demosta:** Sirun ajanvaraus tarjoaa kuluvalle päivälle myös jo menneitä kellonaikoja.
+
+## Riippumaton arvio 24.12.2026: 6,85
+Uusi arvioija, joka näki vain kuvat ja mittaukset (3D ohjelmistopiirrolla). Design 7,0, Usability 7,0, Creativity 6,5, Content 6,5. Edellinen 6,7 on eri arvioijalta, joten pieni ero ei ole mitattu parannus. Mitään ei korjattu arvion jälkeen.
+
+**Itsenäiset viat (hyväksytty ilme ei muutu):**
+1. Etusivu vaihtuu pysäytyskuvaan vasta latauksen jälkeen, jos laite ei pysty 3D:hen: sisältö hypähtää (CLS 0,256, oma mittaus, ei arvioijan).
+2. Kaksirivisissä väliotsikoissa kirjaimet koskettavat ("Lopullinen/selviää").
+3. Siru: irrallinen "·" yhteenvedossa puhelimella, menneet kellonajat ja joulupäivä varattavissa, kohdistuskehys heikko tummalla palkilla. Demoista puuttuu "Siirry sisältöön" -linkki.
+4. Logolla ei ole hover-vastetta.
+5. Hinnat-UKK: pilkku puuttuu ("en tiedä vielä, mitä tarvitsen").
+6. Etusivun otsikkotieto 72 merkkiä (suositus 70).
+
+**Omistajan päätettävät (muuttaisivat hyväksyttyä):** etusivun tabletti sammuksissa ensinäkymässä; toinen tyhjä tabletti Yhteys-sivulla; Työprosessin kaksi viimeistä vaihetta ilman kuvaa; palvelujen selitteet kaukana otsikoista; leveä €-merkki; Hinnat-sivun ravintolakuva; esimerkkien taustatarinat.
+
+**Ei korjata:** otsikoiden vaihto näkyy kuvassa kesken 0,9 s pyyhkäisyn, joka on hyväksytty liike. Demojen jakotiedot: demot ovat noindex. Ruutunopeus 9/35 on ohjelmistopiirrosta; oikea puhelin mittaamatta.
 
 ## Avoinna
 - Oikeaa puhelinta, Safaria ja Firefoxia ei testattu.
