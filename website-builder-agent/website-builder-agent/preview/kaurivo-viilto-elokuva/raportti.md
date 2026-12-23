@@ -1,6 +1,8 @@
 # Päätös 23.12.2026: sähköpostipainike pysyy
 
-Omistaja: "Pidä sähköpostipainike." Demopyyntö avaa kävijän oman sähköpostin; ei lomakepalvelua. Testattu selaimella 390 ja 1440 px: tyhjä lomake ei lähde, täytetty tekee oikean viestin osoitteeseen hello@kaurivo.com (myös ä, ö ja &). Ei testattu oikealla sähköpostiohjelmalla. Koodia ei muutettu.
+Omistaja: "Pidä sähköpostipainike." Demopyyntö avaa kävijän oman sähköpostin; ei lomakepalvelua. Testattu selaimella 390 ja 1440 px: tyhjä lomake ei lähde, täytetty tekee oikean viestin osoitteeseen hello@kaurivo.com (myös ä, ö ja &). Ei testattu oikealla sähköpostiohjelmalla.
+
+Omistajan luvalla painikkeen teksti on nyt "Avaa sähköposti" (ennen "Lähetä demopyyntö"), ja ohje alkaa "Sähköpostisi aukeaa valmiilla viestillä." Yhteyssivu 390, 768 ja 1440 px: 10 porttia ilman uusia FAIL-rivejä, päällekkäisyys 0 / 336.
 
 ---
 
