@@ -34,4 +34,4 @@ Osoite annetaan Renderin ympäristömuuttujana `KAURIVO_OSOITE`, ei koskaan repo
 
 ## Avoinna
 - Portteja, koko sivuston lopputarkistusta ja riippumatonta arviota ei ajettu. Oikeaa puhelinta, Safaria ja Firefoxia ei testattu.
-- Tietosuojaseloste: osoite puuttuu. Lause selaimen muistista kuvaa pilottia; uusi sivusto muistaa vain demosivuilla sisäisen linkin klikkauksen välilehden ajan. Lause tarkistetaan, kun osoite lisätään.
+- Tietosuojaseloste: osoite puuttuu. Lause selaimen muistista korjattiin vastaamaan uutta sivustoa (omistaja hyväksyi 23.12.2026).
