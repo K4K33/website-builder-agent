@@ -52,11 +52,11 @@ Harjoituspalvelussa tarkistettava: tarvitseeko kauttaviivallinen ja kauttaviivat
 
 ## 4. Hakukoneet ja jakaminen
 
-Tehty 23.12.2026 `gen.py`:hyn, kaikki yhdestä vakiosta `https://kaurivo.com`. 404-sivu on hyväksytty 24.12.2026, jakokuva odottaa hyväksyntää:
+Tehty 23.12.2026 `gen.py`:hyn, kaikki yhdestä vakiosta `https://kaurivo.com`. 404-sivu ja jakokuva on hyväksytty 24.12.2026:
 
 - **canonical** joka sivulle: etusivu `https://kaurivo.com/`, muut `https://kaurivo.com/<sivu>.html`. Demot ovat jo `noindex`.
 - **og ja twitter:** `og:title`, `og:description` (sivun nykyinen otsikko ja kuvaus, ei uusia tekstejä), `og:type=website`, `og:url`, `og:locale=fi_FI`, `og:site_name=Kaurivo`, `og:image`, `twitter:card=summary_large_image`.
-- **Jakokuva** 1200 × 630, tehdään tabletti-näyttämöstä samalla työkalulla kuin muut tablettikuvat. Tarvitsee hyväksyntäsi, koska siinä näkyy Salonki Siru: merkintä "Havainnekuva, kuvitteellinen yritys" mukaan.
+- **Jakokuva** 1200 × 630, tehdään tabletti-näyttämöstä samalla työkalulla kuin muut tablettikuvat. Hyväksytty 24.12.2026. Siinä näkyy Salonki Siru: merkintä "Havainnekuva, kuvitteellinen yritys" mukaan.
 - **sitemap.xml:** kuusi sivua: `/`, `/palvelut.html`, `/prosessi.html`, `/hinnat.html`, `/yhteys.html`, `/tietosuoja.html`.
 - **robots.txt:** nykyinen pohjana, eli estot säilyvät (`/admin/`, `/demo-review/`, `/feedback/`, `/thanks/`, `/demos/`, `/owner-previews/`, `/lab/`), `/backend/` poistuu, sitemap-rivi säilyy. `/demot/`-kansiota **ei** estetä: estettynä hakukone ei näkisi demojen `noindex`-merkintää.
 - **404.html:** nyt pelkkä "Not Found". Oma sivu tarvitsee uuden tekstin, joten ehdotan sen erikseen. Harjoituspalvelussa tarkistetaan, palveleeko Render `404.html`-tiedoston itse.
@@ -116,7 +116,7 @@ Render säilyttää Hobby-tasolla vain viisi edellistä rakennusta. **Tee harjoi
 
 ## 9. Päätettävä ennen julkaisua
 1. Päätetty 23.12.2026: lomake lähettää FormSubmitilla, englanninkielinen versio jää pois.
-2. Jakokuva: hyväksyntä.
+2. Jakokuva: hyväksytty 24.12.2026.
 3. 404-sivun teksti: hyväksytty 24.12.2026.
 4. Postiosoite Renderiin.
 
