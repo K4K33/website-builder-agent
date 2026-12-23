@@ -68,6 +68,7 @@ if (juuri.classList.contains('liike')) {
   addEventListener('scroll', heraa, { passive: true });
   addEventListener('resize', () => { if (!juuri.classList.contains('liike') || (lava.clientWidth === W && lava.clientHeight === H)) return; mittaa(); asetaAlku(); if (naytto) { naytto.koko(W, H, dpr); heraa(); } });
   matchMedia('(prefers-reduced-motion:reduce)').addEventListener('change', e => { if (e.matches && naytto) kuvaksi('vähennetty liike'); });
-  lava.querySelector('.nappi').addEventListener('focus', () => { if (etenema() < .92) scrollTo({ top: hero.offsetTop + hero.offsetHeight - H, behavior: 'instant' }); });
+  // Näppäimistöllä painikkeeseen siirryttäessä vieritys tuo sen tekstin näkyviin, johon painike kuuluu
+  tekstit.forEach((t, i) => t.querySelector('.nappi')?.addEventListener('focus', () => { if (i ? etenema() < .92 : etenema() >= VAIHDOT[0]) scrollTo({ top: i ? hero.offsetTop + hero.offsetHeight - H : 0, behavior: 'instant' }); }));
   if (document.readyState === 'complete') aloita(); else addEventListener('load', aloita, { once: true });
 }

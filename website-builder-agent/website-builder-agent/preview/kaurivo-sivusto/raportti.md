@@ -54,7 +54,9 @@ Omistajan pyynnöstä sen jälkeen ("Korjaa molemmat"):
 - **Hintalaskuri poistettu:** hinnat ovat oikein ensimmäisestä ruudusta alkaen.
 - **Hover:** Kaurivon painike kääntyy samalla pyyhkäisyllä kuin sivunvaihto, linkkien alleviivaus vahvistuu. Demojen painikkeet, valintanapit ja Ahvenen kentät vastaavat demon omilla väreillä. Ei kosketuslaitteilla. Tarkistettu 20 kohdetta; valittu nappi pysyy ennallaan.
 
-Arvioijien muut löydökset, ei tehty: "Pyydä demo" heron ensinäkymään, metatiedot ja 404-sivu (ks. `julkaisusuunnitelma.md`), lomake avaa sähköpostin.
+- **"Pyydä demo" etusivun ensinäkymässä** ("Lisää painike"): painike on ensimmäisen otsikkotekstin alla kaikissa ko'oissa. Puhelimella tabletti siirtyy sen verran alemmas; 320 px:n puhelimella se on aiempaa pienempi.
+
+Arvioijien muut löydökset, ei tehty: metatiedot ja 404-sivu (ks. `julkaisusuunnitelma.md`), lomake avaa sähköpostin.
 
 ## Avoinna
 - Portteja ja koko sivuston lopputarkistusta ei ajettu. Oikeaa puhelinta, Safaria ja Firefoxia ei testattu.
