@@ -2,7 +2,9 @@
 <meta name="claude:search" content="Kaurivon sivusto: vieritys herättää 3D-tabletin, joka nousee pystyyn ja näyttää kuvitteellisen kampaamon verkkosivun. Alasivuilla palvelut, työprosessi, hinnat ja demopyyntö.">
 <script>
 // Liike vai pysäytyskuva? Päätetään ennen kuin kumpaakaan kuvaa haetaan.
-(function(){var d=document.documentElement,n=navigator,m=!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(n.connection&&n.connection.saveData)&&!(n.deviceMemory&&n.deviceMemory<4)&&!(n.hardwareConcurrency&&n.hardwareConcurrency<4)&&'noModule' in HTMLScriptElement.prototype&&!!window.WebGL2RenderingContext&&!!window.createImageBitmap;
+(function(){var d=document.documentElement,n=navigator,m=!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(n.connection&&n.connection.saveData)&&!(n.deviceMemory&&n.deviceMemory<4)&&!(n.hardwareConcurrency&&n.hardwareConcurrency<4)&&'noModule' in HTMLScriptElement.prototype&&!!window.createImageBitmap&&gl();
+// Kokeillaan heti, saako laite 3D:n: jos vaihto tehtäisiin vasta latauksen jälkeen, sivu hypähtäisi
+function gl(){try{var g=document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:true});if(g){var x=g.getExtension('WEBGL_lose_context');x&&x.loseContext()}return !!g}catch(e){return false}}
 if(m||/[?&]3d/.test(location.search)&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!/[?&]kuva/.test(location.search))d.classList.add('liike');if(/[?&]kuva/.test(location.search))d.classList.remove('liike');
 window.pysaytyskuva=function(){d.classList.remove('liike','valmis');document.querySelectorAll('.kuva[data-src]').forEach(function(i){i.srcset=i.dataset.srcset;i.src=i.dataset.src;i.removeAttribute('data-src')})}})();
 </script>

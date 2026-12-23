@@ -16,7 +16,7 @@ a{color:inherit}h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}ul,ol{list-style:none;pad
 .bar{position:fixed;inset:0 0 auto;height:var(--bar);z-index:30;display:flex;align-items:center;gap:24px;padding:0 var(--reuna);background:var(--yo);color:var(--luu)}
 .liike .bar.lavalla{background:none} /* umpinainen palkki kankaan päällä sai Chromiumin jättämään kankaan alareunan piirtämättä */
 .bar.on-bone{background:var(--luu);color:var(--yo)}
-.logo{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none}.logo svg{width:34px;height:24px;fill:currentColor}.logo .w{width:106.26px;height:13px}
+.logo{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none}.logo svg{width:34px;height:24px;fill:currentColor}.logo .w{width:106.26px;height:13px}.logo svg{overflow:visible}.logo .br{transition:transform .2s var(--ease)}@media(hover:hover) and (pointer:fine){.logo:hover .br{transform:translate(38px,-38px)}}
 .nav{margin-left:auto;display:flex;align-items:center;gap:clamp(16px,2.2vw,34px);font:500 18px/1 var(--leipa)}
 .nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .nav a:not(.btn):hover,.nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
@@ -81,7 +81,7 @@ html:not(.liike) .merkinta{text-align:center}
 .sec{position:relative;padding:clamp(80px,9vw,136px) var(--reuna)}
 .sec:not(.night)+.sec:not(.night),.phero.bone+.sec:not(.night){padding-top:0} /* samalla pohjalla yksi väli riittää */
 .t1{font:700 clamp(58px,17.4vw,84px)/.92 var(--otsikko);letter-spacing:-.004em;text-wrap:balance}
-.t2{font:700 clamp(52px,15vw,80px)/.92 var(--otsikko);letter-spacing:-.004em;text-wrap:balance;max-width:11em}
+.t2{font:700 clamp(52px,15vw,80px)/.92 var(--otsikko);letter-spacing:-.004em;text-wrap:balance;max-width:11em}.sec .t2{line-height:1}
 .lead{margin-top:20px;font-size:clamp(21px,5.6vw,26px);line-height:1.4;max-width:25em}
 .go{font-size:21px}
 .go,.can li:not(.iso-l) a,.svc a,.foot p a,dd a,.mail a,.chk a{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;transition:text-decoration-thickness .16s}

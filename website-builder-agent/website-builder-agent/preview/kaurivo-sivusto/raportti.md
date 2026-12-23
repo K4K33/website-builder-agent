@@ -88,7 +88,7 @@ Omistajan pyynnöstä sen jälkeen ("Korjaa molemmat"):
 **Huomio demosta:** Sirun ajanvaraus tarjoaa kuluvalle päivälle myös jo menneitä kellonaikoja.
 
 ## Riippumaton arvio 24.12.2026: 6,85
-Uusi arvioija, joka näki vain kuvat ja mittaukset (3D ohjelmistopiirrolla). Design 7,0, Usability 7,0, Creativity 6,5, Content 6,5. Edellinen 6,7 on eri arvioijalta, joten pieni ero ei ole mitattu parannus. Mitään ei korjattu arvion jälkeen.
+Uusi arvioija, joka näki vain kuvat ja mittaukset (3D ohjelmistopiirrolla). Design 7,0, Usability 7,0, Creativity 6,5, Content 6,5. Edellinen 6,7 on eri arvioijalta, joten pieni ero ei ole mitattu parannus. Pisteet koskevat versiota ennen alla olevia korjauksia.
 
 **Itsenäiset viat (hyväksytty ilme ei muutu):**
 1. Etusivu vaihtuu pysäytyskuvaan vasta latauksen jälkeen, jos laite ei pysty 3D:hen: sisältö hypähtää (CLS 0,256, oma mittaus, ei arvioijan).
@@ -97,6 +97,10 @@ Uusi arvioija, joka näki vain kuvat ja mittaukset (3D ohjelmistopiirrolla). Des
 4. Logolla ei ole hover-vastetta.
 5. Hinnat-UKK: pilkku puuttuu ("en tiedä vielä, mitä tarvitsen").
 6. Etusivun otsikkotieto 72 merkkiä (suositus 70).
+
+**Korjattu omistajan luvalla ("Korjaa itsenäiset viat"):** 1–5. 3D-tuki kokeillaan ennen ensimmäistä kuvaa (CLS 0,256 → alle 0,001). Osio-otsikoiden riviväli 0,92 → 1. Siru ja Kuura tarjoavat aikoja huomisesta, kun ovet ovat jo auki, ja kiinteät pyhät puuttuvat valinnoista (liikkuvat pyhät eivät ole mukana). Kohta 6 jäi: otsikko on hyväksytty teksti, ja lyhennys vaatii omistajan valinnan.
+
+**Toimintotestin tulkinta:** 9 riviä kaatuu, samat kuin ennen korjauksia. Kahdeksan johtuu testin tavasta suurentaa teksti (kerroin tulee kahdesti, eli noin 400 %), ja yksi odottaa Yhteys-sivun valikkoon viittä linkkiä, vaikka siellä on tarkoituksella neljä. Sivut eivät veny yli leveydellä 320.
 
 **Omistajan päätettävät (muuttaisivat hyväksyttyä):** etusivun tabletti sammuksissa ensinäkymässä; toinen tyhjä tabletti Yhteys-sivulla; Työprosessin kaksi viimeistä vaihetta ilman kuvaa; palvelujen selitteet kaukana otsikoista; leveä €-merkki; Hinnat-sivun ravintolakuva; esimerkkien taustatarinat.
 
