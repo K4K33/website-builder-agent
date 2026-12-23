@@ -56,7 +56,7 @@ const NAYTTO = {
       vec2 h = vec2(${SW / 2}, ${SH / 2}), q = abs(vP) - h + ${SR}; float d = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - ${SR};
       float a = 1. - smoothstep(-fwidth(d), 0., d); if (a <= 0. || valo <= 0.) discard;
       float y = (vieri + h.y - vP.y) / ${PAGE.toFixed(5)} * 5., i = clamp(floor(y), 0., 4.);
-      vec2 uv = vec2(vP.x / ${SW.toFixed(5)} + .5, y - i), gx = dFdx(vec2(uv.x, y)), gy = dFdy(vec2(uv.x, y)); vec3 c;
+      vec2 uv = vec2(vP.x / ${SW.toFixed(5)} + .5, y - i), gx = dFdx(vec2(uv.x, y)) * .7, gy = dFdy(vec2(uv.x, y)) * .7; vec3 c;
       if (i < .5) c = textureGrad(s0, uv, gx, gy).rgb; else if (i < 1.5) c = textureGrad(s1, uv, gx, gy).rgb; else if (i < 2.5) c = textureGrad(s2, uv, gx, gy).rgb;
       else if (i < 3.5) c = textureGrad(s3, uv, gx, gy).rgb; else c = textureGrad(s4, uv, gx, gy).rgb;
       gl_FragColor = vec4(c * valo * a * .94, 1.);
@@ -64,24 +64,31 @@ const NAYTTO = {
     }`
 };
 const POYTA = {
-  uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, jalki: { value: new THREE.Vector4() }, kulma: { value: 0 }, korkeus: { value: 0 }, hehku: { value: 0 }, silma: { value: new THREE.Vector3() } },
-  vertexShader: 'uniform mat4 textureMatrix; varying vec4 vUv; varying vec3 vW; void main(){ vUv = textureMatrix * vec4(position, 1.); vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+  uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, jalki: { value: new THREE.Vector4() }, kulma: { value: 0 }, korkeus: { value: 0 }, hehku: { value: 0 }, heijastus: { value: 0 }, haipyy: { value: 0 }, ruutu: { value: 1 }, silma: { value: new THREE.Vector3() } },
+  vertexShader: `
+    uniform mat4 textureMatrix; uniform sampler2D s0, s1, s2, s3, s4; uniform float vieri; varying vec4 vUv; varying vec3 vW; flat varying vec3 vValo;
+    vec3 sivu(float y){ float i = clamp(floor(y), 0., 4.); vec2 u = vec2(.5, y - i);
+      return (i < .5 ? textureLod(s0, u, 9.) : i < 1.5 ? textureLod(s1, u, 9.) : i < 2.5 ? textureLod(s2, u, 9.) : i < 3.5 ? textureLod(s3, u, 9.) : textureLod(s4, u, 9.)).rgb; }
+    void main(){
+      vValo = vec3(0.); for (int i = 0; i < 8; i++) { float f = (float(i) + .5) / 8.; vValo += sivu((vieri + f * ${SH}) / ${PAGE.toFixed(5)} * 5.) * (.5 + f) / 8.; } // näkyvän sivun keskiväri, alaosa painottuu
+      vUv = textureMatrix * vec4(position, 1.); vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
   fragmentShader: `
-    uniform vec3 color; uniform sampler2D tDiffuse; uniform vec4 jalki; uniform float kulma, korkeus, hehku; uniform vec3 silma; varying vec4 vUv; varying vec3 vW;
+    uniform vec3 color; uniform sampler2D tDiffuse; uniform vec4 jalki; uniform float kulma, korkeus, hehku, heijastus, haipyy, ruutu; uniform vec3 silma; varying vec4 vUv; varying vec3 vW; flat varying vec3 vValo;
     float n(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
     void main(){
       vec2 p = vW.xz - jalki.xy; float c = cos(kulma), s = sin(kulma); p = vec2(c * p.x - s * p.y, s * p.x + c * p.y);
       vec2 q = abs(p) - jalki.zw + .2; float d = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - .2;
       float r2 = dot(vW.xz * vec2(1., .85), vW.xz * vec2(1., .85));
       vec3 col = color + vec3(.215, .225, .248) * exp(-r2 / 8.);                              // valokeila pöydällä
-      col += vec3(.30, .27, .29) * hehku * exp(-max(d, 0.) * 1.9) * exp(-r2 / 14.);           // näytön valo pöydällä
+      col += vValo * .42 * hehku * exp(-max(d, 0.) * 1.9) * exp(-r2 / 14.);           // näytön valo pöydällä: sen värinen kuin sivu juuri nyt
       float g = n(gl_FragCoord.xy) * 6.2832, k = .0035 + .012 * clamp(korkeus, 0., 1.); vec3 re = vec3(0.); vec2 u = vUv.xy / vUv.w;
-      for (int i = 0; i < 10; i++) { float f = (float(i) + .5) / 10., a = g + float(i) * 2.39996; re += texture2D(tDiffuse, u + sqrt(f) * k * vec2(cos(a), sin(a) * 1.8)).rgb; }
+      if (heijastus > 0.) for (int i = 0; i < 10; i++) { float f = (float(i) + .5) / 10., a = g + float(i) * 2.39996; re += texture2D(tDiffuse, u + sqrt(f) * k * vec2(cos(a), sin(a) * 1.8)).rgb; }
       vec3 v = normalize(silma - vW); float fr = .10 + .55 * pow(1. - max(v.y, 0.), 3.);
-      col += max(re / 10. - color, 0.) * fr * exp(-r2 / 22.);
+      col += max(re / 10. - color, 0.) * heijastus * fr * exp(-r2 / 22.);
       float lahi = 1. - smoothstep(-.05, .10 + korkeus * .5, d), laaja = 1. - smoothstep(-.3 - korkeus, .75 + korkeus * 1.3, d);
       col = mix(col, color * .25, clamp(lahi * .85 / (1. + korkeus * 2.2) + laaja * .5 / (1. + korkeus * .5), 0., .95)); // kontaktivarjo
       col = mix(color, col, exp(-pow(r2 / 60., 2.)));
+      col = mix(col, color, haipyy * (1. - smoothstep(0., .16, gl_FragCoord.y / ruutu))); // heron lopussa pöytä sulautuu seuraavan osion pohjaan
       gl_FragColor = vec4(col + (n(gl_FragCoord.xy + 17.) - .5) / 255., 1.);
     }`
 };
@@ -94,7 +101,7 @@ export async function luo(canvas, { base = '', pakota = false } = {}) {
 
   const lataa = async i => {
     const b = await createImageBitmap(await (await fetch(`${base}img/siru-${i}.webp`)).blob());
-    const t = new THREE.Texture(b); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); t.needsUpdate = true; return t;
+    const t = new THREE.Texture(b); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy()); t.needsUpdate = true; return t;
   };
   const kuvat = await Promise.all([0, 1, 2, 3, 4].map(lataa));
 
@@ -111,18 +118,20 @@ export async function luo(canvas, { base = '', pakota = false } = {}) {
 
   const poyta = new Reflector(new THREE.PlaneGeometry(60, 60), { textureWidth: 512, textureHeight: 512, shader: POYTA, color: TAUSTA, multisample: 0 });
   poyta.rotation.x = -Math.PI / 2; scene.add(poyta);
-  const pu = poyta.material.uniforms; pu.color.value.setRGB(...[11, 12, 14].map(v => v / 255), THREE.LinearSRGBColorSpace);
+  const pu = poyta.material.uniforms, peilaa = poyta.onBeforeRender; poyta.onBeforeRender = (...a) => { if (pu.heijastus.value > 0) peilaa(...a); }; // makaavalla tabletilla ei ole näkyvää heijastusta: peilikuvaa ei piirretä
+  kuvat.forEach((t, i) => { pu['s' + i] = { value: t }; }); pu.vieri = nm.uniforms.vieri; pu.color.value.setRGB(...[11, 12, 14].map(v => v / 255), THREE.LinearSRGBColorSpace);
 
   const v = new THREE.Vector3(), kulmat = []; for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) kulmat.push([x * W / 2, y * H / 2, z * T / 2]);
   let vw = 1, vh = 1;
   function piirra(p, kehys) {
     // Liike: makuulta pystyyn yhtenä kaarena. Kukin suure kulkee omaa pehmeää käyräänsä, osin lomittain, joten liike ei pysähdy vaiheiden rajalla.
-    const nousu = vali(p, .20, .50), kaanto = vali(p, .16, .54), loppu = vali(p, .76, .96), ajo = clamp(p / .16);
-    const asento = mix(mix(-Math.PI / 2, -.08, nousu), -.30, loppu), yaw = mix(mix(.46 - .06 * ajo, -.26, kaanto), .34, loppu);
+    // ajo vastaa ensimmäisestä vierityspikselistä alkaen, kierto kääntää tablettia hitaasti kohti katsojaa sivun vieriessä: missään kohdassa vieritys ei jää ilman liikettä.
+    const nousu = vali(p, .20, .50), kaanto = vali(p, .16, .54), loppu = vali(p, .76, .96), ajo = 1 - (1 - clamp(p / .30)) ** 2, kierto = vali(p, .44, .84);
+    const asento = mix(mix(-Math.PI / 2, -.08, nousu), -.30, loppu), yaw = mix(mix(.46 - .20 * ajo, -.26 + .16 * kierto, kaanto), .34, loppu);
     const y = mix(T / 2, H / 2 + .42, nousu);
     tab.position.set(0, mix(y, H / 2 * Math.cos(-.30) + .06, loppu), 0);
     tab.rotation.set(asento, yaw, 0, 'YXZ'); tab.updateMatrixWorld();
-    const korotus = mix(mix(.88 - .06 * ajo, .10, nousu), .20, loppu), et = mix(mix(13, 8.6, vali(p, .18, .62)), 11, loppu), my = mix(0, tab.position.y, nousu);
+    const korotus = mix(mix(.88 - .15 * ajo, .10, nousu), .20, loppu), et = mix(mix(13, 8.6, vali(p, .18, .62)), 11, loppu), my = mix(0, tab.position.y, nousu);
     cam.position.set(0, my + Math.sin(korotus) * et, Math.cos(korotus) * et); cam.lookAt(0, my, 0); cam.updateMatrixWorld();
     // Sovitus: kuvataso skaalataan ja siirretään niin, että tabletin rajat osuvat kehykseen. Tabletti ei voi mennä tekstin päälle.
     cam.aspect = vw / vh; cam.updateProjectionMatrix();
@@ -132,9 +141,9 @@ export async function luo(canvas, { base = '', pakota = false } = {}) {
     for (let i = 0; i < 16; i += 4) { e[i] = e[i] * s + e[i + 3] * tx; e[i + 1] = e[i + 1] * s + e[i + 3] * ty; }
     cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
 
-    const valo = vali(p, .145, .215); lasi.material.envMapIntensity = mix(1, .22, vali(p, .13, .19)); nm.uniforms.valo.value = valo; nm.uniforms.vieri.value = mix(0, PAGE - SH, vieritys(p));
+    const valo = vali(p, .145, .215); lasi.material.envMapIntensity = mix(1, .14, vali(p, .13, .19)); nm.uniforms.valo.value = valo; nm.uniforms.vieri.value = mix(0, PAGE - SH, vieritys(p));
     pu.jalki.value.set(0, 0, W / 2, H / 2 * Math.abs(Math.sin(asento)) + T / 2 * Math.cos(asento)); pu.kulma.value = yaw;
-    pu.korkeus.value = Math.max(0, tab.position.y - H / 2 * Math.cos(asento) - T / 2 * Math.abs(Math.sin(asento))); pu.hehku.value = valo; pu.silma.value.copy(cam.position);
+    pu.korkeus.value = Math.max(0, tab.position.y - H / 2 * Math.cos(asento) - T / 2 * Math.abs(Math.sin(asento))); pu.hehku.value = valo; pu.heijastus.value = clamp(nousu / .06); pu.haipyy.value = loppu; pu.ruutu.value = canvas.height; pu.silma.value.copy(cam.position);
     renderer.render(scene, cam);
     return { x: kehys.x + (kehys.w - bw * s) / 2, y: kehys.y + (kehys.h - bh * s) / 2, w: bw * s, h: bh * s };
   }

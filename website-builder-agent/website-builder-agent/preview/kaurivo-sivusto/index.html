@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kaurivo – verkkosivut ravintoloille, kampaamoille ja remonttiyrityksille</title>
 <meta name="description" content="Kaurivo tekee yrityksellesi ilmaisen demon omista palveluistasi, väreistäsi ja kuvistasi. Näet uuden sivun ennen kuin päätät.">
+<style>@view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
 <link rel="preload" href="fonts/new-title-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -12,7 +13,7 @@
 <script>
 // Liike vai pysäytyskuva? Päätetään ennen kuin kumpaakaan kuvaa haetaan.
 (function(){var d=document.documentElement,n=navigator,m=!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(n.connection&&n.connection.saveData)&&!(n.deviceMemory&&n.deviceMemory<4)&&!(n.hardwareConcurrency&&n.hardwareConcurrency<4)&&'noModule' in HTMLScriptElement.prototype&&!!window.WebGL2RenderingContext&&!!window.createImageBitmap;
-if(m||/[?&]3d/.test(location.search)&&!/[?&]kuva/.test(location.search))d.classList.add('liike');if(/[?&]kuva/.test(location.search))d.classList.remove('liike');
+if(m||/[?&]3d/.test(location.search)&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!/[?&]kuva/.test(location.search))d.classList.add('liike');if(/[?&]kuva/.test(location.search))d.classList.remove('liike');
 window.pysaytyskuva=function(){d.classList.remove('liike','valmis');document.querySelectorAll('.kuva[data-src]').forEach(function(i){i.srcset=i.dataset.srcset;i.src=i.dataset.src;i.removeAttribute('data-src')})}})();
 </script>
 </head>

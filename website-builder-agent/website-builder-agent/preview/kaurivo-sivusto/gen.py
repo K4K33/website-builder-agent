@@ -16,6 +16,9 @@ LABEL = 'Havainnekuva, kuvitteellinen yritys'
 DEMO = 'demot/'
 L = dict(l.split('\t') for l in open('tools/leveydet.tsv', encoding='utf-8').read().splitlines())  # rivin leveys / kirjainkoko (tools/leveydet.js)
 
+# Sivunvaihto: oltava sivun omassa <head>-osassa ennen tyylitiedostoa, muuten siirtymä ajetaan vain satunnaisesti. Vähennetty liike ja vanhat selaimet: tavallinen sivunlataus.
+SIIRTYMA = '<style>@view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>'
+
 
 def nav(cur):
     a = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == cur else ""}>{t}</a>' for h, t in NAV)
@@ -59,7 +62,8 @@ def page(fn, title, desc, main, cur=None, extra_head='', early_head='', scripts=
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
-<meta name="description" content="{desc}">{early_head}
+<meta name="description" content="{desc}">
+{SIIRTYMA}{early_head}
 <link rel="preload" href="fonts/new-title-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add('js')</script>{extra_head}

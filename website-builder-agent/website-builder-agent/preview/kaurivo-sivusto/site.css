@@ -49,7 +49,7 @@ canvas{display:none}
 .liike .t{position:absolute;z-index:2;top:80px;left:var(--reuna);right:var(--reuna);will-change:clip-path}
 .liike .t+.t,.liike .merkinta{opacity:0}
 .liike .merkinta{position:absolute;z-index:2;left:0;right:0;bottom:16px;text-align:center}
-.liike .alku{position:absolute;height:auto;max-width:none}
+.liike .alku{position:absolute;height:auto;max-width:none}.liike .alku:not([style]){visibility:hidden}
 .liike .lava .kuva{display:none}
 .valmis canvas{display:block;position:absolute;inset:0;width:100%;height:100%}.valmis .alku{visibility:hidden}
 
@@ -84,6 +84,7 @@ html:not(.liike) .merkinta{text-align:center}
 figcaption{margin-top:14px;font:500 16px/1.3 var(--leipa)}
 .tab{position:relative;max-width:560px}.tab img{width:100%;-webkit-mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000),linear-gradient(#000 88%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000) intersect,linear-gradient(#000 88%,#0000)}
 .tab figcaption{text-align:center;margin-top:0}
+.tab{isolation:isolate}.tab::before{content:'';position:absolute;z-index:-1;inset:62% -20px -2%;background:radial-gradient(closest-side,#3a3a40,#2a2a2f 55%,#17181b 80%,#0000)} /* näytön valo jatkuu kuvan reunan yli eikä katkea siihen */
 .js:not(.ladattu) .mita img{display:none}.js:not(.ladattu) .mita .tab{aspect-ratio:560/741}
 
 /* Etusivu: toiminnot isoina linkkeinä, sivustot niiden perässä pienempinä */
@@ -155,6 +156,14 @@ figcaption{margin-top:14px;font:500 16px/1.3 var(--leipa)}
 .js:not(.static) .rise{transform:translateY(28px);opacity:0;transition:transform .9s var(--ease),opacity .7s var(--ease)}
 .js:not(.static) .rise+.rise{transition-delay:.09s}.js:not(.static) .rise.in{transform:none;opacity:1}
 
+/* Sivunvaihto: palkki pysyy paikallaan, raja pyyhkii ylhäältä alas kuten heron tekstinvaihdossa: kaksi tekstiä ei ole koskaan päällekkäin */
+.bar{view-transition-name:palkki}
+::view-transition-group(palkki){z-index:2}
+::view-transition-new(root){animation:none}
+::view-transition-old(root){animation:pyyhi .5s cubic-bezier(.45,0,.15,1) both;mix-blend-mode:normal;z-index:1}
+::view-transition-old(palkki),::view-transition-new(palkki){animation-duration:.32s}
+@keyframes pyyhi{from{clip-path:inset(0)}to{clip-path:inset(100% 0 0)}}
+
 @media(max-width:899px){.nav{display:none}.burger{display:flex}}
 @media(max-width:767px){.btn:not(.nav .btn){width:100%}}
 @media(min-width:768px){.f2{grid-template-columns:1fr 1fr}.need-l{grid-template-columns:1fr 1fr;gap:56px clamp(40px,6vw,96px)}}
@@ -162,6 +171,7 @@ figcaption{margin-top:14px;font:500 16px/1.3 var(--leipa)}
   .t1{font-size:clamp(84px,9.6vw,168px)}.t2{font-size:clamp(76px,7.6vw,132px)}
   .mita,.hakemisto,.split,.lomake-heti{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,6vw,104px);align-items:center}
   .mita,.hakemisto{grid-template-columns:minmax(0,1fr) min(42%,560px)}
+  .tab::before{inset-inline:-12%}
   .mita .tab,.hakemisto .tab,.split .kuva{margin:0}
   .hakemisto{grid-template-rows:auto 1fr}.hakemisto .ph-t{align-self:end}.hakemisto .svc{align-self:start}.hakemisto .tab{grid-column:2;grid-row:1/3}
   .lomake-heti{align-items:start}.ask{margin-top:12px}

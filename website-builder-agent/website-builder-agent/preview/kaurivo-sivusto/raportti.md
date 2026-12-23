@@ -32,6 +32,26 @@ Omistaja hyväksyi €-merkin ja tekstin vaihdon 23.12.2026.
 ## Postiosoite vasta julkaisussa
 Osoite annetaan Renderin ympäristömuuttujana `KAURIVO_OSOITE`, ei koskaan repoon. `gen.py` lukee sen julkaisun rakennuksessa, kirjoittaa sen tietosuojaselosteeseen ja poistaa Luonnos-merkinnän. Suojaukset: paikallisesti asetettu osoite pysäyttää ajon ennen kirjoitusta, ja Renderissä puuttuva osoite pysäyttää julkaisun. Samassa rakennuksessa haetaan Fontshare-fontit (new-title-bold, satoshi-variable, osoitteet `fonts/README.md`). Julkaistulla sivulla osoite on luonnollisesti julkinen. Asetuksen tallennus vaatii Renderissä uuden rakennuksen ("Save, rebuild, and deploy"); Python vähintään 3.12. Renderin ohje lupaa muuttujat rakennukseen yleisesti, muttei mainitse staattisia sivustoja erikseen: varmista ensimmäisessä rakennuksessa, ettei selosteessa lue "Luonnos". Renderin asetuksia ei ole tehty.
 
+## Laatukierros, 23.12.2026
+Ilme ja tekstit ennallaan. Lähtöpisteet otettiin ennen muutoksia. Kumpikin arvioija näki vain kuvat ja mittaukset, ei koodia eikä aiempia pisteitä. Arvio jury-taidon rubriikilla, ei Awwwardsin oma.
+
+| | Design | Usability | Creativity | Content | Yhteensä |
+|---|---|---|---|---|---|
+| Ennen | 6,5 | 6 | 6,5 | 6,5 | **6,35** |
+| 1. korjauskierroksen jälkeen | 7 | 6,5 | 6,5 | 6,5 | **6,7** |
+
+Toinen kierros (alasivujen valo, demojen siirtymä) tehtiin pisteytyksen jälkeen, eikä sitä pisteytetty uudelleen.
+
+1. **Ajoitus:** tabletti vastaa ensimmäisestä vierityspikselistä ja kääntyy hitaasti myös sivun vieriessä. Otsikon vaihdossa on 36 px:n väli, joten otsikot eivät näytä osuvan toisiinsa.
+2. **Valo ja materiaalit:** pöydän valo saa värinsä sivusta, joka näytöllä on. Lasin heijastus pienenee näytön syttyessä. Pöytä sulautuu heron lopussa seuraavaan osioon. Alasivujen tablettikuvien valo ei enää katkea suoraan reunaan (CSS, kuviin ei koskettu).
+3. **Sujuvuus ja terävyys:** liikkeessä enintään 2x tarkkuus, pysähtyneenä täysi. Peilikuvaa ei piirretä, kun sitä ei näe. Ruudun piirto 390x844@3x: 259 → 48 ms alussa, 241 → 117 ms nousussa, 225 → 114 ms selauksessa (ohjelmistopiirto, vain suhde on vertailukelpoinen). Näytön tekstit luetaan terävämmästä tasosta.
+4. **Sivunvaihto:** raja pyyhkii ylhäältä alas 0,5 s, palkki pysyy paikallaan. Ajettiin 8/8 siirtymässä, vähennetyllä liikkeellä 0/8. Vanha selain: tavallinen lataus.
+5. **Viat:** tabletti leikkautui poikki heron lopussa (Chromium, puhelin ja työpöytä). Pysäytyskuva hypähti latauksessa (CLS 0,154 → 0). `?3d=1` ohitti vähennetyn liikkeen.
+
+Mittaukset: ensilataus liike 84,5 kt, pysäytyskuva 94,8–99,6 kt (raja 100), 3D 447,9 kt (raja 500). Tabletti ei osu tekstiin 61 kohdassa leveyksillä 320, 390, 768, 844×390 ja 1440.
+
+Arvioijien muut löydökset, ei tehty: painikkeiden ja linkkien hover, "Pyydä demo" heron ensinäkymään, hintalaskuri näyttää hetken väärää hintaa, metatiedot ja 404-sivu (ks. `julkaisusuunnitelma.md`), lomake avaa sähköpostin.
+
 ## Avoinna
-- Portteja, koko sivuston lopputarkistusta ja riippumatonta arviota ei ajettu. Oikeaa puhelinta, Safaria ja Firefoxia ei testattu.
+- Portteja ja koko sivuston lopputarkistusta ei ajettu. Oikeaa puhelinta, Safaria ja Firefoxia ei testattu.
 - Tietosuojaseloste: osoite puuttuu. Lause selaimen muistista korjattiin vastaamaan uutta sivustoa (omistaja hyväksyi 23.12.2026).
