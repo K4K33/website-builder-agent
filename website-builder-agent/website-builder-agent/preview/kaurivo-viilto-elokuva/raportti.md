@@ -1,3 +1,16 @@
+# Tekijäteksti yhteyssivulle
+
+Omistaja 23.12.2026: "Lisää teksti A". Uusi lyhyt osio `#kaarlo` kohdan "Kun viesti on lähtenyt" jälkeen: "Hei, olen Kaarlo. Vastaan itse jokaiseen yhteydenottoon ja olen mukana ensimmäisestä demosta julkaisuun asti." Lähde: omistajan oma teksti nykyisellä kaurivo.com-etusivulla.
+
+Kokeiltu ensin samaan osioon (6 uutta FAIL-riviä, liikaa tekstitasoja) ja isona keskitettynä osiona (4). Valittu: nimi vasemmalla, teksti oikealla, otsikko UKK-otsikon kokoinen (3 uutta):
+- 768 px: porras 44 → 34 px = 1,29, raja 1,3
+- 1440 px: yksi vierityskohta 76 % tyhjää, raja 70 %
+- 390 px: osio 67 % tyhjää, raja 60 %
+
+Portteja ei muutettu. Yhteyssivu: päällekkäisyys 0 / 374, ei vaakavieritystä 320–1440 px. Merkinnät PASS, ensilataus 10/10. Muiden sivujen portteja ei ajettu; uudet tyylit koskevat vain osiota `#kaarlo`.
+
+---
+
 # Päätös 23.12.2026: sähköpostipainike pysyy
 
 Omistaja: "Pidä sähköpostipainike." Demopyyntö avaa kävijän oman sähköpostin; ei lomakepalvelua. Testattu selaimella 390 ja 1440 px: tyhjä lomake ei lähde, täytetty tekee oikean viestin osoitteeseen hello@kaurivo.com (myös ä, ö ja &). Ei testattu oikealla sähköpostiohjelmalla.

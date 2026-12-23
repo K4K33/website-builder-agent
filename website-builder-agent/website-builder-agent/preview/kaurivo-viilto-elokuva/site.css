@@ -174,6 +174,7 @@ html:not(.js) .cut.fly{display:none}
 .sec .lead{color:var(--lead-b)}
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,88px);align-items:center}
 .split.flip .txt{order:2}
+#kaarlo{align-items:start;padding-top:0}#kaarlo .lead{max-width:44ch;margin:0}
 .shot{margin:0;position:relative}
 .join{display:block;width:100%}
 .shot img{display:block;width:100%;height:auto;clip-path:polygon(64px 0,100% 0,100% calc(100% - 52px),calc(100% - 64px) 100%,0 100%,0 52px)}
@@ -259,6 +260,7 @@ form.ask>p{margin:0;color:var(--lead-b)}
 @media (max-width:899px){
   .split{grid-template-columns:minmax(0,1fr)}
   .split.flip .txt{order:0}
+  #kaarlo{gap:14px}
   .need-l{grid-template-columns:minmax(0,1fr)}
   .cmp li{grid-template-columns:minmax(0,1fr);gap:4px}
   .walk-in{grid-template-columns:minmax(0,1fr)}

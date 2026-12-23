@@ -324,6 +324,10 @@ page('yhteys.html', 'Pyydä oma demo – Kaurivo', 'Pyydä Kaurivolta ilmainen d
     <p class="mark" data-allow-small>Havainnekuva, kuvitteellinen yritys</p>
   </div>
 </section>
+<section class="sec split" id="kaarlo" aria-labelledby="h-kaarlo">
+  <h2 class="t3 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-kaarlo">Hei, olen Kaarlo.</h2>
+  <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Vastaan itse jokaiseen yhteydenottoon ja olen mukana ensimmäisestä demosta julkaisuun asti.</p>
+</section>
 ''' + faq([
     ('Mitä lomakkeeseen kannattaa kirjoittaa?', 'Lyhyt kuvaus yrityksestäsi, nykyisestä sivustasi ja tavoitteistasi riittää.'),
     ('Miten lähetettyjä tietoja käsitellään?', 'Vain pyyntöösi vastaamiseen. Viesti lähtee sähköpostiohjelmastasi vasta, kun lähetät sen.'),
