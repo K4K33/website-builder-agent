@@ -1,6 +1,6 @@
 # Kaurivon sivusto: tablettihero ja palvelujuliste (omistaja hyväksyi 23.12.2026). Aja: python3 gen.py (kansiossa preview/kaurivo-sivusto)
 # Tekstit ja faktat pilotista (preview/kaurivo-viilto-elokuva) muuttamatta. Ei keksittyjä lukuja, referenssejä eikä ihmisiä.
-import json, html, os, sys
+import json, html, os, re, sys
 
 # Postiosoite tulee vain julkaisupalvelimen ympäristömuuttujasta: repo on julkinen. Render asettaa RENDER=true, joten osoite ei voi päätyä paikallisiin, commitoitaviin sivuihin.
 OSOITE = os.environ.get('KAURIVO_OSOITE', '').strip()
@@ -9,6 +9,8 @@ if OSOITE and not os.environ.get('RENDER'):
 if os.environ.get('RENDER') and not OSOITE:
     sys.exit('KAURIVO_OSOITE puuttuu: tietosuojaseloste jäisi luonnokseksi. Julkaisu pysäytetty.')
 
+SIVUSTO = 'https://kaurivo.com'
+LOMAKE = 'https://formsubmit.co/hello@kaurivo.com'  # vastaanottaja; uusi osoite pitää vahvistaa FormSubmitin viestistä ennen kuin pyynnöt tulevat perille
 NAV = [('palvelut.html', 'Palvelut'), ('prosessi.html', 'Työprosessi'), ('hinnat.html', 'Hinnat'), ('yhteys.html', 'Yhteys')]
 SANA = open('parts/sanamerkki.svg').read()
 K = '<svg viewBox="28 22 428 300" aria-hidden="true" focusable="false"><path d="M106 27H211V107L106 216Z"/><path class="br" d="M30 314L324 24L454 25Z"/><path d="M208 222L293 170L452 319H296Z"/></svg>'
@@ -55,6 +57,13 @@ def nimi(*rivit):
     return ''.join(f'<span style="--l:{L[r]}">{r} </span>' for r in rivit)
 
 
+def jako(fn, title, desc):
+    """Hakukone- ja jakotiedot: sivun oma otsikko ja kuvaus, ei uusia tekstejä."""
+    url = f'{SIVUSTO}/{"" if fn == "index.html" else fn}'
+    og = {'title': title, 'description': desc, 'type': 'website', 'url': url, 'locale': 'fi_FI', 'site_name': 'Kaurivo', 'image': f'{SIVUSTO}/img/jakokuva.jpg', 'image:width': 1200, 'image:height': 630, 'image:alt': 'Tabletti, jonka näytöllä on kuvitteellisen kampaamon verkkosivu'}
+    return f'\n<link rel="canonical" href="{url}">\n' + '\n'.join(f'<meta property="og:{k}" content="{v}">' for k, v in og.items()) + '\n<meta name="twitter:card" content="summary_large_image">'
+
+
 def page(fn, title, desc, main, cur=None, extra_head='', early_head='', scripts='<script src="site.js" defer></script>', bone=False):
     out = f'''<!doctype html>
 <html lang="fi">
@@ -63,7 +72,7 @@ def page(fn, title, desc, main, cur=None, extra_head='', early_head='', scripts=
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-{SIIRTYMA}{early_head}
+{SIIRTYMA}{early_head}{'<meta name="robots" content="noindex">' if fn == '404.html' else jako(fn, title, desc)}
 <link rel="preload" href="fonts/new-title-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add('js')</script>{extra_head}
@@ -88,6 +97,8 @@ def page(fn, title, desc, main, cur=None, extra_head='', early_head='', scripts=
 </body>
 </html>
 '''
+    if fn == '404.html':  # näkyy missä tahansa osoitteessa, joten viittaukset alkavat juuresta
+        out = re.sub(r'(href|src|srcset)="(?!#|/|https?:|mailto:)', r'\1="/', out).replace(', img/', ', /img/')
     open(fn, 'w', encoding='utf-8').write(out)
 
 
@@ -238,19 +249,22 @@ page('yhteys.html', 'Pyydä oma demo – Kaurivo', 'Pyydä Kaurivolta ilmainen d
     <p class="lead">Kolme tärkeintä palveluasi riittää alkuun.</p>
     <p class="mail">Tai suoraan sähköpostilla: <a href="mailto:hello@kaurivo.com">hello@kaurivo.com</a></p>
   </div>
-  <form class="ask" action="mailto:hello@kaurivo.com" method="post" enctype="text/plain" aria-labelledby="h-alku">
+  <form class="ask" action="''' + LOMAKE + '''" method="post" aria-labelledby="h-alku">
+    <input type="hidden" name="_subject" value="Demopyyntö Kaurivon sivuilta"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_url" value="''' + SIVUSTO + '''/yhteys.html">
+    <div hidden><label>Jätä tyhjäksi <input name="_honey" tabindex="-1" autocomplete="off"></label></div>
     <div class="f2">
       <div class="f"><label for="nimi">Nimi</label><input id="nimi" name="nimi" autocomplete="name" required></div>
-      <div class="f"><label for="sposti">Sähköposti</label><input id="sposti" name="sposti" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="sposti">Sähköposti</label><input id="sposti" name="email" type="email" autocomplete="email" required></div>
     </div>
     <div class="f2">
       <div class="f"><label for="yritys">Yritys</label><input id="yritys" name="yritys" autocomplete="organization" required></div>
-      <div class="f"><label for="sivu">Nykyinen verkkosivu, jos on</label><input id="sivu" name="sivu" type="url" inputmode="url" placeholder="https://"></div>
+      <div class="f"><label for="sivu">Nykyinen verkkosivu, jos on</label><input id="sivu" name="nykyinen_sivu" type="url" inputmode="url" placeholder="https://"></div>
     </div>
     <div class="f"><label for="palvelut">Kolme tärkeintä palveluasi</label><textarea id="palvelut" name="palvelut" required></textarea></div>
-    <label class="chk"><input type="checkbox" id="lupa" name="lupa" required> <span>Ymmärrän, että tietoja käytetään vain pyyntööni vastaamiseen. <a href="tietosuoja.html">Tietosuojaseloste</a></span></label>
-    <button class="btn" type="submit" aria-describedby="lahetys-ohje">Avaa sähköposti</button>
-    <p id="lahetys-ohje">Sähköpostisi aukeaa valmiilla viestillä. Viesti lähtee vasta, kun lähetät sen.</p>
+    <label class="chk"><input type="checkbox" id="lupa" required> <span>Ymmärrän, että tietoja käytetään vain pyyntööni vastaamiseen. <a href="tietosuoja.html">Tietosuojaseloste</a></span></label>
+    <button class="btn" type="submit" aria-describedby="lahetys-ohje">Lähetä pyyntö</button>
+    <p id="lahetys-ohje">Pyyntö lähtee meille FormSubmit-lomakepalvelun kautta.</p>
+    <p class="tila" id="tila" role="status" tabindex="-1" hidden></p>
   </form>''', ' data-need="Demopyyntö on sivuston ainoa yhteydenottotapa, joten lomake kysyy vain demoon tarvittavat tiedot."') + '''
 <section class="sec night split" id="jalkeen" aria-labelledby="h-jalkeen">
   <div class="txt"><h2 class="t2 rise" id="h-jalkeen">Kun viesti on lähtenyt.</h2>
@@ -263,9 +277,10 @@ page('yhteys.html', 'Pyydä oma demo – Kaurivo', 'Pyydä Kaurivolta ilmainen d
 </section>
 ''' + faq([
     ('Mitä lomakkeeseen kannattaa kirjoittaa?', 'Lyhyt kuvaus yrityksestäsi, nykyisestä sivustasi ja tavoitteistasi riittää.'),
-    ('Miten lähetettyjä tietoja käsitellään?', 'Vain pyyntöösi vastaamiseen. Viesti lähtee sähköpostiohjelmastasi vasta, kun lähetät sen.'),
+    ('Miten lähetettyjä tietoja käsitellään?', 'Vain pyyntöösi vastaamiseen. Lomakkeen viesti tulee meille FormSubmit-palvelun kautta. Voit myös kirjoittaa suoraan sähköpostilla.'),
     ('Voinko kysyä ensin hinnasta?', 'Voit. Kerro, millaista sivua mietit, niin vastaamme jo ennen demoa.'),
-], need='Lomakkeen vieressä kävijä kysyy, mitä kirjoittaa ja miten tietoja käsitellään, ennen kuin lähettää.'), cur='yhteys.html', bone=True)
+], need='Lomakkeen vieressä kävijä kysyy, mitä kirjoittaa ja miten tietoja käsitellään, ennen kuin lähettää.'), cur='yhteys.html', bone=True,
+     scripts='<script src="site.js" defer></script>\n<script>' + open('parts/lomake.js', encoding='utf-8').read() + '</script>')
 
 # ---------------- tietosuoja ----------------
 page('tietosuoja.html', 'Tietosuojaseloste – Kaurivo', 'Kaurivon tietosuojaseloste: mitä demopyynnön tietoja käsittelemme ja miten.' + ('' if OSOITE else ' Luonnos omistajan tarkistettavaksi.'),
@@ -274,11 +289,25 @@ page('tietosuoja.html', 'Tietosuojaseloste – Kaurivo', 'Kaurivon tietosuojasel
     ('Mitä tietoja käsittelemme?', 'Demopyynnön tiedot: nimesi, sähköpostiosoitteesi, yrityksesi, nykyisen verkkosivusi osoitteen ja kolme tärkeintä palveluasi. Ilman sähköpostiosoitetta emme voi vastata sinulle.'),
     ('Mihin tietoja käytetään?', 'Vain demopyyntöösi vastaamiseen, demon tekemiseen ja siitä sopimiseen kanssasi.'),
     ('Millä perusteella käsittelemme tietoja?', 'Kun pyydät demoa omalle yrityksellesi, teemme pyynnöstäsi sopimusta edeltävät toimet (tietosuoja-asetuksen 6 artiklan 1 b kohta). Kun edustat työnantajaasi, peruste on oikeutettu etumme vastata yhteydenottoosi (6 artiklan 1 f kohta).'),
-    ('Miten tiedot tulevat meille?', 'Lomake ei lähetä mitään itse. Painike avaa oman sähköpostisi valmiilla viestillä, ja tiedot tulevat meille vasta, kun lähetät sen.'),
+    ('Miten tiedot tulevat meille?', 'Lomake lähettää tiedot FormSubmit-palvelun (Devro LABS) kautta sähköpostiimme. FormSubmit saa lomakkeen tiedot ja teknisiä tietoja, kuten IP-osoitteesi, ja se säilyttää lähetykset 30 päivää. Palvelu ei kerro, missä maassa se säilyttää tietoja, joten ne voivat siirtyä EU:n ulkopuolelle. Jos et halua käyttää lomaketta, kirjoita suoraan osoitteeseen hello@kaurivo.com.'),
     ('Mitä sähköpostipalvelua käytämme?', 'Zoho Mailia, jonka tiedot säilytetään EU:ssa. Demopyyntösi tulee sinne sähköpostina.'),
     ('Missä sivusto toimii?', 'Yhdysvaltalaisen Renderin palvelimilla. Kun avaat sivun, Render käsittelee teknisiä tietoja, kuten IP-osoitteesi, ja se on sitoutunut EU:n ja Yhdysvaltojen väliseen tietosuojakehykseen (Data Privacy Framework). Demopyyntösi ei kulje sen kautta.'),
     ('Kauanko tietoja säilytetään?', 'Poistamme demopyynnön tiedot, kun viimeisestä yhteydenotosta on kulunut 12 kuukautta.'),
     ('Käytämmekö evästeitä?', 'Emme, eikä sivustolla ole kävijäseurantaa. Esimerkkisivuilla selaimesi muistaa enintään välilehden sulkemiseen asti, että klikkasit sivuston omaa linkkiä. Fontit ja kuvat ladataan samalta palvelimelta kuin sivusto.'),
     ('Mitä oikeuksia sinulla on?', 'Voit pyytää nähdä, korjata, poistaa tai siirtää tietosi ja rajoittaa tai vastustaa niiden käsittelyä. Kirjoita meille sähköpostia. Voit myös tehdä valituksen tietosuojavaltuutetulle.'),
 ], need='Lomake kerää nimen ja sähköpostin, joten käsittelyn kuvaus kuuluu sivustolle lain ja luottamuksen vuoksi.').replace('Usein kysyttyä.', 'Tietosi ja niiden käyttö.'), cur=None, bone=True)
+# ---------------- 404 (tekstiehdotus, odottaa omistajan hyväksyntää) ----------------
+page('404.html', 'Sivua ei löytynyt – Kaurivo', 'Sivua ei löytynyt.',
+     phero('hakemisto', 'night', '''  <div class="ph-t">
+    <h1 class="t1" id="h-alku">Tätä sivua ei löytynyt.</h1>
+    <p class="lead">Osoitteessa voi olla kirjoitusvirhe, tai sivu on poistettu.</p>
+    <p class="acts"><a class="btn" href="index.html">Palaa etusivulle</a></p>
+  </div>
+  <img class="odottaa" src="img/odottaa-700.webp" srcset="img/odottaa-700.webp 700w, img/odottaa-1100.webp 1100w" sizes="(max-width: 899px) 90vw, 560px" width="560" height="500" alt="">'''))
+
+# ---------------- hakukoneille ----------------
+SIVUT = ['', 'palvelut.html', 'prosessi.html', 'hinnat.html', 'yhteys.html', 'tietosuoja.html']
+open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SIVUSTO}/{s}</loc></url>\n' for s in SIVUT) + '</urlset>\n')
+# Vanhan sivuston säilyvät kansiot pysyvät estettyinä. /demot/ ei: estettynä hakukone ei näkisi sivujen noindex-merkintää.
+open('robots.txt', 'w').write('User-agent: *\nAllow: /\n' + ''.join(f'Disallow: /{k}/\n' for k in ['admin', 'demo-review', 'feedback', 'thanks', 'demos', 'owner-previews', 'lab']) + f'\nSitemap: {SIVUSTO}/sitemap.xml\n')
 print('ok')

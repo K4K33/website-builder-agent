@@ -26,8 +26,8 @@ Tärkeä havainto: **hallinnan oikea koti on GitHub Pages, ei kaurivo.com.** `cr
 | `/thanks/` | FormSubmit-lomakkeiden kiitossivu | Kopioidaan sellaisenaan |
 | `/lab/editorial/`, `/lab/service/` | Vanhat kokeilut | Kopioidaan sellaisenaan |
 | `/assets/` | Edellisten tyylit ja skriptit | Kopioidaan. Ei törmää uuden sivuston kansioihin (`img`, `fonts`, `vendor`, `engine`, `demot`). |
-| `/contact/`-lomake | Lähettää suoraan sivulta FormSubmitin kautta Gmailiin | **Katoaa.** Uusi lomake avaa kävijän oman sähköpostin (hyväksytty päätös). Kävijä, jolla ei ole sähköpostiohjelmaa, käyttää sivulla näkyvää osoitetta. |
-| EN/FI-kielivalinta | Englanninkieliset tekstit (`i18n.js`) | **Katoaa.** Uusi sivusto on vain suomeksi. |
+| `/contact/`-lomake | Lähettää suoraan sivulta FormSubmitin kautta Gmailiin | Säilyy: uusi `/yhteys.html` lähettää FormSubmitilla osoitteeseen hello@kaurivo.com. Osoite on vahvistettava FormSubmitissa ennen vaihtoa (kohta 6). |
+| EN/FI-kielivalinta | Englanninkieliset tekstit (`i18n.js`) | Jää pois omistajan päätöksellä 23.12.2026. |
 | `/work/`, `/about/`, `/faq/` | Omat sivut | Sisältö on uusilla sivuilla, ohjaus kohdassa 3 |
 | `/backend/…`, `/README.md`, `/qa_offline.py`, muut `.md` | Tietokantakaavioita ja sisäisiä ohjeita, jotka ovat **nyt julkisesti auki** kaurivo.comissa | Ei kopioida. Samat tiedostot ovat julkisessa repossa, joten tämä ei salaa mitään, mutta ne eivät kuulu yrityksen sivustolle. |
 
@@ -52,7 +52,7 @@ Harjoituspalvelussa tarkistettava: tarvitseeko kauttaviivallinen ja kauttaviivat
 
 ## 4. Hakukoneet ja jakaminen
 
-Lisätään `gen.py`:hyn julkaisun yhteydessä, kaikki yhdestä vakiosta `https://kaurivo.com`:
+Tehty 23.12.2026 `gen.py`:hyn, kaikki yhdestä vakiosta `https://kaurivo.com`. Jakokuva ja 404-teksti odottavat hyväksyntää:
 
 - **canonical** joka sivulle: etusivu `https://kaurivo.com/`, muut `https://kaurivo.com/<sivu>.html`. Demot ovat jo `noindex`.
 - **og ja twitter:** `og:title`, `og:description` (sivun nykyinen otsikko ja kuvaus, ei uusia tekstejä), `og:type=website`, `og:url`, `og:locale=fi_FI`, `og:site_name=Kaurivo`, `og:image`, `twitter:card=summary_large_image`.
@@ -72,7 +72,7 @@ Uusi komento (esim. `preview/kaurivo-sivusto/julkaise.sh`, ei vielä tehty) koko
 2. Aja `python3 gen.py`. Osoite tulee muuttujasta `KAURIVO_OSOITE`, ei koskaan reposta.
 3. Kopioi sivut, `site.css`, skriptit ja kansiot `img`, `fonts`, `vendor`, `engine`, `demot`. Pois jäävät `tools/`, `parts/`, `gen.py` ja `.md`-tiedostot. Fonttien lisenssit mukaan.
 4. Kopioi `docs/kaurivo/`-kansiosta vain: `admin assets demos demo-review feedback lab owner-previews thanks`.
-5. Kirjoita `sitemap.xml` ja `robots.txt`.
+5. Kopioi `sitemap.xml`, `robots.txt` ja `404.html`, jotka `gen.py` kirjoittaa.
 6. Tarkista ja pysäytä virheeseen: selosteessa ei lue "Luonnos" eikä "[Omistaja", fontit ovat paikalla, jokaisella säilytettävällä sivulla on `index.html`, eikä mikään sisäinen linkki ole poikki.
 
 ## 6. Vaiheet Renderissä
@@ -94,6 +94,8 @@ Uusi komento (esim. `preview/kaurivo-sivusto/julkaise.sh`, ei vielä tehty) koko
 
 Haaraa ei tarvitse yhdistää `main`iin. Jos se yhdistetään, GitHub Pages julkaisee samalla `docs/kaurivo/`-kansion alv-korjaukset (13 tiedostoa), ja siihen tarvitaan oma lupasi.
 
+**Lomakkeen vahvistus (omistajan luvalla, ennen vaihetta B):** lähetä harjoitussivulta yksi testipyyntö, vahvista osoite FormSubmitin viestistä (Zoho, tarkista myös roskaposti) ja lähetä toinen testi. FormSubmit voi pyytää vahvistuksen uudelleen kaurivo.comissa, joten toista testi heti vaihdon jälkeen.
+
 ## 7. Tarkistuslista vaihdon jälkeen
 - Kuusi sivua vastaa 200, ja selosteessa on oikea osoite eikä "Luonnos".
 - Jokainen kohdan 3 ohjaus: 301 oikeaan sivuun.
@@ -102,7 +104,7 @@ Haaraa ei tarvitse yhdistää `main`iin. Jos se yhdistetään, GitHub Pages julk
 - `sitemap.xml`, `robots.txt`, canonical ja jakokuva aukeavat.
 - Tekstitiedostot tulevat pakattuina (latausrajat olettavat sen).
 - Hallintaan kirjautuminen Pages-osoitteessa toimii.
-- Lomake avaa sähköpostin puhelimella ja tietokoneella.
+- Lomakkeen testipyyntö tulee perille osoitteeseen hello@kaurivo.com.
 
 ## 8. Paluu vanhaan
 1. Render → `kaurivo-site` → Deploys → julkaisu `dep-dc2tpnmi0phs73bs8nm0` → **Rollback**. Vanha rakennus palautuu ilman uutta rakennusta, ja Render kytkee automaattijulkaisun pois.
@@ -113,7 +115,7 @@ Haaraa ei tarvitse yhdistää `main`iin. Jos se yhdistetään, GitHub Pages julk
 Render säilyttää Hobby-tasolla vain viisi edellistä rakennusta. **Tee harjoittelu siksi erillisellä palvelulla:** muuten kuudes yritys hävittäisi paluukohdan. Varalla on aina tämän luettelon kolmas tapa: uusi rakennus `docs/kaurivo/`-kansiosta, joka pysyy koskemattomana.
 
 ## 9. Päätettävä ennen julkaisua
-1. Kelpaako, että suoraan sivulta lähettävä lomake ja englanninkielinen versio poistuvat?
+1. Päätetty 23.12.2026: lomake lähettää FormSubmitilla, englanninkielinen versio jää pois.
 2. Jakokuva: hyväksyntä.
 3. 404-sivun teksti: hyväksyntä.
 4. Postiosoite Renderiin.

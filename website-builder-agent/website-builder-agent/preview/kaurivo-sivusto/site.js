@@ -1,4 +1,4 @@
-// Yhteinen: valikko, palkin sävy, otsikoiden nousu, demopyyntö.
+// Yhteinen: valikko, palkin sävy, otsikoiden nousu.
 (() => {
   const d = document.documentElement, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -31,14 +31,4 @@
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     $$('.rise').forEach(el => el.getBoundingClientRect().top < innerHeight ? el.classList.add('in') : io.observe(el));
   }
-
-  // Demopyyntö: avaa oman sähköpostiohjelman valmiilla viestillä. Sivu ei lähetä mitään.
-  const form = $('form.ask');
-  if (form) form.addEventListener('submit', e => {
-    e.preventDefault();
-    if (!form.reportValidity()) return;
-    const v = new FormData(form), g = k => (v.get(k) || '').toString().trim();
-    const body = `Nimi: ${g('nimi')}\nSähköposti: ${g('sposti')}\nYritys: ${g('yritys')}\nNykyinen verkkosivu: ${g('sivu') || '-'}\nKolme tärkeintä palvelua:\n${g('palvelut')}`;
-    location.href = 'mailto:hello@kaurivo.com?subject=' + encodeURIComponent('Demopyyntö: ' + g('yritys')) + '&body=' + encodeURIComponent(body);
-  });
 })();
