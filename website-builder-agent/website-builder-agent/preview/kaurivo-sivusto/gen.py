@@ -296,7 +296,7 @@ page('tietosuoja.html', 'Tietosuojaseloste – Kaurivo', 'Kaurivon tietosuojasel
     ('Käytämmekö evästeitä?', 'Emme, eikä sivustolla ole kävijäseurantaa. Esimerkkisivuilla selaimesi muistaa enintään välilehden sulkemiseen asti, että klikkasit sivuston omaa linkkiä. Fontit ja kuvat ladataan samalta palvelimelta kuin sivusto.'),
     ('Mitä oikeuksia sinulla on?', 'Voit pyytää nähdä, korjata, poistaa tai siirtää tietosi ja rajoittaa tai vastustaa niiden käsittelyä. Kirjoita meille sähköpostia. Voit myös tehdä valituksen tietosuojavaltuutetulle.'),
 ], need='Lomake kerää nimen ja sähköpostin, joten käsittelyn kuvaus kuuluu sivustolle lain ja luottamuksen vuoksi.').replace('Usein kysyttyä.', 'Tietosi ja niiden käyttö.'), cur=None, bone=True)
-# ---------------- 404 (tekstiehdotus, odottaa omistajan hyväksyntää) ----------------
+# ---------------- 404 (omistaja hyväksyi 24.12.2026) ----------------
 page('404.html', 'Sivua ei löytynyt – Kaurivo', 'Sivua ei löytynyt.',
      phero('puuttuu', 'night', '''  <h1 class="t1" id="h-alku"><span>Tätä sivua </span><span>ei löytynyt.</span></h1>
   <p class="lead">Osoitteessa voi olla kirjoitusvirhe, tai sivu on poistettu.</p>

@@ -58,7 +58,7 @@ Omistajan pyynnöstä sen jälkeen ("Korjaa molemmat"):
 
 **Julkaisun valmistelut (omistajan pyyntö):**
 - Jokaisella sivulla canonical-, og- ja twitter-tiedot; `gen.py` kirjoittaa myös `sitemap.xml`- ja `robots.txt`-tiedostot.
-- `img/jakokuva.jpg` (`tools/jakokuva.js`) ja `404.html`: **odottavat omistajan hyväksyntää.** 404 viittaa juureen (`/site.css`), joten se ei toimi alikansiossa.
+- `img/jakokuva.jpg` (`tools/jakokuva.js`): **odottaa omistajan hyväksyntää.** `404.html`: omistaja hyväksyi 24.12.2026 (ilman tablettia). Se viittaa juureen (`/site.css`), joten se ei toimi alikansiossa.
 - Yhteys-lomake lähettää FormSubmitilla (`LOMAKE` gen.py:ssä, `parts/lomake.js`). Kiitos näytetään vain, kun palvelu vahvistaa lähetyksen; muuten teksti säilyy ja kävijä voi lähettää sen omasta sähköpostistaan. Ilman JavaScriptiä tavallinen lähetys. Testattu jäljitellyillä vastauksilla, **oikeaa viestiä ei ole lähetetty**, eikä vastaanottajan osoitetta ole vahvistettu FormSubmitissa.
 - Tietosuojaseloste päivitetty. FormSubmitin 30 päivän säilytys on sen omasta dokumentaatiosta (23.12.2026). Ehdoissa ei kerrota säilytysmaata, eikä niistä löytynyt käsittelysopimusta.
 

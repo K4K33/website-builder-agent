@@ -52,7 +52,7 @@ Harjoituspalvelussa tarkistettava: tarvitseeko kauttaviivallinen ja kauttaviivat
 
 ## 4. Hakukoneet ja jakaminen
 
-Tehty 23.12.2026 `gen.py`:hyn, kaikki yhdestä vakiosta `https://kaurivo.com`. Jakokuva ja 404-teksti odottavat hyväksyntää:
+Tehty 23.12.2026 `gen.py`:hyn, kaikki yhdestä vakiosta `https://kaurivo.com`. 404-sivu on hyväksytty 24.12.2026, jakokuva odottaa hyväksyntää:
 
 - **canonical** joka sivulle: etusivu `https://kaurivo.com/`, muut `https://kaurivo.com/<sivu>.html`. Demot ovat jo `noindex`.
 - **og ja twitter:** `og:title`, `og:description` (sivun nykyinen otsikko ja kuvaus, ei uusia tekstejä), `og:type=website`, `og:url`, `og:locale=fi_FI`, `og:site_name=Kaurivo`, `og:image`, `twitter:card=summary_large_image`.
@@ -117,7 +117,7 @@ Render säilyttää Hobby-tasolla vain viisi edellistä rakennusta. **Tee harjoi
 ## 9. Päätettävä ennen julkaisua
 1. Päätetty 23.12.2026: lomake lähettää FormSubmitilla, englanninkielinen versio jää pois.
 2. Jakokuva: hyväksyntä.
-3. 404-sivun teksti: hyväksyntä.
+3. 404-sivun teksti: hyväksytty 24.12.2026.
 4. Postiosoite Renderiin.
 
 Lähteet: Renderin dokumentaatio (redirects-rewrites, rollbacks, static-sites, python-version), luettu 23.12.2026.
