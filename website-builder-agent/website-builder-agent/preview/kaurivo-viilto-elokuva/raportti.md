@@ -2,7 +2,7 @@
 
 Omistaja 23.12.2026: rekisterinpitäjä, hello@kaurivo.com, Zoho Mail (EU), säilytys 12 kk viimeisestä yhteydenotosta, palvelin Render. **Osoite ja Y-tunnus puuttuvat yhä**, merkitty hakasulkein; sivu on edelleen luonnos.
 
-- **Ehdotettu käsittelyperuste (omistajan hyväksyttävä):** oma yritys = sopimusta edeltävät toimet (6 art. 1 b), työnantajan edustaja = oikeutettu etu (6 art. 1 f).
+- **Käsittelyperuste (omistaja hyväksyi 23.12.2026: "Hyväksyn perusteen"):** oma yritys = sopimusta edeltävät toimet (6 art. 1 b), työnantajan edustaja = oikeutettu etu (6 art. 1 f).
 - **Render:** IP-osoitteen käsittely ja EU–USA-tietosuojakehys luettu Renderin omista ehdoista (render.com/privacy ja /dpa) 23.12.2026. Zohon EU-sijainti on omistajan tieto, ei tarkistettu.
 - **Selaimen istuntomuisti** (ensilataus ja demojen linkkiklikkaus) kerrotaan evästekohdassa; evästeitä 0.
 
