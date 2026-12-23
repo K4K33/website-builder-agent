@@ -6,6 +6,7 @@
 *{box-sizing:border-box}
 html{background:var(--yo);-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--bar) + 20px)}
 body{margin:0;background:var(--luu);color:var(--yo);font:400 20px/1.5 var(--leipa);-webkit-font-smoothing:antialiased}
+p,dd,summary{text-wrap:balance}.faq p{text-wrap:pretty}
 a{color:inherit}h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}ul,ol{list-style:none;padding:0}img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 .skip{position:absolute;left:-999px;top:8px;z-index:50;background:var(--luu);color:var(--yo);padding:10px 14px}.skip:focus{left:8px}
@@ -78,9 +79,11 @@ html:not(.liike) .merkinta{text-align:center}
 
 /* Osiot: otsikko on heron kirjainta, leipä rauhallinen. Väljyys pilotista. */
 .sec{position:relative;padding:clamp(80px,9vw,136px) var(--reuna)}
+.sec:not(.night)+.sec:not(.night),.phero.bone+.sec:not(.night){padding-top:0} /* samalla pohjalla yksi väli riittää */
 .t1{font:700 clamp(58px,17.4vw,84px)/.92 var(--otsikko);letter-spacing:-.004em;text-wrap:balance}
 .t2{font:700 clamp(52px,15vw,80px)/.92 var(--otsikko);letter-spacing:-.004em;text-wrap:balance;max-width:11em}
 .lead{margin-top:20px;font-size:clamp(21px,5.6vw,26px);line-height:1.4;max-width:25em}
+.go{font-size:21px}
 .go,.can li:not(.iso-l) a,.svc a,.foot p a,dd a,.mail a,.chk a{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;transition:text-decoration-thickness .16s}
 .go:hover,.can a:hover,.svc a:hover,.foot p a:hover,dd a:hover,.mail a:hover,.chk a:hover{text-decoration-thickness:4px}
 figcaption{margin-top:14px;font:500 16px/1.3 var(--leipa)}
@@ -108,6 +111,7 @@ figcaption{margin-top:14px;font:500 16px/1.3 var(--leipa)}
 .phero{padding:calc(var(--bar) + clamp(48px,8vh,96px)) var(--reuna) clamp(72px,8vw,120px)}
 .svc{margin-top:32px;display:flex;flex-wrap:wrap;gap:2px 28px;font-size:21px}.svc a{display:inline-flex;align-items:center;min-height:44px}
 .hakemisto .tab{margin:48px auto 0}
+.puuttuu{min-height:calc(100svh - 230px);display:flex;flex-direction:column;justify-content:center}.puuttuu h1{font-size:34vw;line-height:.86;margin-left:-.02em;font-kerning:none}.puuttuu .lead{margin-top:32px}.puuttuu h1 span{display:block}
 .pp{display:grid;gap:56px}.pp .lead{max-width:20em}
 
 /* Palvelut: hyväksytty juliste, jokainen nimi täyttää palstan reunasta reunaan */
@@ -127,7 +131,7 @@ figcaption{margin-top:14px;font:500 16px/1.3 var(--leipa)}
 
 .need-l{display:grid;gap:40px;margin-top:clamp(44px,5vw,72px)}
 .need-l dt{font:700 clamp(44px,12.4vw,64px)/.95 var(--otsikko)}
-.need-l dd{margin-top:10px;font-size:21px;line-height:1.4;max-width:22em}
+.need-l dd{margin-top:12px;font-size:clamp(21px,5.6vw,24px);line-height:1.4;max-width:22em}
 .split .kuva{margin-top:48px}.kuva img{width:100%;border-radius:16px}
 
 /* Usein kysyttyä: kysymys on teksti, ei viivoitettu rivi */
@@ -148,7 +152,6 @@ figcaption{margin-top:14px;font:500 16px/1.3 var(--leipa)}
 .f textarea{min-height:150px;resize:vertical}
 .chk{display:flex;gap:14px;align-items:flex-start;line-height:1.4}.chk input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--yo);flex:none}
 .odottaa{width:100%;max-width:640px;margin:32px auto 0;-webkit-mask:radial-gradient(closest-side,#000 72%,#0000);mask:radial-gradient(closest-side,#000 72%,#0000)}
-#kaarlo{padding-bottom:0}
 
 .foot{background:var(--luu);color:var(--yo);padding:56px var(--reuna) 64px}.end+.foot{background:var(--yo);color:var(--luu)}
 .foot nav{display:flex;flex-wrap:wrap;gap:4px 28px;margin-bottom:22px;font-weight:600}.foot nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.foot nav a:hover{text-decoration:underline;text-underline-offset:6px}
@@ -168,7 +171,7 @@ figcaption{margin-top:14px;font:500 16px/1.3 var(--leipa)}
 
 @media(max-width:899px){.nav{display:none}.burger{display:flex}}
 @media(max-width:767px){.btn:not(.nav .btn){width:100%}}
-@media(min-width:768px){.f2{grid-template-columns:1fr 1fr}.need-l{grid-template-columns:1fr 1fr;gap:56px clamp(40px,6vw,96px)}}
+@media(min-width:768px){.puuttuu h1{font-size:min(17.6vw,31svh)}.puuttuu h1 span{display:inline}.f2{grid-template-columns:1fr 1fr}.need-l{grid-template-columns:1fr 1fr;gap:56px clamp(40px,6vw,96px)}}
 @media(min-width:900px){
   .t1{font-size:clamp(84px,9.6vw,168px)}.t2{font-size:clamp(76px,7.6vw,132px)}
   .mita,.hakemisto,.split,.lomake-heti{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,6vw,104px);align-items:center}

@@ -62,6 +62,15 @@ Omistajan pyynnöstä sen jälkeen ("Korjaa molemmat"):
 - Yhteys-lomake lähettää FormSubmitilla (`LOMAKE` gen.py:ssä, `parts/lomake.js`). Kiitos näytetään vain, kun palvelu vahvistaa lähetyksen; muuten teksti säilyy ja kävijä voi lähettää sen omasta sähköpostistaan. Ilman JavaScriptiä tavallinen lähetys. Testattu jäljitellyillä vastauksilla, **oikeaa viestiä ei ole lähetetty**, eikä vastaanottajan osoitetta ole vahvistettu FormSubmitissa.
 - Tietosuojaseloste päivitetty. FormSubmitin 30 päivän säilytys on sen omasta dokumentaatiosta (23.12.2026). Ehdoissa ei kerrota säilytysmaata, eikä niistä löytynyt käsittelysopimusta.
 
+**Tekstien tarkistus kaikilla sivuilla (omistajan pyyntö):**
+- 404-sivulta poistettu tabletti; otsikko kantaa sivun yksin.
+- Rivitys: johdannot, selitteet ja UKK-kysymykset jakautuvat tasaisiin riveihin, joten yksittäisiä sanoja ei jää viimeiselle riville. Sama kolmessa demossa.
+- Koot: "Mitä tarvitsemme sinulta" ja "Hinnan ehdot" -selitteet 21 → 24 px leveällä, kuten vaiheiden selitteet. Tekstilinkit 21 px, kuten painikkeet.
+- Peräkkäiset vaaleat osiot: kaksinkertainen väli puolitettu (Hinnat, Työprosessi, Tietosuoja, Yhteys).
+- "4‒8 sivua": Satoshin ajatusviiva on 1,4 numeron levyinen, joten leipätekstissä käytetään numeroviivaa (U+2012).
+- Ahven: puhelimen täysleveän painikkeen teksti keskitetty.
+- Sanamuotoja, fontteja ja värejä ei muutettu.
+
 ## Avoinna
 - Portteja ja koko sivuston lopputarkistusta ei ajettu. Oikeaa puhelinta, Safaria ja Firefoxia ei testattu.
 - Tietosuojaseloste: osoite puuttuu. Lause selaimen muistista korjattiin vastaamaan uutta sivustoa (omistaja hyväksyi 23.12.2026).

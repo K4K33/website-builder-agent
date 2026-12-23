@@ -151,7 +151,7 @@ page('palvelut.html', 'Palvelut – Kaurivo', 'Kaurivo suunnittelee, kirjoittaa 
   <h2 class="kysymys" id="h-vertailu">Mikä näistä sopii sinulle?</h2>
   <ul class="juliste">
     <li class="ala" id="yrityssivu"><h3>{nimi('Yrityssivu')}</h3><p>Etusivu, palvelut ja yhteystiedot.</p></li>
-    <li id="laajempi"><h3>{nimi('Laajempi', 'sivusto')}</h3><p>4\u2060–\u20608 sivua, työnäytteet ja tarjouspyyntö tai ajanvaraus.</p></li>
+    <li id="laajempi"><h3>{nimi('Laajempi', 'sivusto')}</h3><p>4\u2060‒\u20608 sivua, työnäytteet ja tarjouspyyntö tai ajanvaraus.</p></li>
     <li id="uudistus"><h3>{nimi('Vanhan sivun', 'uudistus')}</h3><p>Nimi ja värit säilyvät, muu uudistuu.</p></li>
     <li class="ala" id="yllapito"><h3>{nimi('Ylläpito')}</h3><p>Muutokset, kun palvelut, hinnat tai aukioloajat muuttuvat.</p></li>
   </ul>
@@ -214,7 +214,7 @@ page('hinnat.html', 'Hinnat – Kaurivo', 'Yrityssivu alkaen 990 € ja laajempi
     </div>
     <div id="laajempi">
       <p class="t1"><span role="img" aria-label="1 900–3 500 €">1 900–3 500 €</span></p>
-      <p class="lead">Laajempi sivusto. 4–8 sivua, työnäytteet, tarjouspyyntö tai ajanvaraus ja oma päivitys.</p>
+      <p class="lead">Laajempi sivusto. 4‒8 sivua, työnäytteet, tarjouspyyntö tai ajanvaraus ja oma päivitys.</p>
     </div>
   </div>''') + f'''
 <section class="sec split" id="yksilollinen" aria-labelledby="h-yksilollinen">
@@ -298,12 +298,9 @@ page('tietosuoja.html', 'Tietosuojaseloste – Kaurivo', 'Kaurivon tietosuojasel
 ], need='Lomake kerää nimen ja sähköpostin, joten käsittelyn kuvaus kuuluu sivustolle lain ja luottamuksen vuoksi.').replace('Usein kysyttyä.', 'Tietosi ja niiden käyttö.'), cur=None, bone=True)
 # ---------------- 404 (tekstiehdotus, odottaa omistajan hyväksyntää) ----------------
 page('404.html', 'Sivua ei löytynyt – Kaurivo', 'Sivua ei löytynyt.',
-     phero('hakemisto', 'night', '''  <div class="ph-t">
-    <h1 class="t1" id="h-alku">Tätä sivua ei löytynyt.</h1>
-    <p class="lead">Osoitteessa voi olla kirjoitusvirhe, tai sivu on poistettu.</p>
-    <p class="acts"><a class="btn" href="index.html">Palaa etusivulle</a></p>
-  </div>
-  <img class="odottaa" src="img/odottaa-700.webp" srcset="img/odottaa-700.webp 700w, img/odottaa-1100.webp 1100w" sizes="(max-width: 899px) 90vw, 560px" width="560" height="500" alt="">'''))
+     phero('puuttuu', 'night', '''  <h1 class="t1" id="h-alku"><span>Tätä sivua </span><span>ei löytynyt.</span></h1>
+  <p class="lead">Osoitteessa voi olla kirjoitusvirhe, tai sivu on poistettu.</p>
+  <p class="acts"><a class="btn" href="index.html">Palaa etusivulle</a></p>'''))
 
 # ---------------- hakukoneille ----------------
 SIVUT = ['', 'palvelut.html', 'prosessi.html', 'hinnat.html', 'yhteys.html', 'tietosuoja.html']
