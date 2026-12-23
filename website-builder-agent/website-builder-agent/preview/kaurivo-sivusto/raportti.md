@@ -15,12 +15,20 @@ Omistaja hyväksyi tablettiheron ja palvelulistan version 1. Tämä kansio korva
 Vanha ja uusi sivu ovat Työprosessissa sen vaiheen vieressä, jonka tulos ne ovat. Tekstit ovat pilotin; vain heron tekstit vaihtuivat hyväksyttyihin. Tablettikuvat: `tools/tabletit.js` (demon oma sivu samassa 3D-näyttämössä, päivämäärät poistettu).
 
 ## Mittaukset (emuloitu Chromium)
-- Ensilataus etusivulla: liike 83,6 kt, pysäytyskuva 94,3–99,1 kt (raja 100). 3D 447,3 kt (raja 500). Olettaa gzipin.
+- Ensilataus etusivulla: liike 83,9 kt, pysäytyskuva 94,4–99,3 kt (raja 100). 3D 447,3 kt (raja 500). Olettaa gzipin.
 - Tabletti tekstin päällä: 0 / 61 kohtaa leveyksillä 320, 390, 768, 844×390 ja 1440.
 - Ei vaakavieritystä 320–1920 px, 32 linkkiä ja ankkuria kunnossa, valikko Esc ja fokus, 3D estetty → pysäytyskuva.
 - Umpinainen kiinteä palkki kankaan päällä jätti Chromiumissa kankaan alareunan piirtämättä: palkki on heron kohdalla läpinäkyvä.
 
 Omistaja hyväksyi ilmeen koko sivustolle 23.12.2026. Julkaisulupaa ei ole.
+
+## Korjaukset ilmeen hyväksynnän jälkeen, 23.12.2026
+- **€-merkki:** New Titlen € on niin kapea, että poikkiviivat menevät umpeen. € tulee nyt Barlow Condensedista (OFL, oli jo repossa), sovitettuna numeroiden korkeuteen. Fonttitiedostoihin ei koskettu. Ladataan vain Hinnat-sivulla (22 kt).
+- **Tyhjät kohdat herossa:** tekstin vaihto käynnistyy vierityksestä mutta kulkee ajassa loppuun (0,9 s). Raja pyyhkii ylhäältä alas: uusi teksti yläpuolella, vanha alapuolella. Pysähtyneellä ruudulla on aina tasan yksi kokonainen teksti. Mittarit: `tools/kuvasarja.js` (61 pysähdyskohtaa) ja `tools/vaihdot.js` (vierityksen joka ruutu, myös hypyt ja paluu); leveydet 320, 390, 768, 844×390 ja 1440.
+- **Zoho EU:ssa:** omistaja vahvisti (mail.zoho.eu). Selosteen teksti oli jo oikein.
+
+## Postiosoite vasta julkaisussa
+Osoite annetaan Renderin ympäristömuuttujana `KAURIVO_OSOITE`, ei koskaan repoon. `gen.py` lukee sen julkaisun rakennuksessa, kirjoittaa sen tietosuojaselosteeseen ja poistaa Luonnos-merkinnän. Suojaukset: paikallisesti asetettu osoite pysäyttää ajon ennen kirjoitusta, ja Renderissä puuttuva osoite pysäyttää julkaisun. Samassa rakennuksessa haetaan Fontshare-fontit (new-title-bold, satoshi-variable, osoitteet `fonts/README.md`). Julkaistulla sivulla osoite on luonnollisesti julkinen. Asetuksen tallennus vaatii Renderissä uuden rakennuksen ("Save, rebuild, and deploy"); Python vähintään 3.12. Renderin ohje lupaa muuttujat rakennukseen yleisesti, muttei mainitse staattisia sivustoja erikseen: varmista ensimmäisessä rakennuksessa, ettei selosteessa lue "Luonnos". Renderin asetuksia ei ole tehty.
 
 ## Avoinna
 - Portteja, koko sivuston lopputarkistusta ja riippumatonta arviota ei ajettu. Oikeaa puhelinta, Safaria ja Firefoxia ei testattu.
