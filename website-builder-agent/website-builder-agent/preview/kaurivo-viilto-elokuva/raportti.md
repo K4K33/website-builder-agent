@@ -1,3 +1,9 @@
+# Päätös 23.12.2026: sähköpostipainike pysyy
+
+Omistaja: "Pidä sähköpostipainike." Demopyyntö avaa kävijän oman sähköpostin; ei lomakepalvelua. Testattu selaimella 390 ja 1440 px: tyhjä lomake ei lähde, täytetty tekee oikean viestin osoitteeseen hello@kaurivo.com (myös ä, ö ja &). Ei testattu oikealla sähköpostiohjelmalla. Koodia ei muutettu.
+
+---
+
 # Kierros 14: tietosuojaseloste omistajan tiedoilla
 
 Omistaja 23.12.2026: rekisterinpitäjä, hello@kaurivo.com, Zoho Mail (EU), säilytys 12 kk viimeisestä yhteydenotosta, palvelin Render. **Osoite puuttuu yhä**, merkitty hakasulkein; sivu on edelleen luonnos. Y-tunnusta ei vielä ole (omistaja 23.12.2026), joten kohta poistettiin; lisätään, kun tunnus on saatu.
