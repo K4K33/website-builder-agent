@@ -177,6 +177,26 @@ Lisäksi logo väistyy pysäytetyllä etusivulla, kun otsikko vierii sen kohdalt
 
 **Käyttämättä jäi (ei poistettu):** `img/alku.webp`, `img/siru-pesu-alku.webp`, `hero.js`.
 
+## Ei toistoa, kaksi loppua (omistajan hyväksymä suunta, 24.12.2026)
+**Muutettu**
+1. Salonki Siru näkyy vain etusivun alun tabletissa. Sen jälkeen tulevat Ravintola Kuura (kokeiltava pöytävaraus) ja Remontti Ahven (kokeiltava tarjouspyyntö). Mitään ei lähetetä eikä tallenneta.
+2. Aikajana on vain Työprosessi-sivulla, ja sen kaikki näytöt ovat Ahvenen. Etusivulle jäi linkki "Näin työ etenee".
+3. Palvelut: korttikaruselli ja kokeiltava tabletti ovat Kuuran. Liike säilyi. Hinnoissa lukee "Esimerkkihinnat".
+4. Alun sukellus ei himmene: tabletti jää kirkkaana ja kokonaan näkyviin, ja seuraava otsikko nousee sen alta.
+5. Tarjous: demon neljä sivua kutistuvat yksitellen riveiksi, ja "Kiinteä hinta, kirjallisena" lukittuu lopuksi. Ei summia.
+6. Loput: etusivulla tyhjä tabletti syttyy ("Sinun yrityksesi"), Työprosessissa neljä asiaa lentää tablettiin ja siitä rakentuu sivu.
+7. Pienoissivujen ja aikajanan tyylit ovat omassa tiedostossaan (`sivut.css`), jota etusivu ei lataa.
+
+**Tarkistettu (Chromium, emuloitu):** jokainen sivu 390 ja 1440 px, liikesivut useassa vierityskohdassa välivaiheineen; lisäksi 320, 360, 768 ja 844 × 390. layout_rules ja nav_menu läpi. axe 9 sivua × 2 leveyttä: 0 vikaa. CLS enintään 0,020. Sama kohtaus alas ja ylös (kerran ilmestyvät tekstit jäävät näkyviin). Varaus ja tarjouspyyntö hiirellä, varaus myös näppäimistöllä: ei lähetyksiä, ei tallennusta. Vähennetty liike ja versio ilman JavaScriptiä luettavia.
+
+**Lataus (ensilataus / sen jälkeen enintään, kt):** etusivu 98,6 / 470,5; Palvelut 98,4 / 354,6; Työprosessi 98,7 / 151,4; Hinnat 88,2 / 66,3. Mittauspalvelin (`tools/lataus.py`) vastaa nyt toistuviin hakuihin kuten kaurivo.com (ETag, `max-age=0`; otsakkeet tarkistettu). Ilman tätä Palvelut-sivu laskettiin 580 kt:ksi, koska samat kuvat ja fontti haettiin kahdesti kokonaan (sivu ja upotettu demo). Yli 500 kt:n raja siis alittuu vain, jos julkaisupalvelin lähettää ETagin.
+
+**Kaatuvat portit (ennen → nyt):** composition 22 → 21, page_hierarchy 101 → 101, typography_hierarchy 28 → 28, details 8 → 8 (samat rivit). Heikkeni: Ahven esiintyy Työprosessissa 19 kertaa (raja 3), ja alun ja aikajanan näkymissä on kaksi lähes samankokoista otsikkoa. Edellinen seuraa suoraan pyynnöstä. Portteja ei muutettu.
+
+**Ei testattu:** oikea puhelin, Safari, Firefox, sulavuus oikealla näytönohjaimella.
+
+**Huomioitavaa:** Kuuran esimerkkiaukiolo alkaa klo 16, mutta laajemmassa sivustossa on lounassivu; lounasaikoja ei keksitty. Osoitekentässä lukee lomakkeen esimerkki "yritys.fi". Vanhat Siru-kuvat jäivät levylle, mitään ei poistettu.
+
 ## Avoinna
 - **Lomake ei ole vielä todettu toimivaksi.** Yksi oikea testiviesti lähetettiin 24.12.2026 omistajan luvalla. FormSubmit ei vastannut 20 sekunnissa, eikä postiin tullut mitään. Myös pyyntö ilman vastaanottajaa jumittui, kun siinä oli sivun osoite (Referer), ja kaikki `/ajax/`-lähetykset jumittuivat. Muut palvelut vastasivat samasta koneesta normaalisti. Todennäköinen syy on FormSubmitissa, mutta varmistamatta. Lomake näytti oikean virheilmoituksen ja säilytti tekstin.
 - Oikeaa puhelinta, Safaria ja Firefoxia ei testattu.
