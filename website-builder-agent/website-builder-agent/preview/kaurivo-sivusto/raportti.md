@@ -178,5 +178,6 @@ Lisäksi logo väistyy pysäytetyllä etusivulla, kun otsikko vierii sen kohdalt
 **Käyttämättä jäi (ei poistettu):** `img/alku.webp`, `img/siru-pesu-alku.webp`, `hero.js`.
 
 ## Avoinna
+- **Lomake ei ole vielä todettu toimivaksi.** Yksi oikea testiviesti lähetettiin 24.12.2026 omistajan luvalla. FormSubmit ei vastannut 20 sekunnissa, eikä postiin tullut mitään. Myös pyyntö ilman vastaanottajaa jumittui, kun siinä oli sivun osoite (Referer), ja kaikki `/ajax/`-lähetykset jumittuivat. Muut palvelut vastasivat samasta koneesta normaalisti. Todennäköinen syy on FormSubmitissa, mutta varmistamatta. Lomake näytti oikean virheilmoituksen ja säilytti tekstin.
 - Oikeaa puhelinta, Safaria ja Firefoxia ei testattu.
 - Tietosuojaseloste: osoite puuttuu. Lause selaimen muistista korjattiin vastaamaan uutta sivustoa (omistaja hyväksyi 23.12.2026).
