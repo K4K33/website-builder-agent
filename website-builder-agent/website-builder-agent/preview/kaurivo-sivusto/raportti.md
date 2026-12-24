@@ -123,11 +123,26 @@ Omistajan palaute ja valinnat. Aiemmat kohdat tummista ja vaaleista osioista, 3D
 
 **Tarkistettu:** layout_rules: viisi sivua läpi, etusivulla vain nimetty poikkeus (vanha sivu: 15 kovaa vaihtoa). nav_menu läpi (320, 390, 768, 1440, `--style inline`). axe 9 sivua × 2 leveyttä: 0 vikaa. Ei vaakavieritystä 320‒1920. Tabletin veto ja vieritys hiirellä, kosketuksella ja näppäimistöllä. Hinnat joka ruudulla. Sama kohtaus alas ja ylös. CLS enintään 0,0004. Ensilataus 93,4 kt, sen jälkeen enintään 182,6 kt. Sisältö näkyy ilman JavaScriptiä.
 
-**Kaatuvat portit:** page_rules (tyhjä tila, piilotetut linkit alussa, `data-hero`-merkinnät; ajo keskeytyi aikarajaan 1920 px:n kohdalla), page_hierarchy, composition, typography_hierarchy ja details (porrastettu palvelulista). Syyt: suuret vaiheotsikot, useat samankokoiset otsikot ja väljyys. Portteja ei muutettu. Riippumatonta arviota tälle versiolle ei ole tehty.
+**Kaatuvat portit:** page_rules (tyhjä tila, piilotetut linkit alussa, `data-hero`-merkinnät; ajo keskeytyi aikarajaan 1920 px:n kohdalla), page_hierarchy, composition, typography_hierarchy ja details (porrastettu palvelulista). Syyt: suuret vaiheotsikot, useat samankokoiset otsikot ja väljyys. Portteja ei muutettu. Riippumaton arvio: ks. alla.
 
 **Omistajan hyväksymät uudet tekstit (24.12.2026):** "Varaus tai tarjouspyyntö suoraan sivulta." ja sen kappale, "Paljonko sivu maksaa?", "Vedä kahvaa kuvassa ja vieritä sivua."
 
 **Käyttämättä jäi (ei poistettu):** `hero.js`, `nayttamo.js`, `vendor/`, `tools/leveydet.*` ja vanhat tablettikuvat.
+
+## Riippumaton arvio uudesta ilmeestä 24.12.2026: 6,9
+Uusi arvioija, kuvat ja mittaukset kuudelta sivulta (etusivu, Palvelut, Työprosessi, Hinnat, Yhteys, 404). Design 7,0, Usability 7,0, Creativity 6,5, Content 7,0. Edellinen 6,85 oli eri arvioijalta ja eri ilmeestä: ero ei ole mitattu parannus. Arvio ei ole Awwwardsin. Arvioijalla oli taustalla projektin yleisohjeet, joten arvio ei ollut täysin sokea; koodia tai aiempia pisteitä sille ei annettu. Tietosuojaa, demosivuja ja liikkeen tuntumaa ei arvioitu.
+
+**Omat viat (tarkistettu kuvista):**
+1. Aikajanassa on kohtia, joissa vaiheen otsikko on jo poissa eikä seuraava näy vielä (Kartoitus → Demo, Demo → Tarjous).
+2. Tarjouspaperi ja puhelin kulkevat etenemisviivan ja havainnekuvamerkinnän päältä.
+3. Tekstilinkkien ja valikon hover on heikko.
+4. Pysäytetyssä versiossa Tarjous ja Julkaisu ovat ilman kuvaa.
+5. Tabletin demossa kohdistus ei näy mittauksen mukaan kolmessa kohdassa (ei tarkistettu käsin).
+6. Kuuran jakotiedot (demo on noindex), etusivun otsikkotieto 72 merkkiä, koristekuvien mitat.
+
+**Omistajan päätettävät:** lupaus "Demo ensin" ensinäkymään; linkit näkyviin jo alussa (nyt vasta alkuvierityksen jälkeen, omistajan pyynnöstä); sama aikajana kahdella sivulla (omistajan pyynnöstä); Hinnat-sivun ravintolakuva; tekstipainotteiset alasivut; Kaarlon esittely ja kuva; logo ja demopainike puhelimen kiinteään palkkiin.
+
+**Ei vikoja:** etusivun "piilotettu teksti" on yläpalkin painike ennen vieritystä. Sarkain ei jää jumiin Yhteys- eikä Palvelut-sivulla (testattu).
 
 ## Avoinna
 - Oikeaa puhelinta, Safaria ja Firefoxia ei testattu.
