@@ -4,14 +4,18 @@
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches, hero = document.querySelector('.hero'), y1 = $$('.y1'), y2 = $$('.y2');
   if (rm || !('IntersectionObserver' in window)) d.classList.add('static');
 
-  // Vasta ensilatauksen jälkeen: heron tarkka valokuva pienen tilalle, kohtausten kuvat ja tabletin demo
+  // Vasta ensilatauksen jälkeen: alun tarkka kuva pienen tilalle, kohtausten kuvat ja tabletin demo
   const lataa = () => {
     d.classList.add('ladattu');
-    $$('[data-src]').forEach(e => {
-      if (!e.getClientRects().length) return; // toisen esitystavan kuvia (liike / pysäytetty) ei haeta
+    const hae = e => {
+      if (!e.getClientRects().length || e.matches('.liike .poyta')) return; // toisen esitystavan kuvia (liike / pysäytetty) ei haeta
       if (e.tagName !== 'IMG') { e.src = e.dataset.src; return; }
       const i = new Image(); i.src = e.dataset.src; i.decode().then(() => { e.src = i.src; e.removeAttribute('data-src'); }, () => {});
-    });
+    };
+    // Korttien kuvat ja fontit haetaan vasta, kun ne lähestyvät ruutua
+    const es = document.querySelector('.esittely'), kortit = () => { es.classList.add('haettu'); es.querySelectorAll('[data-src]').forEach(hae); };
+    $$('[data-src]').forEach(e => { if (!es?.contains(e)) hae(e); });
+    if (es && 'IntersectionObserver' in window) { const io = new IntersectionObserver(x => { if (x.some(e => e.isIntersecting)) { io.disconnect(); kortit(); } }, { rootMargin: '60% 0px' }); io.observe(es); } else if (es) kortit();
   };
   if (document.readyState === 'complete') lataa(); else addEventListener('load', () => setTimeout(lataa)); // vasta load-tapahtuman jälkeen, jotta kuvat eivät kilpaile ensilatauksen kanssa
 
@@ -29,8 +33,15 @@
 
   // Tekstit ja hinnat ilmestyvät kerran ja jäävät näkyviin myös ylös vieritettäessä.
   if (!d.classList.contains('static')) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-    const nakyvat = () => $$('.rise:not(.in),.asteikko:not(.in)').forEach(el => el.getBoundingClientRect().top < innerHeight ? el.classList.add('in') : io.observe(el));
+    // Hinnan numerot rullaavat paikalleen kerran. Oikea luku on HTML:ssä ja ruudunlukijalla koko ajan; rullan jälkeen palautetaan alkuperäinen teksti.
+    const rullaa = async h => {
+      const luku = h.textContent; await document.fonts.load('700 40px Hinta', luku).catch(() => {}); let n = 0;
+      h.innerHTML = `<span class="vain-lukija">${luku}</span><span aria-hidden="true">${luku.replace(/\d/g, x => `<span class="nro"><i style="--r:${+x + 10};--d:${n++}">${Array.from({ length: +x + 11 }, (_, k) => `<b>${k % 10}</b>`).join('')}</i></span>`)}</span>`;
+      setTimeout(() => { h.textContent = luku; }, 1500 + n * 70);
+    };
+    const sisaan = el => { if (el.classList.contains('in')) return; el.classList.add('in'); if (el.matches('.hinta')) rullaa(el); };
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { sisaan(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    const nakyvat = () => $$('.rise:not(.in),.asteikko:not(.in),.hinta:not(.in)').forEach(el => el.getBoundingClientRect().top < innerHeight ? sisaan(el) : io.observe(el));
     nakyvat(); document.fonts.ready.then(nakyvat); // oikeat kirjaimet siirtävät rivejä: mitataan uudelleen
   }
 })();

@@ -28,3 +28,5 @@ panchang-700.woff2 https://cdn.fontshare.com/wf/47WQXPVBB5FZSBSKG7EM3GTGOVFM5BBT
 ```
 
 Jokaiseen URL:iin lisätään tarvittaessa pääte .woff2. Lisenssi: LICENSE-ITF-FFL.txt.
+
+`hinta-bold.woff`: Familjen Grotesk Bold (OFL), vain hintojen 18 merkkiä, perheen nimi "Kaurivo Hinta". Tehty: `tools/hintafontti.js` ja `tools/hintafontti.py`.

@@ -22,6 +22,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add('js')</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <script>
 // Liike vai pysäytetty sivu? Päätetään ennen ensimmäistä ruutua. ?kuva pakottaa pysäytetyn version tarkistuksia varten.
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connection&&navigator.connection.saveData)&&!/[?&]kuva/.test(location.search))document.documentElement.classList.add('liike');
@@ -38,15 +39,15 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connectio
 <main id="sisalto">
 <section class="hero" aria-labelledby="h-alku">
 <div class="lava">
-  <div class="laite a-laite" data-paksu>
-    <div class="ruutu" aria-hidden="true"><img alt="" data-src="img/siru-0.webp"></div>
-    <div class="valokuva"><img src="img/siru-pesu-alku.webp" data-src="img/ai/siru-pesu.webp" width="1248" height="832" alt="Viininpunainen pesutuoli ja musta pesuallas kuvitteellisessa kampaamossa" fetchpriority="high"><i></i></div>
-  </div>
+  <div class="nayttamo"><img class="poyta" src="img/poyta.webp" data-src="img/poyta-iso.webp" width="1800" height="1700" alt="Tabletti tummalla pöydällä. Näytöllä on kuvitteellisen kampaamon Salonki Sirun etusivu." fetchpriority="high"><canvas aria-hidden="true"></canvas></div>
   <div class="t1">
     <h1 class="iso" id="h-alku">Tarvitseeko yrityksesi uudet verkkosivut?</h1>
     <p>Teemme verkkosivut ravintoloille, kampaamoille ja remontti&shy;yrityksille.<br>Saat ensin maksuttoman demon.</p>
     <a class="btn" href="yhteys.html">Pyydä demo</a>
   </div>
+  <p class="merkinta">Havainnekuva, kuvitteellinen yritys</p>
+</div>
+<div class="lahi">
   <div class="t2">
     <h2 class="iso">Näin kampaamon sivu voisi näyttää.</h2>
     <a class="btn" href="yhteys.html">Pyydä demo</a>
@@ -68,7 +69,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connectio
 </section>
 <section class="aika" id="vaiheet" aria-label="Työn vaiheet">
   <div class="otos lava" data-otos="tabletti">
-    <div class="esineet" aria-hidden="true"><div class="laite paa" data-paksu><div class="ruutu"><img class="vanha-kuva" alt="" width="1932" height="798" data-src="img/siru-vanha.webp"><div class="uusi"><img alt="" width="1024" height="2048" data-src="img/siru-0.webp"></div></div></div><div class="paperi"><strong>Tarjous</strong><span>Salonki Siru</span><span>Etusivu<br>Palvelut ja hinnat<br>Ajanvaraus<br>Yhteystiedot</span><span>Kiinteä hinta, kirjallisena.</span></div><div class="laite lisa puhelin" data-paksu><div class="ruutu"><img alt="" width="1024" height="2048" data-src="img/siru-0.webp"></div></div></div>
+    <div class="esineet" aria-hidden="true"><div class="laite vanha" data-paksu><div class="ruutu"><img alt="" width="1932" height="798" data-src="img/siru-vanha.webp"></div></div><div class="laite uusi" data-paksu><div class="ruutu"><img alt="" width="1024" height="2048" data-src="img/siru-0.webp"></div></div><div class="paperi"><strong>Tarjous</strong><span>Salonki Siru</span><span>Etusivu<br>Palvelut ja hinnat<br>Ajanvaraus<br>Yhteystiedot</span><span>Kiinteä hinta, kirjallisena.</span></div><div class="ryhma"><div class="laite uusi" data-paksu><div class="ruutu"><img alt="" width="1024" height="2048" data-src="img/siru-0.webp"></div></div><div class="laite puhelin" data-paksu><div class="ruutu"><img alt="" width="1024" height="2048" data-src="img/siru-0.webp"></div></div></div></div>
     <ol class="vaiheet"><li class="vaihe"><div><h3>Kartoitus</h3><p>Luemme nykyisen sivusi ja selvitämme, mitä asiakkaasi etsivät.</p></div><figure><img data-src="img/siru-vanha.webp" width="1932" height="798" alt="Kuvitteellisen kampaamon vanha sivu: sininen yläpalkki, linkkilista ja pieni teksti"><noscript><style>.vaihe [data-src]{display:none}</style><img src="img/siru-vanha.webp" width="1932" height="798" alt="Kuvitteellisen kampaamon vanha sivu: sininen yläpalkki, linkkilista ja pieni teksti"></noscript><figcaption>Havainnekuva, kuvitteellinen yritys</figcaption></figure></li><li class="vaihe"><div><h3>Demo</h3><p>Teemme etusivustasi maksuttoman demon omista palveluistasi.</p></div><figure class="tab"><img data-src="img/tabletti-900.webp" width="900" height="1157" alt="Samalle kampaamolle tehty demo: nimi ja kuva salongista"><noscript><style>.vaihe [data-src]{display:none}</style><img src="img/tabletti-900.webp" width="900" height="1157" alt="Samalle kampaamolle tehty demo: nimi ja kuva salongista"></noscript><figcaption>Havainnekuva, kuvitteellinen yritys</figcaption></figure></li><li class="vaihe"><div><h3>Tarjous</h3><p>Jos demo miellyttää, saat kiinteän kirjallisen tarjouksen.</p></div><figure aria-hidden="true"><div class="paperi"><strong>Tarjous</strong><span>Salonki Siru</span><span>Etusivu<br>Palvelut ja hinnat<br>Ajanvaraus<br>Yhteystiedot</span><span>Kiinteä hinta, kirjallisena.</span></div><figcaption>Havainnekuva, kuvitteellinen yritys</figcaption></figure></li><li class="vaihe"><div><h3>Julkaisu</h3><p>Sivusto julkaistaan verkkotunnukseen, joka on omissa nimissäsi.</p></div><figure><div class="julki"><div class="laite"><img data-src="img/siru-levea.webp" width="1280" height="760" alt="Valmis sivu tietokoneella"><noscript><style>.vaihe [data-src]{display:none}</style><img src="img/siru-levea.webp" width="1280" height="760" alt="Valmis sivu tietokoneella"></noscript></div><div class="laite puhelin"><img data-src="img/siru-0.webp" width="1024" height="2048" alt="Sama sivu puhelimella"><noscript><style>.vaihe [data-src]{display:none}</style><img src="img/siru-0.webp" width="1024" height="2048" alt="Sama sivu puhelimella"></noscript></div></div><figcaption>Havainnekuva, kuvitteellinen yritys</figcaption></figure></li></ol>
     <div class="rata" aria-hidden="true"><i></i><span>Kartoitus</span><span>Demo</span><span>Tarjous</span><span>Julkaisu</span></div>
     <p class="merkinta">Havainnekuva, kuvitteellinen yritys</p>

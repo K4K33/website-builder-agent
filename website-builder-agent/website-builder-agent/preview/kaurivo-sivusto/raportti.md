@@ -156,6 +156,25 @@ Lisäksi logo väistyy pysäytetyllä etusivulla, kun otsikko vierii sen kohdalt
 
 **Ei vikoja:** etusivun "piilotettu teksti" on yläpalkin painike ennen vieritystä. Sarkain ei jää jumiin Yhteys- eikä Palvelut-sivulla (testattu).
 
+## Omistajan hyväksymä suunnitelma: tabletti alkuun, liikkuvat sivukortit (24.12.2026)
+**Muutettu**
+1. Etusivu alkaa tabletista tummalla pöydällä (3D, pysäytyskuva `img/poyta.webp`). Pesutuolin valokuva poistui alusta kokonaan, myös latauksen ja vähennetyn liikkeen ajaksi. Kamera kaartaa tabletin ylle, pöydän valo liikkuu ja sivu jatkuu näytön läpi. Ilman 3D:tä sama matka tehdään kuvalla.
+2. Palvelut: vierityksen ohjaama karuselli, viisi Salonki Sirun pienoissivua.
+3. Pakettitekstit: "Etusivu, palvelut, yhteystiedot ja kuvasi." ja "4‒8 sivua ja esimerkiksi ajanvaraus tai tarjouspyyntö." Palvelut, Hinnat ja UKK yhtenäiset. "Työnäytteet" ja Hinnat-sivun "oma päivitys" poistuivat. Hinnat ennallaan.
+4. Hinnat rullaavat kerran. Fontti Familjen Grotesk Bold, 18 merkkiä, 2,5 kt (`fonts/hinta-bold.woff`). Oikeat luvut ovat HTML:ssä.
+5. Aikajana etenee syvyyssuunnassa vaiheesta toiseen.
+6. Havainnekuvamerkinnät eivät enää mene tekstien päälle.
+
+**Nimetty poikkeus:** karusellin pienoissivut ovat omistajan hyväksymä poikkeus korttikieltoon. Aiempi poikkeus "alun kameran vetäytyminen" ei ole enää voimassa: layout_rules menee läpi kaikilla kuudella sivulla.
+
+**Tarkistettu (Chromium, emuloitu):** layout_rules ja nav_menu läpi. axe 9 sivua × 2 leveyttä: 0 vikaa. Tekstien päällekkäisyys 5 sivua × 2 leveyttä, liike ja pysäytetty: ei osumia. Sama kohtaus alas ja ylös. CLS enintään 0,012. Ensilataus: etusivu 95,8 kt, Palvelut 91,1, Työprosessi 90,4, Hinnat 88,2; sen jälkeen enintään 440 kt. Sisältö näkyy ilman JavaScriptiä.
+
+**Kaatuvat portit (ennen → nyt):** composition 21 → 22, page_hierarchy 101 → 101, typography_hierarchy 23 → 28, details 12 → 8. Uudet rivit johtuvat pääosin pienoissivujen teksteistä ja kuvista sekä etusivun alun merkkimäärästä. Portteja ei muutettu.
+
+**Ei testattu:** oikea puhelin, Safari, Firefox, sulavuus oikealla näytönohjaimella. Muita portteja ei ajettu.
+
+**Käyttämättä jäi (ei poistettu):** `img/alku.webp`, `img/siru-pesu-alku.webp`, `hero.js`.
+
 ## Avoinna
 - Oikeaa puhelinta, Safaria ja Firefoxia ei testattu.
 - Tietosuojaseloste: osoite puuttuu. Lause selaimen muistista korjattiin vastaamaan uutta sivustoa (omistaja hyväksyi 23.12.2026).

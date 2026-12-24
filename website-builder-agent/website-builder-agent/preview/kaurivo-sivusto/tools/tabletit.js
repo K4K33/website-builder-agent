@@ -2,16 +2,18 @@
 // Demon sisältö on sen omaa; Kaurivon ilmoituspalkki poistetaan (merkintä on kuvan alla) ja päivämäärät jätetään pois, jotta kuva ei vanhene.
 const { chromium } = require('playwright'), { execFileSync } = require('child_process'), fs = require('fs'), path = require('path');
 // p = asento (hero-liikkeen kohta); alhaalla = kaappaus vierityksen loppupäässä, koska loppuasennossa näyttö on vieritetty loppuun
-const KUVAT = [{ nimi: 'kuura', osio: '#varaus', p: .36 }, { nimi: 'ahven', osio: null, p: 1, alhaalla: true }, { nimi: 'alku' }];
+const KUVAT = [{ nimi: 'kuura', osio: '#varaus', p: .36 }, { nimi: 'ahven', osio: null, p: 1, alhaalla: true }, { nimi: 'poyta' }];
 (async () => {
   const tmp = process.argv[2], juuri = path.join(__dirname, '..'), b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   await Promise.all(KUVAT.filter(k => !process.argv[3] || k.nimi === process.argv[3]).map(async k => {
-    if (k.nimi === 'alku') { // etusivun ensimmäinen kuva = 3D:n ensimmäinen ruutu; tulostettu data-mitat kuuluu tiedostoon parts/hero.html
-      const n = await b.newPage({ viewport: { width: 1000, height: 760 }, deviceScaleFactor: 1.6 });
-      await n.goto('http://localhost:8771/kaurivo-sivusto/tools/koe.html'); await n.waitForFunction(() => document.title === 'ok', null, { timeout: 60000 });
-      const r = await n.evaluate(() => window.n.piirra(0, { x: 340, y: 200, w: 320, h: 400 })); await n.screenshot({ path: `${tmp}/alku.png` });
-      execFileSync('python3', ['-c', `from PIL import Image; Image.open('${tmp}/alku.png').convert('RGB').save('${juuri}/img/alku.webp', quality=72, method=6)`]);
-      return console.log('alku', fs.statSync(`${juuri}/img/alku.webp`).size, 'data-mitat', [1000, 760, ...['x', 'y', 'w', 'h'].map(a => r[a].toFixed(2))].join(' '));
+    if (k.nimi === 'poyta') { // etusivun alun pysäytyskuva = 3D:n ensimmäinen ruutu. Tulostetut luvut kuuluvat tiedostoon site.css (.poyta) ja parts/hero.html.
+      const W = 1800, H = 1700, w = 420, r = { x: 924, y: 336, w, h: 900 };
+      for (const [tiedosto, k2, laatu] of [['poyta', 1, 58], ['poyta-iso', 2, 74]]) {
+        const n = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: k2 }); await n.goto('http://localhost:8771/kaurivo-sivusto/tools/koe.html'); await n.waitForFunction(() => document.title === 'ok', null, { timeout: 60000 });
+        const t = await n.evaluate(r => { const h = n.sukella(0, r).h; return n.sukella(0, { ...r, h }); }, r); await n.screenshot({ path: `${tmp}/${tiedosto}.png` }); await n.close();
+        execFileSync('python3', ['-c', `from PIL import Image; Image.open('${tmp}/${tiedosto}.png').convert('RGB').save('${juuri}/img/${tiedosto}.webp', quality=${laatu}, method=6)`]);
+        console.log(tiedosto, W * k2, H * k2, fs.statSync(`${juuri}/img/${tiedosto}.webp`).size, 'suhteessa tabletin leveyteen: leveys', (W / t.w).toFixed(4), 'vasen', (t.x / t.w).toFixed(4), 'ylä', (t.y / t.w).toFixed(4), 'tabletin korkeus', (t.h / t.w).toFixed(4));
+      } return;
     }
     {
     const s = await b.newPage({ viewport: { width: 480, height: 672 }, deviceScaleFactor: 1024 / 480, reducedMotion: 'reduce' });

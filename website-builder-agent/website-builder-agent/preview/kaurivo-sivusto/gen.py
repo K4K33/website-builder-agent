@@ -1,4 +1,4 @@
-# Kaurivon sivusto: yksi yhtenäinen tila, valokuvasta alkava hero ja yhden otoksen aikajana (omistaja valitsi 24.12.2026). Aja: python3 gen.py (kansiossa preview/kaurivo-sivusto)
+# Kaurivon sivusto: yksi yhtenäinen tila, kameran sukellus tablettiin, pakettien karuselli ja yhden otoksen aikajana (omistaja valitsi 24.12.2026). Aja: python3 gen.py (kansiossa preview/kaurivo-sivusto)
 # Tekstit ja faktat pilotista (preview/kaurivo-viilto-elokuva) muuttamatta. Ei keksittyjä lukuja, referenssejä eikä ihmisiä.
 import json, html, os, re, sys
 
@@ -53,9 +53,9 @@ def aikajana(otsikko, levea=False):
     h = 'h2' if levea else 'h3'  # työprosessissa vaiheet tulevat suoraan sivun pääotsikon alle
     kuva = lambda n, c='': f'<img{c} alt="" {wh(n)} data-src="img/{n}.webp">'
     laite = lambda c, sis: f'<div class="laite {c}" data-paksu><div class="ruutu">{sis}</div></div>'
-    esineet = laite('paa', kuva('siru-vanha', ' class="vanha-kuva"') + f'<div class="uusi">{kuva("siru-levea" if levea else "siru-0")}</div>')
-    esineet += paperi
-    esineet += laite('lisa puhelin', kuva('siru-0')) + (laite('lisa', kuva('siru-0')) if levea else '')
+    uusi = laite('uusi' + (' leveanaytto' if levea else ''), kuva('siru-levea' if levea else 'siru-0'))
+    esineet = laite('vanha' + (' leveanaytto' if levea else ''), kuva('siru-vanha')) + uusi + paperi  # yksi kohde vaihetta kohti; kohtaus.js asettaa ne peräkkäin syvyyteen
+    esineet += '<div class="ryhma">' + uusi + laite('puhelin', kuva('siru-0')) + (laite('tab-l', kuva('siru-0')) if levea else '') + '</div>'
     return f'''<section class="aika" id="vaiheet" aria-label="{otsikko}">
   <div class="otos lava{' levea' if levea else ''}" data-otos="{'levea' if levea else 'tabletti'}">
     <div class="esineet" aria-hidden="true">{esineet}</div>
@@ -136,8 +136,31 @@ page('index.html', 'Kaurivo – verkkosivut ravintoloille, kampaamoille ja remon
   <p class="lead rise">Kolme tärkeintä palveluasi riittää alkuun.</p>
   <p><a class="btn" href="yhteys.html">Pyydä demo</a></p>
 </section>''',
-     extra_head=open('parts/hero-head.html', encoding='utf-8').read(),
+     extra_head='\n<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>' + open('parts/hero-head.html', encoding='utf-8').read(),
      scripts='<script src="site.js" defer></script>\n<script src="kohtaus.js" defer onerror="document.documentElement.classList.remove(\'liike\')"></script>')
+
+def siru(nimi, kuvaus, luokka, sisalto):
+    """Yksi kortti = pienoiskokoinen Salonki Sirun sivu. Sisältö esimerkkisivusta demot/siru.html, ei uusia tietoja."""
+    return f'<li class="kortti"><div class="sk {luokka}" data-demo-frame role="img" aria-label="Salonki Siru, {nimi}: {kuvaus}">{sisalto}<i class="varjo"></i></div><p class="nimi">{nimi}</p></li>'
+
+
+def pienkuva(n, w, h, c=''):
+    k = f'width="{w}" height="{h}" alt=""'
+    return f'<span class="k {c}"><img data-src="img/kortti/siru-{n}.webp" {k}><noscript><img src="img/kortti/siru-{n}.webp" {k}></noscript></span>'
+
+
+SIRU_YLA = lambda ajan='': f'<span class="yla"><b>Siru</b><span>Palvelut</span>{ajan}<span>Yhteystiedot</span></span>'
+SIRU_RIVI = lambda n, w, h, nimi, tieto: f'<span class="r">{pienkuva(n, w, h)}<span><b>{nimi}</b>{tieto}</span></span>'
+YRITYSSIVU = [
+    siru('Etusivu', 'nimi, iso kuva pesupaikasta ja aukioloajat', 'sk-etu', SIRU_YLA() + '<b class="o">Salonki Siru</b>' + pienkuva('pesu', 840, 560, 'kaari') + '<span class="ala"><span>Auki ti–pe 10–18,<br>la 9–15</span><span class="n">Palvelut ja hinnat</span></span>'),
+    siru('Palvelut ja hinnat', 'leikkaus 59 €, värjäys 95 € ja hoitokäsittely 45 €, esimerkkihinnat', 'sk-hin', SIRU_YLA() + '<b class="o">Palvelut ja hinnat</b><span class="e">Esimerkkihinnat</span>' + SIRU_RIVI('tuoli', 400, 497, 'Leikkaus', '<span>noin 45 min</span><em>59 €</em>') + SIRU_RIVI('varit', 840, 560, 'Värjäys', '<span>noin 2 h</span><em>95 €</em>') + SIRU_RIVI('pesu', 840, 560, 'Hoitokäsittely', '<span>noin 30 min</span><em>45 €</em>')),
+    siru('Yhteystiedot', 'kuva salongista, osoite ja aukioloajat', 'sk-yht', pienkuva('tila', 900, 502, 'iso') + '<b class="o">Yhteystiedot</b><span class="ajat"><span>Ti–pe</span><b>10–18</b><span>La</span><b>9–15</b><span>Su–ma</span><b>suljettu</b></span><span>Esimerkkikatu 1, 00100 Kaupunki</span>'),
+]
+LAAJEMPI = [
+    siru('Ajanvaraus', 'palvelun, päivän ja kellonajan valinta', 'sk-var', pienkuva('peili', 760, 951, 'iso') + '<b class="o">Varaa aika</b><span class="v"><i class="on">Leikkaus</i><i>Värjäys</i><i>Hoitokäsittely</i></span><span class="v"><i>Ti</i><i class="on">Ke</i><i>To</i><i>Pe</i><i>La</i></span><span class="v"><i>10.00</i><i class="on">11.30</i><i>13.00</i><i>15.30</i></span><span class="n">Varaa aika</span>'),
+    siru('Värjäys', 'kuva väreistä, kesto noin 2 h ja esimerkkihinta 95 €', 'sk-vari', pienkuva('varit', 840, 560, 'iso') + '<b class="o">Värjäys</b><span>Kestoväri tai raidat; sävy sovitaan ensin.</span><span class="tieto"><b>noin 2 h</b><b>95 €</b><span>esimerkkihinta</span></span><span class="n">Varaa tämä</span>'),
+]
+PAKETIT = [('yrityssivu', 'Yrityssivu', 'Etusivu, palvelut, yhteystiedot ja kuvasi.', YRITYSSIVU), ('laajempi', 'Laajempi sivusto', '4\u2060‒\u20608 sivua ja esimerkiksi ajanvaraus tai tarjouspyyntö.', LAAJEMPI)]
 
 # ---------------- palvelut ----------------
 page('palvelut.html', 'Palvelut – Kaurivo', 'Kaurivo suunnittelee, kirjoittaa ja rakentaa pienen yrityksen sivut sen omista palveluista: yrityssivu, laajempi sivusto, uudistus ja ylläpito.',
@@ -151,9 +174,13 @@ page('palvelut.html', 'Palvelut – Kaurivo', 'Kaurivo suunnittelee, kirjoittaa 
   </figure>''') + f'''
 <section class="sec" id="vertailu" aria-labelledby="h-vertailu">
   <h2 class="t2h rise" id="h-vertailu">Mikä näistä sopii sinulle?</h2>
+  <div class="esittely">
+  <div class="naytos lava">
+    {''.join(f'<div class="paketti" id="{i}"><div class="selite"><h3>{n}</h3><p>{t}</p></div><ul class="kortit">{"".join(k)}</ul></div>' for i, n, t, k in PAKETIT)}
+    <p class="merkinta">{LABEL}</p>
+  </div>
+  </div>
   <ul class="palvelut">
-    <li id="yrityssivu"><h3>Yrityssivu</h3><p>Etusivu, palvelut ja yhteystiedot.</p></li>
-    <li id="laajempi"><h3>Laajempi sivusto</h3><p>4\u2060‒\u20608 sivua, työnäytteet ja tarjouspyyntö tai ajanvaraus.</p></li>
     <li id="uudistus"><h3>Vanhan sivun uudistus</h3><p>Nimi ja värit säilyvät, muu uudistuu.</p></li>
     <li id="yllapito"><h3>Ylläpito</h3><p>Muutokset, kun palvelut, hinnat tai aukioloajat muuttuvat.</p></li>
   </ul>
@@ -164,10 +191,11 @@ page('palvelut.html', 'Palvelut – Kaurivo', 'Kaurivo suunnittelee, kirjoittaa 
   <p class="acts rise"><a class="go" href="{DEMO}kuura.html#varaus">Kokeile pöytävarausta</a> <a class="btn" href="yhteys.html">Pyydä demo</a></p>
 </section>
 ''' + faq([
-    ('Mikä ero on yrityssivulla ja laajemmalla sivustolla?', 'Yrityssivussa on etusivu, palvelut ja yhteystiedot. Laajemmassa sivustossa on neljästä kahdeksaan sivua, työnäytteet ja esimerkiksi tarjouspyyntö tai ajanvaraus.'),
+    ('Mikä ero on yrityssivulla ja laajemmalla sivustolla?', 'Yrityssivussa on etusivu, palvelut, yhteystiedot ja kuvasi. Laajemmassa sivustossa on 4‒8 sivua ja esimerkiksi ajanvaraus tai tarjouspyyntö. Omat kuvasi kuuluvat molempiin.'),
     ('Säilyvätkö nimi ja värit, jos uudistatte vanhan sivun?', 'Säilyvät. Uudistuksessa nimi ja värit pysyvät, ja kaikki muu tehdään uudelleen.'),
     ('Mitä ylläpito tarkoittaa?', 'Muutamme sivua, kun palvelusi, hintasi tai aukioloaikasi muuttuvat.'),
-], need='Palveluvalinta herättää kysymyksiä sivujen määrästä, uudistuksesta ja ylläpidosta ennen demopyyntöä.'), cur='palvelut.html')
+], need='Palveluvalinta herättää kysymyksiä sivujen määrästä, uudistuksesta ja ylläpidosta ennen demopyyntöä.'), cur='palvelut.html', extra_head=open('parts/hero-head.html', encoding='utf-8').read(),
+     scripts='<script src="site.js" defer></script>\n<script src="kohtaus.js" defer onerror="document.documentElement.classList.remove(\'liike\')"></script>')
 
 # ---------------- työprosessi ----------------
 page('prosessi.html', 'Työprosessi – Kaurivo', 'Demo ensin, päätös sitten. Kartoitus, maksuton demo, kirjallinen kiinteä tarjous ja julkaisu omissa nimissäsi olevaan verkkotunnukseen.',
@@ -205,26 +233,26 @@ page('hinnat.html', 'Hinnat – Kaurivo', 'Yrityssivu alkaen 990 € ja laajempi
     <div>
       <h2 class="palvelu">Yrityssivu alkaen</h2>
       <p class="hinta">990 €</p>
-      <p class="lead">Etusivu, palvelut ja yhteystiedot.</p>
+      <p class="lead">Etusivu, palvelut, yhteystiedot ja kuvasi.</p>
     </div>
     <div id="laajempi">
       <h2 class="palvelu">Laajempi sivusto</h2>
-      <p class="hinta">1 900‒3 500 €</p>
-      <p class="lead">4‒8 sivua, työnäytteet, tarjouspyyntö tai ajanvaraus ja oma päivitys.</p>
+      <p class="hinta">1 900–3 500 €</p>
+      <p class="lead">4‒8 sivua ja esimerkiksi ajanvaraus tai tarjouspyyntö.</p>
     </div>
   </div>''') + f'''
 <section class="sec split" id="yksilollinen" aria-labelledby="h-yksilollinen">
   <div class="txt"><h2 class="t2h rise" id="h-yksilollinen">Lisätoiminnot sovitaan etukäteen.</h2>
   <p class="lead rise">Verkkokauppa, integraatiot ja animaatio hinnoitellaan kirjallisesti ennen työn alkua.</p></div>
-  <figure class="kuva"><img src="img/kuura-ikkunapoyta.webp" width="1493" height="640" alt="Katettu pöytä kahdelle kuvitteellisessa ravintolassa" loading="lazy" decoding="async"><figcaption>{LABEL}</figcaption></figure>
+  <figure class="kuva"><img data-src="img/kuura-ikkunapoyta.webp" width="1493" height="640" alt="Katettu pöytä kahdelle kuvitteellisessa ravintolassa"><noscript><style>.kuva [data-src]{{display:none}}</style><img src="img/kuura-ikkunapoyta.webp" width="1493" height="640" alt="Katettu pöytä kahdelle kuvitteellisessa ravintolassa"></noscript><figcaption>{LABEL}</figcaption></figure>
 </section>
 <section class="sec need" id="ehdot" aria-labelledby="h-ehdot">
   <h2 class="t2h rise" id="h-ehdot">Hinnan ehdot.</h2>
   <dl class="need-l rise-list">
     <div><dt>Arvonlisävero</dt><dd>Hintoihin ei lisätä arvonlisäveroa.</dd></div>
     <div><dt>Demon jälkeen</dt><dd>Kiinteä kirjallinen tarjous, kun olet nähnyt demon.</dd></div>
-    <div><dt>10‒30 €/v</dt><dd>Verkkotunnus omissa nimissäsi.</dd></div>
-    <div><dt>5‒20 €/kk</dt><dd>Palvelintila omissa nimissäsi.</dd></div>
+    <div><dt class="hintana">10–30 €/v</dt><dd>Verkkotunnus omissa nimissäsi.</dd></div>
+    <div><dt class="hintana">5–20 €/kk</dt><dd>Palvelintila omissa nimissäsi.</dd></div>
   </dl>
 </section>
 <section class="sec end" id="aloita" aria-labelledby="h-aloita">

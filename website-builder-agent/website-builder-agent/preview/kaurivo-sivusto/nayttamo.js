@@ -1,5 +1,6 @@
 // Tabletti-näyttämö: oikea 3D-kappale (Three.js r160). Vie yhden asian: luo(canvas) → { piirra(p, kehys), koko(w, h, dpr) }.
-// p = 0…1 on heron etenemä, kehys = { x, y, w, h } on ruudun alue (CSS-px), jonka sisään tabletti mahtuu kokonaan.
+// sukella(p, alku) on etusivun alku: tabletti lepää pöydällä, kamera laskeutuu sen ylle ja menee näytöstä läpi. alku = { x, y, w, h } on tabletin paikka ruudulla (CSS-px), kun p = 0.
+// piirra(p, kehys) nostaa tabletin pystyyn; sitä käyttää enää tools/tabletit.js. kehys on alue, jonka sisään tabletti mahtuu.
 import * as THREE from 'three';
 import { Reflector } from './vendor/Reflector.js';
 
@@ -51,20 +52,21 @@ function studio(renderer, lasille) {
 const NAYTTO = {
   vertexShader: 'varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
   fragmentShader: `
-    uniform sampler2D s0, s1, s2, s3, s4; uniform float vieri, valo; varying vec2 vP;
+    uniform sampler2D s0, s1, s2, s3, s4; uniform float vieri, valo, ikkuna; varying vec2 vP;
     void main(){
       vec2 h = vec2(${SW / 2}, ${SH / 2}), q = abs(vP) - h + ${SR}; float d = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - ${SR};
-      float a = 1. - smoothstep(-fwidth(d), 0., d); if (a <= 0. || valo <= 0.) discard;
+      float a = 1. - smoothstep(-fwidth(d), 0., d); if (a <= 0.) discard;
       float y = (vieri + h.y - vP.y) / ${PAGE.toFixed(5)} * 5., i = clamp(floor(y), 0., 4.);
       vec2 uv = vec2(vP.x / ${SW.toFixed(5)} + .5, y - i), gx = dFdx(vec2(uv.x, y)) * .7, gy = dFdy(vec2(uv.x, y)) * .7; vec3 c;
       if (i < .5) c = textureGrad(s0, uv, gx, gy).rgb; else if (i < 1.5) c = textureGrad(s1, uv, gx, gy).rgb; else if (i < 2.5) c = textureGrad(s2, uv, gx, gy).rgb;
       else if (i < 3.5) c = textureGrad(s3, uv, gx, gy).rgb; else c = textureGrad(s4, uv, gx, gy).rgb;
       gl_FragColor = vec4(c * valo * a * .94, 1.);
       #include <colorspace_fragment>
+      gl_FragColor = vec4(gl_FragColor.rgb * (1. - ikkuna), ikkuna * a); // ikkuna = 1: näytön kohta on läpinäkyvä ja sen takana on sivu itse
     }`
 };
 const POYTA = {
-  uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, jalki: { value: new THREE.Vector4() }, kulma: { value: 0 }, korkeus: { value: 0 }, hehku: { value: 0 }, heijastus: { value: 0 }, haipyy: { value: 0 }, ruutu: { value: 1 }, silma: { value: new THREE.Vector3() } },
+  uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, jalki: { value: new THREE.Vector4() }, kulma: { value: 0 }, korkeus: { value: 0 }, hehku: { value: 0 }, heijastus: { value: 0 }, haipyy: { value: 0 }, ruutu: { value: 1 }, keila: { value: new THREE.Vector4(0, 0, 8, 1) }, silma: { value: new THREE.Vector3() } },
   vertexShader: `
     uniform mat4 textureMatrix; uniform sampler2D s0, s1, s2, s3, s4; uniform float vieri; varying vec4 vUv; varying vec3 vW; flat varying vec3 vValo;
     vec3 sivu(float y){ float i = clamp(floor(y), 0., 4.); vec2 u = vec2(.5, y - i);
@@ -73,13 +75,15 @@ const POYTA = {
       vValo = vec3(0.); for (int i = 0; i < 8; i++) { float f = (float(i) + .5) / 8.; vValo += sivu((vieri + f * ${SH}) / ${PAGE.toFixed(5)} * 5.) * (.5 + f) / 8.; } // näkyvän sivun keskiväri, alaosa painottuu
       vUv = textureMatrix * vec4(position, 1.); vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
   fragmentShader: `
-    uniform vec3 color; uniform sampler2D tDiffuse; uniform vec4 jalki; uniform float kulma, korkeus, hehku, heijastus, haipyy, ruutu; uniform vec3 silma; varying vec4 vUv; varying vec3 vW; flat varying vec3 vValo;
+    uniform vec3 color; uniform sampler2D tDiffuse; uniform vec4 jalki; uniform float kulma, korkeus, hehku, heijastus, haipyy, ruutu; uniform vec4 keila; uniform vec3 silma; varying vec4 vUv; varying vec3 vW; flat varying vec3 vValo;
     float n(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
+    float hila(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); vec2 e = vec2(1., 0.); vec4 h = fract(sin(vec4(dot(i, vec2(127.1, 311.7)), dot(i + e.xy, vec2(127.1, 311.7)), dot(i + e.yx, vec2(127.1, 311.7)), dot(i + e.xx, vec2(127.1, 311.7)))) * 43758.5453); return mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y); }
+    float pinta(vec2 p){ return hila(p * vec2(.7, 2.6)) * .5 + hila(p * vec2(1.9, 7.) + 7.) * .3 + hila(p * vec2(6., 21.) + 3.) * .2; } // harjattu kivi: kameran liike näkyy pinnassa
     void main(){
       vec2 p = vW.xz - jalki.xy; float c = cos(kulma), s = sin(kulma); p = vec2(c * p.x - s * p.y, s * p.x + c * p.y);
       vec2 q = abs(p) - jalki.zw + .2; float d = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - .2;
       float r2 = dot(vW.xz * vec2(1., .85), vW.xz * vec2(1., .85));
-      vec3 col = color + vec3(.215, .225, .248) * exp(-r2 / 8.);                              // valokeila pöydällä
+      vec2 kv = vW.xz - keila.xy; vec3 col = color + vec3(.215, .225, .248) * keila.w * exp(-dot(kv, kv) / keila.z) * mix(1., .55 + .9 * pinta(vW.xz), step(1.001, keila.w));                               // valokeila pöydällä
       col += vValo * .42 * hehku * exp(-max(d, 0.) * 1.9) * exp(-r2 / 14.);           // näytön valo pöydällä: sen värinen kuin sivu juuri nyt
       float g = n(gl_FragCoord.xy) * 6.2832, k = .0035 + .012 * clamp(korkeus, 0., 1.); vec3 re = vec3(0.); vec2 u = vUv.xy / vUv.w;
       if (heijastus > 0.) for (int i = 0; i < 10; i++) { float f = (float(i) + .5) / 10., a = g + float(i) * 2.39996; re += texture2D(tDiffuse, u + sqrt(f) * k * vec2(cos(a), sin(a) * 1.8)).rgb; }
@@ -93,8 +97,8 @@ const POYTA = {
     }`
 };
 
-export async function luo(canvas, { base = '', pakota = false } = {}) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: !pakota });
+export async function luo(canvas, { base = '', pakota = false, osat = 5 } = {}) {
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: !pakota });
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1; renderer.setClearColor(TAUSTA);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 1, .1, 60);
   scene.environment = studio(renderer);
@@ -103,7 +107,7 @@ export async function luo(canvas, { base = '', pakota = false } = {}) {
     const b = await createImageBitmap(await (await fetch(`${base}img/siru-${i}.webp`)).blob());
     const t = new THREE.Texture(b); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy()); t.needsUpdate = true; return t;
   };
-  const kuvat = await Promise.all([0, 1, 2, 3, 4].map(lataa));
+  const kuvat = await Promise.all([0, 1, 2, 3, 4].slice(0, osat).map(lataa)); while (kuvat.length < 5) kuvat.push(kuvat[0]); // sukellus näyttää vain sivun alun
 
   const tab = new THREE.Group(); scene.add(tab);
   const metalli = new THREE.MeshStandardMaterial({ color: 0x9aa0a8, metalness: 1, roughness: .26, envMapIntensity: 1.3 });
@@ -113,7 +117,7 @@ export async function luo(canvas, { base = '', pakota = false } = {}) {
   const kamera = new THREE.Mesh(new THREE.CircleGeometry(.022, 24), new THREE.MeshStandardMaterial({ color: 0x1b2230, roughness: .2, metalness: .6 }));
   kamera.position.set(0, H / 2 - BEZEL / 2, T / 2 + .004); tab.add(kamera);
   for (const [y, l] of [[1.42, .3], [1.06, .3]]) { const n = new THREE.Mesh(runko(l, .05, .03, .024, .01), metalli); n.position.set(W / 2, y, 0); n.rotation.set(0, Math.PI / 2, Math.PI / 2, 'YXZ'); tab.add(n); } // äänenvoimakkuus
-  const nm = new THREE.ShaderMaterial({ ...NAYTTO, uniforms: { vieri: { value: 0 }, valo: { value: 1 }, ...Object.fromEntries(kuvat.map((t, i) => ['s' + i, { value: t }])) }, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+  const nm = new THREE.ShaderMaterial({ ...NAYTTO, uniforms: { vieri: { value: 0 }, valo: { value: 1 }, ikkuna: { value: 0 }, ...Object.fromEntries(kuvat.map((t, i) => ['s' + i, { value: t }])) }, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneMinusSrcAlphaFactor, transparent: true, premultipliedAlpha: true, depthWrite: false, toneMapped: false });
   const naytto = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), nm); naytto.position.z = T / 2 + .006; tab.add(naytto); // valo lisätään lasin heijastuksen päälle
 
   const poyta = new Reflector(new THREE.PlaneGeometry(60, 60), { textureWidth: 512, textureHeight: 512, shader: POYTA, color: TAUSTA, multisample: 0 });
@@ -133,22 +137,40 @@ export async function luo(canvas, { base = '', pakota = false } = {}) {
     tab.rotation.set(asento, yaw, 0, 'YXZ'); tab.updateMatrixWorld();
     const korotus = mix(mix(.88 - .15 * ajo, .10, nousu), .20, loppu), et = mix(mix(13, 8.6, vali(p, .18, .62)), 11, loppu), my = mix(0, tab.position.y, nousu);
     cam.position.set(0, my + Math.sin(korotus) * et, Math.cos(korotus) * et); cam.lookAt(0, my, 0); cam.updateMatrixWorld();
-    // Sovitus: kuvataso skaalataan ja siirretään niin, että tabletin rajat osuvat kehykseen. Tabletti ei voi mennä tekstin päälle.
+    const r = sovita((bw, bh) => Math.min(kehys.w / bw, kehys.h / bh), kehys.x + kehys.w / 2, kehys.y + kehys.h / 2);
+    nm.uniforms.vieri.value = mix(0, PAGE - SH, vieritys(p));
+    poydalle(asento, yaw, clamp(nousu / .06), loppu); renderer.render(scene, cam); return r;
+  }
+  // Sovitus: kuvataso skaalataan ja siirretään niin, että tabletin rajat osuvat haluttuun kohtaan.
+  function sovita(skaala, kx, ky) {
     cam.aspect = vw / vh; cam.updateProjectionMatrix();
     let x0 = 9, x1 = -9, y0 = 9, y1 = -9; for (const k of kulmat) { v.set(...k).applyMatrix4(tab.matrixWorld).project(cam); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); }
-    const bw = (x1 - x0) / 2 * vw, bh = (y1 - y0) / 2 * vh, s = Math.min(kehys.w / bw, kehys.h / bh);
-    const tx = (kehys.x + kehys.w / 2) / vw * 2 - 1 - s * (x0 + x1) / 2, ty = 1 - (kehys.y + kehys.h / 2) / vh * 2 - s * (y0 + y1) / 2, e = cam.projectionMatrix.elements;
+    const bw = (x1 - x0) / 2 * vw, bh = (y1 - y0) / 2 * vh, s = skaala(bw, bh);
+    const tx = kx / vw * 2 - 1 - s * (x0 + x1) / 2, ty = 1 - ky / vh * 2 - s * (y0 + y1) / 2, e = cam.projectionMatrix.elements;
     for (let i = 0; i < 16; i += 4) { e[i] = e[i] * s + e[i + 3] * tx; e[i + 1] = e[i + 1] * s + e[i + 3] * ty; }
     cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
-
-    nm.uniforms.vieri.value = mix(0, PAGE - SH, vieritys(p));
+    return { x: kx - bw * s / 2, y: ky - bh * s / 2, w: bw * s, h: bh * s };
+  }
+  function poydalle(asento, yaw, heijastus, haipyy) {
     pu.jalki.value.set(0, 0, W / 2, H / 2 * Math.abs(Math.sin(asento)) + T / 2 * Math.cos(asento)); pu.kulma.value = yaw;
-    pu.korkeus.value = Math.max(0, tab.position.y - H / 2 * Math.cos(asento) - T / 2 * Math.abs(Math.sin(asento))); pu.hehku.value = 1; pu.heijastus.value = clamp(nousu / .06); pu.haipyy.value = loppu; pu.ruutu.value = canvas.height; pu.silma.value.copy(cam.position);
-    renderer.render(scene, cam);
-    return { x: kehys.x + (kehys.w - bw * s) / 2, y: kehys.y + (kehys.h - bh * s) / 2, w: bw * s, h: bh * s };
+    pu.korkeus.value = Math.max(0, tab.position.y - H / 2 * Math.cos(asento) - T / 2 * Math.abs(Math.sin(asento))); pu.hehku.value = 1; pu.heijastus.value = heijastus; pu.haipyy.value = haipyy; pu.ruutu.value = canvas.height; pu.silma.value.copy(cam.position);
+  }
+  // Sukellus: yksi kaari. Kamera nousee tabletin ylle ja suoristuu, koko kasvaa tasaisella suhteella (tuntuu tasaiselta lähestymiseltä), ja näyttö muuttuu ikkunaksi ennen kuin se täyttää ruudun.
+  function sukella(p, alku) {
+    const kaari = vali(p, .02, .80), q = Math.min(1, p / .78), lahesty = vali(q, 0, 1) * .55 + q * .45, et = mix(13, 6.2, kaari);
+    tab.position.set(0, T / 2, 0); tab.rotation.set(-Math.PI / 2, mix(.46, 0, kaari), 0, 'YXZ'); tab.updateMatrixWorld();
+    const korotus = mix(.88, Math.PI / 2 - .012, kaari); cam.position.set(0, Math.sin(korotus) * et, Math.cos(korotus) * et); cam.lookAt(0, 0, 0); cam.updateMatrixWorld();
+    const peitto = Math.max(vw * 1.16 * W / SW, vh * 1.16 * W / SH); // lopussa näyttö ulottuu reilusti ruudun yli
+    const r = sovita((bw, bh) => { const s0 = Math.min(alku.w / bw, alku.h / bh); return Math.exp(mix(Math.log(s0), Math.log(peitto / bw), lahesty)); }, mix(alku.x + alku.w / 2, vw / 2, vali(p, .05, .62)), mix(alku.y + alku.h / 2, vh / 2, vali(p, .05, .62)));
+    nm.uniforms.vieri.value = 0; nm.uniforms.ikkuna.value = vali(p, .50, .70);
+    // Valo pöydällä: keila lähtee kameran takaa vasemmalta, kulkee tabletin yli ja sammuu, kun näyttö avautuu
+    pu.keila.value.set(mix(-1.9, 2.6, vali(p, 0, .7)), mix(1.1, -1.8, vali(p, 0, .7)), mix(9, 5, kaari), 1.02 + .5 * Math.sin(Math.PI * clamp(p / .7)));
+    metalli.envMapIntensity = 1.3 + 1.1 * Math.sin(Math.PI * clamp(p / .75)); scene.environmentRotation?.set(0, 1.1 * kaari, 0);
+    poydalle(-Math.PI / 2, tab.rotation.y, 0, 0); pu.hehku.value = 1 - vali(p, .45, .74); renderer.render(scene, cam);
+    return { ...r, naytto: r.w * SW / W, ikkuna: nm.uniforms.ikkuna.value };
   }
   return {
-    piirra, renderer,
+    piirra, sukella, renderer,
     koko(w, h, dpr) { vw = w; vh = h; renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); const k = Math.min(1, 900 / Math.max(w, h)); poyta.getRenderTarget().setSize(Math.round(w * k), Math.round(h * k)); },
     async valmistele() { kuvat.forEach(t => renderer.initTexture(t)); await renderer.compileAsync(scene, cam); }
   };
