@@ -15,15 +15,15 @@
   const nayttamo = hero && $('.nayttamo', hero), poyta = hero && $('.poyta', hero), t1 = hero && $('.t1', hero), alaMerkinta = hero && $('.merkinta', hero), loppu = $('.loppu'), tyhja = loppu && $('.tyhja', loppu); let kolme = null, canvas = null, lopussa = false, tarkkuus = 1, hitaat = [];
   const YLA = 92, alla = (h, x, y, l = W * .92) => { const w = Math.min(l, h / 1.393); h = w * 1.393; return { x: x - w / 2, y: Math.max(YLA, y - h / 2), w, h }; }; // YLA: valikon alareuna
   function mittaaHero() { // tabletin paikka luetaan pysäytyskuvasta (site.css .poyta); luvut ovat samat kuin siellä
-    const l = poyta.offsetWidth / 4.2857; L = { x: poyta.offsetLeft + 2.2 * l, y: poyta.offsetTop + .8 * l, w: l, h: .8832 * l }; M = alla(Math.min(H * .82, H - YLA - 20), W / 2, H * (kapea ? .585 : .54)); if (kolme) kolme.koko(W, H, tarkkuus);
+    const l = poyta.offsetWidth / 4.2857; L = { x: poyta.offsetLeft + 2.2 * l, y: poyta.offsetTop + .8 * l, w: l, h: .8832 * l }; M = alla(Math.min(H * .85, H - YLA - 20), W / 2, H * (kapea ? .585 : .54)); if (kolme) kolme.koko(W, H, tarkkuus);
   }
   function piirraHero(p) {
-    const pois = va(p, .01, .16); nayta(t1, 1 - pois); t1.style.transform = `translateY(${-pois * 8}vh)`; nayta(alaMerkinta, 1 - pois);
+    const pois = c1((p - .01) / .21); nayta(t1, 1 - pois); t1.style.transform = kapea ? `translateY(${pois * 7}vh)` : `translateX(${-pois * 9}vw)`; nayta(alaMerkinta, 1 - c1(p / .06)); // teksti väistyy poispäin tabletista
     if (kolme) { if (!lopussa) kolme.sukella(p, L, M); } else {
-      const t = va(p, 0, .86), s = Math.min(M.w / L.w, M.h / L.h) ** t;
+      const t = mix(p, va(p, 0, 1), .3), s = Math.min(M.w / L.w, M.h / L.h) ** t;
       poyta.style.transform = `translate(${t * (W / 2 - L.x - L.w / 2)}px,${t * (M.y + M.h / 2 - L.y - L.h / 2)}px) scale(${s})`; nayttamo.style.setProperty('--haive', va(p, .3, .8) * 26 + '%');
     }
-    juuri.classList.toggle('ohi', p >= .66); // yläreunan seinä vasta, kun pöytä on häipynyt
+    juuri.classList.toggle('ohi', p >= .62); // yläreunan seinä vasta, kun pöytä on häipynyt
   }
   // Loppu: tyhjä tabletti pöydällä syttyy. Ilman 3D:tä sama tapahtuu valmiissa kuvassa.
   let T;
@@ -50,8 +50,8 @@
   }
 
   // Kuura: sali lähestyy ja ilta syttyy, kun näkymä nousee ruutuun. Ahven: vino raja paljastaa valmiin kylpyhuoneen.
-  const sali = $('.kuura .nakyma img'), uusiK = $('.ahven .pari .uusi');
-  const piirraSali = p => { const t = va(p, 0, 1); sali.style.transform = `scale(${mix(.84, 1, t)})`; sali.style.filter = `brightness(${mix(.3, 1, t)})`; };
+  const sali = $('.nakyma img'), uusiK = $('.pari .uusi');
+  const piirraSali = p => { const t = va(p, 0, 1); sali.style.transform = `scale(${mix(1.16, 1, t)})`; sali.style.filter = `brightness(${mix(.3, 1, t)})`; };
   const piirraPari = p => { const x = mix(-18, 118, va(p, .12, .95)); uusiK.style.clipPath = `polygon(0 0,${x + 16}% 0,${x - 16}% 100%,0 100%)`; };
 
   // Tasanne: kohde pysyy hetken paikallaan ennen seuraavaan siirtymistä
@@ -87,30 +87,30 @@
     koko(vanha, w, .62); koko(demo, tw); ryhma.style.width = rw + 'px'; ryhma.style.height = kokoR + 'px';
     const lev = $('.levea-l', ryhma), puh = $('.puhelin', ryhma), llw = kapea ? rw : rw * .92; koko(lev, llw, .62); lev.style.transform = `translate3d(0,${kapea ? 0 : (kokoR - llw * .62) / 2}px,0)`;
     koko(puh, lw * (kapea ? .8 : 1), 2.05); puh.style.setProperty('--w', lw * 1.1 + 'px'); puh.style.transform = `translate3d(${rw - lw * (kapea ? .8 : 1) - (kapea ? rw * .03 : 0)}px,${kapea ? kokoR * .2 : 0}px,60px)`;
-    // Tarjous: neljä riviä ja hinta. Sivu on täysikokoinen ja kutistuu riviksi.
-    const rivi = th * .19, pieni = rivi * .9 / 1.42, iso = Math.min(tb * .8, th * .94 / 1.42); tarjous.style.width = tb + 'px'; tarjous.style.height = th + 'px'; E.t = { rivi, k: pieni / iso, x: (tb - iso) / 2, pieni, th };
-    E.hinta.style.fontSize = Math.min(W * .126, 60, th * .19) + 'px';
-    E.osat.forEach((li, i) => { li.firstElementChild.style.width = iso + 'px'; const n = li.lastElementChild; n.style.left = pieni + 24 + 'px'; n.style.top = i * rivi + rivi * .45 + 'px'; }); E.hinta.style.top = rivi * 4 + (th - rivi * 4) / 2 + 'px';
+    // Tarjous: yksi asiakirja, jossa on otsake, neljä riviä ja hinta.
+    const reuna = kapea ? 20 : 30, otsake = Math.min(kapea ? 52 : 72, th * .2), lev2 = tb - 2 * reuna, lista = th - otsake - reuna * .7, rivi = lista * .19, iso = Math.min(lista / 1.42, lev2); tarjous.style.width = tb + 'px'; tarjous.style.height = th + 'px'; tarjous.style.setProperty('--r', reuna + 'px'); tarjous.style.fontSize = Math.min(20, tb / 16) + 'px'; tarjous.firstElementChild.style.height = otsake + 'px'; E.t = { rivi, lista, lev2, iso, otsake, reuna };
+    E.hinta.style.fontSize = Math.min(lev2 / 6.8, 64) + 'px'; E.hinta.style.top = otsake + rivi * 4 + (th - otsake - rivi * 4) / 2 + 'px';
+    E.osat.forEach(li => { li.firstElementChild.style.width = iso + 'px'; li.style.fontSize = Math.min(kapea ? 20 : 25, rivi * .55, tb / 12) + 'px'; });
   }
   function piirraOtos(p) {
     const x = kohta(p), nyt = Math.min(3, Math.round(x));
     o.esineet.forEach((e, i) => {
-      const r = i - x, [w, h] = E.koot[i], ohi = Math.max(0, -r), s = 1 / (1 + 1.25 * Math.max(r, -.62)), nakyy = r > 0 ? 1 - va(r, .5, .74) : 1 - va(ohi, .24, .44);
+      const r = i - x, [w, h] = E.koot[i], ohi = Math.max(0, -r), s = 1 / (1 + 1.25 * Math.max(i === 2 ? Math.max(r, 0) : r, -.62)), tulo = i === 2 ? [.45, .54] : i === 3 ? [.36, .5] : [.5, .74], lahto = i === 1 ? [.22, .4] : i === 2 ? [.34, .5] : [.24, .44], nakyy = r > 0 ? 1 - va(r, ...tulo) : 1 - va(ohi, ...lahto); // asiakirja ei ole koskaan ruudulla yhtä aikaa toisen esineen kanssa
       if (nakyy < .01) { e.style.visibility = 'hidden'; return; } e.style.visibility = 'visible';
-      const dx = r > 0 ? (1 - s) * E.w * (kapea ? .3 : .84) : (s - 1) * w * 1.5, dy = r > 0 ? -(1 - s) * h * (kapea ? .3 : .5) : (s - 1) * h * .56, kulma = i === 2 ? 0 : -13;
-      e.style.transform = `translate3d(${E.X - w / 2 + dx}px,${E.Y - h / 2 + dy}px,0) scale(${s}) rotateY(${kulma - 10 * Math.min(1, Math.max(r, 0)) - 20 * ohi}deg) rotateX(${i === 2 ? 0 : 3}deg)`;
+      const dx = r > 0 ? (1 - s) * E.w * (kapea ? .3 : .84) : (s - 1) * w * 1.5, dy = r > 0 ? -(1 - s) * h * (kapea ? .3 : .5) : (s - 1) * h * .56, kulma = i === 2 ? -5 : -13;
+      e.style.transform = `translate3d(${E.X - w / 2 + dx}px,${E.Y - h / 2 + dy}px,0) scale(${s}) rotateY(${kulma - 10 * Math.min(1, Math.max(r, 0)) - (i === 2 ? 0 : 20 * ohi)}deg) rotateX(${i === 2 ? 0 : 3}deg)`;
       e.style.opacity = nakyy; e.style.zIndex = 9 - i; e.style.filter = r > .01 ? `brightness(${mix(1, .16, va(r, 0, .9))})` : 'none';
     });
     const vieri = (sivu, t) => { sivu.style.transform = `translateY(${-t * (sivu.offsetHeight - sivu.parentNode.clientHeight)}px)`; }, tasa = t => mix(t, va(t, 0, 1), .5);
     vieri(E.demo, tasa(sisalla(p, 1)) * .27); vieri(E.puh, tasa(c1(sisalla(p, 3) * 1.12 - .06)));
-    // Demon sivut kutistuvat yksitellen tarjouksen riveiksi, lopuksi hinta lukittuu paikalleen
-    const t = sisalla(p, 2), { rivi, k, x: x0, th } = E.t;
+    // Sivut tulevat asiakirjaan yksi kerrallaan. Edellinen kutistuu riviksi, ja seuraava kasvaa vapautuvaan tilaan: korkeuksien summa on aina listan korkeus, joten mikään ei mene päällekkäin.
+    const t = sisalla(p, 2), { rivi, lista, lev2, iso, otsake, reuna } = E.t, vaihe = i => va(t, .06 + i * .19, .22 + i * .19); let y = otsake;
     E.osat.forEach((li, i) => {
-      const u = va(t, .06 + i * .17, .27 + i * .17), jono = Math.max(0, i - c1((t - .06) / .17 / 4) * 4), s = mix(1 - .05 * Math.min(jono, 3), k, u), kaari = Math.sin(Math.PI * u) * 26;
-      li.firstElementChild.style.transform = `translate3d(${mix(x0 + Math.min(jono, 3) * 16, 0, u) + kaari}px,${mix(Math.min(jono, 3) * 12, i * rivi, u)}px,0) scale(${s})`; li.style.zIndex = u < .5 ? 9 - i : i; li.lastElementChild.style.opacity = va(u, .7, 1);
-      li.querySelector('.varjo').style.opacity = Math.min(.6, jono * .22) * (1 - u);
+      const tuli = i ? vaihe(i - 1) : 1, u = vaihe(i), h = mix(mix(0, lista - i * rivi, tuli), rivi, u), w = Math.min((h - rivi * .12) / 1.42, iso), k = Math.max(0, w / iso);
+      li.style.visibility = tuli < .04 ? 'hidden' : 'inherit'; li.style.transform = `translate(${reuna + mix((lev2 - w) / 2, 0, u)}px,${y}px)`;
+      li.firstElementChild.style.transform = `scale(${k})`; const n = li.lastElementChild; n.style.transform = `translate(${w + 20}px,${h / 2 - rivi * .06}px) translateY(-50%)`; n.style.opacity = va(u, .72, 1); y += h;
     });
-    const v = va(t, .80, .92); E.hinta.style.opacity = c1(v * 1.6); E.hinta.style.transform = `translateY(-50%) scale(${mix(1.22, 1, v)})`;
+    const v = va(t, .84, .94); E.hinta.style.opacity = v; E.hinta.style.transform = `translateY(-50%) scale(${mix(1.1, 1, v)})`;
     seinat.forEach(e => { e.style.scale = 1 + .06 * x; }); // seinä lähenee samalla liikkeellä
     // Teksti vaihtuu aina kokonaan (site.css): mihin tahansa vieritys pysähtyy, yksi vaihe on täysin luettavissa
     o.vaiheet.forEach((v, i) => { v.classList.toggle('nyt', i === nyt); v.classList.toggle('mennyt', i < nyt); });
@@ -124,12 +124,12 @@
     Q = { w, x: kapea ? (W - w) / 2 : W * .73 - w / 2, y: kapea ? ylh + (tila - w * 1.393) / 2 : Math.max(YLA, H * .49 - w * .6965) };
   }
   // Lähtöpaikat ruudun oikealta (osuuksina tabletin leveydestä): lento ei kulje tekstien tai merkinnän yli
-  const LENTO = [[1.3, .12, 22], [1.35, -.12, -14], [1.3, -.2, 16], [1.25, .1, -10]];
+  const LENTO = [[1.3, .12, 22], [0, .14, 0, 1], [0, .14, 0, 1], [1.25, 0, 0]]; // tekstit eivät tule vinossa; otsikko ja painikerivi nousevat paikalleen näytön sisällä
   function piirraKokoa(p) {
     const suora = va(p, .02, .82); tabu.style.transform = `translate3d(${Q.x}px,${Q.y}px,0) rotateX(${mix(16, 2, suora)}deg) rotateY(${mix(-24, -7, suora)}deg)`;
     palat.forEach((e, i) => {
-      const u = va(p, .05 + i * .2, .22 + i * .2), [a, b, c] = LENTO[i];
-      e.style.opacity = c1(u * 5); e.style.visibility = u < .005 ? 'hidden' : 'visible'; e.style.transform = `translate3d(${(1 - u) * a * Q.w}px,${(1 - u) * b * Q.w - Math.sin(Math.PI * u) * Q.w * .05}px,${Math.sin(Math.PI * u) * 120}px) rotate(${(1 - u) * c}deg) scale(${mix(1.3, 1, u)})`;
+      const u = va(p, .05 + i * .2, .22 + i * .2), [a, b, c, paikalla] = LENTO[i];
+      e.style.opacity = c1(u * 5); e.style.visibility = u < .005 ? 'hidden' : 'visible'; e.style.transform = `translate3d(${(1 - u) * a * Q.w}px,${(1 - u) * b * Q.w - (paikalla ? 0 : Math.sin(Math.PI * u) * Q.w * .05)}px,${paikalla ? 0 : Math.sin(Math.PI * u) * 120}px) rotate(${(1 - u) * c}deg) scale(${paikalla ? 1 : mix(1.3, 1, u)})`;
     });
     alusta.style.setProperty('--pohja', va(p, .1, .5)); const nyt = Math.min(3, Math.max(0, Math.floor((p - .02) / .2)));
     tarpeet.forEach((e, i) => { if (i <= nyt) e.classList.add('tullut'); e.classList.toggle('nyt', i === nyt); e.classList.toggle('mennyt', i < nyt); }); // leveällä nimet jäävät näkyviin, kapealla vaihtuvat

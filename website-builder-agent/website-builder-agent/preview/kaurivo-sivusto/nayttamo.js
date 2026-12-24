@@ -160,15 +160,15 @@ export async function luo(canvas, { base = '', pakota = false, osat = 5 } = {}) 
   const keskella = m => [m.x + m.w / 2, m.y + m.h / 2], mahdu = m => (bw, bh) => Math.min(m.w / bw, m.h / bh);
   // Sukellus: yksi kaari. Kamera nousee tabletin ylle ja suoristuu, koko muuttuu tasaisella suhteella. Näyttöä ei himmennetä eikä se mene ruudun yli.
   function sukella(p, alku, maali = alku) {
-    const kaari = vali(p, .02, .86), q = Math.min(1, p / .86), lahesty = vali(q, 0, 1) * .55 + q * .45, siirto = vali(p, .05, .74), et = mix(13, 9, kaari);
-    tab.position.set(0, T / 2, 0); tab.rotation.set(-Math.PI / 2, mix(.46, 0, kaari), 0, 'YXZ'); tab.updateMatrixWorld();
+    const kaari = mix(p, vali(p, 0, 1), .3), lahesty = kaari, siirto = kaari, et = mix(13, 9, kaari);
+    tab.position.set(0, T / 2, 0); tab.rotation.set(-Math.PI / 2, mix(.46, 0, kaari) - .3 * Math.sin(Math.PI * p), 0, 'YXZ'); tab.updateMatrixWorld();
     const korotus = mix(.88, Math.PI / 2 - .012, kaari); cam.position.set(0, Math.sin(korotus) * et, Math.cos(korotus) * et); cam.lookAt(0, 0, 0); cam.updateMatrixWorld();
     const [ax, ay] = keskella(alku), [mx, my] = keskella(maali), r = sovita((bw, bh) => Math.exp(mix(Math.log(mahdu(alku)(bw, bh)), Math.log(mahdu(maali)(bw, bh)), lahesty)), mix(ax, mx, siirto), mix(ay, my, siirto));
     nm.uniforms.vieri.value = 0; nm.uniforms.valo.value = 1;
     // Valo pöydällä: keila lähtee kameran takaa vasemmalta ja kulkee tabletin yli
     pu.keila.value.set(mix(-1.9, 2.6, vali(p, 0, .7)), mix(1.1, -1.8, vali(p, 0, .7)), mix(9, 5, kaari), 1.02 + .5 * Math.sin(Math.PI * clamp(p / .7)));
     metalli.envMapIntensity = 1.3 + 1.1 * Math.sin(Math.PI * clamp(p / .75)); scene.environmentRotation?.set(0, 1.1 * kaari, 0);
-    poydalle(-Math.PI / 2, tab.rotation.y, 0, 0); pu.piiri.value = Math.exp(mix(Math.log(1e3), Math.log(1.2), vali(p, .28, .92))); renderer.render(scene, cam);
+    poydalle(-Math.PI / 2, tab.rotation.y, 0, 0); pu.piiri.value = Math.exp(mix(Math.log(1e3), Math.log(1.2), vali(p, .3, .96))); renderer.render(scene, cam);
     return r;
   }
   // Syttyminen: tyhjä tabletti odottaa pöydällä vinossa. Kamera suoristuu, ja näytön valo leviää pöydälle.

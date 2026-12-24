@@ -195,9 +195,20 @@ Lisäksi logo väistyy pysäytetyllä etusivulla, kun otsikko vierii sen kohdalt
 
 **Ei testattu:** oikea puhelin, Safari, Firefox, sulavuus oikealla näytönohjaimella.
 
-**Huomioitavaa:** Kuuran esimerkkiaukiolo alkaa klo 16, mutta laajemmassa sivustossa on lounassivu; lounasaikoja ei keksitty. Osoitekentässä lukee lomakkeen esimerkki "yritys.fi". Vanhat Siru-kuvat jäivät levylle, mitään ei poistettu.
+**Huomioitavaa:** Kuuran esimerkkiaukiolo alkaa klo 16, mutta laajemmassa sivustossa on lounassivu; lounasaikoja ei keksitty (omistaja antoi ajat myöhemmin, ks. alla). Osoitekentässä lukee lomakkeen esimerkki "yritys.fi". Vanhat Siru-kuvat jäivät levylle, mitään ei poistettu.
 
 **Omistaja hyväksyi version** ("Uusi versio kelpaa"). Hyväksyntä koskee ilmettä, ei julkaisua.
+
+## Neljä korjausta omistajan palautteesta (24.12.2026)
+
+1. **Etusivun alku:** pituus 1,5 näytöllistä vieritystä (osio 200lvh ja sen loppu, jossa tabletti poistuu ja seuraava otsikko tulee). Kamera liikkuu koko matkan lähes tasaisesti, ja tabletti kääntyy, oikenee ja kasvaa 85 prosenttiin ruudun korkeudesta (puhelimella leveys rajaa). Teksti on poissa ennen 25 %:n kohtaa. Näyttöä ei himmennetä.
+2. **Kuuran ja Ahvenen kokeilut:** kumpikin on yrityksen oman sivun näköinen pienoissivu (omistajan nimeämä poikkeus korttikieltoon). Vahvistus tulee pienoissivulle samaan kohtaan ilman asettelun muutosta. Tietoja ei lähetetä eikä tallenneta.
+3. **Tarjous-vaihe:** yksi valkoinen asiakirja. Edellinen sivu kutistuu riviksi, ja seuraava kasvaa vapautuvaan tilaan, joten sivut eivät voi mennä päällekkäin. Hinta tulee alareunaan. "Mitä tarvitsemme" -kohdassa otsikko ja painikerivi nousevat paikalleen näytön sisällä.
+4. **Kuuran aukiolot:** "Lounas ti–pe 11–14" etusivulla, korteissa, tabletissa ja demosivulla. Iltavuoro ja pöytävarauksen ajat on nimetty illaksi, joten varausajat 16.30–20.30 eivät ole ristiriidassa lounaan kanssa.
+
+**Verrattuna hyväksyttyyn versioon (FAIL-rivit):** layout_rules 0 → 0, nav_menu 0 → 0, details 8 → 8, composition 21 → 19, page_hierarchy 101 → 100, **typography_hierarchy 28 → 32 (heikkeni)**: tarjousasiakirjan mustat tekstit ja otsake lasketaan omiksi tekstitasoikseen. Portteja ei muutettu. axe 0 rikkomusta. CLS enintään 0,02. Ensilataus enintään 99,5 kt ja muu enintään 470,5 kt.
+
+**Ei testattu:** oikea puhelin, Safari, Firefox, sulavuus oikealla näytönohjaimella.
 
 ## Avoinna
 - **Lomake ei ole vielä todettu toimivaksi.** Yksi oikea testiviesti lähetettiin 24.12.2026 omistajan luvalla. FormSubmit ei vastannut 20 sekunnissa, eikä postiin tullut mitään. Myös pyyntö ilman vastaanottajaa jumittui, kun siinä oli sivun osoite (Referer), ja kaikki `/ajax/`-lähetykset jumittuivat. Muut palvelut vastasivat samasta koneesta normaalisti. Todennäköinen syy on FormSubmitissa, mutta varmistamatta. Lomake näytti oikean virheilmoituksen ja säilytti tekstin.

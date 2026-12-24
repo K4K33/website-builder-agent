@@ -73,7 +73,7 @@ def aikajana(otsikko):
     rivit = ''.join(f'<li>{sk(c, x, "Remontti Ahvenen esimerkkisivu: " + n)}<span>{n}</span></li>' for n, c, x in AHVEN)
     esineet = [laite('levea-l vanha', vanha, 'Kuvitteellisen remonttiyrityksen vanha sivu: sininen yläpalkki, linkkilista ja pieni teksti'),
                laite('tabu', AHVEN_SIVU, 'Samalle yritykselle tehty demo: kylpyhuoneen kuva, nimi ja tarjouspyyntö'),
-               f'<div class="tarjous"><ul>{rivit}</ul><strong>Kiinteä hinta, kirjallisena</strong></div>',
+               f'<div class="tarjous"><p class="otsake"><b>Tarjous</b><span>Remontti Ahven</span></p><ul>{rivit}</ul><strong>Kiinteä hinta, kirjallisena</strong></div>',
                '<div class="ryhma">' + laite('levea-l', levea, 'Valmis sivu tietokoneella') + laite('puhelin', AHVEN_SIVU, 'Sama sivu puhelimella') + '</div>']
     return f'''<section class="aika" id="vaiheet" aria-label="{otsikko}">
   <div class="otos lava">
@@ -142,6 +142,8 @@ def valinnat(otsikko, nimi, vaihdot, oletus):
     return f'<fieldset><legend>{otsikko}</legend><div>' + ''.join(f'<label><input type="radio" name="{nimi}" value="{t}"{" checked" if i == oletus else ""} aria-label="{a}"><span>{t}</span></label>' for i, (t, a) in enumerate(vaihdot)) + '</div></fieldset>'
 
 
+AUKI = 'Lounas ti–pe 11–14<br><span>Ilta ti–to 16–22,</span> <span>pe–la 16–23</span>'
+VAHVISTUS = lambda takaisin: f'<div class="vahvistus" role="status" tabindex="-1" hidden><p class="vahva"></p><p class="tieto"></p><p>Demo, mitään ei lähetetty.</p><button class="btn" type="button">{takaisin}</button></div>'
 page('index.html', 'Kaurivo – verkkosivut ravintoloille, kampaamoille ja remonttiyrityksille',
      'Kaurivo tekee yrityksellesi ilmaisen demon omista palveluistasi, väreistäsi ja kuvistasi. Näet uuden sivun ennen kuin päätät.',
      open('parts/hero.html', encoding='utf-8').read() + f'''
@@ -149,25 +151,47 @@ page('index.html', 'Kaurivo – verkkosivut ravintoloille, kampaamoille ja remon
   <h2 class="t2h rise" id="h-mita">Varaus tai tarjouspyyntö suoraan sivulta.</h2>
   <p class="lead rise">Ravintolan asiakas varaa pöydän, kampaamon asiakas ajan ja remontin tilaaja pyytää tarjouksen. Voit kokeilla oman sivusi toimintoa jo demossa.</p>
 </section>
-<section class="sec kuura" id="kuura" aria-labelledby="h-kuura">
-  <figure class="nakyma"><div>{kuva("ai/kuura-sali", 1376, 768, "Ravintolan sali talvi-iltana: katetut pöydät ja palavat kynttilät")}</div><figcaption>{LABEL}</figcaption></figure>
-  <div class="esi"><h2 class="nimi-k" id="h-kuura">Ravintola Kuura</h2><p class="lead">Kokeile pöytävarausta: valitse päivä, seurue ja aika.</p></div>
-  <div class="koe" data-koe="varaus">
-    {valinnat("Päivä", "pv", [("Ti", "Tiistai"), ("Ke", "Keskiviikko"), ("To", "Torstai"), ("Pe", "Perjantai"), ("La", "Lauantai")], 3)}
-    {valinnat("Seurue", "hlo", [(str(n), f"{n} henkeä" if n > 1 else "1 henkilö") for n in range(1, 7)], 1)}
-    {valinnat("Aika", "aika", [(a, "klo " + a) for a in ("16.30", "17.30", "18.30", "19.30", "20.30")], 2)}
-    <div class="laheta"><button class="btn" type="button">Varaa pöytä</button><p role="status">Tietoja ei lähetetä.</p></div>
-  </div>
+<section class="sec" id="kuura" aria-labelledby="h-kuura">
+  <figure class="mini mk">
+    <div class="sivusto">
+      <div class="nakyma">{kuva("ai/kuura-sali", 1376, 768, "Ravintolan sali talvi-iltana: katetut pöydät ja palavat kynttilät")}</div>
+      <div class="koe" data-koe="varaus">
+        <h2 class="nimi-k" id="h-kuura">Ravintola Kuura</h2>
+        <p class="auki">{AUKI}</p>
+        <div class="osa">
+          <div class="valinta">
+            {valinnat("Päivä", "pv", [("Ti", "Tiistai"), ("Ke", "Keskiviikko"), ("To", "Torstai"), ("Pe", "Perjantai"), ("La", "Lauantai")], 3)}
+            {valinnat("Seurue", "hlo", [(str(n), f"{n} henkeä" if n > 1 else "1 henkilö") for n in range(1, 7)], 1)}
+            {valinnat("Illan ajat", "aika", [(a, "klo " + a) for a in ("16.30", "17.30", "18.30", "19.30", "20.30")], 2)}
+            <button class="btn" type="button">Varaa pöytä</button>
+          </div>
+          {VAHVISTUS("Muuta varausta")}
+        </div>
+      </div>
+    </div>
+    <figcaption><span class="ohje">Kokeile varausta, mitään ei lähetetä.</span>{LABEL}</figcaption>
+  </figure>
 </section>
-<section class="sec ahven" id="ahven" aria-labelledby="h-ahven">
-  <figure class="pari"><div>{kuva("kortti/ahven-ennen", 960, 540, "Kylpyhuone ennen remonttia: vanhat laatat ja kaluste")}{kuva("kortti/ahven-jalkeen", 960, 540, "Sama kylpyhuone remontin jälkeen", "uusi")}</div><figcaption>{LABEL}</figcaption></figure>
-  <div class="esi"><h2 class="nimi-a" id="h-ahven">Remontti Ahven</h2><p class="lead">Kokeile tarjouspyyntöä: kerro koko, aloitus ja nykytila.</p>
-  <div class="koe" data-koe="tarjous">
-    <label class="koko"><span>Kylpyhuoneen koko</span><output>6 m²</output><input type="range" min="2" max="15" value="6" aria-label="Kylpyhuoneen koko neliömetreinä"></label>
-    <label><span>Toivottu aloitus</span><select>{"".join(f"<option>{k}</option>" for k in "Tammikuu Helmikuu Maaliskuu Huhtikuu Toukokuu Kesäkuu Heinäkuu Elokuu Syyskuu Lokakuu Marraskuu Joulukuu".split())}</select></label>
-    <label><span>Nykytila</span><input type="text" autocomplete="off" placeholder="Mitä on jo uusittu?"></label>
-    <div class="laheta"><button class="btn" type="button">Lähetä tarjouspyyntö</button><p role="status">Tietoja ei lähetetä.</p></div>
-  </div></div>
+<section class="sec" id="ahven" aria-labelledby="h-ahven">
+  <figure class="mini ma">
+    <div class="sivusto">
+      <div class="koe" data-koe="tarjous">
+        <h2 class="nimi-a" id="h-ahven">Remontti Ahven</h2>
+        <p class="auki">Kylpyhuoneremontit</p>
+        <div class="osa">
+          <div class="valinta">
+            <label class="koko"><span>Kylpyhuoneen koko</span><output>6 m²</output><input type="range" min="2" max="15" value="6" aria-label="Kylpyhuoneen koko neliömetreinä"></label>
+            <label><span>Toivottu aloitus</span><select>{"".join(f"<option>{k}</option>" for k in "Tammikuu Helmikuu Maaliskuu Huhtikuu Toukokuu Kesäkuu Heinäkuu Elokuu Syyskuu Lokakuu Marraskuu Joulukuu".split())}</select></label>
+            <label><span>Nykytila</span><input type="text" autocomplete="off" placeholder="Mitä on jo uusittu?"></label>
+            <button class="btn" type="button">Lähetä tarjouspyyntö</button>
+          </div>
+          {VAHVISTUS("Muuta tietoja")}
+        </div>
+      </div>
+      <div class="pari">{kuva("kortti/ahven-ennen", 960, 540, "Kylpyhuone ennen remonttia: vanhat laatat ja kaluste")}{kuva("kortti/ahven-jalkeen", 960, 540, "Sama kylpyhuone remontin jälkeen", "uusi")}</div>
+    </div>
+    <figcaption><span class="ohje">Kokeile tarjouspyyntöä, mitään ei lähetetä.</span>{LABEL}</figcaption>
+  </figure>
 </section>
 <section class="sec" id="ensin" aria-labelledby="h-ensin">
   <h2 class="t2h rise" id="h-ensin">Demo ensin. Tarjous vasta sen jälkeen.</h2>
@@ -190,13 +214,13 @@ page('index.html', 'Kaurivo – verkkosivut ravintoloille, kampaamoille ja remon
 KU = lambda nimi, kuvaus, luokka, sisalto: kortti('Ravintola Kuura', nimi, kuvaus, 'ku ' + luokka, sisalto)
 KU_YLA = '<span class="yla"><b>Kuura</b><span>Ruokalista</span><span>Varaa pöytä</span></span>'
 YRITYSSIVU = [
-    KU('Etusivu', 'nimi, iso kuva salista ja aukioloajat', 'ku-etu', pk('kuura-sali', 900, 502, 'iso') + '<b class="o">Kuura</b><span class="au">Auki ti–to 16–22,<br>pe–la 16–23</span><span class="n">Varaa pöytä</span>'),
+    KU('Etusivu', 'nimi, iso kuva salista ja aukioloajat', 'ku-etu', pk('kuura-sali', 900, 502, 'iso') + '<b class="o">Kuura</b><span class="au">Lounas ti–pe 11–14<br>Ilta ti–to 16–22,<br>pe–la 16–23</span><span class="n">Varaa pöytä</span>'),
     KU('Ruokalista ja hinnat', 'ruisleipä ja voi 6 €, päivän keitto 14 €, kauden pääruoka 29 € ja jälkiruoka 11 €, esimerkkihinnat', 'ku-ruo', KU_YLA + '<b class="o">Talven ruokalista</b>' + pk('kuura-paaruoka', 760, 951, 'an') + '<span class="rr">' + ''.join(f'<b>{a}</b><em>{h} €</em>' for a, h in [('Ruisleipä ja voi', 6), ('Päivän keitto', 14), ('Kauden pääruoka', 29), ('Jälkiruoka', 11)]) + '</span><span class="e">Esimerkkihinnat</span>'),
-    KU('Yhteystiedot ja aukioloajat', 'kuva sisäänkäynnistä, aukioloajat ja osoite', 'ku-yht', pk('kuura-sisaankaynti', 840, 560, 'iso') + '<b class="o">Aukiolo ja sijainti</b><span class="ajat"><span>Ti–to</span><b>16–22</b><span>Pe–la</span><b>16–23</b><span>Su–ma</span><b>suljettu</b></span><span class="os">Esimerkkikatu 1, 00100 Kaupunki</span>'),
+    KU('Yhteystiedot ja aukioloajat', 'kuva sisäänkäynnistä, aukioloajat ja osoite', 'ku-yht', pk('kuura-sisaankaynti', 840, 560, 'iso') + '<b class="o">Aukiolo ja sijainti</b><span class="ajat"><span>Lounas ti–pe</span><b>11–14</b><span>Ilta ti–to</span><b>16–22</b><span>Ilta pe–la</span><b>16–23</b><span>Su–ma</span><b>suljettu</b></span><span class="os">Esimerkkikatu 1, 00100 Kaupunki</span>'),
 ]
 LAAJEMPI = [
     KU('Pöytävaraus', 'päivän, seurueen ja kellonajan valinta', 'ku-var', pk('kuura-kattaus', 760, 760, 'iso') + '<b class="o">Varaa pöytä</b><span class="v"><i>Ti</i><i>Ke</i><i>To</i><i class="on">Pe</i><i>La</i></span><span class="v"><i>1</i><i class="on">2</i><i>3</i><i>4</i><i>5</i><i>6</i></span><span class="v"><i>17.30</i><i class="on">18.30</i><i>19.30</i></span><span class="n">Varaa pöytä</span>'),
-    KU('Lounas', 'kuva keitosta ja leivästä, päivän keitto 14 €, esimerkkihinta', 'ku-lou', pk('kuura-keitto', 760, 951, 'iso') + '<b class="o">Lounas</b><span class="rr"><b>Päivän keitto</b><em>14 €</em></span><span class="tk">Vaihtuva talvikeitto juureksista.</span><span class="e">Esimerkkihinta</span>'),
+    KU('Lounas', 'kuva keitosta ja leivästä, lounas ti–pe 11–14, päivän keitto 14 €, esimerkkihinta', 'ku-lou', pk('kuura-keitto', 760, 951, 'iso') + '<b class="o">Lounas</b><span class="tk ke">Lounas ti–pe 11–14</span><span class="rr"><b>Päivän keitto</b><em>14 €</em></span><span class="tk">Vaihtuva talvikeitto juureksista.</span><span class="e">Esimerkkihinta</span>'),
 ]
 PAKETIT = [('yrityssivu', 'Yrityssivu', 'Etusivu, palvelut, yhteystiedot ja kuvasi.', YRITYSSIVU), ('laajempi', 'Laajempi sivusto', '4\u2060‒\u20608 sivua ja esimerkiksi ajanvaraus tai tarjouspyyntö.', LAAJEMPI)]
 

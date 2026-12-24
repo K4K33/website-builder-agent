@@ -62,25 +62,47 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connectio
   <h2 class="t2h rise" id="h-mita">Varaus tai tarjouspyyntö suoraan sivulta.</h2>
   <p class="lead rise">Ravintolan asiakas varaa pöydän, kampaamon asiakas ajan ja remontin tilaaja pyytää tarjouksen. Voit kokeilla oman sivusi toimintoa jo demossa.</p>
 </section>
-<section class="sec kuura" id="kuura" aria-labelledby="h-kuura">
-  <figure class="nakyma"><div><img data-src="img/ai/kuura-sali.webp" width="1376" height="768" alt="Ravintolan sali talvi-iltana: katetut pöydät ja palavat kynttilät"><noscript><img src="img/ai/kuura-sali.webp" width="1376" height="768" alt="Ravintolan sali talvi-iltana: katetut pöydät ja palavat kynttilät"></noscript></div><figcaption>Havainnekuva, kuvitteellinen yritys</figcaption></figure>
-  <div class="esi"><h2 class="nimi-k" id="h-kuura">Ravintola Kuura</h2><p class="lead">Kokeile pöytävarausta: valitse päivä, seurue ja aika.</p></div>
-  <div class="koe" data-koe="varaus">
-    <fieldset><legend>Päivä</legend><div><label><input type="radio" name="pv" value="Ti" aria-label="Tiistai"><span>Ti</span></label><label><input type="radio" name="pv" value="Ke" aria-label="Keskiviikko"><span>Ke</span></label><label><input type="radio" name="pv" value="To" aria-label="Torstai"><span>To</span></label><label><input type="radio" name="pv" value="Pe" checked aria-label="Perjantai"><span>Pe</span></label><label><input type="radio" name="pv" value="La" aria-label="Lauantai"><span>La</span></label></div></fieldset>
-    <fieldset><legend>Seurue</legend><div><label><input type="radio" name="hlo" value="1" aria-label="1 henkilö"><span>1</span></label><label><input type="radio" name="hlo" value="2" checked aria-label="2 henkeä"><span>2</span></label><label><input type="radio" name="hlo" value="3" aria-label="3 henkeä"><span>3</span></label><label><input type="radio" name="hlo" value="4" aria-label="4 henkeä"><span>4</span></label><label><input type="radio" name="hlo" value="5" aria-label="5 henkeä"><span>5</span></label><label><input type="radio" name="hlo" value="6" aria-label="6 henkeä"><span>6</span></label></div></fieldset>
-    <fieldset><legend>Aika</legend><div><label><input type="radio" name="aika" value="16.30" aria-label="klo 16.30"><span>16.30</span></label><label><input type="radio" name="aika" value="17.30" aria-label="klo 17.30"><span>17.30</span></label><label><input type="radio" name="aika" value="18.30" checked aria-label="klo 18.30"><span>18.30</span></label><label><input type="radio" name="aika" value="19.30" aria-label="klo 19.30"><span>19.30</span></label><label><input type="radio" name="aika" value="20.30" aria-label="klo 20.30"><span>20.30</span></label></div></fieldset>
-    <div class="laheta"><button class="btn" type="button">Varaa pöytä</button><p role="status">Tietoja ei lähetetä.</p></div>
-  </div>
+<section class="sec" id="kuura" aria-labelledby="h-kuura">
+  <figure class="mini mk">
+    <div class="sivusto">
+      <div class="nakyma"><img data-src="img/ai/kuura-sali.webp" width="1376" height="768" alt="Ravintolan sali talvi-iltana: katetut pöydät ja palavat kynttilät"><noscript><img src="img/ai/kuura-sali.webp" width="1376" height="768" alt="Ravintolan sali talvi-iltana: katetut pöydät ja palavat kynttilät"></noscript></div>
+      <div class="koe" data-koe="varaus">
+        <h2 class="nimi-k" id="h-kuura">Ravintola Kuura</h2>
+        <p class="auki">Lounas ti–pe 11–14<br><span>Ilta ti–to 16–22,</span> <span>pe–la 16–23</span></p>
+        <div class="osa">
+          <div class="valinta">
+            <fieldset><legend>Päivä</legend><div><label><input type="radio" name="pv" value="Ti" aria-label="Tiistai"><span>Ti</span></label><label><input type="radio" name="pv" value="Ke" aria-label="Keskiviikko"><span>Ke</span></label><label><input type="radio" name="pv" value="To" aria-label="Torstai"><span>To</span></label><label><input type="radio" name="pv" value="Pe" checked aria-label="Perjantai"><span>Pe</span></label><label><input type="radio" name="pv" value="La" aria-label="Lauantai"><span>La</span></label></div></fieldset>
+            <fieldset><legend>Seurue</legend><div><label><input type="radio" name="hlo" value="1" aria-label="1 henkilö"><span>1</span></label><label><input type="radio" name="hlo" value="2" checked aria-label="2 henkeä"><span>2</span></label><label><input type="radio" name="hlo" value="3" aria-label="3 henkeä"><span>3</span></label><label><input type="radio" name="hlo" value="4" aria-label="4 henkeä"><span>4</span></label><label><input type="radio" name="hlo" value="5" aria-label="5 henkeä"><span>5</span></label><label><input type="radio" name="hlo" value="6" aria-label="6 henkeä"><span>6</span></label></div></fieldset>
+            <fieldset><legend>Illan ajat</legend><div><label><input type="radio" name="aika" value="16.30" aria-label="klo 16.30"><span>16.30</span></label><label><input type="radio" name="aika" value="17.30" aria-label="klo 17.30"><span>17.30</span></label><label><input type="radio" name="aika" value="18.30" checked aria-label="klo 18.30"><span>18.30</span></label><label><input type="radio" name="aika" value="19.30" aria-label="klo 19.30"><span>19.30</span></label><label><input type="radio" name="aika" value="20.30" aria-label="klo 20.30"><span>20.30</span></label></div></fieldset>
+            <button class="btn" type="button">Varaa pöytä</button>
+          </div>
+          <div class="vahvistus" role="status" tabindex="-1" hidden><p class="vahva"></p><p class="tieto"></p><p>Demo, mitään ei lähetetty.</p><button class="btn" type="button">Muuta varausta</button></div>
+        </div>
+      </div>
+    </div>
+    <figcaption><span class="ohje">Kokeile varausta, mitään ei lähetetä.</span>Havainnekuva, kuvitteellinen yritys</figcaption>
+  </figure>
 </section>
-<section class="sec ahven" id="ahven" aria-labelledby="h-ahven">
-  <figure class="pari"><div><img data-src="img/kortti/ahven-ennen.webp" width="960" height="540" alt="Kylpyhuone ennen remonttia: vanhat laatat ja kaluste"><noscript><img src="img/kortti/ahven-ennen.webp" width="960" height="540" alt="Kylpyhuone ennen remonttia: vanhat laatat ja kaluste"></noscript><img data-src="img/kortti/ahven-jalkeen.webp" width="960" height="540" alt="Sama kylpyhuone remontin jälkeen" class="uusi"><noscript><img src="img/kortti/ahven-jalkeen.webp" width="960" height="540" alt="Sama kylpyhuone remontin jälkeen" class="uusi"></noscript></div><figcaption>Havainnekuva, kuvitteellinen yritys</figcaption></figure>
-  <div class="esi"><h2 class="nimi-a" id="h-ahven">Remontti Ahven</h2><p class="lead">Kokeile tarjouspyyntöä: kerro koko, aloitus ja nykytila.</p>
-  <div class="koe" data-koe="tarjous">
-    <label class="koko"><span>Kylpyhuoneen koko</span><output>6 m²</output><input type="range" min="2" max="15" value="6" aria-label="Kylpyhuoneen koko neliömetreinä"></label>
-    <label><span>Toivottu aloitus</span><select><option>Tammikuu</option><option>Helmikuu</option><option>Maaliskuu</option><option>Huhtikuu</option><option>Toukokuu</option><option>Kesäkuu</option><option>Heinäkuu</option><option>Elokuu</option><option>Syyskuu</option><option>Lokakuu</option><option>Marraskuu</option><option>Joulukuu</option></select></label>
-    <label><span>Nykytila</span><input type="text" autocomplete="off" placeholder="Mitä on jo uusittu?"></label>
-    <div class="laheta"><button class="btn" type="button">Lähetä tarjouspyyntö</button><p role="status">Tietoja ei lähetetä.</p></div>
-  </div></div>
+<section class="sec" id="ahven" aria-labelledby="h-ahven">
+  <figure class="mini ma">
+    <div class="sivusto">
+      <div class="koe" data-koe="tarjous">
+        <h2 class="nimi-a" id="h-ahven">Remontti Ahven</h2>
+        <p class="auki">Kylpyhuoneremontit</p>
+        <div class="osa">
+          <div class="valinta">
+            <label class="koko"><span>Kylpyhuoneen koko</span><output>6 m²</output><input type="range" min="2" max="15" value="6" aria-label="Kylpyhuoneen koko neliömetreinä"></label>
+            <label><span>Toivottu aloitus</span><select><option>Tammikuu</option><option>Helmikuu</option><option>Maaliskuu</option><option>Huhtikuu</option><option>Toukokuu</option><option>Kesäkuu</option><option>Heinäkuu</option><option>Elokuu</option><option>Syyskuu</option><option>Lokakuu</option><option>Marraskuu</option><option>Joulukuu</option></select></label>
+            <label><span>Nykytila</span><input type="text" autocomplete="off" placeholder="Mitä on jo uusittu?"></label>
+            <button class="btn" type="button">Lähetä tarjouspyyntö</button>
+          </div>
+          <div class="vahvistus" role="status" tabindex="-1" hidden><p class="vahva"></p><p class="tieto"></p><p>Demo, mitään ei lähetetty.</p><button class="btn" type="button">Muuta tietoja</button></div>
+        </div>
+      </div>
+      <div class="pari"><img data-src="img/kortti/ahven-ennen.webp" width="960" height="540" alt="Kylpyhuone ennen remonttia: vanhat laatat ja kaluste"><noscript><img src="img/kortti/ahven-ennen.webp" width="960" height="540" alt="Kylpyhuone ennen remonttia: vanhat laatat ja kaluste"></noscript><img data-src="img/kortti/ahven-jalkeen.webp" width="960" height="540" alt="Sama kylpyhuone remontin jälkeen" class="uusi"><noscript><img src="img/kortti/ahven-jalkeen.webp" width="960" height="540" alt="Sama kylpyhuone remontin jälkeen" class="uusi"></noscript></div>
+    </div>
+    <figcaption><span class="ohje">Kokeile tarjouspyyntöä, mitään ei lähetetä.</span>Havainnekuva, kuvitteellinen yritys</figcaption>
+  </figure>
 </section>
 <section class="sec" id="ensin" aria-labelledby="h-ensin">
   <h2 class="t2h rise" id="h-ensin">Demo ensin. Tarjous vasta sen jälkeen.</h2>
