@@ -100,6 +100,8 @@ Uusi arvioija, joka näki vain kuvat ja mittaukset (3D ohjelmistopiirrolla). Des
 
 **Korjattu omistajan luvalla ("Korjaa itsenäiset viat"):** 1–5. 3D-tuki kokeillaan ennen ensimmäistä kuvaa (CLS 0,256 → alle 0,001). Osio-otsikoiden riviväli 0,92 → 1. Siru ja Kuura tarjoavat aikoja huomisesta, kun ovet ovat jo auki, ja kiinteät pyhät puuttuvat valinnoista (liikkuvat pyhät eivät ole mukana). Kohta 6 jäi: otsikko on hyväksytty teksti, ja lyhennys vaatii omistajan valinnan.
 
+Riviväli paljasti myös vanhan mittausvian: ruudulla jo olevat kohdat mitattiin ennen kirjainten latautumista, joten Hinnat-sivun kappale odotti näkymättömänä (1440 × 900). Korjattu tiedostossa site.js. Portit ajettiin ennen tätä viimeistä korjausta: 5 läpi, 13 kaatuu kuten ennen, eikä muita uusia vikoja.
+
 **Toimintotestin tulkinta:** 9 riviä kaatuu, samat kuin ennen korjauksia. Kahdeksan johtuu testin tavasta suurentaa teksti (kerroin tulee kahdesti, eli noin 400 %), ja yksi odottaa Yhteys-sivun valikkoon viittä linkkiä, vaikka siellä on tarkoituksella neljä. Sivut eivät veny yli leveydellä 320.
 
 **Omistajan päätettävät (muuttaisivat hyväksyttyä):** etusivun tabletti sammuksissa ensinäkymässä; toinen tyhjä tabletti Yhteys-sivulla; Työprosessin kaksi viimeistä vaihetta ilman kuvaa; palvelujen selitteet kaukana otsikoista; leveä €-merkki; Hinnat-sivun ravintolakuva; esimerkkien taustatarinat.

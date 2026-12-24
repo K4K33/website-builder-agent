@@ -29,6 +29,7 @@
   // Otsikko nousee kerran; jo näkyvä on valmis heti.
   if (!d.classList.contains('static')) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-    $$('.rise').forEach(el => el.getBoundingClientRect().top < innerHeight ? el.classList.add('in') : io.observe(el));
+    const nakyvat = () => $$('.rise:not(.in)').forEach(el => el.getBoundingClientRect().top < innerHeight ? el.classList.add('in') : io.observe(el));
+    nakyvat(); document.fonts.ready.then(nakyvat); // oikeat kirjaimet siirtävät rivejä: mitataan uudelleen
   }
 })();
