@@ -173,6 +173,8 @@ Lisäksi logo väistyy pysäytetyllä etusivulla, kun otsikko vierii sen kohdalt
 
 **Ei testattu:** oikea puhelin, Safari, Firefox, sulavuus oikealla näytönohjaimella. Muita portteja ei ajettu.
 
+**Omistaja hyväksyi version** ("Uusi versio kelpaa"). Hyväksyntä koskee ilmettä, ei julkaisua.
+
 **Käyttämättä jäi (ei poistettu):** `img/alku.webp`, `img/siru-pesu-alku.webp`, `hero.js`.
 
 ## Avoinna
