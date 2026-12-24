@@ -206,7 +206,7 @@ Lisäksi logo väistyy pysäytetyllä etusivulla, kun otsikko vierii sen kohdalt
 3. **Tarjous-vaihe:** yksi valkoinen asiakirja. Edellinen sivu kutistuu riviksi, ja seuraava kasvaa vapautuvaan tilaan, joten sivut eivät voi mennä päällekkäin. Hinta tulee alareunaan. "Mitä tarvitsemme" -kohdassa otsikko ja painikerivi nousevat paikalleen näytön sisällä.
 4. **Kuuran aukiolot:** "Lounas ti–pe 11–14" etusivulla, korteissa, tabletissa ja demosivulla. Iltavuoro ja pöytävarauksen ajat on nimetty illaksi, joten varausajat 16.30–20.30 eivät ole ristiriidassa lounaan kanssa.
 
-**Verrattuna hyväksyttyyn versioon (FAIL-rivit):** layout_rules 0 → 0, nav_menu 0 → 0, details 8 → 8, composition 21 → 19, page_hierarchy 101 → 100, **typography_hierarchy 28 → 32 (heikkeni)**: tarjousasiakirjan mustat tekstit ja otsake lasketaan omiksi tekstitasoikseen. Portteja ei muutettu. axe 0 rikkomusta. CLS enintään 0,02. Ensilataus enintään 99,5 kt ja muu enintään 470,5 kt.
+**Verrattuna hyväksyttyyn versioon (FAIL-rivit):** layout_rules 0 → 0, nav_menu 0 → 0, details 8 → 8, composition 21 → 21 (yksi ajo antoi 19, kolme lopullisen version ajoa 21), page_hierarchy 101 → 100, **typography_hierarchy 28 → 32 (heikkeni)**: tarjousasiakirjan mustat tekstit ja otsake lasketaan omiksi tekstitasoikseen. Portteja ei muutettu. axe 0 rikkomusta. CLS enintään 0,02. Ensilataus enintään 99,5 kt ja muu enintään 470,5 kt.
 
 **Ei testattu:** oikea puhelin, Safari, Firefox, sulavuus oikealla näytönohjaimella.
 
