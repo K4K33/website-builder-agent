@@ -1,35 +1,36 @@
-// Yhteinen: valikko, palkin sävy, otsikoiden nousu.
+// Yhteinen: jälkilataus, seinän valo, valikko etusivun alun jälkeen, otsikoiden nousu.
 (() => {
-  const d = document.documentElement, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const d = document.documentElement, $$ = s => [...document.querySelectorAll(s)];
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches, hero = document.querySelector('.hero'), y1 = $$('.y1'), y2 = $$('.y2');
   if (rm || !('IntersectionObserver' in window)) d.classList.add('static');
 
-  const go = () => d.classList.add('ladattu'); document.readyState === 'complete' ? go() : addEventListener('load', go); // heron jälkeinen kuva vasta ensilatauksen jälkeen
+  // Vasta ensilatauksen jälkeen: heron tarkka valokuva pienen tilalle, kohtausten kuvat ja tabletin demo
+  const lataa = () => {
+    d.classList.add('ladattu');
+    $$('[data-src]').forEach(e => {
+      if (!e.getClientRects().length) return; // toisen esitystavan kuvia (liike / pysäytetty) ei haeta
+      if (e.tagName !== 'IMG') { e.src = e.dataset.src; return; }
+      const i = new Image(); i.src = e.dataset.src; i.decode().then(() => { e.src = i.src; e.removeAttribute('data-src'); }, () => {});
+    });
+  };
+  if (document.readyState === 'complete') lataa(); else addEventListener('load', () => setTimeout(lataa)); // vasta load-tapahtuman jälkeen, jotta kuvat eivät kilpaile ensilatauksen kanssa
 
-  // Valikko alle 900 px
-  const burger = $('.burger'), sheet = $('#valikko');
-  // Avattu valikko peittää ruudun: fokus valikkoon, Tab kiertää painikkeen ja linkkien välillä, Esc sulkee.
-  const setMenu = o => { sheet.hidden = !o; burger.setAttribute('aria-expanded', o); d.classList.toggle('menu-open', o); $$('main, footer, .skip').forEach(e => { e.inert = o; }); /* ruudunlukija ei pääse valikon taakse */ if (o) sheet.querySelector('a').focus(); };
-  burger.addEventListener('click', () => setMenu(sheet.hidden));
-  addEventListener('keydown', e => {
-    if (sheet.hidden) return;
-    if (e.key === 'Escape') { setMenu(false); burger.focus(); return; }
-    if (e.key !== 'Tab') return;
-    const f = [burger, ...sheet.querySelectorAll('a')], i = f.indexOf(document.activeElement);
-    const n = i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + f.length) % f.length;
-    e.preventDefault(); f[n].focus();
-  });
-  matchMedia('(min-width:900px)').addEventListener('change', e => { if (e.matches && !sheet.hidden) setMenu(false); });
+  // Sama seinä koko sivulla: valo kulkee sen yli vierityksen mukana. Vähennetyllä liikkeellä valo pysyy paikallaan.
+  const valo = () => {
+    if (hero && !d.classList.contains('liike')) d.classList.toggle('ohi', scrollY > innerHeight * .7);
+    if (rm) return;
+    const k = Math.min(1, Math.max(0, scrollY / Math.max(1, d.scrollHeight - innerHeight))), s = Math.min(1, Math.max(0, (k - .1) / .8)), v = s * s * (3 - 2 * s);
+    y1.forEach(e => { e.style.opacity = 1 - v; e.style.transform = `translate(${k * 6}%,${k * 4}%)`; });
+    y2.forEach(e => { e.style.opacity = v; e.style.transform = `translate(${(1 - k) * 6 - 3}%,${-k * 5}%)`; });
+  };
+  let odottaa = false;
+  valo(); addEventListener('resize', valo);
+  addEventListener('scroll', () => { if (odottaa) return; odottaa = true; requestAnimationFrame(() => { odottaa = false; valo(); }); }, { passive: true });
 
-  // Palkki on aina sen osion sävyinen, jonka päällä se on.
-  const bar = $('#bar'), hero = $('.hero'), yot = $$('main .night, .end + .foot');
-  const savy = () => { const y = bar.offsetHeight / 2; bar.classList.toggle('on-bone', !yot.some(e => { const r = e.getBoundingClientRect(); return r.top <= y && r.bottom > y; })); if (hero) bar.classList.toggle('lavalla', hero.getBoundingClientRect().bottom > innerHeight - 1); };
-  savy(); addEventListener('scroll', savy, { passive: true }); addEventListener('resize', savy);
-
-  // Otsikko nousee kerran; jo näkyvä on valmis heti.
+  // Tekstit ja hinnat ilmestyvät kerran ja jäävät näkyviin myös ylös vieritettäessä.
   if (!d.classList.contains('static')) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-    const nakyvat = () => $$('.rise:not(.in)').forEach(el => el.getBoundingClientRect().top < innerHeight ? el.classList.add('in') : io.observe(el));
+    const nakyvat = () => $$('.rise:not(.in),.asteikko:not(.in)').forEach(el => el.getBoundingClientRect().top < innerHeight ? el.classList.add('in') : io.observe(el));
     nakyvat(); document.fonts.ready.then(nakyvat); // oikeat kirjaimet siirtävät rivejä: mitataan uudelleen
   }
 })();

@@ -110,6 +110,25 @@ Riviväli paljasti myös vanhan mittausvian: ruudulla jo olevat kohdat mitattiin
 
 **Ei korjata:** otsikoiden vaihto näkyy kuvassa kesken 0,9 s pyyhkäisyn, joka on hyväksytty liike. Demojen jakotiedot: demot ovat noindex. Ruutunopeus 9/35 on ohjelmistopiirrosta; oikea puhelin mittaamatta.
 
+## Ei palkkimaisuutta: Tausta A, Alku B, Aika B (24.12.2026)
+Omistajan palaute ja valinnat. Aiemmat kohdat tummista ja vaaleista osioista, 3D-herosta, tablettiriveistä ja hampurilaisvalikosta ovat vanhentuneet.
+
+**Rakenne:** koko sivustolla yksi kiinteä rapattu seinä (`tools/tausta.py` → `img/yo-*.webp`), jonka valo liikkuu vierittäessä. Sisältö häipyy seinään ennen yläpalkkia. Neljä linkkiä ylhäällä 320 px asti; etusivulla ne tulevat esiin alkukohtauksen jälkeen.
+- Etusivu ja Työprosessi: `kohtaus.js` laskee kohtaukset vierityskohdasta ja seuraa niitä pehmeästi molempiin suuntiin. Ilmestymiset (`site.js`) tapahtuvat kerran.
+- Palvelut: tabletissa on oikea Ahven-demo (iframe, haetaan latauksen jälkeen). Heron linkkilista poistui, koska sama luettelo on heti alla.
+- Hinnat: asteikko 990‒3 500 €. Viiva piirtyy; luvut ovat oikein ensimmäisestä ruudusta.
+- Ilman liikettä vaiheet ovat allekkain kuvineen, kahdessa viimeisessä ei ole kuvaa.
+
+**Nimetty poikkeus (omistajan valinta "alku B"): alun kameran vetäytyminen.** Vetäytymisen aikana valokuvan ja tabletin reuna ulottuu hetken koko ruudun leveydelle. Siksi layout_rules A2 kaatuu etusivulla leveydellä 390 liikkeen kanssa. Mittauskohta vaihtelee ajosta toiseen. Porttia ei muutettu.
+
+**Tarkistettu:** layout_rules: viisi sivua läpi, etusivulla vain nimetty poikkeus (vanha sivu: 15 kovaa vaihtoa). nav_menu läpi (320, 390, 768, 1440, `--style inline`). axe 9 sivua × 2 leveyttä: 0 vikaa. Ei vaakavieritystä 320‒1920. Tabletin veto ja vieritys hiirellä, kosketuksella ja näppäimistöllä. Hinnat joka ruudulla. Sama kohtaus alas ja ylös. CLS enintään 0,0004. Ensilataus 93,4 kt, sen jälkeen enintään 182,6 kt. Sisältö näkyy ilman JavaScriptiä.
+
+**Kaatuvat portit:** page_rules (tyhjä tila, piilotetut linkit alussa, `data-hero`-merkinnät; ajo keskeytyi aikarajaan 1920 px:n kohdalla), page_hierarchy, composition, typography_hierarchy ja details (porrastettu palvelulista). Syyt: suuret vaiheotsikot, useat samankokoiset otsikot ja väljyys. Portteja ei muutettu. Riippumatonta arviota tälle versiolle ei ole tehty.
+
+**Omistajan hyväksyttävät uudet tekstit:** "Varaus tai tarjouspyyntö suoraan sivulta." ja sen kappale, "Paljonko sivu maksaa?", "Vedä kahvaa kuvassa ja vieritä sivua."
+
+**Käyttämättä jäi (ei poistettu):** `hero.js`, `nayttamo.js`, `vendor/`, `tools/leveydet.*` ja vanhat tablettikuvat.
+
 ## Avoinna
 - Oikeaa puhelinta, Safaria ja Firefoxia ei testattu.
 - Tietosuojaseloste: osoite puuttuu. Lause selaimen muistista korjattiin vastaamaan uutta sivustoa (omistaja hyväksyi 23.12.2026).
