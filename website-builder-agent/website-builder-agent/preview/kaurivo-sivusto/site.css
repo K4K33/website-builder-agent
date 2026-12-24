@@ -186,6 +186,6 @@ figcaption{margin-top:14px;font:500 16px/1.3 var(--leipa)}
   .juliste li{display:grid;grid-template-columns:minmax(0,56fr) minmax(0,34fr);column-gap:7%;align-items:end}.juliste .ala h3{padding-bottom:0}.juliste p{font-size:clamp(24px,2.1vw,34px);margin:0 0 .3em}
   .steps li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(40px,6vw,104px);align-items:center}
   .nm{font-size:clamp(72px,6.6vw,116px)}.vanha,.steps .tab{margin-top:0}
-  .faq-sec,#jalkeen,#kaarlo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(40px,6vw,104px);align-items:start}.faq{margin-top:4px}#jalkeen .lead,#kaarlo .lead{margin-top:8px}
+  .faq-sec,#jalkeen{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(40px,6vw,104px);align-items:start}.faq{margin-top:4px}#jalkeen .lead{margin-top:8px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
