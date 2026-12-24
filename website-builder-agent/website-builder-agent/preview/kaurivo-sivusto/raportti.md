@@ -127,6 +127,8 @@ Omistajan palaute ja valinnat. Aiemmat kohdat tummista ja vaaleista osioista, 3D
 
 **Omistajan hyväksymät uudet tekstit (24.12.2026):** "Varaus tai tarjouspyyntö suoraan sivulta." ja sen kappale, "Paljonko sivu maksaa?", "Vedä kahvaa kuvassa ja vieritä sivua."
 
+**Demolupaus ensinäkymään (omistajan valinta 24.12.2026, "Lisää lause A"):** "Saat ensin maksuttoman demon."
+
 **Käyttämättä jäi (ei poistettu):** `hero.js`, `nayttamo.js`, `vendor/`, `tools/leveydet.*` ja vanhat tablettikuvat.
 
 ## Riippumaton arvio uudesta ilmeestä 24.12.2026: 6,9
@@ -150,7 +152,7 @@ Uusi arvioija, kuvat ja mittaukset kuudelta sivulta (etusivu, Palvelut, Työpros
 Omistaja hyväksyi korjatun aikajanan 24.12.2026 ("Aikajana kelpaa").
 Lisäksi logo väistyy pysäytetyllä etusivulla, kun otsikko vierii sen kohdalta. Ensilataus 94,1 kt, sen jälkeen 182,6 kt (ilman liikettä 248,9 kt).
 
-**Omistajan päätettävät:** lupaus "Demo ensin" ensinäkymään; linkit näkyviin jo alussa (nyt vasta alkuvierityksen jälkeen, omistajan pyynnöstä); sama aikajana kahdella sivulla (omistajan pyynnöstä); Hinnat-sivun ravintolakuva; tekstipainotteiset alasivut; Kaarlon esittely ja kuva; logo ja demopainike puhelimen kiinteään palkkiin.
+**Omistajan päätettävät:** linkit näkyviin jo alussa (nyt vasta alkuvierityksen jälkeen, omistajan pyynnöstä); sama aikajana kahdella sivulla (omistajan pyynnöstä); Hinnat-sivun ravintolakuva; tekstipainotteiset alasivut; Kaarlon esittely ja kuva; logo ja demopainike puhelimen kiinteään palkkiin.
 
 **Ei vikoja:** etusivun "piilotettu teksti" on yläpalkin painike ennen vieritystä. Sarkain ei jää jumiin Yhteys- eikä Palvelut-sivulla (testattu).
 
