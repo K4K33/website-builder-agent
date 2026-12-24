@@ -147,6 +147,7 @@ Uusi arvioija, kuvat ja mittaukset kuudelta sivulta (etusivu, Palvelut, Työpros
 4. Pysäytetyssä versiossa Tarjouksella ja Julkaisulla on kuva olemassa olevasta aineistosta.
 5. Tabletin demossa kohdistus näkyi kolmessa neljästä tarkistetusta kohdasta; ennen/jälkeen-kuvan kehys jäi osin reunan ja kuvan alle, nyt se näkyy kokonaan.
 6. Demoilla on jakotiedot omista otsikoistaan ja kuvauksistaan (noindex säilyi). Koristekuvilla on mitat. Etusivun 72 merkin otsikkotieto jäi: hyväksytty teksti.
+Omistaja hyväksyi korjatun aikajanan 24.12.2026 ("Aikajana kelpaa").
 Lisäksi logo väistyy pysäytetyllä etusivulla, kun otsikko vierii sen kohdalta. Ensilataus 94,1 kt, sen jälkeen 182,6 kt (ilman liikettä 248,9 kt).
 
 **Omistajan päätettävät:** lupaus "Demo ensin" ensinäkymään; linkit näkyviin jo alussa (nyt vasta alkuvierityksen jälkeen, omistajan pyynnöstä); sama aikajana kahdella sivulla (omistajan pyynnöstä); Hinnat-sivun ravintolakuva; tekstipainotteiset alasivut; Kaarlon esittely ja kuva; logo ja demopainike puhelimen kiinteään palkkiin.
