@@ -125,7 +125,7 @@ Omistajan palaute ja valinnat. Aiemmat kohdat tummista ja vaaleista osioista, 3D
 
 **Kaatuvat portit:** page_rules (tyhjä tila, piilotetut linkit alussa, `data-hero`-merkinnät; ajo keskeytyi aikarajaan 1920 px:n kohdalla), page_hierarchy, composition, typography_hierarchy ja details (porrastettu palvelulista). Syyt: suuret vaiheotsikot, useat samankokoiset otsikot ja väljyys. Portteja ei muutettu. Riippumatonta arviota tälle versiolle ei ole tehty.
 
-**Omistajan hyväksyttävät uudet tekstit:** "Varaus tai tarjouspyyntö suoraan sivulta." ja sen kappale, "Paljonko sivu maksaa?", "Vedä kahvaa kuvassa ja vieritä sivua."
+**Omistajan hyväksymät uudet tekstit (24.12.2026):** "Varaus tai tarjouspyyntö suoraan sivulta." ja sen kappale, "Paljonko sivu maksaa?", "Vedä kahvaa kuvassa ja vieritä sivua."
 
 **Käyttämättä jäi (ei poistettu):** `hero.js`, `nayttamo.js`, `vendor/`, `tools/leveydet.*` ja vanhat tablettikuvat.
 
