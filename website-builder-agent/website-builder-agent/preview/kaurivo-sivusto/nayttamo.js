@@ -108,12 +108,12 @@ export async function luo(canvas, { base = '', pakota = false } = {}) {
   const tab = new THREE.Group(); scene.add(tab);
   const metalli = new THREE.MeshStandardMaterial({ color: 0x9aa0a8, metalness: 1, roughness: .26, envMapIntensity: 1.3 });
   tab.add(new THREE.Mesh(runko(W, H, T, R, .045), metalli));
-  const lasi = new THREE.Mesh(levy(W - .055, H - .055, R - .0275), new THREE.MeshPhysicalMaterial({ color: 0x020203, roughness: .07, metalness: 0, clearcoat: 1, clearcoatRoughness: .03, envMap: studio(renderer, true) }));
+  const lasi = new THREE.Mesh(levy(W - .055, H - .055, R - .0275), new THREE.MeshPhysicalMaterial({ color: 0x020203, roughness: .07, metalness: 0, envMapIntensity: .14, clearcoat: 1, clearcoatRoughness: .03, envMap: studio(renderer, true) }));
   lasi.position.z = T / 2 + .002; tab.add(lasi);
   const kamera = new THREE.Mesh(new THREE.CircleGeometry(.022, 24), new THREE.MeshStandardMaterial({ color: 0x1b2230, roughness: .2, metalness: .6 }));
   kamera.position.set(0, H / 2 - BEZEL / 2, T / 2 + .004); tab.add(kamera);
   for (const [y, l] of [[1.42, .3], [1.06, .3]]) { const n = new THREE.Mesh(runko(l, .05, .03, .024, .01), metalli); n.position.set(W / 2, y, 0); n.rotation.set(0, Math.PI / 2, Math.PI / 2, 'YXZ'); tab.add(n); } // äänenvoimakkuus
-  const nm = new THREE.ShaderMaterial({ ...NAYTTO, uniforms: { vieri: { value: 0 }, valo: { value: 0 }, ...Object.fromEntries(kuvat.map((t, i) => ['s' + i, { value: t }])) }, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+  const nm = new THREE.ShaderMaterial({ ...NAYTTO, uniforms: { vieri: { value: 0 }, valo: { value: 1 }, ...Object.fromEntries(kuvat.map((t, i) => ['s' + i, { value: t }])) }, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
   const naytto = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), nm); naytto.position.z = T / 2 + .006; tab.add(naytto); // valo lisätään lasin heijastuksen päälle
 
   const poyta = new Reflector(new THREE.PlaneGeometry(60, 60), { textureWidth: 512, textureHeight: 512, shader: POYTA, color: TAUSTA, multisample: 0 });
@@ -141,9 +141,9 @@ export async function luo(canvas, { base = '', pakota = false } = {}) {
     for (let i = 0; i < 16; i += 4) { e[i] = e[i] * s + e[i + 3] * tx; e[i + 1] = e[i + 1] * s + e[i + 3] * ty; }
     cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
 
-    const valo = vali(p, .145, .215); lasi.material.envMapIntensity = mix(1, .14, vali(p, .13, .19)); nm.uniforms.valo.value = valo; nm.uniforms.vieri.value = mix(0, PAGE - SH, vieritys(p));
+    nm.uniforms.vieri.value = mix(0, PAGE - SH, vieritys(p));
     pu.jalki.value.set(0, 0, W / 2, H / 2 * Math.abs(Math.sin(asento)) + T / 2 * Math.cos(asento)); pu.kulma.value = yaw;
-    pu.korkeus.value = Math.max(0, tab.position.y - H / 2 * Math.cos(asento) - T / 2 * Math.abs(Math.sin(asento))); pu.hehku.value = valo; pu.heijastus.value = clamp(nousu / .06); pu.haipyy.value = loppu; pu.ruutu.value = canvas.height; pu.silma.value.copy(cam.position);
+    pu.korkeus.value = Math.max(0, tab.position.y - H / 2 * Math.cos(asento) - T / 2 * Math.abs(Math.sin(asento))); pu.hehku.value = 1; pu.heijastus.value = clamp(nousu / .06); pu.haipyy.value = loppu; pu.ruutu.value = canvas.height; pu.silma.value.copy(cam.position);
     renderer.render(scene, cam);
     return { x: kehys.x + (kehys.w - bw * s) / 2, y: kehys.y + (kehys.h - bh * s) / 2, w: bw * s, h: bh * s };
   }

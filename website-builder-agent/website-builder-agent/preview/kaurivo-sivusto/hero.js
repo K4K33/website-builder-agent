@@ -29,7 +29,6 @@ function tekstiksi(p) {
   // Raja pyyhkii ylhäältä alas: sen yläpuolella on uusi teksti, alapuolella vanha. Tekstit eivät osu päällekkäin eikä kohta tyhjene.
   const raja = w => yla + (ala - yla) * w, rajat = [ala, raja(sileys(v[0], 0, 1)), raja(sileys(v[1], 1, 2)), yla];
   tekstit.forEach((t, i) => { t.style.opacity = 1; t.style.clipPath = `inset(${rajat[i + 1] + RAKO - t.offsetTop}px -24px ${t.offsetTop + t.offsetHeight - rajat[i] + RAKO}px)`; });
-  merkinta.style.opacity = sileys(p, .15, .20);
 }
 function ruutu(nyt) {
   const dt = rajaa(nyt - viime, 1, 64), /* ensimmäisen ruudun aikaleima voi olla herätystä vanhempi */ tavoite = etenema(); viime = nyt;

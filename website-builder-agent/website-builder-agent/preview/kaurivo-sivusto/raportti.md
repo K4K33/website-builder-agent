@@ -106,6 +106,8 @@ Riviväli paljasti myös vanhan mittausvian: ruudulla jo olevat kohdat mitattiin
 
 **Omistajan päätettävät (muuttaisivat hyväksyttyä):** etusivun tabletti sammuksissa ensinäkymässä; toinen tyhjä tabletti Yhteys-sivulla; Työprosessin kaksi viimeistä vaihetta ilman kuvaa; palvelujen selitteet kaukana otsikoista; leveä €-merkki; Hinnat-sivun ravintolakuva; esimerkkien taustatarinat.
 
+**Omistajan valinta tableteista ("Etusivu B, Yhteys C"):** etusivun tabletissa on demo heti (aloituskuva 9 → 17 kt, ensilataus 92,6 kt), ja nousuliike säilyi. Yhteys-sivulta poistui tyhjä tabletti; kuvatiedostot img/odottaa-* jäivät talteen käyttämättöminä. Avoin: Yhteys-sivulla on nyt kolme peräkkäistä osiota, joissa otsikko on vasemmalla ja teksti oikealla (portti composition, 3 uutta riviä, raja 2 peräkkäin).
+
 **Ei korjata:** otsikoiden vaihto näkyy kuvassa kesken 0,9 s pyyhkäisyn, joka on hyväksytty liike. Demojen jakotiedot: demot ovat noindex. Ruutunopeus 9/35 on ohjelmistopiirrosta; oikea puhelin mittaamatta.
 
 ## Avoinna
