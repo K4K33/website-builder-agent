@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>@view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}::view-transition-new(root){animation:none}::view-transition-old(root){animation:pyyhi .5s cubic-bezier(.45,0,.15,1) both;mix-blend-mode:normal;z-index:1}@keyframes pyyhi{to{clip-path:inset(100% 0 0)}}</style>
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
-<script>document.documentElement.classList.add('js');(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('xp-js')})(document.documentElement)</script>
+<script>if(self!==top)document.documentElement.classList.add('upotus');document.documentElement.classList.add('js');(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('xp-js')})(document.documentElement)</script>
 <link rel="stylesheet" href="../engine/experience/xp.css">
 <style>
 @font-face{font-family:Fraunces;src:url(../fonts/fraunces-latin-opsz-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -97,6 +97,7 @@ p,figcaption,.sum{text-wrap:balance}.ohita{position:absolute;left:-999px;top:8px
 /* osoitin: jokainen painettava vastaa; valittu ja suljettu pysyvät ennallaan */
 .btn,.bk .ch,.ps button{transition:background-color .16s,color .16s,border-color .16s,transform .16s cubic-bezier(.2,0,0,1)}.btn:active,.bk .ch:not(:disabled):active{transform:scale(.97)}
 @media(hover:hover) and (pointer:fine){.btn:hover{background:var(--role-ink);color:var(--role-base)}a:not(.btn):hover{text-decoration-thickness:3px}.bk .ch:not(:disabled):hover,.bk label:hover .ch,.ps button:hover{border-color:var(--role-ink)}.times label:hover :not(:checked)+.ch,.bk .ch[aria-pressed=false]:not(:disabled):hover,.ps button:hover{background:#34463E}}
+.upotus .fic,.upotus .ohita{display:none}.upotus .pano img{height:calc(100vh - 300px)} /* tabletin sisällä kuva täyttää näkymän */
 </style>
 </head>
 <body>
@@ -109,7 +110,7 @@ p,figcaption,.sum{text-wrap:balance}.ohita{position:absolute;left:-999px;top:8px
 <figcaption>Havainnekuva, kuvitteellinen yritys</figcaption>
 </figure>
 <div class="w info">
-<div><h1>Kuura</h1><p id="today" data-source="research:E4">Auki ti–to 16–22, pe–la 16–23</p></div>
+<div><h1>Kuura</h1><p id="today" data-source="research:E4">Auki <span style="white-space:nowrap">ti–to 16–22,</span> <span style="white-space:nowrap">pe–la 16–23</span></p></div>
 <a class="btn" href="#varaus">Varaa pöytä</a>
 </div>
 </section>
@@ -126,8 +127,8 @@ p,figcaption,.sum{text-wrap:balance}.ohita{position:absolute;left:-999px;top:8px
 </ul>
 </div>
 <div class="dish" data-source="research:E5">
-<figure data-xp="rise" style="--d:1" data-depicts="kuva: päivän keitto"><img src="../img/ai/kuura-keitto.webp" width="895" height="1120" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: juureskeitto lautasella" data-ai data-text-free data-relates="Kuuran ruokalistan päivän keitto"><figcaption>Päivän keitto</figcaption></figure>
-<figure data-xp="rise" style="--d:2" data-depicts="kuva: kauden pääruoka"><img src="../img/ai/kuura-paaruoka.webp" width="895" height="1120" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: kala ja uunijuurekset lautasella" data-ai data-text-free data-relates="Kuuran ruokalistan kauden pääruoka"><figcaption>Kauden pääruoka</figcaption></figure>
+<figure data-xp="rise" style="--d:1" data-depicts="kuva: päivän keitto"><img src="../img/kortti/kuura-keitto.webp" width="760" height="951" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: juureskeitto lautasella" data-ai data-text-free data-relates="Kuuran ruokalistan päivän keitto"><figcaption>Päivän keitto</figcaption></figure>
+<figure data-xp="rise" style="--d:2" data-depicts="kuva: kauden pääruoka"><img src="../img/kortti/kuura-paaruoka.webp" width="760" height="951" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: kala ja uunijuurekset lautasella" data-ai data-text-free data-relates="Kuuran ruokalistan kauden pääruoka"><figcaption>Kauden pääruoka</figcaption></figure>
 <p class="dcap">Havainnekuva, kuvitteellinen yritys</p>
 </div>
 </div>
@@ -137,8 +138,8 @@ p,figcaption,.sum{text-wrap:balance}.ohita{position:absolute;left:-999px;top:8px
 <div class="w tila">
 <div><h2 data-xp="rise" data-depicts="teksti: osion otsikko">Sali</h2><p data-xp="rise" data-source="research:E6" data-depicts="teksti: paikkamäärä">Salissa on 40 paikkaa.</p></div>
 <div class="pics">
-<figure data-xp="rise" style="--d:0" data-depicts="kuva: ravintolan sali"><img src="../img/ai/kuura-sali.webp" width="1376" height="768" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: ravintolan sali illalla" data-ai data-text-free data-relates="Kuuran sali, jonne pöydän varaa"></figure>
-<figure data-xp="rise" style="--d:1" data-depicts="kuva: katettu pöytä"><img src="../img/ai/kuura-kattaus.webp" width="1024" height="1024" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: katettu pöytä" data-ai data-text-free data-relates="Kuuran kattaus"></figure>
+<figure data-xp="rise" style="--d:0" data-depicts="kuva: ravintolan sali"><img src="../img/kortti/kuura-sali.webp" width="900" height="502" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: ravintolan sali illalla" data-ai data-text-free data-relates="Kuuran sali, jonne pöydän varaa"></figure>
+<figure data-xp="rise" style="--d:1" data-depicts="kuva: katettu pöytä"><img src="../img/kortti/kuura-kattaus.webp" width="760" height="760" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: katettu pöytä" data-ai data-text-free data-relates="Kuuran kattaus"></figure>
 <figcaption>Havainnekuva, kuvitteellinen yritys</figcaption>
 </div>
 </div>
@@ -189,7 +190,7 @@ var H=[null,null,'16–22','16–22','16–22','16–23','16–23'],W=['Su','Ma'
 // shortcut: vain kiinteät pyhäpäivät; pääsiäinen ja muut liikkuvat pyhät lisätään, jos demosta tehdään oikea varaus
 var PYHAT=['1.1','6.1','1.5','6.12','24.12','25.12','26.12'];function auki(d){return PYHAT.indexOf(d.getDate()+'.'+(d.getMonth()+1))<0?H[d.getDay()]:null}
 var now=new Date(),h=auki(now);
-document.getElementById('today').textContent=h?'Tänään auki '+h:'Tänään suljettu, auki ti–la';
+if(self===top)document.getElementById('today').textContent=h?'Tänään auki '+h:'Tänään suljettu, auki ti–la';
 // paljastus: panoraaman rajaus asettuu hitaasti kerran
 var pano=document.querySelector('.pano');requestAnimationFrame(function(){requestAnimationFrame(function(){pano.classList.add('on')})});
 // ajat E6: 16.30–20.30, 30 min välein (radiot toimivat myös ilman päivävalitsinta)

@@ -14,6 +14,7 @@ LOMAKE = 'https://formsubmit.co/hello@kaurivo.com'  # vastaanottaja; uusi osoite
 NAV = [('palvelut.html', 'Palvelut'), ('prosessi.html', 'Työprosessi'), ('hinnat.html', 'Hinnat'), ('yhteys.html', 'Yhteys')]
 SANA = open('parts/sanamerkki.svg').read()
 K = '<svg viewBox="28 22 428 300" aria-hidden="true" focusable="false"><path d="M106 27H211V107L106 216Z"/><path class="br" d="M30 314L324 24L454 25Z"/><path d="M208 222L293 170L452 319H296Z"/></svg>'
+SIVUT_CSS = '\n<link rel="stylesheet" href="sivut.css">'  # pienoissivujen tyylit, vain palvelut ja työprosessi
 LABEL = 'Havainnekuva, kuvitteellinen yritys'
 DEMO = 'demot/'
 SEINA = '<div class="seina" aria-hidden="true"><i class="y1"></i><i class="y2"></i></div>'
@@ -40,26 +41,44 @@ def faq(qs, need='Kävijä kysyy nämä ennen kuin pyytää demoa; vastaus sivul
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'''
 
 
-def aikajana(otsikko, levea=False):
-    """Yhden otoksen aikajana (kohtaus.js). Ilman liikettä vaiheet allekkain, kahdella ensimmäisellä kuva. levea: työprosessin otos leveällä näytöllä."""
-    MITAT = {'siru-vanha': (1932, 798), 'siru-0': (1024, 2048), 'siru-levea': (1280, 760), 'tabletti-900': (900, 1157)}
-    wh = lambda n: 'width="%d" height="%d"' % MITAT[n]
-    pari = lambda n, alt: f'<img data-src="img/{n}.webp" {wh(n)} alt="{alt}"><noscript><style>.vaihe [data-src]{{display:none}}</style><img src="img/{n}.webp" {wh(n)} alt="{alt}"></noscript>'  # haetaan latauksen jälkeen ja vain ilman liikettä
-    still = lambda c, n, alt: f'<figure{c}>{pari(n, alt)}<figcaption>{LABEL}</figcaption></figure>'
-    paperi = '<div class="paperi"><strong>Tarjous</strong><span>Salonki Siru</span><span>Etusivu<br>Palvelut ja hinnat<br>Ajanvaraus<br>Yhteystiedot</span><span>Kiinteä hinta, kirjallisena.</span></div>'
-    kuvat = [still('', 'siru-vanha', 'Kuvitteellisen kampaamon vanha sivu: sininen yläpalkki, linkkilista ja pieni teksti'), still(' class="tab"', 'tabletti-900', 'Samalle kampaamolle tehty demo: nimi ja kuva salongista'),
-             f'<figure aria-hidden="true">{paperi}<figcaption>{LABEL}</figcaption></figure>',
-             f'<figure><div class="julki"><div class="laite">{pari("siru-levea", "Valmis sivu tietokoneella")}</div><div class="laite puhelin">{pari("siru-0", "Sama sivu puhelimella")}</div></div><figcaption>{LABEL}</figcaption></figure>']
-    h = 'h2' if levea else 'h3'  # työprosessissa vaiheet tulevat suoraan sivun pääotsikon alle
-    kuva = lambda n, c='': f'<img{c} alt="" {wh(n)} data-src="img/{n}.webp">'
-    laite = lambda c, sis: f'<div class="laite {c}" data-paksu><div class="ruutu">{sis}</div></div>'
-    uusi = laite('uusi' + (' leveanaytto' if levea else ''), kuva('siru-levea' if levea else 'siru-0'))
-    esineet = laite('vanha' + (' leveanaytto' if levea else ''), kuva('siru-vanha')) + uusi + paperi  # yksi kohde vaihetta kohti; kohtaus.js asettaa ne peräkkäin syvyyteen
-    esineet += '<div class="ryhma">' + uusi + laite('puhelin', kuva('siru-0')) + (laite('tab-l', kuva('siru-0')) if levea else '') + '</div>'
+def kuva(n, w, h, alt='', c=''):
+    """Kuva, joka haetaan vasta ensilatauksen jälkeen (site.js); ilman JavaScriptiä suoraan."""
+    k = f'width="{w}" height="{h}" alt="{alt}"' + (f' class="{c}"' if c else '')
+    return f'<img data-src="img/{n}.webp" {k}><noscript><img src="img/{n}.webp" {k}></noscript>'
+
+
+def kortti(yritys, nimi, kuvaus, luokka, sisalto):
+    """Yksi kortti = pienoiskokoinen sivu. Sisältö on esimerkkisivusta demot/, ei uusia tietoja."""
+    return f'<li class="kortti">{sk(luokka, sisalto, f"{yritys}, {nimi}: {kuvaus}")}<p class="nimi">{nimi}</p></li>'
+
+
+sk = lambda luokka, sisalto, nimi='': f'<div class="sk {luokka}" ' + (f'data-demo-frame role="img" aria-label="{nimi}"' if nimi else 'data-demo-frame') + f'>{sisalto}<i class="varjo"></i></div>'
+pk = lambda n, w, h, c='': f'<span class="k {c}">{kuva("kortti/" + n, w, h)}</span>'
+
+# Remontti Ahvenen sivu osina: samat osat ovat demosivu, puhelimen sivu ja tarjouksen rivit. Tekstit demot/ahven.html.
+AHVEN = [
+    ('Etusivu', 'av av-etu', pk('ahven-jalkeen', 960, 540, 'iso') + '<b class="nm">Ahven</b><b class="o">Kylpyhuone\u00adremontit</b><span class="n">Pyydä tarjous</span>'),
+    ('Työvaiheet', 'av av-tyo', '<b class="o">Työvaiheet</b><span class="vv">' + ''.join(f'<span><b>{a}</b><i>{b}</i><span>{c}</span></span>' for a, b, c in [('Purku', '2–3 päivää', 'Vanhat pinnat puretaan ja jätteet viedään pois.'), ('Vedeneristys', '2 päivää', 'Lattia ja seinät eristetään ja annetaan kuivua.'), ('Laatoitus', '4–6 päivää', 'Lattia ja seinät laatoitetaan ja saumataan.'), ('Kalusteet', '1–2 päivää', 'Kalusteet ja hanat asennetaan, ja tila siivotaan.')]) + '</span>'),
+    ('Työnäyte', 'av av-nay', '<b class="o">Työnäyte</b>' + pk('ahven-purku', 640, 426, 'k1') + pk('ahven-vedeneristys', 400, 500, 'k2') + pk('ahven-laatat', 640, 640, 'k3')),
+    ('Tarjouspyyntö', 'av av-tar', '<b class="o">Pyydä tarjous</b><span class="kk"><span>Kylpyhuoneen koko (m²)<i></i></span><span>Toivottu aloitus<i></i></span><span>Nykytila<i class="iso-k"></i></span></span><span class="n">Lähetä tarjouspyyntö</span>'),
+]
+AHVEN_SIVU = '<div class="sivu">' + ''.join(sk(c, x) for _, c, x in AHVEN) + '</div>'
+laite = lambda c, sis, nimi: f'<div class="laite {c}" data-paksu><div class="ruutu" data-demo-frame role="img" aria-label="{nimi}">{sis}</div></div>'
+
+
+def aikajana(otsikko):
+    """Yhden otoksen aikajana (vain työprosessi). Esineet ovat vaiheiden kuvina; kohtaus.js siirtää ne yhteen tilaan. Ilman liikettä ne näkyvät vaiheiden vieressä."""
+    vanha = '<div class="av-vanha"><b class="t">Remontti Ahven</b><span class="a">Kylpyhuoneremontit</span><span class="l"><u>Etusivu</u><u>Palvelut</u><u>Kuvia</u><u>Linkit</u><u>Vieraskirja</u><u>Yhteystiedot</u></span><span class="s"><b>Tervetuloa kotisivuillemme!</b><span>Purku, vedeneristys, laatoitus ja kalusteet.</span><span>Toiminta-alue: Kaupunki ja lähikunnat</span><em>Parhaiten toimii 1024 x 768 -resoluutiolla.</em></span></div>'
+    levea = '<div class="av av-lev">' + pk('ahven-jalkeen', 960, 540) + '<span class="yla"><b>Ahven</b><span>Työvaiheet</span><span>Työnäyte</span><span>Tarjous</span></span><b class="o">Kylpyhuone\u00adremontit</b><span class="n">Pyydä tarjous</span></div>'
+    rivit = ''.join(f'<li>{sk(c, x, "Remontti Ahvenen esimerkkisivu: " + n)}<span>{n}</span></li>' for n, c, x in AHVEN)
+    esineet = [laite('levea-l vanha', vanha, 'Kuvitteellisen remonttiyrityksen vanha sivu: sininen yläpalkki, linkkilista ja pieni teksti'),
+               laite('tabu', AHVEN_SIVU, 'Samalle yritykselle tehty demo: kylpyhuoneen kuva, nimi ja tarjouspyyntö'),
+               f'<div class="tarjous"><ul>{rivit}</ul><strong>Kiinteä hinta, kirjallisena</strong></div>',
+               '<div class="ryhma">' + laite('levea-l', levea, 'Valmis sivu tietokoneella') + laite('puhelin', AHVEN_SIVU, 'Sama sivu puhelimella') + '</div>']
     return f'''<section class="aika" id="vaiheet" aria-label="{otsikko}">
-  <div class="otos lava{' levea' if levea else ''}" data-otos="{'levea' if levea else 'tabletti'}">
-    <div class="esineet" aria-hidden="true">{esineet}</div>
-    <ol class="vaiheet">{''.join(f'<li class="vaihe"><div><{h}>{n}</{h}><p>{t}</p></div>{k}</li>' for (n, t), k in zip(VAIHEET, kuvat))}</ol>
+  <div class="otos lava">
+    <div class="esineet"></div>
+    <ol class="vaiheet">{''.join(f'<li class="vaihe"><div><h2>{n}</h2><p>{t}</p></div><figure>{k}<figcaption>{LABEL}</figcaption></figure></li>' for (n, t), k in zip(VAIHEET, esineet))}</ol>
     <div class="rata" aria-hidden="true"><i></i>{''.join(f'<span>{n}</span>' for n, _ in VAIHEET)}</div>
     <p class="merkinta">{LABEL}</p>
   </div>
@@ -118,6 +137,11 @@ def phero(kind, inner, attrs=''):
 
 
 # ---------------- etusivu ----------------
+def valinnat(otsikko, nimi, vaihdot, oletus):
+    """Valintarivi: tavalliset valintanapit, toimivat näppäimistöllä ja kosketuksella."""
+    return f'<fieldset><legend>{otsikko}</legend><div>' + ''.join(f'<label><input type="radio" name="{nimi}" value="{t}"{" checked" if i == oletus else ""} aria-label="{a}"><span>{t}</span></label>' for i, (t, a) in enumerate(vaihdot)) + '</div></fieldset>'
+
+
 page('index.html', 'Kaurivo – verkkosivut ravintoloille, kampaamoille ja remonttiyrityksille',
      'Kaurivo tekee yrityksellesi ilmaisen demon omista palveluistasi, väreistäsi ja kuvistasi. Näet uuden sivun ennen kuin päätät.',
      open('parts/hero.html', encoding='utf-8').read() + f'''
@@ -125,40 +149,54 @@ page('index.html', 'Kaurivo – verkkosivut ravintoloille, kampaamoille ja remon
   <h2 class="t2h rise" id="h-mita">Varaus tai tarjouspyyntö suoraan sivulta.</h2>
   <p class="lead rise">Ravintolan asiakas varaa pöydän, kampaamon asiakas ajan ja remontin tilaaja pyytää tarjouksen. Voit kokeilla oman sivusi toimintoa jo demossa.</p>
 </section>
+<section class="sec kuura" id="kuura" aria-labelledby="h-kuura">
+  <figure class="nakyma"><div>{kuva("ai/kuura-sali", 1376, 768, "Ravintolan sali talvi-iltana: katetut pöydät ja palavat kynttilät")}</div><figcaption>{LABEL}</figcaption></figure>
+  <div class="esi"><h2 class="nimi-k" id="h-kuura">Ravintola Kuura</h2><p class="lead">Kokeile pöytävarausta: valitse päivä, seurue ja aika.</p></div>
+  <div class="koe" data-koe="varaus">
+    {valinnat("Päivä", "pv", [("Ti", "Tiistai"), ("Ke", "Keskiviikko"), ("To", "Torstai"), ("Pe", "Perjantai"), ("La", "Lauantai")], 3)}
+    {valinnat("Seurue", "hlo", [(str(n), f"{n} henkeä" if n > 1 else "1 henkilö") for n in range(1, 7)], 1)}
+    {valinnat("Aika", "aika", [(a, "klo " + a) for a in ("16.30", "17.30", "18.30", "19.30", "20.30")], 2)}
+    <div class="laheta"><button class="btn" type="button">Varaa pöytä</button><p role="status">Tietoja ei lähetetä.</p></div>
+  </div>
+</section>
+<section class="sec ahven" id="ahven" aria-labelledby="h-ahven">
+  <figure class="pari"><div>{kuva("kortti/ahven-ennen", 960, 540, "Kylpyhuone ennen remonttia: vanhat laatat ja kaluste")}{kuva("kortti/ahven-jalkeen", 960, 540, "Sama kylpyhuone remontin jälkeen", "uusi")}</div><figcaption>{LABEL}</figcaption></figure>
+  <div class="esi"><h2 class="nimi-a" id="h-ahven">Remontti Ahven</h2><p class="lead">Kokeile tarjouspyyntöä: kerro koko, aloitus ja nykytila.</p>
+  <div class="koe" data-koe="tarjous">
+    <label class="koko"><span>Kylpyhuoneen koko</span><output>6 m²</output><input type="range" min="2" max="15" value="6" aria-label="Kylpyhuoneen koko neliömetreinä"></label>
+    <label><span>Toivottu aloitus</span><select>{"".join(f"<option>{k}</option>" for k in "Tammikuu Helmikuu Maaliskuu Huhtikuu Toukokuu Kesäkuu Heinäkuu Elokuu Syyskuu Lokakuu Marraskuu Joulukuu".split())}</select></label>
+    <label><span>Nykytila</span><input type="text" autocomplete="off" placeholder="Mitä on jo uusittu?"></label>
+    <div class="laheta"><button class="btn" type="button">Lähetä tarjouspyyntö</button><p role="status">Tietoja ei lähetetä.</p></div>
+  </div></div>
+</section>
 <section class="sec" id="ensin" aria-labelledby="h-ensin">
   <h2 class="t2h rise" id="h-ensin">Demo ensin. Tarjous vasta sen jälkeen.</h2>
   <p class="lead rise">Demo on maksuton eikä sido sinua mihinkään. Kiinteän tarjouksen saat, kun olet nähnyt demon.</p>
   <p class="acts"><a class="go" href="prosessi.html">Näin työ etenee</a></p>
 </section>
-{aikajana('Työn vaiheet')}
-<section class="sec end" id="aloita" aria-labelledby="h-aloita">
-  <h2 class="t2h rise" id="h-aloita">Pyydä oma demo.</h2>
-  <p class="lead rise">Kolme tärkeintä palveluasi riittää alkuun.</p>
-  <p><a class="btn" href="yhteys.html">Pyydä demo</a></p>
+<section class="loppu" id="aloita" aria-labelledby="h-aloita">
+  <div class="lava">
+    <div class="tyhja" aria-hidden="true"><div>{kuva("odottaa-1100", 1100, 982)}<span class="naytto"><b>Sinun yrityksesi</b></span></div></div>
+    <div class="lt">
+      <h2 class="t2h" id="h-aloita">Pyydä oma demo.</h2>
+      <p class="lead">Kolme tärkeintä palveluasi riittää alkuun.</p>
+      <p><a class="btn" href="yhteys.html">Pyydä demo</a></p>
+    </div>
+  </div>
 </section>''',
      extra_head='\n<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>' + open('parts/hero-head.html', encoding='utf-8').read(),
      scripts='<script src="site.js" defer></script>\n<script src="kohtaus.js" defer onerror="document.documentElement.classList.remove(\'liike\')"></script>')
 
-def siru(nimi, kuvaus, luokka, sisalto):
-    """Yksi kortti = pienoiskokoinen Salonki Sirun sivu. Sisältö esimerkkisivusta demot/siru.html, ei uusia tietoja."""
-    return f'<li class="kortti"><div class="sk {luokka}" data-demo-frame role="img" aria-label="Salonki Siru, {nimi}: {kuvaus}">{sisalto}<i class="varjo"></i></div><p class="nimi">{nimi}</p></li>'
-
-
-def pienkuva(n, w, h, c=''):
-    k = f'width="{w}" height="{h}" alt=""'
-    return f'<span class="k {c}"><img data-src="img/kortti/siru-{n}.webp" {k}><noscript><img src="img/kortti/siru-{n}.webp" {k}></noscript></span>'
-
-
-SIRU_YLA = lambda ajan='': f'<span class="yla"><b>Siru</b><span>Palvelut</span>{ajan}<span>Yhteystiedot</span></span>'
-SIRU_RIVI = lambda n, w, h, nimi, tieto: f'<span class="r">{pienkuva(n, w, h)}<span><b>{nimi}</b>{tieto}</span></span>'
+KU = lambda nimi, kuvaus, luokka, sisalto: kortti('Ravintola Kuura', nimi, kuvaus, 'ku ' + luokka, sisalto)
+KU_YLA = '<span class="yla"><b>Kuura</b><span>Ruokalista</span><span>Varaa pöytä</span></span>'
 YRITYSSIVU = [
-    siru('Etusivu', 'nimi, iso kuva pesupaikasta ja aukioloajat', 'sk-etu', SIRU_YLA() + '<b class="o">Salonki Siru</b>' + pienkuva('pesu', 840, 560, 'kaari') + '<span class="ala"><span>Auki ti–pe 10–18,<br>la 9–15</span><span class="n">Palvelut ja hinnat</span></span>'),
-    siru('Palvelut ja hinnat', 'leikkaus 59 €, värjäys 95 € ja hoitokäsittely 45 €, esimerkkihinnat', 'sk-hin', SIRU_YLA() + '<b class="o">Palvelut ja hinnat</b><span class="e">Esimerkkihinnat</span>' + SIRU_RIVI('tuoli', 400, 497, 'Leikkaus', '<span>noin 45 min</span><em>59 €</em>') + SIRU_RIVI('varit', 840, 560, 'Värjäys', '<span>noin 2 h</span><em>95 €</em>') + SIRU_RIVI('pesu', 840, 560, 'Hoitokäsittely', '<span>noin 30 min</span><em>45 €</em>')),
-    siru('Yhteystiedot', 'kuva salongista, osoite ja aukioloajat', 'sk-yht', pienkuva('tila', 900, 502, 'iso') + '<b class="o">Yhteystiedot</b><span class="ajat"><span>Ti–pe</span><b>10–18</b><span>La</span><b>9–15</b><span>Su–ma</span><b>suljettu</b></span><span>Esimerkkikatu 1, 00100 Kaupunki</span>'),
+    KU('Etusivu', 'nimi, iso kuva salista ja aukioloajat', 'ku-etu', pk('kuura-sali', 900, 502, 'iso') + '<b class="o">Kuura</b><span class="au">Auki ti–to 16–22,<br>pe–la 16–23</span><span class="n">Varaa pöytä</span>'),
+    KU('Ruokalista ja hinnat', 'ruisleipä ja voi 6 €, päivän keitto 14 €, kauden pääruoka 29 € ja jälkiruoka 11 €, esimerkkihinnat', 'ku-ruo', KU_YLA + '<b class="o">Talven ruokalista</b>' + pk('kuura-paaruoka', 760, 951, 'an') + '<span class="rr">' + ''.join(f'<b>{a}</b><em>{h} €</em>' for a, h in [('Ruisleipä ja voi', 6), ('Päivän keitto', 14), ('Kauden pääruoka', 29), ('Jälkiruoka', 11)]) + '</span><span class="e">Esimerkkihinnat</span>'),
+    KU('Yhteystiedot ja aukioloajat', 'kuva sisäänkäynnistä, aukioloajat ja osoite', 'ku-yht', pk('kuura-sisaankaynti', 840, 560, 'iso') + '<b class="o">Aukiolo ja sijainti</b><span class="ajat"><span>Ti–to</span><b>16–22</b><span>Pe–la</span><b>16–23</b><span>Su–ma</span><b>suljettu</b></span><span class="os">Esimerkkikatu 1, 00100 Kaupunki</span>'),
 ]
 LAAJEMPI = [
-    siru('Ajanvaraus', 'palvelun, päivän ja kellonajan valinta', 'sk-var', pienkuva('peili', 760, 951, 'iso') + '<b class="o">Varaa aika</b><span class="v"><i class="on">Leikkaus</i><i>Värjäys</i><i>Hoitokäsittely</i></span><span class="v"><i>Ti</i><i class="on">Ke</i><i>To</i><i>Pe</i><i>La</i></span><span class="v"><i>10.00</i><i class="on">11.30</i><i>13.00</i><i>15.30</i></span><span class="n">Varaa aika</span>'),
-    siru('Värjäys', 'kuva väreistä, kesto noin 2 h ja esimerkkihinta 95 €', 'sk-vari', pienkuva('varit', 840, 560, 'iso') + '<b class="o">Värjäys</b><span>Kestoväri tai raidat; sävy sovitaan ensin.</span><span class="tieto"><b>noin 2 h</b><b>95 €</b><span>esimerkkihinta</span></span><span class="n">Varaa tämä</span>'),
+    KU('Pöytävaraus', 'päivän, seurueen ja kellonajan valinta', 'ku-var', pk('kuura-kattaus', 760, 760, 'iso') + '<b class="o">Varaa pöytä</b><span class="v"><i>Ti</i><i>Ke</i><i>To</i><i class="on">Pe</i><i>La</i></span><span class="v"><i>1</i><i class="on">2</i><i>3</i><i>4</i><i>5</i><i>6</i></span><span class="v"><i>17.30</i><i class="on">18.30</i><i>19.30</i></span><span class="n">Varaa pöytä</span>'),
+    KU('Lounas', 'kuva keitosta ja leivästä, päivän keitto 14 €, esimerkkihinta', 'ku-lou', pk('kuura-keitto', 760, 951, 'iso') + '<b class="o">Lounas</b><span class="rr"><b>Päivän keitto</b><em>14 €</em></span><span class="tk">Vaihtuva talvikeitto juureksista.</span><span class="e">Esimerkkihinta</span>'),
 ]
 PAKETIT = [('yrityssivu', 'Yrityssivu', 'Etusivu, palvelut, yhteystiedot ja kuvasi.', YRITYSSIVU), ('laajempi', 'Laajempi sivusto', '4\u2060‒\u20608 sivua ja esimerkiksi ajanvaraus tai tarjouspyyntö.', LAAJEMPI)]
 
@@ -169,8 +207,8 @@ page('palvelut.html', 'Palvelut – Kaurivo', 'Kaurivo suunnittelee, kirjoittaa 
     <p class="lead">Suunnittelemme, kirjoitamme ja rakennamme pienen yrityksen sivut sen omista palveluista.</p>
   </div>
   <figure class="kokeile">
-    <div class="laite"><div class="ruutu"><iframe title="Remonttiyritys Ahvenen esimerkkisivu: kylpyhuone ennen ja jälkeen" data-src="''' + DEMO + '''ahven.html"></iframe><noscript><iframe title="Remonttiyritys Ahvenen esimerkkisivu" src="''' + DEMO + '''ahven.html"></iframe></noscript></div></div>
-    <figcaption><span class="ohje">Vedä kahvaa kuvassa ja vieritä sivua.</span>''' + LABEL + '''</figcaption>
+    <div class="laite"><div class="ruutu"><iframe title="Ravintola Kuuran esimerkkisivu: ruokalista, sali ja pöytävaraus" data-src="''' + DEMO + '''kuura.html"></iframe><noscript><iframe title="Ravintola Kuuran esimerkkisivu" src="''' + DEMO + '''kuura.html"></iframe></noscript></div></div>
+    <figcaption><span class="ohje">Vieritä sivua ja kokeile pöytävarausta.</span>''' + LABEL + '''</figcaption>
   </figure>''') + f'''
 <section class="sec" id="vertailu" aria-labelledby="h-vertailu">
   <h2 class="t2h rise" id="h-vertailu">Mikä näistä sopii sinulle?</h2>
@@ -194,7 +232,7 @@ page('palvelut.html', 'Palvelut – Kaurivo', 'Kaurivo suunnittelee, kirjoittaa 
     ('Mikä ero on yrityssivulla ja laajemmalla sivustolla?', 'Yrityssivussa on etusivu, palvelut, yhteystiedot ja kuvasi. Laajemmassa sivustossa on 4‒8 sivua ja esimerkiksi ajanvaraus tai tarjouspyyntö. Omat kuvasi kuuluvat molempiin.'),
     ('Säilyvätkö nimi ja värit, jos uudistatte vanhan sivun?', 'Säilyvät. Uudistuksessa nimi ja värit pysyvät, ja kaikki muu tehdään uudelleen.'),
     ('Mitä ylläpito tarkoittaa?', 'Muutamme sivua, kun palvelusi, hintasi tai aukioloaikasi muuttuvat.'),
-], need='Palveluvalinta herättää kysymyksiä sivujen määrästä, uudistuksesta ja ylläpidosta ennen demopyyntöä.'), cur='palvelut.html', extra_head=open('parts/hero-head.html', encoding='utf-8').read(),
+], need='Palveluvalinta herättää kysymyksiä sivujen määrästä, uudistuksesta ja ylläpidosta ennen demopyyntöä.'), cur='palvelut.html', extra_head=SIVUT_CSS + open('parts/hero-head.html', encoding='utf-8').read(),
      scripts='<script src="site.js" defer></script>\n<script src="kohtaus.js" defer onerror="document.documentElement.classList.remove(\'liike\')"></script>')
 
 # ---------------- työprosessi ----------------
@@ -203,15 +241,20 @@ page('prosessi.html', 'Työprosessi – Kaurivo', 'Demo ensin, päätös sitten.
     <h1 class="t1h" id="h-alku">Demo ensin. Päätös sitten.</h1>
     <p class="lead">Demo on ilmainen, ja kirjallinen tarjous tulee vasta sen jälkeen.</p>
   </div>''') + f'''
-{aikajana('Vanhasta sivusta uuteen', levea=True)}
-<section class="sec need" id="tarvitsemme" aria-labelledby="h-tarvitsemme">
-  <h2 class="t2h rise" id="h-tarvitsemme">Mitä tarvitsemme sinulta.</h2>
-  <dl class="need-l rise-list">
-    <div><dt>Kuvat</dt><dd>Yrityksestä, töistä ja tiloista.</dd></div>
-    <div><dt>Tekstit</dt><dd>Palvelusi omin sanoin. Muistiinpanot riittävät alkuun.</dd></div>
-    <div><dt>Yhteystiedot</dt><dd>Sähköposti, puhelin ja osoite.</dd></div>
-    <div><dt>Verkkotunnus</dt><dd>Omissa nimissäsi. Kulut näet <a href="hinnat.html#ehdot">hintasivulta</a>.</dd></div>
-  </dl>
+{aikajana('Vanhasta sivusta uuteen')}
+<section class="kokoa" id="tarvitsemme" aria-labelledby="h-tarvitsemme">
+  <div class="lava">
+    <h2 class="t2h" id="h-tarvitsemme">Mitä tarvitsemme sinulta.</h2>
+    <dl class="need-l">
+      <div><dt>Kuvat</dt><dd>Yrityksestä, töistä ja tiloista.</dd></div>
+      <div><dt>Tekstit</dt><dd>Palvelusi omin sanoin. Muistiinpanot riittävät alkuun.</dd></div>
+      <div><dt>Yhteystiedot</dt><dd>Sähköposti, puhelin ja osoite.</dd></div>
+      <div><dt>Verkkotunnus</dt><dd>Omissa nimissäsi. Kulut näet <a href="hinnat.html#ehdot">hintasivulta</a>.</dd></div>
+    </dl>
+    <figure><div class="laite tabu" data-paksu><div class="ruutu" data-demo-frame role="img" aria-label="Tabletti, jonka näytölle kuva, tekstit, yhteystiedot ja verkkotunnus kokoontuvat valmiiksi sivuksi"><div class="av av-koo">
+      <span class="pala p1">{pk("ahven-laatat", 640, 640)}</span><span class="pala p2"><b>Laatoitus</b><span>Lattia ja seinät laatoitetaan ja saumataan.</span></span><span class="pala p3"><b>Pyydä tarjous</b><span>Kaupunki ja lähikunnat</span></span><span class="pala p4">yritys.fi</span>
+    </div></div></div><figcaption>{LABEL}</figcaption></figure>
+  </div>
 </section>
 ''' + faq([
     ('Maksaako demo jotain?', 'Ei. Demo on maksuton eikä sido sinua mihinkään.'),
@@ -222,7 +265,7 @@ page('prosessi.html', 'Työprosessi – Kaurivo', 'Demo ensin, päätös sitten.
   <h2 class="t2h rise" id="h-sitoumus">Demo ei sido sinua mihinkään.</h2>
   <p><a class="btn" href="yhteys.html">Pyydä demo</a></p>
 </section>
-''', cur='prosessi.html', extra_head=open('parts/hero-head.html', encoding='utf-8').read(),
+''', cur='prosessi.html', extra_head=SIVUT_CSS + open('parts/hero-head.html', encoding='utf-8').read(),
      scripts='<script src="site.js" defer></script>\n<script src="kohtaus.js" defer onerror="document.documentElement.classList.remove(\'liike\')"></script>')
 
 # ---------------- hinnat ----------------

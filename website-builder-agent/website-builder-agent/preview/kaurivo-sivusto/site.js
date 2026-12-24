@@ -19,6 +19,13 @@
   };
   if (document.readyState === 'complete') lataa(); else addEventListener('load', () => setTimeout(lataa)); // vasta load-tapahtuman jälkeen, jotta kuvat eivät kilpaile ensilatauksen kanssa
 
+  // Etusivun kokeilut: valinnat pysyvät tällä sivulla, mitään ei lähetetä eikä tallenneta.
+  $$('.koe').forEach(k => {
+    const q = s => k.querySelector(s), arvo = n => q(`[name=${n}]:checked`), tila = q('[role=status]'), koko = q('[type=range]');
+    k.addEventListener('input', () => { tila.textContent = 'Tietoja ei lähetetä.'; if (koko) q('output').textContent = koko.value + ' m²'; else document.querySelector('.nakyma>div').style.filter = `brightness(${1.42 - (parseFloat(arvo('aika').value) - 16) * .17})`; }); // myöhempi aika, hämärämpi sali
+    q('.btn').addEventListener('click', () => { tila.textContent = (koko ? `Kylpyhuone ${koko.value} m², aloitus: ${q('select').value.toLowerCase()}.` : `${arvo('pv').getAttribute('aria-label')} klo ${arvo('aika').value}, ${arvo('hlo').getAttribute('aria-label')}.`) + ' Esimerkki, tietoja ei lähetetty.'; });
+  });
+
   // Sama seinä koko sivulla: valo kulkee sen yli vierityksen mukana. Vähennetyllä liikkeellä valo pysyy paikallaan.
   const valo = () => {
     if (hero && !d.classList.contains('liike')) { const k = scrollY / innerHeight; d.classList.toggle('ohi', k > .7); d.classList.toggle('vetaytyy', k > .2 && k <= .7); } // logo väistyy, kun otsikko vierii sen kohdalta
