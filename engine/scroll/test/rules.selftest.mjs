@@ -14,6 +14,7 @@ const fails = r => r.stdout.split('\n').filter(l => l.startsWith('FAIL'));
 const g = node('./layout_rules.test.mjs', [L + 'good.html', 'good.html']);
 say(g.status === 0, `layout good.html passes A1-A4 at 390 and 1440${g.status ? '\n' + fails(g).join('\n') : ''}`);
 for (const a of ['A1', 'A2', 'A3', 'A4']) { const r = node('./layout_rules.test.mjs', [L + 'good.html', `bad-${a}.html`, '--only', a]); const hit = fails(r).filter(l => l.includes(` ${a}:`)); say(r.status === 1 && hit.length > 0, `bad-${a}.html fails ${a}${hit[0] ? ': ' + hit[0].slice(6, 160) : ' (did not fail)'}`); }
+for (const [f, a] of [['A2-one', 'A2'], ['A2-picture', 'A2'], ['A2b', 'A2b'], ['A2c', 'A2c']]) { const r = node('./layout_rules.test.mjs', [L + 'good.html', `bad-${f}.html`, '--only', 'A2']); const own = fails(r), hit = own.filter(l => l.includes(` ${a}:`)); say(hit.length > 0 && hit.length === own.length, `bad-${f}.html fails only ${a}${hit[0] ? ': ' + hit[0].slice(6, 160) : ' (did not fail)'}`); }
 const a5 = node('./layout_rules.test.mjs', [L + 'good.html', 'bad-A5-1.html', 'bad-A5-2.html', 'bad-A5-3.html', '--only', 'A5', '--widths', '1440']);
 say(a5.status === 1 && fails(a5).some(l => l.includes('A5:')), 'bad-A5 (same demo on 3 pages) fails A5');
 const ok = node('./design_notes.test.mjs', [N + 'good/site/index.html', 'index.html']);

@@ -3,8 +3,11 @@
 // Pages are measured with reduced motion (everything shown, nothing mid-animation).
 //  A1 at most 3 consecutive sibling rows separated by horizontal lines (border or hr); UKK (details/summary,
 //     sections marked practical in sections.json) and forms are the exception
-//  A2 at most one hard background switch per page: two vertically adjacent full-width bands with solid colours
-//     whose contrast ratio is >= 3 (a gradient band or a photo between them makes the change soft)
+//  A2 no bands (owner 24.12.2026): measured from the picture a visitor sees, not from CSS. The whole page is photographed
+//     screen by screen (half a screen at a time), with reduced motion and with motion:
+//     A2 no hard background change anywhere (>= 85 % of the width and both margins change by >= 5 L* within 4 px and stays changed);
+//     A2b dark and light do not alternate (the page may turn from dark to light, or back, at most once);
+//     A2c the bar is not a strip of its own (no such edge at the bar's lower edge)
 //  A3 text contrast against its background: body text (< 24 px) >= 7:1 on a dark background, >= 4.5:1 on a light one;
 //     large text >= 4.5:1 (opacity of the text and its ancestors counts); no faded text: colour alpha x opacity
 //     under 0.9 (the page's text colour made pale) fails at any ratio
@@ -52,7 +55,7 @@ const measure = PRACTICAL => {
   const ratio = (a, b) => { const x = L(a), y = L(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
   const mix = (fg, a, bg) => fg.map((v, i) => v * a + bg[i] * (1 - a));
   const practical = e => e.closest('details,form,fieldset') || e.closest(PRACTICAL.map(c => `[data-section="${c}"]`).join(',') || 'x-none');
-  const out = { rows: [], switches: [], contrast: [], small: [], media: [] };
+  const out = { rows: [], contrast: [], small: [], media: [] };
 
   // A1: runs of siblings separated by horizontal lines
   const lined = e => { const cs = getComputedStyle(e); const w = s => parseFloat(cs[`border${s}Width`]) >= .5 && cs[`border${s}Style`] !== 'none' && parse(cs[`border${s}Color`])?.a > .05; return w('Top') || w('Bottom'); };
@@ -63,27 +66,6 @@ const measure = PRACTICAL => {
     for (const k of kids) { if (k.tagName === 'HR' || lined(k)) { run += k.tagName === 'HR' ? 0 : 1; best = Math.max(best, run); } else run = 0; }
     const hrs = kids.filter(k => k.tagName === 'HR').length; if (hrs >= 3) best = Math.max(best, hrs + 1);
     if (best > 3) out.rows.push(`${where(p)} (${best} rows)`);
-  }
-  // A2: full-width bands at the page's centre line, deepest band wins
-  const W = innerWidth, sy = scrollY, bands = [];
-  for (const e of document.querySelectorAll('body, body *')) {
-    const cs = getComputedStyle(e); if (cs.position === 'fixed' || cs.position === 'sticky' && e.closest('[role=banner],header') ) continue;
-    const r = e.getBoundingClientRect(); if (r.width < W * .9 || r.height < 40 || !shown(e)) continue;
-    const c = parse(cs.backgroundColor), img = cs.backgroundImage;
-    const kind = img.includes('gradient') ? 'soft' : img.includes('url(') || e.matches('img,picture,video,canvas') || (e.querySelector(':scope > img,:scope > picture,:scope > video') && e.querySelector(':scope > img,:scope > picture,:scope > video').getBoundingClientRect().width >= W * .9) ? 'soft' : c && c.a > .5 ? 'solid' : null;
-    if (!kind) continue;
-    let depth = 0; for (let a = e; a; a = a.parentElement) depth++;
-    bands.push({ top: r.top + sy, bottom: r.bottom + sy, depth, kind, rgb: c?.rgb, el: where(e) });
-  }
-  const H = document.documentElement.scrollHeight, segs = [];
-  for (let y = 0; y < H; y += 8) {
-    const b = bands.filter(b => b.top <= y && b.bottom > y).sort((a, b) => b.depth - a.depth)[0]; if (!b) continue;
-    const last = segs[segs.length - 1];
-    if (!last || last.b !== b) segs.push({ b, y });
-  }
-  for (let i = 1; i < segs.length; i++) {
-    const a = segs[i - 1].b, b = segs[i].b;
-    if (a.kind === 'solid' && b.kind === 'solid' && ratio(a.rgb, b.rgb) >= 3) out.switches.push(`${a.el} -> ${b.el} at ${segs[i].y}px (${ratio(a.rgb, b.rgb).toFixed(1)}:1)`);
   }
   // A3 + A4: every shown element with its own text
   const ownText = e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 1);
@@ -119,8 +101,41 @@ const measure = PRACTICAL => {
   return out;
 };
 
+// A2: runs in a blank page; takes one screenshot, returns the hard full-width edges and the tone of the background
+const bandsIn = async src => {
+  const im = new Image(); im.src = src; await im.decode();
+  const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0);
+  const { data } = g.getImageData(0, 0, c.width, c.height), W = c.width, H = c.height, N = 64, lin = new Float32Array(256).map((_, v) => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
+  const rows = Array.from({ length: H }, (_, y) => { const r = new Float32Array(N); for (let i = 0; i < N; i++) { const x0 = Math.floor(i * W / N), x1 = Math.floor((i + 1) * W / N); let s = 0; for (let x = x0; x < x1; x++) { const o = (y * W + x) * 4; s += .2126 * lin[data[o]] + .7152 * lin[data[o + 1]] + .0722 * lin[data[o + 2]]; } const Y = s / (x1 - x0); r[i] = Y > .008856 ? 116 * Math.cbrt(Y) - 16 : 903.3 * Y; } return r; });
+  const mean = (a, b, i) => { let s = 0; for (let y = a; y < b; y++) s += rows[y][i]; return s / (b - a); };
+  const share = (a, b, c, d) => { let up = 0, down = 0, side = 0, sum = 0; for (let i = 0; i < N; i++) { const v = mean(c, d, i) - mean(a, b, i); if (v >= 5) up++; if (v <= -5) down++; if (!i || i === N - 1) side += v >= 5 ? 1 : v <= -5 ? -1 : 0; sum += v; } return [Math.abs(side) === 2 ? Math.max(up, down) / N : 0, sum / N]; }; // both page margins must change too: a picture inside the margins is content, not a band
+  const edges = [];
+  for (let y = 12; y < H - 12; y++) {
+    if (share(y - 3, y - 2, y + 2, y + 3)[0] < .85) continue;
+    const [f, d] = share(y - 12, y - 4, y + 4, y + 12); if (f < .85) continue; // a thin line comes back, a band stays
+    const last = edges[edges.length - 1]; if (last && y - last.y < 16) { if (Math.abs(d) > Math.abs(last.d)) Object.assign(last, { y, d }); } else edges.push({ y, d });
+  }
+  // the page margins show the background
+  const tone = []; for (let y = 0; y < H; y += 8) { const a = rows[y][0], b = rows[y][N - 1]; tone.push(a < 35 && b < 35 ? 'dark' : a > 65 && b > 65 ? 'light' : ''); }
+  return { edges, tone };
+};
+async function bands(page, eye) {
+  const vh = page.viewportSize().height, cw = await page.evaluate(() => document.documentElement.clientWidth) /* without the scrollbar */, H = await page.evaluate(() => document.documentElement.scrollHeight), edges = [], strip = [], tones = [];
+  const bar = await page.evaluate(() => { const b = document.querySelector('header[role=banner],[role=banner],body > header'); return b && ['fixed', 'sticky'].includes(getComputedStyle(b).position) ? Math.round(b.getBoundingClientRect().bottom) : 0; });
+  for (let y = 0; ; y = Math.min(y + vh / 2, H - vh)) {
+    await page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y); await page.waitForTimeout(60);
+    const r = await eye.evaluate(bandsIn, 'data:image/png;base64,' + (await page.screenshot({ clip: { x: 0, y: 0, width: cw, height: vh } })).toString('base64'));
+    for (const e of r.edges) if (bar && y > 0 && Math.abs(e.y - bar) <= 6) strip.push(Math.round(y)); else if (!(bar && e.y < bar) && !edges.some(o => Math.abs(o.at - y - e.y) < 24)) edges.push({ at: Math.round(y + e.y), d: Math.round(e.d) });
+    r.tone.forEach((t, i) => { if (t && !(bar && i * 8 < bar)) tones[Math.round((y + i * 8) / 8)] = t; });
+    if (y >= H - vh) break;
+  }
+  const runs = []; for (const t of tones.filter(Boolean)) { const l = runs[runs.length - 1]; if (l?.t === t) l.n++; else runs.push({ t, n: 1 }); }
+  const big = runs.filter(r => r.n * 8 >= vh * .2).filter((r, i, a) => !i || a[i - 1].t !== r.t).map(r => r.t); // a dark picture lower than a fifth of the screen is not a block
+  return { edges, strip, turns: Math.max(0, big.length - 1), order: big };
+}
+
 const browser = await chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] });
-const media = {};
+const media = {}, eye = await browser.newPage();
 for (const pg of pages) {
   for (const w of widths) {
     const ctx = await browser.newContext({ viewport: { width: w, height: w < 600 ? 844 : 900 }, reducedMotion: 'reduce' });
@@ -130,7 +145,13 @@ for (const pg of pages) {
     const m = await page.evaluate(measure, PRACTICAL);
     const tag = `${pg} @${w}`;
     if (on('A1')) check(!m.rows.length, `${tag} A1: no more than 3 line-separated rows in a row outside UKK/form${m.rows.length ? ' - ' + m.rows.slice(0, 4).join(' | ') : ''}`);
-    if (on('A2')) check(m.switches.length <= 1, `${tag} A2: at most one hard background switch (${m.switches.length})${m.switches.length > 1 ? ' - ' + m.switches.join(' | ') : ''}`);
+    if (on('A2')) for (const mode of ['reduce', 'no-preference']) {
+      if (mode !== 'reduce') { await page.emulateMedia({ reducedMotion: mode }); await page.goto(new URL(pg, base).href, { waitUntil: 'networkidle' }); await page.evaluate(() => document.fonts.ready); }
+      const b = await bands(page, eye), t = `${tag}${mode === 'reduce' ? '' : ' (motion)'}`;
+      check(!b.edges.length, `${t} A2: no hard background change (${b.edges.length})${b.edges.length ? ' - ' + b.edges.slice(0, 8).map(e => `${e.at}px ${e.d > 0 ? 'to light' : 'to dark'} ${Math.abs(e.d)} L*`).join(' | ') : ''}`);
+      check(b.turns <= 1, `${t} A2b: dark and light do not alternate (${b.turns} turns)${b.turns > 1 ? ' - ' + b.order.join(' > ') : ''}`);
+      check(!b.strip.length, `${t} A2c: the bar is not a strip of its own${b.strip.length ? ` - edge under the bar at scroll ${b.strip.slice(0, 6).join(', ')}` : ''}`);
+    }
     if (on('A3')) check(!m.contrast.length, `${tag} A3: text contrast (body text >= 7:1 on dark, >= 4.5:1 on light, no faded text)${m.contrast.length ? ' - ' + m.contrast.slice(0, 5).join(' | ') + (m.contrast.length > 5 ? ` (+${m.contrast.length - 5})` : '') : ''}`);
     if (on('A4')) check(!m.small.length, `${tag} A4: no text under 18 px outside the bar, controls and demo frames${m.small.length ? ' - ' + m.small.slice(0, 5).join(' | ') + (m.small.length > 5 ? ` (+${m.small.length - 5})` : '') : ''}`);
     if (w === widths[widths.length - 1]) for (const k of m.media) (media[k] ||= []).push(pg);
