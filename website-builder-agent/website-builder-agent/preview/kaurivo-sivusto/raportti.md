@@ -117,7 +117,7 @@ Omistajan palaute ja valinnat. Aiemmat kohdat tummista ja vaaleista osioista, 3D
 - Etusivu ja Työprosessi: `kohtaus.js` laskee kohtaukset vierityskohdasta ja seuraa niitä pehmeästi molempiin suuntiin. Ilmestymiset (`site.js`) tapahtuvat kerran.
 - Palvelut: tabletissa on oikea Ahven-demo (iframe, haetaan latauksen jälkeen). Heron linkkilista poistui, koska sama luettelo on heti alla.
 - Hinnat: asteikko 990‒3 500 €. Viiva piirtyy; luvut ovat oikein ensimmäisestä ruudusta.
-- Ilman liikettä vaiheet ovat allekkain kuvineen, kahdessa viimeisessä ei ole kuvaa.
+- Ilman liikettä vaiheet ovat allekkain kuvineen.
 
 **Nimetty poikkeus (omistajan valinta "alku B"): alun kameran vetäytyminen.** Vetäytymisen aikana valokuvan ja tabletin reuna ulottuu hetken koko ruudun leveydelle. Siksi layout_rules A2 kaatuu etusivulla leveydellä 390 liikkeen kanssa. Mittauskohta vaihtelee ajosta toiseen. Porttia ei muutettu.
 
@@ -139,6 +139,15 @@ Uusi arvioija, kuvat ja mittaukset kuudelta sivulta (etusivu, Palvelut, Työpros
 4. Pysäytetyssä versiossa Tarjous ja Julkaisu ovat ilman kuvaa.
 5. Tabletin demossa kohdistus ei näy mittauksen mukaan kolmessa kohdassa (ei tarkistettu käsin).
 6. Kuuran jakotiedot (demo on noindex), etusivun otsikkotieto 72 merkkiä, koristekuvien mitat.
+
+**Korjattu omistajan luvalla ("Korjaa itsenäiset viat", 24.12.2026):** pisteet koskevat versiota ennen näitä.
+1. Vaiheen teksti vaihtuu kokonaan, kun vaiheen esine tulee esiin. Mihin tahansa vieritys pysähtyy, täsmälleen yksi vaihe on luettavissa (mitattu 31–61 kohdasta, 2 sivua × 2 leveyttä).
+2. Esineet nousevat etenemisviivan takaa, eivät peitä viivaa, nimiä eikä merkintää. Paperi ei peitä vaihetekstiä (25 kohtaa, 2 sivua × 6 kokoa); puhelimessa se poistuu sivulle.
+3. Valikon viiva piirtyy vasemmalta, ja tekstilinkki täyttyy samalla kääntyvällä värillä kuin painike. Vain hiirellä.
+4. Pysäytetyssä versiossa Tarjouksella ja Julkaisulla on kuva olemassa olevasta aineistosta.
+5. Tabletin demossa kohdistus näkyi kolmessa neljästä tarkistetusta kohdasta; ennen/jälkeen-kuvan kehys jäi osin reunan ja kuvan alle, nyt se näkyy kokonaan.
+6. Demoilla on jakotiedot omista otsikoistaan ja kuvauksistaan (noindex säilyi). Koristekuvilla on mitat. Etusivun 72 merkin otsikkotieto jäi: hyväksytty teksti.
+Lisäksi logo väistyy pysäytetyllä etusivulla, kun otsikko vierii sen kohdalta. Ensilataus 94,1 kt, sen jälkeen 182,6 kt (ilman liikettä 248,9 kt).
 
 **Omistajan päätettävät:** lupaus "Demo ensin" ensinäkymään; linkit näkyviin jo alussa (nyt vasta alkuvierityksen jälkeen, omistajan pyynnöstä); sama aikajana kahdella sivulla (omistajan pyynnöstä); Hinnat-sivun ravintolakuva; tekstipainotteiset alasivut; Kaarlon esittely ja kuva; logo ja demopainike puhelimen kiinteään palkkiin.
 

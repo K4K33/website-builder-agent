@@ -42,13 +42,19 @@ def faq(qs, need='Kävijä kysyy nämä ennen kuin pyytää demoa; vastaus sivul
 
 def aikajana(otsikko, levea=False):
     """Yhden otoksen aikajana (kohtaus.js). Ilman liikettä vaiheet allekkain, kahdella ensimmäisellä kuva. levea: työprosessin otos leveällä näytöllä."""
-    still = lambda c, n, mitat, alt: f'<figure{c}><img data-src="img/{n}.webp" {mitat} alt="{alt}"><noscript><style>.vaihe [data-src]{{display:none}}</style><img src="img/{n}.webp" {mitat} alt="{alt}"></noscript><figcaption>{LABEL}</figcaption></figure>'  # haetaan latauksen jälkeen ja vain ilman liikettä
-    kuvat = [still('', 'siru-vanha', 'width="1932" height="798"', 'Kuvitteellisen kampaamon vanha sivu: sininen yläpalkki, linkkilista ja pieni teksti'), still(' class="tab"', 'tabletti-900', 'width="560" height="720"', 'Samalle kampaamolle tehty demo: nimi ja kuva salongista'), '', '']
+    MITAT = {'siru-vanha': (1932, 798), 'siru-0': (1024, 2048), 'siru-levea': (1280, 760), 'tabletti-900': (900, 1157)}
+    wh = lambda n: 'width="%d" height="%d"' % MITAT[n]
+    pari = lambda n, alt: f'<img data-src="img/{n}.webp" {wh(n)} alt="{alt}"><noscript><style>.vaihe [data-src]{{display:none}}</style><img src="img/{n}.webp" {wh(n)} alt="{alt}"></noscript>'  # haetaan latauksen jälkeen ja vain ilman liikettä
+    still = lambda c, n, alt: f'<figure{c}>{pari(n, alt)}<figcaption>{LABEL}</figcaption></figure>'
+    paperi = '<div class="paperi"><strong>Tarjous</strong><span>Salonki Siru</span><span>Etusivu<br>Palvelut ja hinnat<br>Ajanvaraus<br>Yhteystiedot</span><span>Kiinteä hinta, kirjallisena.</span></div>'
+    kuvat = [still('', 'siru-vanha', 'Kuvitteellisen kampaamon vanha sivu: sininen yläpalkki, linkkilista ja pieni teksti'), still(' class="tab"', 'tabletti-900', 'Samalle kampaamolle tehty demo: nimi ja kuva salongista'),
+             f'<figure aria-hidden="true">{paperi}<figcaption>{LABEL}</figcaption></figure>',
+             f'<figure><div class="julki"><div class="laite">{pari("siru-levea", "Valmis sivu tietokoneella")}</div><div class="laite puhelin">{pari("siru-0", "Sama sivu puhelimella")}</div></div><figcaption>{LABEL}</figcaption></figure>']
     h = 'h2' if levea else 'h3'  # työprosessissa vaiheet tulevat suoraan sivun pääotsikon alle
-    kuva = lambda n, c='': f'<img{c} alt="" data-src="img/{n}.webp">'
+    kuva = lambda n, c='': f'<img{c} alt="" {wh(n)} data-src="img/{n}.webp">'
     laite = lambda c, sis: f'<div class="laite {c}" data-paksu><div class="ruutu">{sis}</div></div>'
     esineet = laite('paa', kuva('siru-vanha', ' class="vanha-kuva"') + f'<div class="uusi">{kuva("siru-levea" if levea else "siru-0")}</div>')
-    esineet += '<div class="paperi"><strong>Tarjous</strong><span>Salonki Siru</span><span>Etusivu<br>Palvelut ja hinnat<br>Ajanvaraus<br>Yhteystiedot</span><span>Kiinteä hinta, kirjallisena.</span></div>'
+    esineet += paperi
     esineet += laite('lisa puhelin', kuva('siru-0')) + (laite('lisa', kuva('siru-0')) if levea else '')
     return f'''<section class="aika" id="vaiheet" aria-label="{otsikko}">
   <div class="otos lava{' levea' if levea else ''}" data-otos="{'levea' if levea else 'tabletti'}">

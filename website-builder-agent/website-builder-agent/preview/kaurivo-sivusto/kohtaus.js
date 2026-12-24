@@ -45,15 +45,18 @@
     o.naytto.style.filter = sivu > .001 ? `brightness(${1 - .5 * sivu})` : 'none';
     if (leve) { const luku = va(x, 0, .36); o.vanha.style.transform = `scale(${mix(2.1, 1, demo)}) translate(${mix(0, -16, luku) * (1 - demo)}%,${mix(0, -14, luku) * (1 - demo)}%)`; } else o.uusiKuva.style.transform = `translateY(${-jul * 18}%)`;
     o.uusi.style.clipPath = `inset(0 0 ${100 - demo * 100}% 0)`;
+    // Puhelimessa teksti on esineiden yläpuolella, joten paperi poistuu sivulle eikä ylös
     const pw = leve ? w * (kapea ? .56 : .44) : w * .74; o.paperi.style.width = pw + 'px'; o.paperi.style.fontSize = pw * .06 + 'px';
-    o.paperi.style.transform = `translate3d(${X + w * (leve ? (kapea ? .02 : -.04) : kapea ? -.10 : -.22)}px,${mix(H * 1.08, Y + (leve ? h / 2 - pw * .66 : w * .2), tar) - jul * H * 1.15}px,60px) rotateZ(${mix(5, -2, tar)}deg)`;
+    o.paperi.style.transform = `translate3d(${Math.max(kapea ? -W : W * .48 * !leve, X + w * (leve ? (kapea ? .02 : -.04) : kapea ? -.10 : -.22)) - (kapea ? jul * W * 1.1 : 0)}px,${mix(H * 1.08, Y + (leve ? h / 2 - pw * .66 : w * .2), tar) - (kapea ? 0 : jul * H * 1.15)}px,60px) rotateZ(${mix(5, -2, tar)}deg)`;
     o.lisat.forEach((l, i) => { // julkaistu sivu kaikilla laitteilla: puhelin, leveässä otoksessa myös tabletti
       const puh = i === 0, lw = w * (puh ? (leve ? .19 : .40) : .34), lx = leve ? (puh ? .84 : kapea ? -.04 : -.09) : kapea ? .74 : .82, ly = leve ? h * (puh ? .52 : .42) : w * .62, nousu = va(x, puh ? 2.33 : 2.25, puh ? 2.8 : 2.72);
+      const ala = kapea ? H : H * .89 - 12 - lw * (puh ? 2 : 1.393); // etenemisviivan yläpuolelle
       koko(l, lw, puh ? 2 : 1.393); if (puh) l.style.setProperty('--w', lw * 1.2 + 'px');
-      l.style.transform = `translate3d(${X + w * lx}px,${mix(H * 1.08, Y + ly, nousu)}px,80px) rotateY(${puh ? -10 : 8}deg)`;
+      l.style.transform = `translate3d(${X + w * lx}px,${mix(H * 1.08, Math.min(Y + ly, ala), nousu)}px,80px) rotateY(${puh ? -10 : 8}deg)`;
     });
-    o.vaiheet.forEach((v, i) => { const a = i ? va(x, i - .42, i - .22) : 1, b = i < 3 ? va(x, i + .30, i + .48) : 0; nayta(v, a * (1 - b)); v.style.transform = `translateY(${(1 - a - b) * 5}vh)`; });
-    o.rata.style.transform = `scaleX(${x / 3})`; o.nimet.forEach((n, i) => n.classList.toggle('jo', x >= i - .3));
+    // Teksti vaihtuu, kun vaiheen esine tulee esiin, ja aina kokonaan (site.css): mihin tahansa vieritys pysähtyy, yksi vaihe on täysin luettavissa
+    const nyt = Math.min(3, Math.floor(x + .56)); o.vaiheet.forEach((v, i) => { v.classList.toggle('nyt', i === nyt); v.classList.toggle('mennyt', i < nyt); });
+    o.rata.style.transform = `scaleX(${x / 3})`; o.nimet.forEach((n, i) => n.classList.toggle('jo', i <= nyt));
   }
 
   // Pehmeä seuranta: kohtaus lähestyy vierityskohtaa samalla tavalla molempiin suuntiin, joten hiiren rullan askeleet eivät näy.
