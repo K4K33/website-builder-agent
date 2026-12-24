@@ -124,7 +124,7 @@
     Q = { w, x: kapea ? (W - w) / 2 : W * .73 - w / 2, y: kapea ? ylh + (tila - w * 1.393) / 2 : Math.max(YLA, H * .49 - w * .6965) };
   }
   // Lähtöpaikat ruudun oikealta (osuuksina tabletin leveydestä): lento ei kulje tekstien tai merkinnän yli
-  const LENTO = [[1.3, .12, 22], [0, .14, 0, 1], [0, .14, 0, 1], [1.25, 0, 0]]; // tekstit eivät tule vinossa; otsikko ja painikerivi nousevat paikalleen näytön sisällä
+  const LENTO = [[1.3, .12, 22], [0, .14, 0, 1], [0, .03, 0, 1], [1.25, 0, 0]]; // tekstit eivät tule vinossa; otsikko ja painikerivi nousevat paikalleen näytön sisällä
   function piirraKokoa(p) {
     const suora = va(p, .02, .82); tabu.style.transform = `translate3d(${Q.x}px,${Q.y}px,0) rotateX(${mix(16, 2, suora)}deg) rotateY(${mix(-24, -7, suora)}deg)`;
     palat.forEach((e, i) => {
