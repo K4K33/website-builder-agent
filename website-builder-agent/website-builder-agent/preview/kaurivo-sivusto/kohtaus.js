@@ -12,7 +12,7 @@
 
   // Hero: kamera laskeutuu suoraan tabletin ylle. Näyttö pysyy kirkkaana ja lopussa koko tabletti näkyy; seuraava otsikko nousee sen alta tavallisella vierityksellä.
   // Pysäytyskuva tekee saman liikkeen litteänä, kunnes 3D on ladattu, tai kokonaan, jos laite ei jaksa 3D:tä. Sama 3D-näyttämö siirtyy sivun lopussa syttyvään tablettiin.
-  const nayttamo = hero && $('.nayttamo', hero), poyta = hero && $('.poyta', hero), t1 = hero && $('.t1', hero), alaMerkinta = hero && $('.merkinta', hero), loppu = $('.loppu'), tyhja = loppu && $('.tyhja', loppu); let kolme = null, canvas = null, lopussa = false, tarkkuus = 1, hitaat = [];
+  const nayttamo = hero && $('.nayttamo', hero), poyta = hero && $('.poyta', hero), t1 = hero && $('.t1', hero), alaMerkinta = hero && $('.merkinta', hero), loppu = $('.loppu'), tyhja = loppu && $('.tyhja', loppu); let kolme = null, canvas = null, lopussa = false, tarkkuus = 1, hitaat = [], vaihto = null;
   const YLA = 92, alla = (h, x, y, l = W * .92) => { const w = Math.min(l, h / 1.393); h = w * 1.393; return { x: x - w / 2, y: Math.max(YLA, y - h / 2), w, h }; }; // YLA: valikon alareuna
   function mittaaHero() { // tabletin paikka luetaan pysäytyskuvasta (site.css .poyta); luvut ovat samat kuin siellä
     const l = poyta.offsetWidth / 4.2857; L = { x: poyta.offsetLeft + 2.2 * l, y: poyta.offsetTop + .8 * l, w: l, h: .8832 * l }; M = alla(Math.min(H * .85, H - YLA - 20), W / 2, H * (kapea ? .585 : .54)); if (kolme) kolme.koko(W, H, tarkkuus);
@@ -33,20 +33,23 @@
     const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 1024; c.height = 2048; x.fillStyle = '#e9ebed'; x.fillRect(0, 0, 1024, 2048); x.fillStyle = '#0b0c0e'; x.font = '700 372px NewTitle, "Arial Narrow", sans-serif'; x.fillText('Sinun', 72, 620); x.fillText('yrityksesi', 72, 968); return c;
   }
   function siirra(loppuun) { // yksi canvas, kaksi paikkaa
-    lopussa = loppuun; (loppuun ? $('.lava', loppu) : nayttamo).prepend(canvas); if (!loppuun) nayttamo.append(canvas); kolme.nayta(loppuun ? naytonKuva() : null); const s = kohtaukset.find(s => s.osa === (loppuun ? loppu : hero)); s.piirra(s.p);
+    lopussa = loppuun; (loppuun ? $('.lava', loppu) : nayttamo).prepend(canvas); if (!loppuun) nayttamo.append(canvas); kolme.nayta(loppuun ? naytonKuva() : null); piirraTabletti();
   }
+  const piirraTabletti = () => { const s = kohtaukset.find(s => s.osa === (lopussa ? loppu : hero)); s.piirra(s.p); }, tarkenna = t => { tarkkuus = t; kolme.koko(W, H, t); piirraTabletti(); }; // koon vaihto tyhjentää piirtoalan
   async function lataa3d() {
     const pakota = /[?&]3d/.test(location.search);
     try {
       const { luo } = await import('./nayttamo.js'); canvas = $('canvas', nayttamo); const n = await luo(canvas, { pakota, osat: 1 }); await n.valmistele();
       canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); litteaksi(); });
-      const s = kohtaukset[0]; kolme = n; tarkkuus = Math.min(devicePixelRatio || 1, 2); n.koko(W, H, tarkkuus); s.piirra(s.p); juuri.classList.add('kolme'); juuri.dataset.hero = '3d'; if (lahella({ osa: loppu })) siirra(true);
+      vaihto = () => { kolme = n; tarkenna(Math.min(devicePixelRatio || 1, 2)); juuri.classList.add('kolme'); juuri.dataset.hero = '3d'; }; vaihda();
     } catch { litteaksi(); }
   }
-  function litteaksi() { kolme = null; juuri.classList.remove('kolme'); juuri.dataset.hero = 'kuva'; if (poyta.dataset.src) { const i = new Image(); i.src = poyta.dataset.src; i.decode().then(() => { poyta.src = i.src; }, () => {}); } kohtaukset.forEach(s => s.piirra(s.p)); }
-  function tahti(ms) { // hidas laite: ensin tarkkuus alas, sitten litteä kuva
+  // 3D ja kuva vaihtuvat vain, kun kumpikaan tabletti ei näy tai alku on lähtöasennossa, joka on molemmissa sama: asento ei hyppää kesken vierityksen. Vain WebGL-yhteyden katketessa vaihto on heti.
+  const vaihda = () => { if (vaihto && !lahella({ osa: loppu }) && !(kohtaukset[0].p && lahella(kohtaukset[0]))) { const f = vaihto; vaihto = null; f(); } };
+  function litteaksi() { kolme = vaihto = null; juuri.classList.remove('kolme'); juuri.dataset.hero = 'kuva'; if (poyta.dataset.src) { const i = new Image(); i.src = poyta.dataset.src; i.decode().then(() => { poyta.src = i.src; }, () => {}); } kohtaukset.forEach(s => s.piirra(s.p)); }
+  function tahti(ms) { // hidas laite: ensin tarkkuus alas, sitten litteä kuva heti, kun vaihto ei näy
     hitaat.push(ms); if (hitaat.length < 14) return; const ka = hitaat.reduce((a, b) => a + b) / hitaat.length; hitaat = [];
-    if (ka > 26 && tarkkuus > 1) { tarkkuus = Math.max(1, tarkkuus * .7); kolme.koko(W, H, tarkkuus); } else if (ka > 60 && !/[?&]3d/.test(location.search)) litteaksi();
+    if (ka > 26 && tarkkuus > 1) tarkenna(Math.max(1, tarkkuus * .7)); else if (ka > 60 && !/[?&]3d/.test(location.search)) { vaihto = litteaksi; if (tarkkuus > .5) tarkenna(tarkkuus * .7); }
   }
 
   // Kuura: sali lähestyy ja ilta syttyy, kun näkymä nousee ruutuun. Ahven: vino raja paljastaa valmiin kylpyhuoneen.
@@ -146,7 +149,7 @@
     const vali = nyt - edellinen, osuus = 1 - Math.exp(-Math.min(64, vali) / 85); if (kolme && kaynnissa === 2 && (lahella(kohtaukset[0]) || lopussa)) tahti(vali); edellinen = nyt; let kesken = false;
     if (kolme && lahella({ osa: lopussa ? hero : loppu })) siirra(!lopussa);
     for (const s of kohtaukset) { const k = kohde(s); if (s.p === k) continue; const ero = k - s.p; s.p = Math.abs(ero) < .0004 || !lahella(s) ? k : s.p + ero * osuus; s.piirra(s.p); if (s.p !== k) kesken = true; }
-    kaynnissa = kesken && 2; juuri.classList.toggle('kulkee', kesken); if (kesken) requestAnimationFrame(askel);
+    vaihda(); kaynnissa = kesken && 2; juuri.classList.toggle('kulkee', kesken); if (kesken) requestAnimationFrame(askel);
   };
   const mittaa = () => { const lava = $('.lava'); W = lava.clientWidth; H = lava.clientHeight; kapea = W < 768; for (const s of kohtaukset) { s.mittaa?.(); s.p = kohde(s); s.piirra(s.p); } };
   mittaa(); addEventListener('resize', mittaa); document.fonts.ready.then(mittaa);

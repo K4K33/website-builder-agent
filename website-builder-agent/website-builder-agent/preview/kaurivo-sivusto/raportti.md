@@ -212,6 +212,14 @@ Lisäksi logo väistyy pysäytetyllä etusivulla, kun otsikko vierii sen kohdalt
 
 **Omistaja hyväksyi korjatun version** ("Korjattu versio kelpaa"). Hyväksyntä koskee ilmettä, ei julkaisua.
 
+## Tabletin asento ei hyppää hitaalla laitteella (25.12.2026)
+
+**Vika:** hitaalla laitteella 3D vaihtui still-kuvaan kesken näkyvän kohtauksen, ja suoristuva tabletti palasi vinoon. Sama tapahtui toisin päin, jos 3D valmistui vasta, kun kävijä oli jo vierittänyt.
+
+**Korjaus (`kohtaus.js`):** vaihto odottaa molempiin suuntiin, kunnes kumpikaan tabletti ei näy tai alku on lähtöasennossa, joka on kuvassa ja 3D:ssä sama. Hidas laite laskee sillä välin tarkkuutta, alimmillaan noin puoleen. Piirtoala piirretään heti uudelleen tarkkuuden vaihduttua. WebGL-yhteyden katkeaminen vaihtaa yhä heti. Työprosessissa ja muilla sivuilla ei ole 3D:tä, joten vika ei koske niitä.
+
+**Testattu (Chromium, SwiftShader):** 1440×900 ja 390×844, alas ja ylös, hidas laite, `?3d` ja myöhässä valmistuva 3D; lisäksi sivun loppu ja WebGL-katkos (1440). Portit, axe ja CLS ennallaan. Ensilataus enintään 99,7 kt. **Ei testattu:** oikea hidas laite, oikea puhelin, Safari ja Firefox.
+
 ## Avoinna
 - **Lomake ei ole vielä todettu toimivaksi.** Yksi oikea testiviesti lähetettiin 24.12.2026 omistajan luvalla. FormSubmit ei vastannut 20 sekunnissa, eikä postiin tullut mitään. Myös pyyntö ilman vastaanottajaa jumittui, kun siinä oli sivun osoite (Referer), ja kaikki `/ajax/`-lähetykset jumittuivat. Muut palvelut vastasivat samasta koneesta normaalisti. Todennäköinen syy on FormSubmitissa, mutta varmistamatta. Lomake näytti oikean virheilmoituksen ja säilytti tekstin.
 - Oikeaa puhelinta, Safaria ja Firefoxia ei testattu.
