@@ -1,13 +1,13 @@
-"""Julkaistavan kansion tarkistus, julkaise.sh ajaa. python3 tools/tarkista.py <dist> <ohjaukset.csv> <säilyvät kansiot...>
-Virhe pysäyttää rakennuksen: seloste kesken, fontti puuttuu, sisäinen linkki tai viittaus poikki, säilytettävä kansio puuttuu."""
+"""Julkaistavan kansion tarkistus, julkaise.sh ajaa. python3 tools/tarkista.py <dist> <ohjaukset.csv> <docs/kaurivo> <säilyvät kansiot...>
+Virhe pysäyttää rakennuksen: seloste kesken, fontti puuttuu, sisäinen linkki tai viittaus poikki, säilytettävä kansio puuttuu tai sen tiedosto on muuttunut."""
 import csv, functools, os, re, sys
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
-dist, ohjaukset, vanhat = os.path.abspath(sys.argv[1]), sys.argv[2], sys.argv[3:]
+dist, ohjaukset, lahteet, vanhat = os.path.abspath(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4:]
 SIVUT = ['index.html', 'palvelut.html', 'prosessi.html', 'hinnat.html', 'yhteys.html', 'tietosuoja.html', '404.html', 'demot/kuura.html', 'demot/siru.html', 'demot/ahven.html', 'sitemap.xml', 'robots.txt']
 FONTIT = ['new-title-bold.woff2', 'satoshi-variable.woff2']
-PAGES = '/website-builder-agent/kaurivo/'  # kolme vanhaa demoa viittaa GitHub Pages -osoitteeseen; ovat poikki kaurivo.comissa jo ennen vaihtoa
+SALLITTU = {'demo-review/index.html': (b'action="https://formsubmit.co/hello.kaurivo@gmail.com"', b'action="https://formsubmit.co/hello@kaurivo.com"')}  # ainoa ero vanhoihin tiedostoihin
 virheet = []
 lue = functools.cache(lambda f: open(os.path.join(dist, f), encoding='utf-8', errors='replace').read())
 
@@ -31,18 +31,21 @@ css = lambda s: [u.strip('\'"') for u in re.findall(r'url\(\s*("[^"]*"|\'[^\']*\
 def kohde(f, viite):
     """Tiedosto, johon viite osoittaa; '' jos ohjaus vie perille, None jos poikki, False jos ei sisäinen."""
     u = urlsplit(viite)
-    if (u.scheme and u.scheme not in ('http', 'https')) or (u.netloc and u.netloc != 'kaurivo.com') or viite.startswith(PAGES): return False
+    if (u.scheme and u.scheme not in ('http', 'https')) or (u.netloc and u.netloc != 'kaurivo.com'): return False
     polku = unquote(u.path)
     if not polku and not u.netloc: return f
     osoite = os.path.normpath(os.path.join('/', os.path.dirname(f), polku or '/')) + ('/' if polku.endswith('/') else '')
     p = osoite.strip('/')
     for t in (p, os.path.join(p, 'index.html'), p + '.html'):  # kuten Render
         if os.path.isfile(os.path.join(dist, t)): return t
+    for lahde, perilla in ohjaus.items():
+        if lahde.endswith('*') and osoite.startswith(lahde[:-1]): return kohde(f, perilla[:-1] + osoite[len(lahde) - 1:])
     return '' if osoite in ohjaus else None
 
 
 ohjaus = {r['Source']: r['Destination'] for r in csv.DictReader(open(ohjaukset, encoding='utf-8'))}
 for lahde, perilla in ohjaus.items():
+    if lahde.endswith('*'): continue
     if not os.path.isfile(dist + perilla): virheet.append(f'ohjaus {lahde} vie tyhjään: {perilla}')
     if kohde('index.html', lahde): virheet.append(f'ohjaus {lahde} ei toimi: osoitteessa on tiedosto')
 
@@ -55,6 +58,15 @@ for k in ('admin', 'demo-review', 'feedback', 'thanks'):
 for k in ('demos', 'owner-previews', 'lab'):
     for d in sorted(os.listdir(os.path.join(dist, k))) if os.path.isdir(os.path.join(dist, k)) else []:
         if d != '_shared' and not os.path.isfile(os.path.join(dist, k, d, 'index.html')): virheet.append(f'säilytettävä sivu puuttuu: {k}/{d}/index.html')
+
+def tiedostot(juuri):
+    return {os.path.relpath(os.path.join(d, x), juuri): os.path.join(d, x) for k in vanhat for d, _, fs in os.walk(os.path.join(juuri, k)) for x in fs}
+
+
+alku, nyt = tiedostot(lahteet), tiedostot(dist)
+virheet += [f'vanhoissa kansioissa puuttuva tai ylimääräinen tiedosto: {f}' for f in alku.keys() ^ nyt.keys()]
+for f in alku.keys() & nyt.keys():
+    if open(alku[f], 'rb').read().replace(*SALLITTU.get(f, (b'\0\0', b'\0\0'))) != open(nyt[f], 'rb').read(): virheet.append(f'vanha tiedosto muuttunut: {f}')
 
 fontit = sorted(set(FONTIT) | set(os.listdir(os.path.join(dist, 'fonts')) if os.path.isdir(os.path.join(dist, 'fonts')) else []))
 for f in fontit:
@@ -83,4 +95,4 @@ for d, _, fs in os.walk(dist):
             elif t.endswith('.html') and ankkuri and not vanha and ankkuri not in Sivu(lue(t)).tunnukset: virheet.append(f'{f}: kohtaa ei ole: {v}')
 
 if virheet: sys.exit('JULKAISU PYSÄYTETTY, dist ei kelpaa:\n  ' + '\n  '.join(sorted(set(virheet))))
-print(f'Tarkistettu: {n} sisäistä viittausta, {len(fontit)} fonttikansion tiedostoa, {len(ohjaus)} ohjausta, {len(vanhat)} säilytettävää kansiota.')
+print(f'Tarkistettu: {n} sisäistä viittausta, {len(fontit)} fonttikansion tiedostoa, {len(ohjaus)} ohjausta, {len(nyt)} säilytettyä tiedostoa ({len(SALLITTU)} sallittu ero).')

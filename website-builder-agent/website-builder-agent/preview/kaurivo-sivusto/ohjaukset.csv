@@ -17,3 +17,4 @@ Source,Destination,Action
 /work/,/palvelut.html,Redirect
 /privacy,/tietosuoja.html,Redirect
 /privacy/,/tietosuoja.html,Redirect
+/website-builder-agent/kaurivo/*,/*,Redirect

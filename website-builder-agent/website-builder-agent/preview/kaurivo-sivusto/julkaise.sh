@@ -28,7 +28,9 @@ for k in $SAILYVAT; do
   [ ! -e "$k" ] || seis "uudella sivustolla on jo kansio $k"
   cp -R "$VANHA/$k" .
 done
+# Ainoa muutos vanhoihin tiedostoihin: demotoiveet yrityksen omaan sähköpostiin (omistaja 25.12.2026). tarkista.py vaatii muun olevan samaa.
+sed -i 's#formsubmit.co/hello.kaurivo@gmail.com#formsubmit.co/hello@kaurivo.com#' demo-review/index.html
 
-python3 "$S/tools/tarkista.py" "$T/dist" "$S/ohjaukset.csv" $SAILYVAT
+python3 "$S/tools/tarkista.py" "$T/dist" "$S/ohjaukset.csv" "$VANHA" $SAILYVAT
 mv "$T/dist" "$S/dist"
 echo "Valmis: $S/dist ($(find "$S/dist" -type f | wc -l) tiedostoa)"
