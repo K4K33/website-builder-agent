@@ -125,8 +125,9 @@ def page(fn, title, desc, main, cur=None, extra_head='', early_head='', scripts=
 </body>
 </html>
 '''
-    if fn == '404.html':  # näkyy missä tahansa osoitteessa, joten viittaukset alkavat juuresta
-        out = re.sub(r'(href|src|srcset)="(?!#|/|https?:|mailto:)', r'\1="/', out).replace(', img/', ', /img/')
+    # 404 näkyy missä tahansa osoitteessa, ja Render palvelee tiedoston hinnat.html myös osoitteessa /hinnat/: viittaukset alkavat juuresta. Esikatselu toimii alikansiossa, joten siellä ne jäävät suhteellisiksi.
+    if fn == '404.html' or os.environ.get('RENDER'):
+        out = re.sub(r'(href|src|srcset)="(?!#|/|https?:|mailto:)', r'\1="/', out).replace(', img/', ', /img/').replace('"./vendor/', '"/vendor/')
     open(fn, 'w', encoding='utf-8').write(out)
 
 
@@ -310,7 +311,7 @@ page('hinnat.html', 'Hinnat – Kaurivo', 'Yrityssivu alkaen 990 € ja laajempi
   </div>''') + f'''
 <section class="sec split" id="yksilollinen" aria-labelledby="h-yksilollinen">
   <div class="txt"><h2 class="t2h rise" id="h-yksilollinen">Lisätoiminnot sovitaan etukäteen.</h2>
-  <p class="lead rise">Verkkokauppa, integraatiot ja animaatio hinnoitellaan kirjallisesti ennen työn alkua.</p></div>
+  <p class="lead rise">Verkkokauppa, integraatiot ja animaatiot hinnoitellaan kirjallisesti ennen työn alkua.</p></div>
   <figure class="kuva"><img data-src="img/kuura-ikkunapoyta.webp" width="1493" height="640" alt="Katettu pöytä kahdelle kuvitteellisessa ravintolassa"><noscript><style>.kuva [data-src]{{display:none}}</style><img src="img/kuura-ikkunapoyta.webp" width="1493" height="640" alt="Katettu pöytä kahdelle kuvitteellisessa ravintolassa"></noscript><figcaption>{LABEL}</figcaption></figure>
 </section>
 <section class="sec need" id="ehdot" aria-labelledby="h-ehdot">
@@ -330,7 +331,7 @@ page('hinnat.html', 'Hinnat – Kaurivo', 'Yrityssivu alkaen 990 € ja laajempi
     ('Miksi sivuillanne ei ole asiakasreferenssejä?', 'Esimerkit ovat demoja kuvitteellisille yrityksille. Emme väitä asiakkaita tai tuloksia, joita emme voi todentaa.'),
     ('Kuinka kauan projekti kestää?', 'Se riippuu laajuudesta ja siitä, kuinka valmiina kuvat ja tekstit ovat. Aikataulu sovitaan ennen aloitusta.'),
     ('Voinko ottaa yhteyttä, vaikka en tiedä vielä, mitä tarvitsen?', 'Totta kai. Lyhyt kuvaus yrityksestäsi ja nykyisestä sivustasi riittää.'),
-    ('Näkyykö yritykseni Googlessa?', 'Rakennamme sivut hakukoneiden ymmärtämällä rakenteella. Sijoituksia tai kävijämääriä ei voi luvata.'),
+    ('Näkyykö yritykseni Googlessa?', 'Rakennamme sivut niin, että hakukoneet ymmärtävät niiden rakenteen. Sijoituksia tai kävijämääriä ei voi luvata.'),
 ], need='Hintasivulla kävijä haluaa tietää keston, näkyvyys ja miksi referenssejä ei näytetä ennen yhteydenottoa.'), cur='hinnat.html')
 
 # ---------------- yhteys ----------------
@@ -358,7 +359,7 @@ page('yhteys.html', 'Pyydä oma demo – Kaurivo', 'Pyydä Kaurivolta ilmainen d
     <p class="tila" id="tila" role="status" tabindex="-1" hidden></p>
   </form>''', ' data-need="Demopyyntö on sivuston ainoa yhteydenottotapa, joten lomake kysyy vain demoon tarvittavat tiedot."') + '''
 <section class="sec" id="jalkeen" aria-labelledby="h-jalkeen">
-  <h2 class="t2h rise" id="h-jalkeen">Kun viesti on lähtenyt.</h2>
+  <h2 class="t2h rise" id="h-jalkeen">Mitä tapahtuu seuraavaksi.</h2>
   <p class="lead rise">Luemme kertomasi ja nykyisen sivusi. Teemme etusivustasi demon ja kerromme, kun se on valmis. Tarjous tulee vasta demon jälkeen.</p>
 </section>
 <section class="sec" id="kaarlo" aria-labelledby="h-kaarlo">
