@@ -226,6 +226,8 @@ Lisäksi logo väistyy pysäytetyllä etusivulla, kun otsikko vierii sen kohdalt
 
 **Testattu:** rakennus puhtaassa kloonissa testiosoitteella (osoite ei päätynyt repoon), 13 rikottua kopiota sekä epäonnistunut fontin haku ja puuttuva kansio pysäyttivät rakennuksen. `dist/` tarjoiltuna 390 ja 1440 px: kuusi sivua, 404, `/hinnat/` ja kolme demoa ilman virheitä tai ulkoisia pyyntöjä, 18 ohjausta perille, 284 säilyvää tiedostoa samoja kuin `docs/kaurivo/`. Kuvavertailu edelliseen versioon: vain tekstimuutokset ja selosteen osoite. Ensilataus enintään 99,7 kt. **Ei testattu:** Render itse, lomakkeen lähetys, Safari, Firefox ja oikea puhelin.
 
+**Lisäys 25.12.2026:** selosteeseen kohdat demotoive- ja asiakaspalautelomakkeesta (tosiasiat vanhasta selosteesta, lomakkeiden koodista ja Supabasen asetuksista, asiakastietoja avaamatta), kaksi tekstikorjausta, demotoiveiden vastaanottajaksi hello@kaurivo.com julkaisuversiossa ja ohjaus, joka korjaa kolmen vanhan demon tyylit. Tarkistus vertaa nyt kaikki 284 vanhaa tiedostoa alkuperäisiin. 16 rikottua kopiota pysäytti rakennuksen. Lomakkeita ei lähetetty. Avoimet asiat: `julkaisusuunnitelma.md`, kohta 9.
+
 ## Avoinna
 - **Lomake ei ole vielä todettu toimivaksi.** Yksi oikea testiviesti lähetettiin 24.12.2026 omistajan luvalla. FormSubmit ei vastannut 20 sekunnissa, eikä postiin tullut mitään. Myös pyyntö ilman vastaanottajaa jumittui, kun siinä oli sivun osoite (Referer), ja kaikki `/ajax/`-lähetykset jumittuivat. Muut palvelut vastasivat samasta koneesta normaalisti. Todennäköinen syy on FormSubmitissa, mutta varmistamatta. Lomake näytti oikean virheilmoituksen ja säilytti tekstin.
 - Oikeaa puhelinta, Safaria ja Firefoxia ei testattu.

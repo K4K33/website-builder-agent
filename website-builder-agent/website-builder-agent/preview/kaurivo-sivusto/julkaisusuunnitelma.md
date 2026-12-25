@@ -21,12 +21,12 @@ Tärkeä havainto: **hallinnan oikea koti on GitHub Pages, ei kaurivo.com.** `cr
 | `/admin/` | Asiakashallinta, Supabase-kirjautuminen | Kopioidaan sellaisenaan. Käytä edelleen Pages-osoitetta (ks. yllä). |
 | `/demos/<nimi>/` | 34 asiakas- ja kokeiludemoa sekä `_shared` | Kopioidaan sellaisenaan. Lähetetyt linkit eivät saa katketa. `/demos/` itsessään on jo nyt 404. |
 | `/owner-previews/<nimi>/` | 3 omistajan esikatselua | Kopioidaan sellaisenaan |
-| `/demo-review/` | Lomake: asiakkaan toiveet demosta, FormSubmit | Kopioidaan sellaisenaan |
+| `/demo-review/` | Lomake: asiakkaan toiveet demosta, FormSubmit | Kopioidaan. Ainoa muutos: `julkaise.sh` vaihtaa vastaanottajaksi hello@kaurivo.com (omistaja 25.12.2026). |
 | `/feedback/` | Asiakaspalaute kertakutsulla, Supabase | Kopioidaan sellaisenaan. **Ei ollut listallasi, mutta katoaisi myös.** |
 | `/thanks/` | FormSubmit-lomakkeiden kiitossivu | Kopioidaan sellaisenaan |
 | `/lab/editorial/`, `/lab/service/` | Vanhat kokeilut | Kopioidaan sellaisenaan |
 | `/assets/` | Edellisten tyylit ja skriptit | Kopioidaan. Ei törmää uuden sivuston kansioihin (`img`, `fonts`, `vendor`, `engine`, `demot`). |
-| Kolme vanhaa demoa: `kukkakauppa-villiviini-v1`, `verhoomo-kudelma-v1`, `visan-pyorahuolto-v1` | Hakevat tyylinsä GitHub Pages -polusta `/website-builder-agent/kaurivo/…` | Ovat kaurivo.comissa rikki **jo nyt**, Pages-osoitteessa toimivat. Kopioidaan sellaisinaan. Korjaantuisi yhdellä ohjauksella ilman tiedostomuutoksia (kohta 9). |
+| Kolme vanhaa demoa: `kukkakauppa-villiviini-v1`, `verhoomo-kudelma-v1`, `visan-pyorahuolto-v1` | Hakevat tyylinsä GitHub Pages -polusta `/website-builder-agent/kaurivo/…` | Ovat kaurivo.comissa rikki **jo nyt**, Pages-osoitteessa toimivat. Kopioidaan sellaisinaan. Korjaantuvat ohjauksella `/website-builder-agent/kaurivo/*` (kohta 3). |
 | `/contact/`-lomake | Lähettää suoraan sivulta FormSubmitin kautta Gmailiin | Säilyy: uusi `/yhteys.html` lähettää FormSubmitilla osoitteeseen hello@kaurivo.com. Osoite on vahvistettava FormSubmitissa ennen vaihtoa (kohta 6). |
 | EN/FI-kielivalinta | Englanninkieliset tekstit (`i18n.js`) | Jää pois omistajan päätöksellä 23.12.2026. |
 | `/work/`, `/about/`, `/faq/` | Omat sivut | Sisältö on uusilla sivuilla, ohjaus kohdassa 3 |
@@ -60,6 +60,7 @@ Syötä rivit Renderiin sellaisinaan: palvelu → Redirects/Rewrites → Add Rul
 | `/work/` | `/palvelut.html` | Redirect |
 | `/privacy` | `/tietosuoja.html` | Redirect |
 | `/privacy/` | `/tietosuoja.html` | Redirect |
+| `/website-builder-agent/kaurivo/*` | `/*` | Redirect |
 
 - Render ohjaa vain, jos osoitteessa **ei** ole tiedostoa. Siksi vanhoja `services/`-, `contact/`- jne. kansioita ei kopioida.
 - **`/hinnat` ja `/hinnat/` eivät tarvitse ohjausta.** Render palvelee tiedoston `x.html` myös osoitteissa `/x` ja `/x/` (todettu kaurivo.comista 25.12.2026: `/index/` ja `/admin/index/` vastaavat 200). Sivun viittaukset alkavat siksi julkaisuversiossa juuresta; muuten `/hinnat/` näkyisi ilman tyylejä.
@@ -90,7 +91,8 @@ GitHub Pages jättää vanhan sivuston näkyviin omaan osoitteeseensa. Sen canon
    - selosteessa tai muulla uudella sivulla lukee "Luonnos" tai "[Omistaja"
    - fontti puuttuu tai sen tilalla on muu tiedosto
    - sisäinen linkki, ankkuri, kuva, tyyli, skripti, iframe tai ohjaus on poikki
-   - säilytettävä kansio tai jonkin vanhan demon `index.html` puuttuu.
+   - säilytettävä kansio tai jonkin vanhan demon `index.html` puuttuu
+   - säilytettävä tiedosto eroaa `docs/kaurivo/`-kansiosta. Ainoa sallittu ero on demotoivelomakkeen vastaanottaja.
 
 Julkaistavaan kansioon tulevat uudesta sivustosta: `index`, `palvelut`, `prosessi`, `hinnat`, `yhteys`, `tietosuoja` ja `404` (`.html`), `site.css`, `sivut.css`, `site.js`, `kohtaus.js`, `nayttamo.js`, `sitemap.xml`, `robots.txt` sekä kansiot `img`, `fonts`, `vendor`, `engine` ja `demot`. Pois jäävät `tools/`, `parts/`, `gen.py`, `.md`-tiedostot ja käytöstä jäänyt `hero.js`. Yhteensä 380 tiedostoa, 8 Mt.
 
@@ -120,7 +122,7 @@ Haaraa ei tarvitse yhdistää `main`iin. Jos se yhdistetään, GitHub Pages julk
 ## 7. Tarkistuslista vaihdon jälkeen
 - Kuusi sivua vastaa 200, ja selosteessa on oikea osoite eikä "Luonnos".
 - Jokainen kohdan 3 ohjaus: 301 oikeaan sivuun.
-- `/admin/`, `/feedback/`, `/demo-review/`, `/thanks/`, kaikki `/demos/*/` ja `/owner-previews/*/`: 200 ja sama sisältö kuin ennen (tiivisteiden vertailu).
+- `/admin/`, `/feedback/`, `/demo-review/`, `/thanks/`, kaikki `/demos/*/` ja `/owner-previews/*/`: 200 ja sama sisältö kuin ennen (tiivisteiden vertailu; `/demo-review/`-lomakkeen vastaanottaja saa erota).
 - `/backend/schema.sql` ja `/README.md`: 404.
 - `sitemap.xml`, `robots.txt`, canonical ja jakokuva aukeavat.
 - Tekstitiedostot tulevat pakattuina (latausrajat olettavat sen).
@@ -140,7 +142,9 @@ Render säilyttää Hobby-tasolla vain viisi edellistä rakennusta. **Tee harjoi
 2. Jakokuva: hyväksytty 24.12.2026.
 3. 404-sivun teksti: hyväksytty 24.12.2026.
 4. **Avoin:** postiosoite Renderiin.
-5. **Avoin:** uusi tietosuojaseloste ei kerro säilyvistä lomakkeista `/feedback/` (palaute tallentuu tietokantaan, Supabase) ja `/demo-review/` (demotoiveet FormSubmitin kautta). Vanha seloste kertoi molemmista, ja lomakkeet linkittävät osoitteeseen `/privacy/`, joka ohjautuu uuteen selosteeseen. Lisätäänkö seloste-kohdat vai jätetäänkö lomakkeet pois?
-6. **Avoin, ei estä julkaisua:** ohjaus `/website-builder-agent/kaurivo/*` → `/*` korjaisi kolme jo nyt rikkinäistä vanhaa demoa (kohta 2).
+5. Päätetty 25.12.2026: seloste kertoo demotoive- ja asiakaspalautelomakkeesta, ja demotoiveet lähetetään osoitteeseen hello@kaurivo.com.
+6. **Avoin:** demotoiveiden ja asiakaspalautteen säilytysajat sekä asiakaspalautteen (ja demotoiveiden) käsittelyperuste puuttuvat selosteesta. Koodissa tai tietokannassa ei ole automaattista poistoa.
+7. **Avoin:** `/feedback/`-lomake ei toimi kaurivo.comissa, ei myöskään nyt: palvelinfunktio `kaurivo-feedback-submit` hyväksyy pyynnöt vain osoitteesta `https://k4k33.github.io` (todettu 25.12.2026, vastaus 403). Kutsulinkit vievät Pages-osoitteeseen, jossa lomake toimii ja linkittää vanhaan selosteeseen.
+8. **Avoin:** sähköposteissa käytettävä demotoivelinkki vie Pages-kopioon, joka lähettää yhä Gmailiin. Kaurivo.comin kopio lähettää osoitteeseen hello@kaurivo.com mutta vie lähetyksen jälkeen Pagesin kiitossivulle (`_next`).
 
 Lähteet: Renderin dokumentaatio (redirects-rewrites, rollbacks, static-sites, python-version), luettu 23.12. ja 25.12.2026.
