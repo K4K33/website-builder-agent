@@ -27,7 +27,7 @@ Tärkeä havainto: **hallinnan oikea koti on GitHub Pages, ei kaurivo.com.** `cr
 | `/lab/editorial/`, `/lab/service/` | Vanhat kokeilut | Kopioidaan sellaisenaan |
 | `/assets/` | Edellisten tyylit ja skriptit | Kopioidaan. Ei törmää uuden sivuston kansioihin (`img`, `fonts`, `vendor`, `engine`, `demot`). |
 | Kolme vanhaa demoa: `kukkakauppa-villiviini-v1`, `verhoomo-kudelma-v1`, `visan-pyorahuolto-v1` | Hakevat tyylinsä GitHub Pages -polusta `/website-builder-agent/kaurivo/…` | Ovat kaurivo.comissa rikki **jo nyt**, Pages-osoitteessa toimivat. Kopioidaan sellaisinaan. Korjaantuvat ohjauksella `/website-builder-agent/kaurivo/*` (kohta 3). |
-| `/contact/`-lomake | Lähettää suoraan sivulta FormSubmitin kautta Gmailiin | Säilyy: uusi `/yhteys.html` lähettää FormSubmitilla osoitteeseen hello@kaurivo.com. Osoite on vahvistettava FormSubmitissa ennen vaihtoa (kohta 6). |
+| `/contact/`-lomake | Lähettää suoraan sivulta FormSubmitin kautta Gmailiin | Säilyy: uusi `/yhteys.html` lähettää FormSubmitilla osoitteeseen hello@kaurivo.com. Osoite on vahvistettu FormSubmitissa, ja testiviesti tuli perille 26.12.2026. |
 | EN/FI-kielivalinta | Englanninkieliset tekstit (`i18n.js`) | Jää pois omistajan päätöksellä 23.12.2026. |
 | `/work/`, `/about/`, `/faq/` | Omat sivut | Sisältö on uusilla sivuilla, ohjaus kohdassa 3 |
 | `/backend/…`, `/README.md`, `/qa_offline.py`, muut `.md` | Tietokantakaavioita ja sisäisiä ohjeita, jotka ovat **nyt julkisesti auki** kaurivo.comissa | Ei kopioida. Samat tiedostot ovat julkisessa repossa, joten tämä ei salaa mitään, mutta ne eivät kuulu yrityksen sivustolle. |
@@ -117,7 +117,7 @@ Kokeilu paikallisesti (**vain testiosoitteella**): `RENDER=true KAURIVO_OSOITE=T
 
 Haaraa ei tarvitse yhdistää `main`iin. Jos se yhdistetään, GitHub Pages julkaisee samalla `docs/kaurivo/`-kansion alv-korjaukset (13 tiedostoa), ja siihen tarvitaan oma lupasi.
 
-**Lomakkeen vahvistus (omistajan luvalla, ennen vaihetta B):** lähetä harjoitussivulta yksi testipyyntö, vahvista osoite FormSubmitin viestistä (Zoho, tarkista myös roskaposti) ja lähetä toinen testi. FormSubmit voi pyytää vahvistuksen uudelleen kaurivo.comissa, joten toista testi heti vaihdon jälkeen.
+**Lomakkeen vahvistus on tehty.** Omistaja aktivoi FormSubmitin, ja testiviesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). FormSubmit voi pyytää vahvistuksen uudelleen kaurivo.comissa, joten tee yksi testi omistajan luvalla heti vaihdon jälkeen. Demotoivelomaketta uudella vastaanottajalla ei ole testattu.
 
 ## 7. Tarkistuslista vaihdon jälkeen
 - Kuusi sivua vastaa 200, ja selosteessa on oikea osoite eikä "Luonnos".
@@ -143,7 +143,7 @@ Render säilyttää Hobby-tasolla vain viisi edellistä rakennusta. **Tee harjoi
 3. 404-sivun teksti: hyväksytty 24.12.2026.
 4. **Avoin:** postiosoite Renderiin.
 5. Päätetty 25.12.2026: seloste kertoo demotoive- ja asiakaspalautelomakkeesta, ja demotoiveet lähetetään osoitteeseen hello@kaurivo.com.
-6. **Avoin:** demotoiveiden ja asiakaspalautteen säilytysajat sekä asiakaspalautteen (ja demotoiveiden) käsittelyperuste puuttuvat selosteesta. Koodissa tai tietokannassa ei ole automaattista poistoa.
+6. Päätetty 26.12.2026 ja lisätty selosteeseen: demotoiveet 12 kuukautta viimeisestä yhteydenpidosta (GDPR 6(1)(b) ja (f)), asiakaspalaute ja palautekutsut 12 kuukautta lähettämisestä (6(1)(f)). **Poisto tehdään käsin**, joten se tarvitsee toistuvan muistutuksen. Tietokannassa poistojärjestys on palaute, palautejonon rivi ja vasta sitten kutsu, koska edelliset viittaavat kutsuun.
 7. **Avoin:** `/feedback/`-lomake ei toimi kaurivo.comissa, ei myöskään nyt: palvelinfunktio `kaurivo-feedback-submit` hyväksyy pyynnöt vain osoitteesta `https://k4k33.github.io` (todettu 25.12.2026, vastaus 403). Kutsulinkit vievät Pages-osoitteeseen, jossa lomake toimii ja linkittää vanhaan selosteeseen.
 8. **Avoin:** sähköposteissa käytettävä demotoivelinkki vie Pages-kopioon, joka lähettää yhä Gmailiin. Kaurivo.comin kopio lähettää osoitteeseen hello@kaurivo.com mutta vie lähetyksen jälkeen Pagesin kiitossivulle (`_next`).
 
