@@ -245,20 +245,20 @@ Ulkoasu, rakenne ja tekstien sisältö ennallaan. Jokainen kohta on oma commitin
 
 **Testattu:** Chromium, Firefox 155 ja WebKit 26.6 (Playwright), 360–2560 px, alas ja ylös, vähennetty liike, ilman JavaScriptiä ja ilman 3D:tä. Rakennus puhtaassa kloonissa ja 16 rikottua kopiota. Portit lähtötasossa: `layout_rules` 0, `nav_menu` 0, `details` 8, `composition` 21, `page_hierarchy` 100, `typography_hierarchy` 32, axe 0. **Ei testattu:** Render, oikea puhelin, oikea Safari ja lomakkeen oikea lähetys. Firefoxissa ei ollut 3D:tä testikoneella, eikä se tue sivunvaihdon pyyhkäisyä: sivu vaihtuu ilman sitä.
 
-**Omistajan vahvistettavat väitteet ja lupaukset (tekstiä ei muutettu):**
+**Väitteet ja lupaukset, joita omistaja ei ole vielä vahvistanut (tekstiä ei muutettu):**
 
-1. Demo on maksuton eikä sido mihinkään, ja siinä voi jo kokeilla oman sivun toimintoa ("Jokaiseen demoon yksi oma toiminto").
-2. Kiinteä kirjallinen tarjous vasta demon jälkeen; loput sivut tehdään vasta hyväksytyn tarjouksen jälkeen.
-3. Yrityssivu alkaen 990 €, laajempi sivusto 1 900–3 500 € ja 4–8 sivua.
-4. "Hintoihin ei lisätä arvonlisäveroa."
-5. Verkkotunnus 10–30 €/v ja palvelintila 5–20 €/kk, molemmat asiakkaan nimissä.
-6. Lisätoiminnot hinnoitellaan kirjallisesti ennen työn alkua.
-7. Uudistuksessa nimi ja värit säilyvät ja kaikki muu tehdään uudelleen.
-8. Ylläpitoa tarjotaan, mutta sille ei ole hintaa eikä ehtoja.
-9. Kaarlo vastaa itse jokaiseen yhteydenottoon ja on mukana julkaisuun asti; hintakysymykseen vastataan jo ennen demoa.
-10. "Suomalainen itsenäinen verkkosivustudio".
-11. Lomake ja UKK: tietoja käytetään "vain pyyntöön vastaamiseen", mutta seloste lisää demon tekemisen ja siitä sopimisen.
-12. Seloste: poisto käsin 12 kuukauden kuluttua, Zoho EU:ssa, FormSubmit 30 päivää, ei evästeitä eikä kävijäseurantaa.
+1. Jokaisessa demossa on yksi kokeiltava toiminto ("Jokaiseen demoon yksi oma toiminto", "Voit kokeilla oman sivusi toimintoa jo demossa").
+2. Demo ei sido mihinkään, tarjous on kiinteä ja kirjallinen, ja loput sivut tehdään vasta hyväksytyn tarjouksen jälkeen.
+3. Laajemmassa sivustossa on 4–8 sivua.
+4. Lisätoiminnot hinnoitellaan kirjallisesti ennen työn alkua.
+5. Verkkotunnus ja palvelintila ovat asiakkaan nimissä.
+6. Uudistuksessa nimi ja värit säilyvät ja kaikki muu tehdään uudelleen.
+7. Ylläpitoa tarjotaan, mutta sille ei ole hintaa eikä ehtoja.
+8. Hintakysymykseen vastataan jo ennen demoa.
+9. "Suomalainen itsenäinen verkkosivustudio".
+10. Lomake ja UKK sanovat, että tietoja käytetään vain pyyntöön vastaamiseen. Seloste lisää demon tekemisen ja siitä sopimisen.
+
+Omistaja on jo vahvistanut: hinnat 990 € ja 1 900–3 500 €, juoksevat kulut, arvonlisäverolause ja ajanvarauksen sisältyminen laajempaan sivustoon (23.12.2026), Kaarlon esittely (23.12.2026), maksuton demo ensin (24.12.2026) ja tietojen säilytysajat (26.12.2026).
 
 Kielihuomio lupauksessa, ei muutettu: "julkaistaan verkkotunnukseen, joka on omissa nimissäsi" → "verkkotunnuksessa".
 
