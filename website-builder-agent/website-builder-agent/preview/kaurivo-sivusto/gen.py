@@ -146,17 +146,20 @@ page('index.html', 'Kaurivo – verkkosivut ravintoloille, kampaamoille ja remon
   <p class="lead rise">Demo on maksuton eikä sido sinua mihinkään.</p>
   <p class="acts"><a class="go" href="prosessi.html">Näin työ etenee</a></p>
 </section>
-<section class="sec esim" id="esimerkit" aria-labelledby="h-esim">
+<section class="sec esim" id="esimerkit" aria-labelledby="h-esim" data-stagger="teksti on toisen kuvan päällä, ja kuvat päättyvät samalle alalinjalle">
   <div class="rise">
     <h2 class="t3h" id="h-esim">Varaus tai tarjouspyyntö suoraan sivulta.</h2>
-    <p>Ravintolan asiakas varaa pöydän, kampaamon asiakas ajan ja remontin tilaaja pyytää tarjouksen. Jos sivusi tarvitsee toiminnon, voit kokeilla sitä jo demossa.</p>
+    <p>Ravintolan asiakas varaa pöydän, kampaamon asiakas ajan ja remontin tilaaja pyytää tarjouksen.</p>
+    <p>Jos sivusi tarvitsee toiminnon, voit kokeilla sitä jo demossa.</p>
   </div>
   <figure>
-    <a href="{DEMO}kuura.html#varaus"><span class="nakyma">{kuva("ai/kuura-sali", 1376, 768, "Kuvitteellisen ravintolan sali talvi-iltana: katetut pöydät ja palavat kynttilät.")}</span><span class="go">Kokeile pöytävarausta</span></a>
+    <span class="nakyma">{kuva("ai/kuura-sali", 1376, 768, "Kuvitteellisen ravintolan sali talvi-iltana: katetut pöydät ja palavat kynttilät.")}</span>
+    <a class="go" href="{DEMO}kuura.html#varaus">Kokeile pöytävarausta</a>
     <figcaption>{LABEL}</figcaption>
   </figure>
   <figure>
-    <a href="{DEMO}ahven.html#tarjous"><span class="pari">{kuva("kortti/ahven-ennen", 960, 540, "Kylpyhuone ennen remonttia: vanhat laatat ja kaluste.")}{kuva("kortti/ahven-jalkeen", 960, 540, "Sama kylpyhuone remontin jälkeen.", "uusi")}</span><span class="go">Kokeile tarjouspyyntöä</span></a>
+    <span class="pari">{kuva("kortti/ahven-ennen", 960, 540, "Kylpyhuone ennen remonttia: vanhat laatat ja kaluste.")}{kuva("kortti/ahven-jalkeen", 960, 540, "Sama kylpyhuone remontin jälkeen.", "uusi")}</span>
+    <a class="go" href="{DEMO}ahven.html#tarjous">Kokeile tarjouspyyntöä</a>
     <figcaption>{LABEL}</figcaption>
   </figure>
 </section>
@@ -164,7 +167,7 @@ page('index.html', 'Kaurivo – verkkosivut ravintoloille, kampaamoille ja remon
   <h2 id="h-hinta"><span class="palvelu">Yrityssivu alkaen</span> <span class="hinta">990 €</span></h2>
   <p><span class="palvelu">Laajempi sivusto</span> <span class="hinta">1 900–3 500 €</span></p>
   <div>
-    <p class="lead">Lopullinen hinta, päälle ei lisätä arvonlisäveroa.</p>
+    <p class="palvelu">Lopullinen hinta, päälle ei lisätä arvonlisäveroa.</p>
     <p class="acts"><a class="go" href="hinnat.html">Hinnat ja ehdot</a></p>
   </div>
 </section>
@@ -218,15 +221,17 @@ page('palvelut.html', 'Palvelut – Kaurivo', 'Kaurivo suunnittelee, kirjoittaa 
   </ul>
 </section>
 <section class="sec" id="toiminnot" aria-labelledby="h-toiminnot">
-  <h2 class="t2h rise" id="h-toiminnot">Jokaiseen demoon yksi oma toiminto.</h2>
+  <h2 class="t2h rise" id="h-toiminnot">Kokeile toimintoa jo demossa.</h2>
   <p class="lead rise">Ravintolalle pöytävaraus, kampaamolle ajanvaraus, remonttiyritykselle tarjouspyyntö ja ennen ja jälkeen <span style="white-space:nowrap">-vertailu</span>.</p>
+  <p class="lead rise">Toiminto tulee mukaan, jos sivusi tarvitsee sellaisen.</p>
   <p class="acts rise"><a class="go" href="{DEMO}kuura.html#varaus">Kokeile pöytävarausta</a> <a class="btn" href="yhteys.html">Pyydä demo</a></p>
 </section>
 ''' + faq([
     ('Mikä ero on yrityssivulla ja laajemmalla sivustolla?', 'Yrityssivussa on etusivu, palvelut, yhteystiedot ja kuvasi. Laajemmassa sivustossa on 4\u2060–\u20608\u00a0sivua ja esimerkiksi ajanvaraus tai tarjouspyyntö. Omat kuvasi kuuluvat molempiin.'),
     ('Säilyvätkö nimi ja värit, jos uudistatte vanhan sivun?', 'Säilyvät. Uudistuksessa nimi ja värit pysyvät, ja kaikki muu tehdään uudelleen.'),
+    ('Voinko muokata sivua itse?', 'Voit. Päivität tekstit ja kuvat itse molemmissa paketeissa.'),
     ('Mitä ylläpito tarkoittaa?', 'Muutamme sivua, kun palvelusi, hintasi tai aukioloaikasi muuttuvat.'),
-], need='Palveluvalinta herättää kysymyksiä sivujen määrästä, uudistuksesta ja ylläpidosta ennen demopyyntöä.'), cur='palvelut.html', extra_head=SIVUT_CSS + open('parts/hero-head.html', encoding='utf-8').read(),
+], need='Palveluvalinta herättää kysymyksiä sivujen määrästä, uudistuksesta, omasta muokkaamisesta ja ylläpidosta ennen demopyyntöä.'), cur='palvelut.html', extra_head=SIVUT_CSS + open('parts/hero-head.html', encoding='utf-8').read(),
      scripts='<script src="site.js" defer onerror="document.documentElement.classList.remove(\'js\',\'liike\')"></script>\n<script src="kohtaus.js" defer onerror="document.documentElement.classList.remove(\'liike\')"></script>')
 
 # ---------------- työprosessi ----------------
@@ -263,7 +268,7 @@ page('prosessi.html', 'Työprosessi – Kaurivo', 'Demo ensin, päätös sitten.
      scripts='<script src="site.js" defer onerror="document.documentElement.classList.remove(\'js\',\'liike\')"></script>\n<script src="kohtaus.js" defer onerror="document.documentElement.classList.remove(\'liike\')"></script>')
 
 # ---------------- hinnat ----------------
-page('hinnat.html', 'Hinnat – Kaurivo', 'Yrityssivu alkaen 990 € ja laajempi sivusto 1 900–3 500 €. Hintoihin ei lisätä arvonlisäveroa. Kiinteä kirjallinen tarjous demon jälkeen.',
+page('hinnat.html', 'Hinnat – Kaurivo', 'Yrityssivu alkaen 990 € ja laajempi sivusto 1 900–3 500 €. Lopullinen hinta, päälle ei lisätä arvonlisäveroa. Kiinteä kirjallinen tarjous demon jälkeen.',
      phero('hinnat', '''  <h1 class="t1h" id="h-alku">Paljonko sivu maksaa?</h1>
   <div class="asteikko">
     <span class="jana" aria-hidden="true"></span>
@@ -277,7 +282,8 @@ page('hinnat.html', 'Hinnat – Kaurivo', 'Yrityssivu alkaen 990 € ja laajempi
       <p class="hinta">1 900–3 500 €</p>
       <p class="lead">4\u2060–\u20608\u00a0sivua ja esimerkiksi ajanvaraus tai tarjouspyyntö.</p>
     </div>
-  </div>''') + f'''
+  </div>
+  <p class="palvelu alv">Lopullinen hinta, päälle ei lisätä arvonlisäveroa.</p>''') + f'''
 <section class="sec split" id="yksilollinen" aria-labelledby="h-yksilollinen">
   <div class="txt"><h2 class="t2h rise" id="h-yksilollinen">Lisätoiminnot sovitaan etukäteen.</h2>
   <p class="lead rise">Verkkokauppa, integraatiot ja animaatiot hinnoitellaan kirjallisesti ennen työn alkua.</p></div>
@@ -286,7 +292,7 @@ page('hinnat.html', 'Hinnat – Kaurivo', 'Yrityssivu alkaen 990 € ja laajempi
 <section class="sec need" id="ehdot" aria-labelledby="h-ehdot">
   <h2 class="t2h rise" id="h-ehdot">Hinnan ehdot.</h2>
   <dl class="need-l rise-list">
-    <div><dt>Arvonlisävero</dt><dd>Hintoihin ei lisätä arvonlisäveroa.</dd></div>
+    <div><dt>Arvonlisävero</dt><dd>Lopullinen hinta, päälle ei lisätä arvonlisäveroa.</dd></div>
     <div><dt>Demon jälkeen</dt><dd>Kiinteä kirjallinen tarjous, kun olet nähnyt demon.</dd></div>
     <div><dt class="hintana">10–30 €/v</dt><dd>Verkkotunnus omissa nimissäsi.</dd></div>
     <div><dt class="hintana">5–20 €/kk</dt><dd>Palvelintila omissa nimissäsi.</dd></div>
