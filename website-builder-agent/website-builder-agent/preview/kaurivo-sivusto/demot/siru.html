@@ -21,7 +21,8 @@
 <style>
 @font-face{font-family:"Familjen Grotesk";src:url(../fonts/familjen-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Karla;src:url(../fonts/karla-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
-:root{--role-base:#FBFBF9;--role-surface:#2B1F2E;--role-ink:#231A26;--role-accent:#E2B33C;--luumu:#7A3B69}
+/* Koko sivu on yksi vaalea tila: ei tummia lohkoja eikä omia taustoja */
+:root{--role-base:#FBFBF9;--role-ink:#231A26;--role-accent:#E2B33C;--luumu:#7A3B69}
 *{box-sizing:border-box;margin:0;padding:0}html{-webkit-text-size-adjust:100%}
 body{background:var(--role-base);color:var(--role-ink);font:400 18px/1.6 Karla,sans-serif}@media(min-width:1024px){body{font-size:20px}}
 a{color:inherit}:focus-visible{outline:3px solid var(--luumu);outline-offset:3px}
@@ -30,7 +31,7 @@ h1,h2,h3,.ft b{font-family:"Familjen Grotesk",sans-serif;font-weight:600;line-he
 h1{font-size:clamp(56px,8vw,120px)}
 h2{font-size:clamp(40px,4.6vw,72px)}
 h3{font-size:clamp(24px,2vw,30px);line-height:1.1}
-.fic{background:var(--role-ink);color:#EFE9F0;font:500 18px/1.3 Karla,sans-serif;padding:12px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.fic a{font-weight:700}
+.fic{font:500 18px/1.3 Karla,sans-serif;padding:14px max(clamp(20px,4vw,56px),calc(50% - 804px)) 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.fic a{font-weight:700}
 .w{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
 .btn{display:inline-block;background:var(--role-accent);color:var(--role-ink);font:700 20px/1 Karla,sans-serif;text-decoration:none;padding:18px 30px;border:0;border-radius:10px;cursor:pointer}
 section{padding:clamp(56px,7vw,120px) 0}
@@ -62,21 +63,20 @@ section{padding:clamp(56px,7vw,120px) 0}
 .mood img{border-radius:16px}.mood figcaption{font-size:18px;padding-top:8px;color:var(--luumu)}
 @media(max-width:760px){.mood{grid-template-columns:1fr 1fr}.mood figure:nth-child(1){grid-column:1/3}.mood figure:nth-child(2){grid-column:1;margin-top:0}.mood figure:nth-child(3){grid-column:1/3;margin-top:0}}
 
-/* ajanvaraus, tumma */
-#ajanvaraus{background:var(--role-surface);color:#F4EEF5}
+/* ajanvaraus: valinnat luumulla */
 #ajanvaraus .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,80px)}
 #ajanvaraus .note{margin-top:14px}
 .bk{display:grid;gap:26px}.bk fieldset{border:0;display:grid;gap:10px}.bk legend{font-weight:700;margin-bottom:10px}
 .opts,.days,.times{display:flex;flex-wrap:wrap;gap:10px}
 .opts label,.times label{position:relative}.opts input,.times input{position:absolute;opacity:0;inset:0}
 .ch{display:block;font:500 18px/1.2 Karla,sans-serif;color:inherit;background:transparent;border:2px solid #6E5A72;border-radius:10px;padding:12px 16px;min-width:80px;text-align:center;cursor:pointer}
-input:checked+.ch,.ch[aria-pressed=true]{background:#F4EEF5;color:var(--role-surface);border-color:#F4EEF5}
-input:focus-visible+.ch{outline:3px solid var(--role-accent);outline-offset:3px}
-.ch:disabled{cursor:not-allowed;color:#BFB2C2;border-style:dashed}
+input:checked+.ch,.ch[aria-pressed=true]{background:var(--luumu);color:#fff;border-color:var(--luumu)}
+input:focus-visible+.ch{outline:3px solid var(--luumu);outline-offset:3px}
+.ch:disabled{cursor:not-allowed;color:#6E5A72;border-style:dashed}
 .ch small{display:block;font-size:18px}
 .nj input,.nj select{font:400 20px/1.3 Karla;color:inherit;background:transparent;border:2px solid #6E5A72;border-radius:10px;padding:14px;min-height:56px}.nj select option{color:var(--role-ink)}
 .js .nj{display:none}html:not(.js) .jsonly{display:none}
-.sum{font:600 clamp(22px,2vw,30px)/1.3 "Familjen Grotesk",sans-serif;color:var(--role-accent)}
+.sum{font:600 clamp(22px,2vw,30px)/1.3 "Familjen Grotesk",sans-serif;color:var(--luumu)}
 .bk .btn{justify-self:start}
 @media(max-width:860px){#ajanvaraus .w{grid-template-columns:1fr}}
 
@@ -85,15 +85,14 @@ input:focus-visible+.ch{outline:3px solid var(--role-accent);outline-offset:3px}
 .hours{margin:20px auto 0;border-collapse:collapse;font-size:clamp(20px,1.6vw,24px)}.hours th{text-align:left;font-weight:400;padding:4px 32px 4px 0}.hours td{font-weight:700;text-align:left}
 address{font-style:normal;margin-top:16px;font-size:clamp(20px,1.6vw,24px)}
 
-.ft{background:#F1ECF2;padding:clamp(28px,3vw,48px) 0}.ft .w{display:grid;grid-template-columns:auto 1fr;gap:8px 40px;align-items:center}
+.ft{padding:clamp(28px,3vw,48px) 0}.ft .w{display:grid;grid-template-columns:auto 1fr;gap:8px 40px;align-items:center}
 .ft b{font-size:clamp(36px,4vw,56px);grid-row:span 2}.ft nav{display:flex;gap:8px 28px;flex-wrap:wrap}
 @media(max-width:600px){.ft .w{grid-template-columns:1fr}.ft b{grid-row:auto}}
 .dn{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--role-ink);color:#fff;font:600 18px/1.3 Karla;padding:14px 20px;border-radius:12px;z-index:50;max-width:calc(100% - 32px)}.dn[hidden]{display:none}
-#ajanvaraus :focus-visible{outline-color:#F4EEF5}
 p,figcaption,.sum,.fic span{text-wrap:balance}.ohita{position:absolute;left:-999px;top:8px;z-index:50;background:#fff;color:#111;padding:10px 14px}.ohita:focus{left:8px}.fic a:focus-visible{outline-color:currentColor}.fic a{display:inline-block;padding:3px 0;margin:-3px 0}
 /* osoitin: jokainen painettava vastaa; valittu ja suljettu pysyvät ennallaan */
 .btn,.ch{transition:background-color .16s,color .16s,border-color .16s,transform .16s cubic-bezier(.2,0,0,1)}.btn:active,.ch:not(:disabled):active{transform:scale(.97)}
-@media(hover:hover) and (pointer:fine){.btn:hover{background:var(--luumu);color:#fff}#ajanvaraus .btn:hover{background:#F4EEF5;color:var(--role-surface)}a:not(.btn):hover{text-decoration-thickness:3px}.ch:not(:disabled):hover,label:hover .ch{border-color:#F4EEF5}label:hover :not(:checked)+.ch,.ch[aria-pressed=false]:not(:disabled):hover{background:#4A3A4E}}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:var(--luumu);color:#fff}a:not(.btn):hover{text-decoration-thickness:3px}.ch:not(:disabled):hover,label:hover .ch{border-color:var(--luumu)}label:hover :not(:checked)+.ch,.ch[aria-pressed=false]:not(:disabled):hover{background:#F1ECF2}}
 </style>
 </head>
 <body>
