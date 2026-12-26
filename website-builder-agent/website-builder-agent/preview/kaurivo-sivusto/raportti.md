@@ -249,7 +249,7 @@ Ulkoasu, rakenne ja tekstien sisältö ennallaan. Jokainen kohta on oma commitin
 
 ## Kaurivo päätähdeksi, Ahven uusiksi, hinnat (26.12.2026, ei julkaistu)
 
-Omistajan kolme korjausta. Etusivu odottaa omistajan hyväksyntää esikatselusta.
+Omistajan kolme korjausta. **Omistaja hyväksyi etusivun** ("Etusivu kelpaa", 26.12.2026, versio 0569f42a). Hyväksyntä koskee ilmettä, ei julkaisua.
 
 | Kohta | Muutettu |
 |---|---|
@@ -282,7 +282,6 @@ Aiemmin vahvistettu: hinnat 990 € ja 1 900–3 500 €, juoksevat kulut ja aja
 **Ehdotettu, ei valittu, joten tekstiä ei muutettu:** ylläpidosta sovitaan erikseen; myös logo säilyy uudistuksessa; lomake mainitsee demon tekemisen, kuten seloste; "verkkotunnukseen" → "verkkotunnuksessa".
 
 ## Avoinna
-- **Etusivun hyväksyntä** esikatselusta (26.12.2026).
 - Hinnat-sivun otsikko "Lopullinen hinta selviää demon jälkeen." on ristiriidassa uuden lauseen kanssa. Ehdotus: "Tarkka hinta selviää demon jälkeen."
 - **Yhteydenottolomake toimii.** Testiviesti lähetettiin sivun lomakkeella 25.12.2026, omistaja aktivoi FormSubmitin, ja viesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). Uutta testiä ei tehty. Aktivoinnin jälkeistä lähetystä ja sivun kiitosviestiä oikealla vastauksella ei ole nähty. Testi toistetaan omistajan luvalla julkaisun jälkeen.
 - Seloste 26.12.2026: säilytysajat ja käsittelyperusteet lisätty demotoiveille, asiakaspalautteelle ja palautekutsuille omistajan päätöksen mukaan. Poisto tehdään käsin; automaattista poistoa ei ole eikä luvata.
