@@ -41,10 +41,10 @@ def faq(qs, need='Kävijä kysyy nämä ennen kuin pyytää demoa; vastaus sivul
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'''
 
 
-def kuva(n, w, h, alt='', c=''):
-    """Kuva, joka haetaan vasta ensilatauksen jälkeen (site.js); ilman JavaScriptiä suoraan."""
+def kuva(n, w, h, alt='', c='', iso=''):
+    """Kuva, joka haetaan vasta ensilatauksen jälkeen (site.js); ilman JavaScriptiä suoraan. iso = tarkempi tiedosto leveälle tarkalle näytölle."""
     k = f'width="{w}" height="{h}" alt="{alt}"' + (f' class="{c}"' if c else '')
-    return f'<img data-src="img/{n}.webp" {k}><noscript><img src="img/{n}.webp" {k}></noscript>'
+    return f'<img data-src="img/{n}.webp"' + (f' data-iso="img/{iso}.webp"' if iso else '') + f' {k}><noscript><img src="img/{n}.webp" {k}></noscript>'
 
 
 def kortti(yritys, nimi, kuvaus, luokka, sisalto):
@@ -189,7 +189,7 @@ page('index.html', 'Kaurivo – verkkosivut ravintoloille, kampaamoille ja remon
           {VAHVISTUS("Muuta tietoja")}
         </div>
       </div>
-      <div class="pari">{kuva("kortti/ahven-ennen", 960, 540, "Kylpyhuone ennen remonttia: vanhat laatat ja kaluste")}{kuva("kortti/ahven-jalkeen", 960, 540, "Sama kylpyhuone remontin jälkeen", "uusi")}</div>
+      <div class="pari">{kuva("kortti/ahven-ennen", 960, 540, "Kylpyhuone ennen remonttia: vanhat laatat ja kaluste")}{kuva("kortti/ahven-jalkeen", 960, 540, "Sama kylpyhuone remontin jälkeen", "uusi", "ai/ahven-jalkeen")}</div>
     </div>
     <figcaption><span class="ohje">Kokeile tarjouspyyntöä, mitään ei lähetetä.</span>{LABEL}</figcaption>
   </figure>

@@ -10,7 +10,7 @@
     const hae = e => {
       if (!e.getClientRects().length || e.matches('.liike .poyta')) return; // toisen esitystavan kuvia (liike / pysäytetty) ei haeta
       if (e.tagName !== 'IMG') { e.src = e.dataset.src; return; }
-      const i = new Image(); i.src = e.dataset.src; i.decode().then(() => { e.src = i.src; e.removeAttribute('data-src'); }, () => {});
+      const i = new Image(); i.src = innerWidth > 899 && devicePixelRatio > 1.4 && e.dataset.iso || e.dataset.src; i.decode().then(() => { e.src = i.src; e.removeAttribute('data-src'); }, () => {});
     };
     // Korttien kuvat ja fontit haetaan vasta, kun ne lähestyvät ruutua
     const es = document.querySelector('.esittely'), kortit = () => { es.classList.add('haettu'); es.querySelectorAll('[data-src]').forEach(hae); };

@@ -10,8 +10,8 @@
   // Laitteen paksuus: päällekkäiset levyt
   $$('.laite[data-paksu]').forEach(l => l.insertAdjacentHTML('afterbegin', [0, 1, 2, 3, 4, 5, 6].map(i => `<b style="transform:translateZ(${-i * 1.7 - .6}px)"></b>`).join('')));
 
-  // Hero: kamera laskeutuu suoraan tabletin ylle. Näyttö pysyy kirkkaana ja lopussa koko tabletti näkyy; seuraava otsikko nousee sen alta tavallisella vierityksellä.
-  // Pysäytyskuva tekee saman liikkeen litteänä, kunnes 3D on ladattu, tai kokonaan, jos laite ei jaksa 3D:tä. Sama 3D-näyttämö siirtyy sivun lopussa syttyvään tablettiin.
+  // Hero: kamera laskeutuu tabletin ylle, lopussa koko tabletti näkyy.
+  // Pysäytyskuva tekee saman liikkeen litteänä, kunnes 3D on ladattu tai jos laite ei jaksa sitä. Sama näyttämö siirtyy lopun tablettiin.
   const nayttamo = hero && $('.nayttamo', hero), poyta = hero && $('.poyta', hero), t1 = hero && $('.t1', hero), alaMerkinta = hero && $('.merkinta', hero), loppu = $('.loppu'), tyhja = loppu && $('.tyhja', loppu); let kolme = null, canvas = null, lopussa = false, tarkkuus = 1, hitaat = [], vaihto = null;
   const YLA = 92, alla = (h, x, y, l = W * .92) => { const w = Math.min(l, h / 1.393); h = w * 1.393; return { x: x - w / 2, y: Math.max(YLA, y - h / 2), w, h }; }; // YLA: valikon alareuna
   function mittaaHero() { // tabletin paikka luetaan pysäytyskuvasta (site.css .poyta); luvut ovat samat kuin siellä
@@ -42,7 +42,7 @@
       const { luo } = await import('./nayttamo.js'); canvas = $('canvas', nayttamo); const n = await luo(canvas, { pakota, osat: 1 }); await n.valmistele();
       let t = Math.min(devicePixelRatio || 1, 2);
       const gl = n.renderer.getContext();
-      if (!pakota && gl.fenceSync) { // hidas laite huomataan ennen vaihtoa: näkymätön koeruutu kertoo aloitustarkkuuden, liian raskaassa jäädään kuvaan
+      if (!pakota && gl.fenceSync) { // näkymätön koeruutu kertoo hitaan laitteen tarkkuuden; liian hidas jää kuvaan
         let ms = 1e9; n.koko(W, H, 1);
         for (let i = 0; i < 3 && ms > 15; i++) { const a = performance.now(), kesto = () => performance.now() - a; n.sukella(0, L, M); const f = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); do await new Promise(r => setTimeout(r)); while (kesto() < 1500 && gl.getSyncParameter(f, gl.SYNC_STATUS) !== gl.SIGNALED); ms = Math.min(ms, kesto()); }
         t = Math.min(t, Math.sqrt(60 / ms)); if (t < 1) return litteaksi();
@@ -51,7 +51,7 @@
       vaihto = () => { kolme = n; tarkenna(t); juuri.classList.add('kolme'); juuri.dataset.hero = '3d'; }; vaihda();
     } catch { litteaksi(); }
   }
-  // 3D ja kuva vaihtuvat vain, kun kumpikaan tabletti ei näy tai alku on lähtöasennossa, joka on molemmissa sama: asento ei hyppää kesken vierityksen. Vain WebGL-yhteyden katketessa vaihto on heti.
+  // 3D ja kuva vaihtuvat vain, kun tabletti ei näy tai on lähtöasennossa (sama molemmissa), jottei asento hyppää. WebGL-yhteyden katketessa heti.
   const vaihda = () => { if (vaihto && !lahella({ osa: loppu }) && !(kohtaukset[0].p && lahella(kohtaukset[0]))) { const f = vaihto; vaihto = null; f(); } };
   function litteaksi() { kolme = vaihto = null; juuri.classList.remove('kolme'); juuri.dataset.hero = 'kuva'; if (poyta.dataset.src) { const i = new Image(); i.src = poyta.dataset.src; i.decode().then(() => { poyta.src = i.src; }, () => {}); } kohtaukset.forEach(s => s.piirra(s.p)); }
   function tahti(ms) { // hidas laite: ensin tarkkuus alas, sitten litteä kuva heti, kun vaihto ei näy
@@ -134,7 +134,7 @@
     Q = { w, x: kapea ? (W - w) / 2 : W * .73 - w / 2, y: kapea ? ylh + (tila - w * 1.393) / 2 : Math.max(YLA, H * .49 - w * .6965) };
   }
   // Lähtöpaikat ruudun oikealta (osuuksina tabletin leveydestä): lento ei kulje tekstien tai merkinnän yli
-  const LENTO = [[1.3, .12, 22], [0, .14, 0, 1], [0, .03, 0, 1], [1.25, 0, 0]]; // tekstit eivät tule vinossa; otsikko ja painikerivi nousevat paikalleen näytön sisällä
+  const LENTO = [[1.3, .12, 22], [0, .14, 0, 1], [0, .03, 0, 1], [1.25, 0, 0]]; // tekstit eivät tule vinossa
   function piirraKokoa(p) {
     const suora = va(p, .02, .82); tabu.style.transform = `translate3d(${Q.x}px,${Q.y}px,0) rotateX(${mix(16, 2, suora)}deg) rotateY(${mix(-24, -7, suora)}deg)`;
     palat.forEach((e, i) => {
@@ -142,7 +142,7 @@
       e.style.opacity = c1(u * 5); e.style.visibility = u < .005 ? 'hidden' : 'visible'; e.style.transform = `translate3d(${(1 - u) * a * Q.w}px,${(1 - u) * b * Q.w - (paikalla ? 0 : Math.sin(Math.PI * u) * Q.w * .05)}px,${paikalla ? 0 : Math.sin(Math.PI * u) * 120}px) rotate(${(1 - u) * c}deg) scale(${paikalla ? 1 : mix(1.3, 1, u)})`;
     });
     alusta.style.setProperty('--pohja', va(p, .1, .5)); const nyt = Math.min(3, Math.max(0, Math.floor((p - .02) / .2)));
-    tarpeet.forEach((e, i) => { if (i <= nyt) e.classList.add('tullut'); e.classList.toggle('nyt', i === nyt); e.classList.toggle('muu', i !== nyt && p < .9); }); // kapealla nimet vaihtuvat, leveällä ne jäävät ja muut kuin lentävän palan nimi himmenevät, kunnes sivu on valmis
+    tarpeet.forEach((e, i) => { if (i <= nyt) e.classList.add('tullut'); e.classList.toggle('nyt', i === nyt); e.classList.toggle('muu', i !== nyt && p < .9); }); // kapealla nimet vaihtuvat, leveällä muut himmenevät, kunnes sivu on valmis
   }
 
   // Pehmeä seuranta: kohtaus lähestyy vierityskohtaa samalla tavalla molempiin suuntiin, joten hiiren rullan askeleet eivät näy.
