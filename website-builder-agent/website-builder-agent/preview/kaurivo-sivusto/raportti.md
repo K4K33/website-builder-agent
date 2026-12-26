@@ -273,13 +273,37 @@ Omistajan kolme korjausta. **Omistaja hyväksyi etusivun** ("Etusivu kelpaa", 26
 
 Ensilataus / sen jälkeen, kt (rajat 100 / 500): etusivu 98,3 / 382,9, Palvelut 98,7 / 354,8, Työprosessi 98,9 / 151,4, Hinnat 87,3 / 66,3.
 
-**Ei testattu:** Render, oikea puhelin, oikea Safari eikä lomakkeen lähetys. **Jäi ennalleen:** Kuuran ja Sirun demoissa on yhä taustanvaihtoja (`layout_rules` 9 ja 12 riviä), Työprosessin Ahven-kuvat ovat vanhassa vaaleassa ilmeessä, ja Ahvenen kuvat ovat 1344 px leveitä, joten ne ovat isolla tarkalla näytöllä hieman pehmeitä.
+**Ei testattu:** Render, oikea puhelin, oikea Safari eikä lomakkeen lähetys. **Jäi ennalleen:** Kuuran ja Sirun demojen taustanvaihdot (`layout_rules` 9 ja 12 riviä; poistettu seuraavassa kohdassa), Työprosessin Ahven-kuvat ovat vanhassa vaaleassa ilmeessä, ja Ahvenen kuvat ovat 1344 px leveitä, joten ne ovat isolla tarkalla näytöllä hieman pehmeitä.
 
 **Omistajan vahvistamat lupaukset (26.12.2026):** demo ei sido; kiinteä kirjallinen tarjous demon jälkeen ja loput sivut vasta hyväksynnän jälkeen; lisätoiminnot kirjallisesti ennen työn alkua; hintakysymykseen vastataan jo ennen demoa; laajemmassa sivustossa 4–8 sivua; verkkotunnus ja palvelintila asiakkaan nimissä; "suomalainen itsenäinen verkkosivustudio"; tekstit ja kuvat voi päivittää itse molemmissa paketeissa; ei alv-rekisterissä; toiminto demoon vain tarvittaessa.
 
 Aiemmin vahvistettu: hinnat 990 € ja 1 900–3 500 €, juoksevat kulut ja ajanvarauksen sisältyminen laajempaan sivustoon (23.12.2026), Kaarlon esittely (23.12.2026), maksuton demo ensin (24.12.2026) ja tietojen säilytysajat (26.12.2026).
 
 **Ehdotettu, ei valittu, joten tekstiä ei muutettu:** ylläpidosta sovitaan erikseen; myös logo säilyy uudistuksessa; lomake mainitsee demon tekemisen, kuten seloste; "verkkotunnukseen" → "verkkotunnuksessa".
+
+## Kuura ja Siru ilman kaistaleita (26.12.2026, ei julkaistu)
+
+Omistaja: "Poista kaistaleet". Kuvat, tekstit ja kummankin oma ilme säilyivät. Odottaa omistajan hyväksyntää.
+
+| Sivu | Muutettu |
+|---|---|
+| Kuura | Koko sivu on yksi tumma talvi-ilta. Ikkunapöydän kuva alkaa ylälaidasta ja sulaa sivun väriin; huomautus, nimi, aukiolo, varauspainike ja havainnekuvamerkintä ovat samassa näkymässä. Yläraita, varauksen oma tausta ja alatunnisteen viiva poistuivat. |
+| Siru | Koko sivu on yksi vaalea salonki. Tumma yläraita, tumma varausosio ja alatunnisteen tausta poistuivat. Valittu palvelu, päivä ja aika näkyvät luumulla. Aloitus ennallaan. |
+| Palvelut | Tabletin oikeasta reunasta poistui vaalea viiva: latauksen aikainen tausta kuulsi Kuuran reunasta. |
+
+Kuurasta korjattiin samalla: suljettujen päivien teksti erottuu (6,96:1 → 8,1:1), vierityspalkki on tumma, kellonaika ei katkea 320 px:n puhelimella ja henkilömäärä näkyy myös ilman JavaScriptiä.
+
+| Portti (Kuura ja Siru) | Ennen | Nyt |
+|---|---|---|
+| `layout_rules` | 9 ja 12 | 0 ja 0 |
+| `demo_variety`, `portfolio`, `decor_shadow`, axe | 0 | 0 |
+| `composition`, `typography_hierarchy`, `page_hierarchy`, `details`, `text_stage` yhteensä | 87 | 86 |
+
+Nuo 86 riviä ovat vanhoja ja koskevat muuta kuin kaistaleita: porrastetut kuvat ilman merkintää, lomakkeen ja listojen neljä tekstitasoa, kuvien `data-mood`-perustelut ja osioiden pienten rivien määrä. Niitä ei korjattu.
+
+**Testattu:** 360, 390, 768 ja 1440 px kuvakaappauksista katsoen, lisäksi aloitus kooilla 320×568–2560×1440. Aloituksen tekstien kontrasti pikseleistä vähintään 8:1 (Kuura) ja 6:1 (Siru). Varaus hiirellä ja näppäimistöllä Chromiumissa, Firefoxissa ja WebKitissä; WebKit piilottaa kohdistuskehyksen nuolinäppäimen jälkeen, kuten ennenkin. Suljettu päivä ja aukiolopäivä, vähennetty liike ja ilman JavaScriptiä. Palvelut-sivun tabletti kahdessa koossa ja lataus 98,7 / 355,2 kt. Rakennus puhtaassa kloonissa ja sen omat testit (17 / 17).
+
+**Ei testattu:** oikea puhelin, oikea Safari eikä Render. Kuuran aloituskuva on 640 px korkea ja näkyy puhelimella nyt isompana, joten se on tarkalla näytöllä hieman pehmeämpi kuin ennen (suurennos noin 2, sama kuin tarkalla kannettavalla).
 
 ## Avoinna
 - **Yhteydenottolomake toimii.** Testiviesti lähetettiin sivun lomakkeella 25.12.2026, omistaja aktivoi FormSubmitin, ja viesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). Uutta testiä ei tehty. Aktivoinnin jälkeistä lähetystä ja sivun kiitosviestiä oikealla vastauksella ei ole nähty. Testi toistetaan omistajan luvalla julkaisun jälkeen.
