@@ -245,24 +245,45 @@ Ulkoasu, rakenne ja tekstien sisältö ennallaan. Jokainen kohta on oma commitin
 
 **Testattu:** Chromium, Firefox 155 ja WebKit 26.6 (Playwright), 360–2560 px, alas ja ylös, vähennetty liike, ilman JavaScriptiä ja ilman 3D:tä. Rakennus puhtaassa kloonissa ja 16 rikottua kopiota. Portit lähtötasossa: `layout_rules` 0, `nav_menu` 0, `details` 8, `composition` 21, `page_hierarchy` 100, `typography_hierarchy` 32, axe 0. **Ei testattu:** Render, oikea puhelin, oikea Safari ja lomakkeen oikea lähetys. Firefoxissa ei ollut 3D:tä testikoneella, eikä se tue sivunvaihdon pyyhkäisyä: sivu vaihtuu ilman sitä.
 
-**Väitteet ja lupaukset, joita omistaja ei ole vielä vahvistanut (tekstiä ei muutettu):**
+**Väitteet ja lupaukset:** omistaja vastasi niihin 26.12.2026, ks. seuraava kohta.
 
-1. Jokaisessa demossa on yksi kokeiltava toiminto ("Jokaiseen demoon yksi oma toiminto", "Voit kokeilla oman sivusi toimintoa jo demossa").
-2. Demo ei sido mihinkään, tarjous on kiinteä ja kirjallinen, ja loput sivut tehdään vasta hyväksytyn tarjouksen jälkeen.
-3. Laajemmassa sivustossa on 4–8 sivua.
-4. Lisätoiminnot hinnoitellaan kirjallisesti ennen työn alkua.
-5. Verkkotunnus ja palvelintila ovat asiakkaan nimissä.
-6. Uudistuksessa nimi ja värit säilyvät ja kaikki muu tehdään uudelleen.
-7. Ylläpitoa tarjotaan, mutta sille ei ole hintaa eikä ehtoja.
-8. Hintakysymykseen vastataan jo ennen demoa.
-9. "Suomalainen itsenäinen verkkosivustudio".
-10. Lomake ja UKK sanovat, että tietoja käytetään vain pyyntöön vastaamiseen. Seloste lisää demon tekemisen ja siitä sopimisen.
+## Kaurivo päätähdeksi, Ahven uusiksi, hinnat (26.12.2026, ei julkaistu)
 
-Omistaja on jo vahvistanut: hinnat 990 € ja 1 900–3 500 €, juoksevat kulut, arvonlisäverolause ja ajanvarauksen sisältyminen laajempaan sivustoon (23.12.2026), Kaarlon esittely (23.12.2026), maksuton demo ensin (24.12.2026) ja tietojen säilytysajat (26.12.2026).
+Omistajan kolme korjausta. Etusivu odottaa omistajan hyväksyntää esikatselusta.
 
-Kielihuomio lupauksessa, ei muutettu: "julkaistaan verkkotunnukseen, joka on omissa nimissäsi" → "verkkotunnuksessa".
+| Kohta | Muutettu |
+|---|---|
+| Etusivu | Tabletti pöydällä säilyi, mutta kameran liike päättyy nyt Kaurivon oman viestin viereen, eikä Salonki Siru saa omaa ruutua. Sen jälkeen: mitä teemme, miten demo toimii, esimerkit, hinta ja demopyyntö. Kuura ja Ahven ovat yksi osio, joka mahtuu yhteen tietokoneen ruutuun (1440×900: 689 / 832 px). Kokeilulomakkeet poistuivat etusivulta; ne ovat demoissa. |
+| Ahven | Ennen ja jälkeen -säädin täyttää ensimmäisen ruudun, otsikko ja "Pyydä tarjous" ovat kuvan päällä alhaalla. "Työvaiheet" ja "Työnäyte" ovat yksi osio, jossa iso kuva vaihtuu vinolla pyyhkäisyllä. Koko sivu on yhtä tummaa tilaa. |
+| Hinnat | "Lopullinen hinta, päälle ei lisätä arvonlisäveroa." hintojen vieressä etusivulla ja Hinnat-sivulla, hinnan ehdoissa ja hakukonekuvauksessa. Summat ennallaan. Jakokuvassa ei ole hintaa. |
+| Palvelut | "Kokeile toimintoa jo demossa." ja "Toiminto tulee mukaan, jos sivusi tarvitsee sellaisen." Uusi kysymys "Voinko muokata sivua itse?": molemmissa paketeissa. |
+
+**Uudet etusivun lauseet:** "Suunnittelemme, kirjoitamme ja rakennamme sivusi.", "Lähtökohtana ovat omat palvelusi, värisi ja kuvasi.", "Teemme demon etusivustasi. Näet sen ennen kuin päätät. Tarjous tulee vasta sen jälkeen." ja "Jos sivusi tarvitsee toiminnon, voit kokeilla sitä jo demossa." Ne sanovat samat asiat kuin aiemmin hyväksytyt tekstit.
+
+**Matkalla löytyi ja korjattiin:** iso hinta kasvatti sivua 24–49 px, kun numerot rullasivat (nyt 0 px); säädin jäi nopeassa vedossa kädestä jälkeen (nyt enintään 6 px); iso hinta leikkautui reunasta, jos hintafontti puuttui. Tämän kierroksen ensimmäinen `layout_rules`-ajo mittasi tyhjää sivua väärän polun takia ja näytti turhaan läpäisseeltä. Ajettiin uudelleen oikealla polulla.
+
+**Testattu:** 360, 390, 768 ja 1440 px kuvakaappauksista katsoen, lisäksi säädin kooilla 320×568–1440×900. Chromium, Firefox ja WebKit (Playwright): säädin hiirellä ja näppäimistöllä, esimerkkikuvien klikkaus ja näppäimistö. Sormi testattu vain Chromiumin emulaatiossa. Vähennetty liike, ilman JavaScriptiä ja ilman 3D:tä. Koskemattomat sivut (prosessi, yhteys, tietosuoja, 404, Kuura, Siru) pikselilleen ennallaan. Rakennus puhtaassa kloonissa onnistui, ja rakennuksen tarkistuksen omat testit menivät läpi (17 / 17).
+
+| Portti | Ennen | Nyt |
+|---|---|---|
+| `layout_rules` (seitsemän sivua ja Ahven; 404 julkaisukansiosta) | 0, demoja ei mitattu | 0 |
+| `nav_menu`, `demo_variety`, axe (yhdeksän sivua) | 0 | 0 |
+| `details` / `composition` | 8 / 25 | 8 / 24 |
+| `page_hierarchy` / `typography_hierarchy` | 108 / 32 | 104 / 25 |
+
+Ensilataus / sen jälkeen, kt (rajat 100 / 500): etusivu 98,2 / 382,9, Palvelut 98,7 / 354,8, Työprosessi 98,9 / 151,4, Hinnat 87,3 / 66,3.
+
+**Ei testattu:** Render, oikea puhelin, oikea Safari eikä lomakkeen lähetys. **Jäi ennalleen:** Kuuran ja Sirun demoissa on yhä taustanvaihtoja (`layout_rules` 9 ja 12 riviä), Työprosessin Ahven-kuvat ovat vanhassa vaaleassa ilmeessä, ja Ahvenen kuvat ovat 1344 px leveitä, joten ne ovat isolla tarkalla näytöllä hieman pehmeitä.
+
+**Omistajan vahvistamat lupaukset (26.12.2026):** demo ei sido; kiinteä kirjallinen tarjous demon jälkeen ja loput sivut vasta hyväksynnän jälkeen; lisätoiminnot kirjallisesti ennen työn alkua; hintakysymykseen vastataan jo ennen demoa; laajemmassa sivustossa 4–8 sivua; verkkotunnus ja palvelintila asiakkaan nimissä; "suomalainen itsenäinen verkkosivustudio"; tekstit ja kuvat voi päivittää itse molemmissa paketeissa; ei alv-rekisterissä; toiminto demoon vain tarvittaessa.
+
+Aiemmin vahvistettu: hinnat 990 € ja 1 900–3 500 €, juoksevat kulut ja ajanvarauksen sisältyminen laajempaan sivustoon (23.12.2026), Kaarlon esittely (23.12.2026), maksuton demo ensin (24.12.2026) ja tietojen säilytysajat (26.12.2026).
+
+**Ehdotettu, ei valittu, joten tekstiä ei muutettu:** ylläpidosta sovitaan erikseen; myös logo säilyy uudistuksessa; lomake mainitsee demon tekemisen, kuten seloste; "verkkotunnukseen" → "verkkotunnuksessa".
 
 ## Avoinna
+- **Etusivun hyväksyntä** esikatselusta (26.12.2026).
+- Hinnat-sivun otsikko "Lopullinen hinta selviää demon jälkeen." on ristiriidassa uuden lauseen kanssa. Ehdotus: "Tarkka hinta selviää demon jälkeen."
 - **Yhteydenottolomake toimii.** Testiviesti lähetettiin sivun lomakkeella 25.12.2026, omistaja aktivoi FormSubmitin, ja viesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). Uutta testiä ei tehty. Aktivoinnin jälkeistä lähetystä ja sivun kiitosviestiä oikealla vastauksella ei ole nähty. Testi toistetaan omistajan luvalla julkaisun jälkeen.
 - Seloste 26.12.2026: säilytysajat ja käsittelyperusteet lisätty demotoiveille, asiakaspalautteelle ja palautekutsuille omistajan päätöksen mukaan. Poisto tehdään käsin; automaattista poistoa ei ole eikä luvata.
 - Oikeaa puhelinta ja oikeaa Safaria ei testattu. Firefox ja WebKit testattiin Playwrightilla 26.12.2026.
