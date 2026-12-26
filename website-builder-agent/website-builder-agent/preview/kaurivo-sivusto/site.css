@@ -28,9 +28,9 @@ a{color:inherit}h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}ul,ol{list-style:none;pad
 @media(hover:hover) and (pointer:fine){.nav a:hover::after,.foot nav a:hover::after{transform:none}}
 .bar .btn{font-size:18px;padding:13px 20px 14px;border-radius:12px}
 /* Etusivu: alussa vain logo, linkit tulevat alkuvierityksen jälkeen (ja heti, kun niihin siirtyy näppäimistöllä) */
-.koti .bar{position:fixed;inset:0 0 auto}.koti .nav,.koti .peite,.koti .logo{transition:opacity .3s}
+.koti .bar{position:fixed;inset:0 0 auto}.koti .nav,.koti .logo{transition:opacity .3s}.koti .peite{transition:opacity .16s}
 .js.koti:not(.ohi) .peite{opacity:0}.js.koti:not(.ohi) .nav:not(:focus-within){opacity:0;pointer-events:none}
-.js.koti:not(.ohi) .bar .btn{visibility:hidden}
+.koti .bar .btn{transition:background-position .28s cubic-bezier(.2,0,0,1),color .16s,transform .16s cubic-bezier(.2,0,0,1),opacity .3s,visibility .3s}.js.koti:not(.ohi) .bar .btn{opacity:0;visibility:hidden}
 .vetaytyy .logo:not(:focus-visible){opacity:0}
 
 /* Painike: sama kaikkialla */
@@ -66,7 +66,7 @@ a{color:inherit}h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}ul,ol{list-style:none;pad
 /* Pysäytettynä pöytä häipyy alareunastaan seinään, ja tabletti näytetään sen alla läheltä */
 html:not(.liike) .nayttamo{-webkit-mask:linear-gradient(#000 50%,#0000);mask:linear-gradient(#000 50%,#0000)}
 /* Liikkeessä kamera laskeutuu tabletin ylle (kohtaus.js). Pöytä häipyy seinään, ja seuraava otsikko nousee tabletin alta. */
-.liike .hero{height:200vh;height:200lvh}.liike:not(.kolme) .nayttamo{background:none;-webkit-mask:linear-gradient(#0000,#000 var(--haive),#000 calc(100% - var(--haive)),#0000 calc(100% + 1px));mask:linear-gradient(#0000,#000 var(--haive),#000 calc(100% - var(--haive)),#0000 calc(100% + 1px))}
+.liike .hero{height:200vh;height:200lvh}.liike:not(.kolme) .nayttamo{-webkit-mask:linear-gradient(#0000,#000 var(--haive),#000 calc(100% - var(--haive)),#0000 calc(100% + 1px));mask:linear-gradient(#0000,#000 var(--haive),#000 calc(100% - var(--haive)),#0000 calc(100% + 1px))}
 .liike .lava{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 .liike .t1{position:absolute;left:0;right:0;min-height:0;padding-block:0;bottom:calc(100lvh - 100svh + 62px)}
 .liike .lava>.merkinta{bottom:calc(100lvh - 100svh + 18px)}
@@ -140,7 +140,7 @@ html:not(.liike) .loppu .lt{padding-top:44px}
 .palvelu{font:600 clamp(23px,6.2vw,28px)/1.25 var(--leipa);margin-bottom:12px}
 .asteikko .lead{margin-top:16px;max-width:19em}
 .hinnat~.need .need-l dt{font:700 clamp(28px,7.6vw,38px)/1.15 var(--leipa);letter-spacing:-.02em}.hinnat~.need .need-l .hintana{font-family:Hinta,var(--leipa)}
-.js:not(.static) .asteikko:not(.in) .jana{transform:scaleY(0)}.js:not(.static) .asteikko:not(.in)>div{opacity:.4;transform:translateY(18px)}
+.js:not(.static) .asteikko:not(.in) .jana{transform:scaleY(0)}.js:not(.static) .hinta:not(.esilla){opacity:0}.js:not(.static) .asteikko:not(.in)>div{opacity:.4;transform:translateY(18px)}
 .asteikko.in .jana{transition:transform 1.6s cubic-bezier(.45,0,.15,1)}.asteikko.in>div{transition:opacity .9s var(--ease),transform .9s var(--ease)}.asteikko.in>div+div{transition-delay:.62s}
 
 /* Usein kysyttyä: kysymys on teksti, ei viivoitettu rivi */
@@ -153,7 +153,7 @@ html:not(.liike) .loppu .lt{padding-top:44px}
 
 /* Yhteys */
 .mail{margin-top:24px}
-.tila{font-size:clamp(21px,5.6vw,26px);line-height:1.4;font-weight:600}.btn:disabled{opacity:.6;cursor:default}
+.tila{font-size:clamp(21px,5.6vw,26px);line-height:1.4;font-weight:600;scroll-margin-bottom:48px}.btn:disabled{opacity:.6;cursor:default}
 .ask{display:grid;gap:24px;max-width:780px;margin-top:48px}.f2{display:grid;gap:24px}
 .f label{display:block;font-weight:600;line-height:1.3;margin-bottom:8px}
 .f input,.f textarea{width:100%;font:400 20px/1.4 var(--leipa);padding:16px 18px;border:1.5px solid #6d747d;border-radius:12px;background:#f7f8f9;color:var(--yo)}
@@ -182,7 +182,7 @@ html:not(.liike) .loppu .lt{padding-top:44px}
   :root{--rivi:52px;--bar:108px}
   .bar{flex-direction:column;align-items:stretch;justify-content:flex-end;gap:0;top:-56px}
   .bar .logo{height:56px;align-self:flex-start}.nav{margin:0;height:52px;justify-content:space-between;gap:0;font-size:min(17px,5vw)}.bar .btn{display:none}
-  .koti .bar{height:60px;justify-content:center}.koti .nav{position:absolute;inset:4px var(--reuna) auto}.js.koti.ohi .logo{opacity:0;visibility:hidden}
+  .koti .bar{height:60px;justify-content:center}.koti .nav{position:absolute;inset:4px var(--reuna) auto}.js.koti .nav{transition:opacity .12s}.js.koti.ohi .nav{transition:opacity .3s .12s}.js.koti .logo{transition:opacity .3s .12s}.js.koti.ohi .logo{opacity:0;visibility:hidden;transition:opacity .12s,visibility 0s .12s}.js.koti .bar:has(.nav:focus-within) .logo{opacity:0} /* logo ja linkit samassa paikassa: toinen häipyy ensin */
   html:not(.js).koti .bar{position:absolute;height:108px}html:not(.js).koti .nav{position:static}
   .koe fieldset>div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.koe fieldset label>span{min-width:0;padding-inline:0;font-size:min(18px,4.7vw)}
   .btn{width:100%}.liike .hero{margin-bottom:-7vh}

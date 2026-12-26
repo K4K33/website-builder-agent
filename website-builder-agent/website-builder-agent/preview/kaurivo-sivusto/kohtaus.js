@@ -23,7 +23,7 @@
       const t = mix(p, va(p, 0, 1), .3), s = Math.min(M.w / L.w, M.h / L.h) ** t;
       poyta.style.transform = `translate(${t * (W / 2 - L.x - L.w / 2)}px,${t * (M.y + M.h / 2 - L.y - L.h / 2)}px) scale(${s})`; nayttamo.style.setProperty('--haive', va(p, .3, .8) * 26 + '%');
     }
-    juuri.classList.toggle('ohi', p >= .62); // yläreunan seinä vasta, kun pöytä on häipynyt
+    juuri.classList.toggle('ohi', p >= .78); // valikko ja yläreunan seinä vasta, kun pöydän valo on häipynyt yläreunasta
   }
   // Loppu: tyhjä tabletti pöydällä syttyy. Ilman 3D:tä sama tapahtuu valmiissa kuvassa.
   let T;
@@ -54,7 +54,7 @@
 
   // Kuura: sali lähestyy ja ilta syttyy, kun näkymä nousee ruutuun. Ahven: vino raja paljastaa valmiin kylpyhuoneen.
   const sali = $('.nakyma img'), uusiK = $('.pari .uusi');
-  const piirraSali = p => { const t = va(p, 0, 1); sali.style.transform = `scale(${mix(1.16, 1, t)})`; sali.style.filter = `brightness(${mix(.3, 1, t)})`; };
+  const piirraSali = p => { const t = va(p, 0, 1); sali.style.transform = `scale(${mix(1, 1.12, t)})`; sali.style.filter = `brightness(${mix(.3, 1, t)})`; };
   const piirraPari = p => { const x = mix(-18, 118, va(p, .12, .95)); uusiK.style.clipPath = `polygon(0 0,${x + 16}% 0,${x - 16}% 100%,0 100%)`; };
 
   // Tasanne: kohde pysyy hetken paikallaan ennen seuraavaan siirtymistä
@@ -110,7 +110,7 @@
     const t = sisalla(p, 2), { rivi, lista, lev2, iso, otsake, reuna } = E.t, vaihe = i => va(t, .06 + i * .19, .22 + i * .19); let y = otsake;
     E.osat.forEach((li, i) => {
       const tuli = i ? vaihe(i - 1) : 1, u = vaihe(i), h = mix(mix(0, lista - i * rivi, tuli), rivi, u), w = Math.min((h - rivi * .12) / 1.42, iso), k = Math.max(0, w / iso);
-      li.style.visibility = tuli < .04 ? 'hidden' : 'inherit'; li.style.transform = `translate(${reuna + mix((lev2 - w) / 2, 0, u)}px,${y}px)`;
+      li.style.visibility = tuli < .04 ? 'hidden' : 'inherit'; li.style.opacity = c1(tuli * 4); li.style.transform = `translate(${reuna + mix((lev2 - w) / 2, 0, u)}px,${y}px)`;
       li.firstElementChild.style.transform = `scale(${k})`; const n = li.lastElementChild; n.style.transform = `translate(${w + 20}px,${h / 2 - rivi * .06}px) translateY(-50%)`; n.style.opacity = va(u, .72, 1); y += h;
     });
     const v = va(t, .84, .94); E.hinta.style.opacity = v; E.hinta.style.transform = `translateY(-50%) scale(${mix(1.1, 1, v)})`;
@@ -135,7 +135,7 @@
       e.style.opacity = c1(u * 5); e.style.visibility = u < .005 ? 'hidden' : 'visible'; e.style.transform = `translate3d(${(1 - u) * a * Q.w}px,${(1 - u) * b * Q.w - (paikalla ? 0 : Math.sin(Math.PI * u) * Q.w * .05)}px,${paikalla ? 0 : Math.sin(Math.PI * u) * 120}px) rotate(${(1 - u) * c}deg) scale(${paikalla ? 1 : mix(1.3, 1, u)})`;
     });
     alusta.style.setProperty('--pohja', va(p, .1, .5)); const nyt = Math.min(3, Math.max(0, Math.floor((p - .02) / .2)));
-    tarpeet.forEach((e, i) => { if (i <= nyt) e.classList.add('tullut'); e.classList.toggle('nyt', i === nyt); e.classList.toggle('mennyt', i < nyt); }); // leveällä nimet jäävät näkyviin, kapealla vaihtuvat
+    tarpeet.forEach((e, i) => { if (i <= nyt) e.classList.add('tullut'); e.classList.toggle('nyt', i === nyt); e.classList.toggle('muu', i !== nyt && p < .9); }); // kapealla nimet vaihtuvat, leveällä ne jäävät ja muut kuin lentävän palan nimi himmenevät, kunnes sivu on valmis
   }
 
   // Pehmeä seuranta: kohtaus lähestyy vierityskohtaa samalla tavalla molempiin suuntiin, joten hiiren rullan askeleet eivät näy.

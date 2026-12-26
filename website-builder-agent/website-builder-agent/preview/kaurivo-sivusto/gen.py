@@ -92,7 +92,7 @@ def jako(fn, title, desc):
     return f'\n<link rel="canonical" href="{url}">\n' + '\n'.join(f'<meta property="og:{k}" content="{v}">' for k, v in og.items()) + '\n<meta name="twitter:card" content="summary_large_image">'
 
 
-def page(fn, title, desc, main, cur=None, extra_head='', early_head='', scripts='<script src="site.js" defer></script>'):
+def page(fn, title, desc, main, cur=None, extra_head='', early_head='', scripts='<script src="site.js" defer onerror="document.documentElement.classList.remove(\'js\',\'liike\')"></script>'):
     out = f'''<!doctype html>
 <html lang="fi"{' class="koti"' if fn == "index.html" else ""}>
 <head>
@@ -210,7 +210,7 @@ page('index.html', 'Kaurivo – verkkosivut ravintoloille, kampaamoille ja remon
   </div>
 </section>''',
      extra_head='\n<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>' + open('parts/hero-head.html', encoding='utf-8').read(),
-     scripts='<script src="site.js" defer></script>\n<script src="kohtaus.js" defer onerror="document.documentElement.classList.remove(\'liike\')"></script>')
+     scripts='<script src="site.js" defer onerror="document.documentElement.classList.remove(\'js\',\'liike\')"></script>\n<script src="kohtaus.js" defer onerror="document.documentElement.classList.remove(\'liike\')"></script>')
 
 KU = lambda nimi, kuvaus, luokka, sisalto: kortti('Ravintola Kuura', nimi, kuvaus, 'ku ' + luokka, sisalto)
 KU_YLA = '<span class="yla"><b>Kuura</b><span>Ruokalista</span><span>Varaa pöytä</span></span>'
@@ -258,7 +258,7 @@ page('palvelut.html', 'Palvelut – Kaurivo', 'Kaurivo suunnittelee, kirjoittaa 
     ('Säilyvätkö nimi ja värit, jos uudistatte vanhan sivun?', 'Säilyvät. Uudistuksessa nimi ja värit pysyvät, ja kaikki muu tehdään uudelleen.'),
     ('Mitä ylläpito tarkoittaa?', 'Muutamme sivua, kun palvelusi, hintasi tai aukioloaikasi muuttuvat.'),
 ], need='Palveluvalinta herättää kysymyksiä sivujen määrästä, uudistuksesta ja ylläpidosta ennen demopyyntöä.'), cur='palvelut.html', extra_head=SIVUT_CSS + open('parts/hero-head.html', encoding='utf-8').read(),
-     scripts='<script src="site.js" defer></script>\n<script src="kohtaus.js" defer onerror="document.documentElement.classList.remove(\'liike\')"></script>')
+     scripts='<script src="site.js" defer onerror="document.documentElement.classList.remove(\'js\',\'liike\')"></script>\n<script src="kohtaus.js" defer onerror="document.documentElement.classList.remove(\'liike\')"></script>')
 
 # ---------------- työprosessi ----------------
 page('prosessi.html', 'Työprosessi – Kaurivo', 'Demo ensin, päätös sitten. Kartoitus, maksuton demo, kirjallinen kiinteä tarjous ja julkaisu omissa nimissäsi olevaan verkkotunnukseen.',
@@ -291,7 +291,7 @@ page('prosessi.html', 'Työprosessi – Kaurivo', 'Demo ensin, päätös sitten.
   <p><a class="btn" href="yhteys.html">Pyydä demo</a></p>
 </section>
 ''', cur='prosessi.html', extra_head=SIVUT_CSS + open('parts/hero-head.html', encoding='utf-8').read(),
-     scripts='<script src="site.js" defer></script>\n<script src="kohtaus.js" defer onerror="document.documentElement.classList.remove(\'liike\')"></script>')
+     scripts='<script src="site.js" defer onerror="document.documentElement.classList.remove(\'js\',\'liike\')"></script>\n<script src="kohtaus.js" defer onerror="document.documentElement.classList.remove(\'liike\')"></script>')
 
 # ---------------- hinnat ----------------
 page('hinnat.html', 'Hinnat – Kaurivo', 'Yrityssivu alkaen 990 € ja laajempi sivusto 1 900–3 500 €. Hintoihin ei lisätä arvonlisäveroa. Kiinteä kirjallinen tarjous demon jälkeen.',
@@ -371,7 +371,7 @@ page('yhteys.html', 'Pyydä oma demo – Kaurivo', 'Pyydä Kaurivolta ilmainen d
     ('Miten lähetettyjä tietoja käsitellään?', 'Vain pyyntöösi vastaamiseen. Lomakkeen viesti tulee meille FormSubmit-palvelun kautta. Voit myös kirjoittaa suoraan sähköpostilla.'),
     ('Voinko kysyä ensin hinnasta?', 'Voit. Kerro, millaista sivua mietit, niin vastaamme jo ennen demoa.'),
 ], need='Lomakkeen vieressä kävijä kysyy, mitä kirjoittaa ja miten tietoja käsitellään, ennen kuin lähettää.'), cur='yhteys.html',
-     scripts='<script src="site.js" defer></script>\n<script>' + open('parts/lomake.js', encoding='utf-8').read() + '</script>')
+     scripts='<script src="site.js" defer onerror="document.documentElement.classList.remove(\'js\',\'liike\')"></script>\n<script>' + open('parts/lomake.js', encoding='utf-8').read() + '</script>')
 
 # ---------------- tietosuoja ----------------
 page('tietosuoja.html', 'Tietosuojaseloste – Kaurivo', 'Kaurivon tietosuojaseloste: mitä demopyynnön tietoja käsittelemme ja miten.' + ('' if OSOITE else ' Luonnos omistajan tarkistettavaksi.'),

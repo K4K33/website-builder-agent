@@ -47,13 +47,14 @@
   if (!d.classList.contains('static')) {
     // Hinnan numerot rullaavat paikalleen kerran. Oikea luku on HTML:ssä ja ruudunlukijalla koko ajan; rullan jälkeen palautetaan alkuperäinen teksti.
     const rullaa = async h => {
-      const luku = h.textContent; await document.fonts.load('700 40px Hinta', luku).catch(() => {}); let n = 0;
+      const luku = h.textContent; let n = 0; await Promise.race([document.fonts.load('700 40px Hinta', luku), new Promise(r => setTimeout(r, 1200))]).catch(() => {}); h.classList.add('esilla');
       h.innerHTML = `<span class="vain-lukija">${luku}</span><span aria-hidden="true">${luku.replace(/\d/g, x => `<span class="nro"><i style="--r:${+x + 10};--d:${n++}">${Array.from({ length: +x + 11 }, (_, k) => `<b>${k % 10}</b>`).join('')}</i></span>`)}</span>`;
       setTimeout(() => { h.textContent = luku; }, 1500 + n * 70);
     };
     const sisaan = el => { if (el.classList.contains('in')) return; el.classList.add('in'); if (el.matches('.hinta')) rullaa(el); };
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { sisaan(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     const nakyvat = () => $$('.rise:not(.in),.asteikko:not(.in),.hinta:not(.in)').forEach(el => el.getBoundingClientRect().top < innerHeight ? sisaan(el) : io.observe(el));
-    nakyvat(); document.fonts.ready.then(nakyvat); // oikeat kirjaimet siirtävät rivejä: mitataan uudelleen
+    // Siirtymä lähtee vain, jos selain on jo piirtänyt alkutilan: ensimmäinen tarkistus ensimmäisen ruudun jälkeen. Oikeat kirjaimet siirtävät rivejä: mitataan uudelleen.
+    requestAnimationFrame(() => setTimeout(() => { nakyvat(); document.fonts.ready.then(nakyvat); }));
   }
 })();
