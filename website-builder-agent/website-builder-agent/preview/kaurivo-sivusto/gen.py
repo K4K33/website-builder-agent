@@ -138,66 +138,35 @@ def phero(kind, inner, attrs=''):
 
 
 # ---------------- etusivu ----------------
-def valinnat(otsikko, nimi, vaihdot, oletus):
-    """Valintarivi: tavalliset valintanapit, toimivat näppäimistöllä ja kosketuksella."""
-    return f'<fieldset><legend>{otsikko}</legend><div>' + ''.join(f'<label><input type="radio" name="{nimi}" value="{t}"{" checked" if i == oletus else ""} aria-label="{a}"><span>{t}</span></label>' for i, (t, a) in enumerate(vaihdot)) + '</div></fieldset>'
-
-
-AUKI = 'Lounas ti–pe 11–14<br><span>Ilta ti–to 16–22,</span> <span>pe–la 16–23</span>'
-VAHVISTUS = lambda takaisin: f'<div class="vahvistus" role="status" tabindex="-1" hidden><p class="vahva"></p><p class="tieto"></p><p>Demo, mitään ei lähetetty.</p><button class="btn" type="button">{takaisin}</button></div>'
 page('index.html', 'Kaurivo – verkkosivut ravintoloille, kampaamoille ja remonttiyrityksille',
      'Kaurivo tekee yrityksellesi ilmaisen demon omista palveluistasi, väreistäsi ja kuvistasi. Näet uuden sivun ennen kuin päätät.',
      open('parts/hero.html', encoding='utf-8').read() + f'''
-<section class="sec mita" id="mita" aria-labelledby="h-mita">
-  <h2 class="t2h rise" id="h-mita">Varaus tai tarjouspyyntö suoraan sivulta.</h2>
-  <p class="lead rise">Ravintolan asiakas varaa pöydän, kampaamon asiakas ajan ja remontin tilaaja pyytää tarjouksen. Voit kokeilla oman sivusi toimintoa jo demossa.</p>
-</section>
-<section class="sec" id="kuura" aria-labelledby="h-kuura">
-  <figure class="mini mk">
-    <div class="sivusto">
-      <div class="nakyma">{kuva("ai/kuura-sali", 1376, 768, "Ravintolan sali talvi-iltana: katetut pöydät ja palavat kynttilät")}</div>
-      <div class="koe" data-koe="varaus">
-        <h2 class="nimi-k" id="h-kuura">Ravintola Kuura</h2>
-        <p class="auki">{AUKI}</p>
-        <div class="osa">
-          <div class="valinta">
-            {valinnat("Päivä", "pv", [("Ti", "Tiistai"), ("Ke", "Keskiviikko"), ("To", "Torstai"), ("Pe", "Perjantai"), ("La", "Lauantai")], 3)}
-            {valinnat("Seurue", "hlo", [(str(n), f"{n} henkeä" if n > 1 else "1 henkilö") for n in range(1, 7)], 1)}
-            {valinnat("Illan ajat", "aika", [(a, "klo " + a) for a in ("16.30", "17.30", "18.30", "19.30", "20.30")], 2)}
-            <button class="btn" type="button">Varaa pöytä</button>
-          </div>
-          {VAHVISTUS("Muuta varausta")}
-        </div>
-      </div>
-    </div>
-    <figcaption><span class="ohje">Kokeile varausta, mitään ei lähetetä.</span>{LABEL}</figcaption>
-  </figure>
-</section>
-<section class="sec" id="ahven" aria-labelledby="h-ahven">
-  <figure class="mini ma">
-    <div class="sivusto">
-      <div class="koe" data-koe="tarjous">
-        <h2 class="nimi-a" id="h-ahven">Remontti Ahven</h2>
-        <p class="auki">Kylpyhuoneremontit</p>
-        <div class="osa">
-          <div class="valinta">
-            <label class="koko"><span>Kylpyhuoneen koko</span><output>6 m²</output><input type="range" min="2" max="15" value="6" aria-label="Kylpyhuoneen koko neliömetreinä"></label>
-            <label><span>Toivottu aloitus</span><select>{"".join(f"<option>{k}</option>" for k in "Tammikuu Helmikuu Maaliskuu Huhtikuu Toukokuu Kesäkuu Heinäkuu Elokuu Syyskuu Lokakuu Marraskuu Joulukuu".split())}</select></label>
-            <label><span>Nykytila</span><input type="text" autocomplete="off" placeholder="Mitä on jo uusittu?"></label>
-            <button class="btn" type="button">Lähetä tarjouspyyntö</button>
-          </div>
-          {VAHVISTUS("Muuta tietoja")}
-        </div>
-      </div>
-      <div class="pari">{kuva("kortti/ahven-ennen", 960, 540, "Kylpyhuone ennen remonttia: vanhat laatat ja kaluste")}{kuva("kortti/ahven-jalkeen", 960, 540, "Sama kylpyhuone remontin jälkeen", "uusi", "ai/ahven-jalkeen")}</div>
-    </div>
-    <figcaption><span class="ohje">Kokeile tarjouspyyntöä, mitään ei lähetetä.</span>{LABEL}</figcaption>
-  </figure>
-</section>
 <section class="sec" id="ensin" aria-labelledby="h-ensin">
-  <h2 class="t2h rise" id="h-ensin">Demo ensin. Tarjous vasta sen jälkeen.</h2>
-  <p class="lead rise">Demo on maksuton eikä sido sinua mihinkään. Kiinteän tarjouksen saat, kun olet nähnyt demon.</p>
+  <h2 class="t2h portaat" id="h-ensin"><span>Teemme demon etusivustasi. </span><span>Näet sen ennen kuin päätät. </span><span>Tarjous tulee vasta sen jälkeen.</span></h2>
+  <p class="lead rise">Demo on maksuton eikä sido sinua mihinkään.</p>
   <p class="acts"><a class="go" href="prosessi.html">Näin työ etenee</a></p>
+</section>
+<section class="sec esim" id="esimerkit" aria-labelledby="h-esim">
+  <div class="rise">
+    <h2 class="t3h" id="h-esim">Varaus tai tarjouspyyntö suoraan sivulta.</h2>
+    <p>Ravintolan asiakas varaa pöydän, kampaamon asiakas ajan ja remontin tilaaja pyytää tarjouksen. Jos sivusi tarvitsee toiminnon, voit kokeilla sitä jo demossa.</p>
+  </div>
+  <figure>
+    <a href="{DEMO}kuura.html#varaus"><span class="nakyma">{kuva("ai/kuura-sali", 1376, 768, "Kuvitteellisen ravintolan sali talvi-iltana: katetut pöydät ja palavat kynttilät.")}</span><span class="go">Kokeile pöytävarausta</span></a>
+    <figcaption>{LABEL}</figcaption>
+  </figure>
+  <figure>
+    <a href="{DEMO}ahven.html#tarjous"><span class="pari">{kuva("kortti/ahven-ennen", 960, 540, "Kylpyhuone ennen remonttia: vanhat laatat ja kaluste.")}{kuva("kortti/ahven-jalkeen", 960, 540, "Sama kylpyhuone remontin jälkeen.", "uusi")}</span><span class="go">Kokeile tarjouspyyntöä</span></a>
+    <figcaption>{LABEL}</figcaption>
+  </figure>
+</section>
+<section class="sec maksaa" id="hinta" aria-labelledby="h-hinta">
+  <h2 id="h-hinta"><span class="palvelu">Yrityssivu alkaen</span> <span class="hinta">990 €</span></h2>
+  <p><span class="palvelu">Laajempi sivusto</span> <span class="hinta">1 900–3 500 €</span></p>
+  <div>
+    <p class="lead">Lopullinen hinta, päälle ei lisätä arvonlisäveroa.</p>
+    <p class="acts"><a class="go" href="hinnat.html">Hinnat ja ehdot</a></p>
+  </div>
 </section>
 <section class="loppu" id="aloita" aria-labelledby="h-aloita">
   <div class="lava">

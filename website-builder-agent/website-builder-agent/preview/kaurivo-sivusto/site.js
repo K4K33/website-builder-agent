@@ -19,18 +19,6 @@
   };
   if (document.readyState === 'complete') lataa(); else addEventListener('load', () => setTimeout(lataa)); // vasta load-tapahtuman jälkeen, jotta kuvat eivät kilpaile ensilatauksen kanssa
 
-  // Etusivun kokeilut: valinnat pysyvät tällä sivulla, mitään ei lähetetä eikä tallenneta.
-  $$('.koe').forEach(k => {
-    const q = s => k.querySelector(s), arvo = n => q(`[name=${n}]:checked`), koko = q('[type=range]'), valinta = q('.valinta'), ok = q('.vahvistus');
-    k.addEventListener('input', () => { if (koko) q('output').textContent = koko.value + ' m²'; else document.querySelector('.nakyma').style.filter = `brightness(${1.42 - (parseFloat(arvo('aika').value) - 16) * .17})`; }); // myöhempi aika, hämärämpi sali
-    const vaihda = valmis => { valinta.classList.toggle('pois', valmis); ok.hidden = !valmis; (valmis ? ok : q('.valinta .btn')).focus({ preventScroll: true }); };
-    q('.valinta .btn').addEventListener('click', () => {
-      ok.children[0].textContent = koko ? 'Tarjouspyyntö valmis' : `Pöytä varattu, ${arvo('pv').value.toLowerCase()} klo ${arvo('aika').value}`;
-      ok.children[1].textContent = koko ? `Kylpyhuone ${koko.value} m², aloitus: ${q('select').value.toLowerCase()}` : arvo('hlo').getAttribute('aria-label'); vaihda(true);
-    });
-    ok.lastElementChild.addEventListener('click', () => vaihda(false));
-  });
-
   // Sama seinä koko sivulla: valo kulkee sen yli vierityksen mukana. Vähennetyllä liikkeellä valo pysyy paikallaan.
   const valo = () => {
     if (hero && !d.classList.contains('liike')) { const k = scrollY / innerHeight; d.classList.toggle('ohi', k > .7); d.classList.toggle('vetaytyy', k > .2 && k <= .7); } // logo väistyy, kun otsikko vierii sen kohdalta
