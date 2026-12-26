@@ -72,7 +72,7 @@ html:not(.liike) .esineet,html:not(.liike) .rata,html:not(.liike) .otos>.merkint
 /* Palvelut: demo tabletin sisällä omana sivunaan */
 .kokeile{--w:min(84vw,46svh,460px);width:var(--w);margin-inline:auto}
 .kokeile .laite{position:relative;width:var(--w);height:calc(var(--w)*1.393);box-shadow:inset 0 0 0 1px #6b7077}.kokeile .laite::after{display:none}
-.kokeile .ruutu{background:#c9cfd2}.kokeile iframe{display:block;width:100%;height:100%;border:0}
+.kokeile .ruutu{background:#18231f}.kokeile iframe{display:block;width:100%;height:100%;border:0}
 .kokeile .laite:focus-within{outline:3px solid var(--luu);outline-offset:5px}
 .kokeile figcaption{text-align:center;margin-top:18px}.kokeile .ohje{display:block;font-size:20px;line-height:1.4;margin-bottom:6px}
 /* Palvelut porrastettuna */
