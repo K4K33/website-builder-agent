@@ -223,7 +223,7 @@ LAAJEMPI = [
     KU('Pöytävaraus', 'päivän, seurueen ja kellonajan valinta', 'ku-var', pk('kuura-kattaus', 760, 760, 'iso') + '<b class="o">Varaa pöytä</b><span class="v"><i>Ti</i><i>Ke</i><i>To</i><i class="on">Pe</i><i>La</i></span><span class="v"><i>1</i><i class="on">2</i><i>3</i><i>4</i><i>5</i><i>6</i></span><span class="v"><i>17.30</i><i class="on">18.30</i><i>19.30</i></span><span class="n">Varaa pöytä</span>'),
     KU('Lounas', 'kuva keitosta ja leivästä, lounas ti–pe 11–14, päivän keitto 14 €, esimerkkihinta', 'ku-lou', pk('kuura-keitto', 760, 951, 'iso') + '<b class="o">Lounas</b><span class="tk ke">Lounas ti–pe 11–14</span><span class="rr"><b>Päivän keitto</b><em>14 €</em></span><span class="tk">Vaihtuva talvikeitto juureksista.</span><span class="e">Esimerkkihinta</span>'),
 ]
-PAKETIT = [('yrityssivu', 'Yrityssivu', 'Etusivu, palvelut, yhteystiedot ja kuvasi.', YRITYSSIVU), ('laajempi', 'Laajempi sivusto', '4\u2060‒\u20608 sivua ja esimerkiksi ajanvaraus tai tarjouspyyntö.', LAAJEMPI)]
+PAKETIT = [('yrityssivu', 'Yrityssivu', 'Etusivu, palvelut, yhteystiedot ja kuvasi.', YRITYSSIVU), ('laajempi', 'Laajempi sivusto', '4\u2060–\u20608\u00a0sivua ja esimerkiksi ajanvaraus tai tarjouspyyntö.', LAAJEMPI)]
 
 # ---------------- palvelut ----------------
 page('palvelut.html', 'Palvelut – Kaurivo', 'Kaurivo suunnittelee, kirjoittaa ja rakentaa pienen yrityksen sivut sen omista palveluista: yrityssivu, laajempi sivusto, uudistus ja ylläpito.',
@@ -254,7 +254,7 @@ page('palvelut.html', 'Palvelut – Kaurivo', 'Kaurivo suunnittelee, kirjoittaa 
   <p class="acts rise"><a class="go" href="{DEMO}kuura.html#varaus">Kokeile pöytävarausta</a> <a class="btn" href="yhteys.html">Pyydä demo</a></p>
 </section>
 ''' + faq([
-    ('Mikä ero on yrityssivulla ja laajemmalla sivustolla?', 'Yrityssivussa on etusivu, palvelut, yhteystiedot ja kuvasi. Laajemmassa sivustossa on 4‒8 sivua ja esimerkiksi ajanvaraus tai tarjouspyyntö. Omat kuvasi kuuluvat molempiin.'),
+    ('Mikä ero on yrityssivulla ja laajemmalla sivustolla?', 'Yrityssivussa on etusivu, palvelut, yhteystiedot ja kuvasi. Laajemmassa sivustossa on 4\u2060–\u20608\u00a0sivua ja esimerkiksi ajanvaraus tai tarjouspyyntö. Omat kuvasi kuuluvat molempiin.'),
     ('Säilyvätkö nimi ja värit, jos uudistatte vanhan sivun?', 'Säilyvät. Uudistuksessa nimi ja värit pysyvät, ja kaikki muu tehdään uudelleen.'),
     ('Mitä ylläpito tarkoittaa?', 'Muutamme sivua, kun palvelusi, hintasi tai aukioloaikasi muuttuvat.'),
 ], need='Palveluvalinta herättää kysymyksiä sivujen määrästä, uudistuksesta ja ylläpidosta ennen demopyyntöä.'), cur='palvelut.html', extra_head=SIVUT_CSS + open('parts/hero-head.html', encoding='utf-8').read(),
@@ -306,7 +306,7 @@ page('hinnat.html', 'Hinnat – Kaurivo', 'Yrityssivu alkaen 990 € ja laajempi
     <div id="laajempi">
       <h2 class="palvelu">Laajempi sivusto</h2>
       <p class="hinta">1 900–3 500 €</p>
-      <p class="lead">4‒8 sivua ja esimerkiksi ajanvaraus tai tarjouspyyntö.</p>
+      <p class="lead">4\u2060–\u20608\u00a0sivua ja esimerkiksi ajanvaraus tai tarjouspyyntö.</p>
     </div>
   </div>''') + f'''
 <section class="sec split" id="yksilollinen" aria-labelledby="h-yksilollinen">
@@ -385,7 +385,7 @@ page('tietosuoja.html', 'Tietosuojaseloste – Kaurivo', 'Kaurivon tietosuojasel
     ('Missä sivusto toimii?', 'Yhdysvaltalaisen Renderin palvelimilla. Kun avaat sivun, Render käsittelee teknisiä tietoja, kuten IP-osoitteesi, ja se on sitoutunut EU:n ja Yhdysvaltojen väliseen tietosuojakehykseen (Data Privacy Framework). Demopyyntösi ei kulje sen kautta.'),
     ('Kauanko tietoja säilytetään?', 'Poistamme demopyynnön ja demotoiveiden tiedot, kun viimeisestä yhteydenpidosta on kulunut 12 kuukautta. Asiakaspalautteen ja siihen liittyvän kutsun poistamme, kun palautteen lähettämisestä on kulunut 12 kuukautta. Jos et anna palautetta, poistamme kutsun, kun sen lähettämisestä on kulunut 12 kuukautta. Poistamme tiedot käsin.'),
     ('Mitä demotoivelomake kerää?', 'Kun olet saanut demon, voit kertoa toiveesi valmiista sivustosta lomakkeella. Saamme yrityksesi nimen, sähköpostiosoitteesi ja sen, mitä sivustolla pitää olla. Voit halutessasi kertoa myös sivuston tärkeimmän tavoitteen, mitä haluat muokata itse, säilytetäänkö nykyinen brändi, ja muut toiveesi. Käytämme tietoja lopullisen sivuston suunnitteluun ja siitä sopimiseen kanssasi. Lomake lähettää tiedot FormSubmitin kautta sähköpostiimme samalla tavalla kuin demopyynnön. Lähetyksen jälkeen selaimesi siirtyy kiitossivullemme, joka on GitHub Pages -palvelussa, ja GitHub saa silloin teknisiä tietoja, kuten IP-osoitteesi. Emme julkaise toiveitasi suositteluna, eikä lähetys ole tilaus tai lupa markkinointiin. Voit myös vastata suoraan sähköpostiin, jossa lähetimme demon.'),
-    ('Mitä asiakaspalautelomake kerää?', 'Voimme pyytää palautetta vahvistetun tilauksen jälkeen. Vastaaminen on vapaaehtoista, ja lomake toimii vain henkilökohtaisella kutsulinkillä, joka vanhenee ja jota voi käyttää kerran. Saamme arvosanasi (1‒5 tähteä), kommenttisi, yrityksesi nimen ja sähköpostiosoitteesi. Järjestelmä tallentaa lisäksi lähetysajan ja päättelee kommentin sanoista sen aiheen ja kiireellisyyden. Palaute liitetään kutsuun, jossa on yrityksesi nimi, sähköpostiosoitteesi ja tilauksen vahvistusaika. Tiedot tallentuvat omaan tietokantaamme Supabase-palvelussa, EU:ssa Tukholmassa. Käytämme palautetta palvelumme parantamiseen emmekä julkaise sitä ilman erillistä lupaasi.'),
+    ('Mitä asiakaspalautelomake kerää?', 'Voimme pyytää palautetta vahvistetun tilauksen jälkeen. Vastaaminen on vapaaehtoista, ja lomake toimii vain henkilökohtaisella kutsulinkillä, joka vanhenee ja jota voi käyttää kerran. Saamme arvosanasi (1–5 tähteä), kommenttisi, yrityksesi nimen ja sähköpostiosoitteesi. Järjestelmä tallentaa lisäksi lähetysajan ja päättelee kommentin sanoista sen aiheen ja kiireellisyyden. Palaute liitetään kutsuun, jossa on yrityksesi nimi, sähköpostiosoitteesi ja tilauksen vahvistusaika. Tiedot tallentuvat omaan tietokantaamme Supabase-palvelussa, EU:ssa Tukholmassa. Käytämme palautetta palvelumme parantamiseen emmekä julkaise sitä ilman erillistä lupaasi.'),
     ('Käytämmekö evästeitä?', 'Emme, eikä sivustolla ole kävijäseurantaa. Esimerkkisivuilla selaimesi muistaa enintään välilehden sulkemiseen asti, että klikkasit sivuston omaa linkkiä. Fontit ja kuvat ladataan samalta palvelimelta kuin sivusto. Poikkeus ovat demotoive- ja asiakaspalautelomakkeen sivut ja kiitossivu: ne hakevat fontit Googlelta, joka saa silloin IP-osoitteesi, ja selaimesi muistaa niillä valitun kielen.'),
     ('Mitä oikeuksia sinulla on?', 'Sinulla on oikeus nähdä, korjata, poistaa ja siirtää tietosi sekä rajoittaa tai vastustaa niiden käsittelyä. Kirjoita meille sähköpostia. Voit myös tehdä valituksen tietosuojavaltuutetulle.'),
 ], need='Lomake kerää nimen ja sähköpostin, joten käsittelyn kuvaus kuuluu sivustolle lain ja luottamuksen vuoksi.').replace('Usein kysyttyä.', 'Tietosi ja niiden käyttö.'), cur=None)

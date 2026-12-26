@@ -90,7 +90,7 @@ address{font-style:normal;margin-top:16px;font-size:clamp(20px,1.6vw,24px)}
 @media(max-width:600px){.ft .w{grid-template-columns:1fr}.ft b{grid-row:auto}}
 .dn{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--role-ink);color:#fff;font:600 18px/1.3 Karla;padding:14px 20px;border-radius:12px;z-index:50;max-width:calc(100% - 32px)}.dn[hidden]{display:none}
 #ajanvaraus :focus-visible{outline-color:#F4EEF5}
-p,figcaption,.sum{text-wrap:balance}.ohita{position:absolute;left:-999px;top:8px;z-index:50;background:#fff;color:#111;padding:10px 14px}.ohita:focus{left:8px}.fic a:focus-visible{outline-color:currentColor}.fic a{display:inline-block;padding:3px 0;margin:-3px 0}
+p,figcaption,.sum,.fic span{text-wrap:balance}.ohita{position:absolute;left:-999px;top:8px;z-index:50;background:#fff;color:#111;padding:10px 14px}.ohita:focus{left:8px}.fic a:focus-visible{outline-color:currentColor}.fic a{display:inline-block;padding:3px 0;margin:-3px 0}
 /* osoitin: jokainen painettava vastaa; valittu ja suljettu pysyvät ennallaan */
 .btn,.ch{transition:background-color .16s,color .16s,border-color .16s,transform .16s cubic-bezier(.2,0,0,1)}.btn:active,.ch:not(:disabled):active{transform:scale(.97)}
 @media(hover:hover) and (pointer:fine){.btn:hover{background:var(--luumu);color:#fff}#ajanvaraus .btn:hover{background:#F4EEF5;color:var(--role-surface)}a:not(.btn):hover{text-decoration-thickness:3px}.ch:not(:disabled):hover,label:hover .ch{border-color:#F4EEF5}label:hover :not(:checked)+.ch,.ch[aria-pressed=false]:not(:disabled):hover{background:#4A3A4E}}
@@ -147,7 +147,7 @@ p,figcaption,.sum{text-wrap:balance}.ohita{position:absolute;left:-999px;top:8px
 <fieldset><legend>Päivä</legend>
 <div class="days jsonly" id="days"></div>
 <label class="nj">Päivämäärä <input type="date" name="pv"></label>
-<p data-source="research:E9">Auki ti–pe 10–18, la 9–15. Su–ma suljettu.</p>
+<p data-source="research:E9"><span style="white-space:nowrap">Auki ti–pe 10–18,</span> <span style="white-space:nowrap">la 9–15.</span> <span style="white-space:nowrap">Su–ma suljettu.</span></p>
 </fieldset>
 <fieldset><legend>Aika</legend>
 <div class="times jsonly" id="times"></div>
@@ -194,7 +194,7 @@ function times(){var x=O[days[st.d].getDay()],dur=S[st.s][1],h='',list=[];for(va
  if(list.indexOf(st.t)<0)st.t=list[0];
  T.innerHTML=list.map(function(t){return '<label><input type="radio" name="aika" value="'+t+'"'+(t===st.t?' checked':'')+'><span class="ch">'+t+'</span></label>'}).join('')}
 function sum(){var s=S[st.s],d=days[st.d];D.querySelectorAll('.ch').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.i===st.d))});
- document.getElementById('sum').textContent=s[0]+', '+s[2]+', esimerkkihinta '+s[3]+' €\u00a0· '+W[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'. klo '+st.t}
+ document.getElementById('sum').textContent=s[0]+', '+s[2]+', esimerkkihinta '+s[3]+' €\u00a0· '+W[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'. klo\u00a0'+st.t}
 function all(){times();sum()}
 D.addEventListener('click',function(e){var b=e.target.closest('.ch');if(b&&!b.disabled){st.d=+b.dataset.i;all()}});
 f.addEventListener('change',function(e){if(e.target.name==='palvelu'){st.s=e.target.value;all()}else if(e.target.name==='aika'){st.t=e.target.value;sum()}});
