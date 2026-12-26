@@ -16,14 +16,16 @@
   if (hero) $('.lava', hero).append(t2);
   const YLA = 92, alla = (h, x, y, l = W * .92) => { const w = Math.min(l, h / 1.393); h = w * 1.393; return { x: x - w / 2, y: Math.max(YLA, y - h / 2), w, h }; }; // YLA: valikon alareuna
   function mittaaHero() { // tabletin paikka luetaan pysäytyskuvasta (site.css .poyta); luvut ovat samat kuin siellä
-    const l = poyta.offsetWidth / 4.2857; L = { x: poyta.offsetLeft + 2.2 * l, y: poyta.offsetTop + .8 * l, w: l, h: .8832 * l }; 
-    const ala = kapea ? t2.offsetTop - 24 : H - 56, w = Math.min(W * (kapea ? .66 : .32), (ala - YLA) / 1.393); M = alla(ala - YLA, kapea ? W / 2 : W - t1.firstElementChild.offsetLeft - w / 2, (YLA + ala) / 2, w); if (kolme) kolme.koko(W, H, tarkkuus);
+    const l = poyta.offsetWidth / 4.2857; L = { x: poyta.offsetLeft + 2.2 * l, y: poyta.offsetTop + .8 * l, w: l, h: .8832 * l };
+    // Pystyssä tabletti vie saman alan kuin pöydällä, joten esimerkkisivu ei kasva alun jälkeen. s ja k: litteän kuvan koko ja keskikohta.
+    const ala = kapea ? t2.offsetTop - 24 : H - 56, tila = ala - YLA, w = Math.min(l * .56, tila / 1.393), x = lev => kapea ? W / 2 : W - t1.firstElementChild.offsetLeft - lev / 2;
+    M = alla(tila, x(w), (YLA + ala) / 2, w); M.s = Math.min(.86, tila / L.h); M.k = x(l * M.s); if (kolme) kolme.koko(W, H, tarkkuus);
   }
   function piirraHero(p) {
     const pois = c1((p - .01) / .21); nayta(t1, 1 - pois); t1.style.transform = kapea ? `translateY(${pois * 7}vh)` : `translateX(${-pois * 9}vw)`; hero.classList.toggle('teemme', p >= .3); // teksti väistyy poispäin tabletista, uusi vaihtuu kokonaan
     if (kolme) { if (!lopussa) kolme.sukella(p, L, M); } else {
-      const t = mix(p, va(p, 0, 1), .3), s = Math.min(M.w / L.w, M.h / L.h) ** t;
-      poyta.style.transform = `translate(${t * (M.x + M.w / 2 - L.x - L.w / 2)}px,${t * (M.y + M.h / 2 - L.y - L.h / 2)}px) scale(${s})`; nayttamo.style.setProperty('--haive', va(p, .3, .8) * 26 + '%');
+      const t = mix(p, va(p, 0, 1), .3);
+      poyta.style.transform = `translate(${t * (M.k - L.x - L.w / 2)}px,${t * (M.y + M.h / 2 - L.y - L.h / 2)}px) scale(${M.s ** t})`; nayttamo.style.setProperty('--haive', va(p, .3, .8) * 26 + '%');
     }
     juuri.classList.toggle('ohi', p >= .78); // valikko ja yläreunan seinä vasta, kun pöydän valo on häipynyt yläreunasta
   }

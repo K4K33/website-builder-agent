@@ -253,7 +253,7 @@ Omistajan kolme korjausta. Etusivu odottaa omistajan hyväksyntää esikatselust
 
 | Kohta | Muutettu |
 |---|---|
-| Etusivu | Tabletti pöydällä säilyi, mutta kameran liike päättyy nyt Kaurivon oman viestin viereen, eikä Salonki Siru saa omaa ruutua. Sen jälkeen: mitä teemme, miten demo toimii, esimerkit, hinta ja demopyyntö. Kuura ja Ahven ovat yksi osio, joka mahtuu yhteen tietokoneen ruutuun (1440×900: 689 / 832 px). Kokeilulomakkeet poistuivat etusivulta; ne ovat demoissa. |
+| Etusivu | Tabletti pöydällä säilyi. Kameran liike päättyy nyt Kaurivon oman viestin viereen, eikä Salonki Siru saa omaa ruutua eikä kasva: se vie koko liikkeen ajan noin 7–11 % ruudusta, saman verran kuin pöydällä (mitattu 390 ja 1440 px). Sen jälkeen: mitä teemme, miten demo toimii, esimerkit, hinta ja demopyyntö. Kuura ja Ahven ovat yksi osio, joka mahtuu yhteen tietokoneen ruutuun (1440×900: 689 / 832 px). Kokeilulomakkeet poistuivat etusivulta; ne ovat demoissa. |
 | Ahven | Ennen ja jälkeen -säädin täyttää ensimmäisen ruudun, otsikko ja "Pyydä tarjous" ovat kuvan päällä alhaalla. "Työvaiheet" ja "Työnäyte" ovat yksi osio, jossa iso kuva vaihtuu vinolla pyyhkäisyllä. Koko sivu on yhtä tummaa tilaa. |
 | Hinnat | "Lopullinen hinta, päälle ei lisätä arvonlisäveroa." hintojen vieressä etusivulla ja Hinnat-sivulla, hinnan ehdoissa ja hakukonekuvauksessa. Summat ennallaan. Jakokuvassa ei ole hintaa. |
 | Palvelut | "Kokeile toimintoa jo demossa." ja "Toiminto tulee mukaan, jos sivusi tarvitsee sellaisen." Uusi kysymys "Voinko muokata sivua itse?": molemmissa paketeissa. |
@@ -271,7 +271,7 @@ Omistajan kolme korjausta. Etusivu odottaa omistajan hyväksyntää esikatselust
 | `details` / `composition` | 8 / 25 | 8 / 24 |
 | `page_hierarchy` / `typography_hierarchy` | 108 / 32 | 104 / 25 |
 
-Ensilataus / sen jälkeen, kt (rajat 100 / 500): etusivu 98,2 / 382,9, Palvelut 98,7 / 354,8, Työprosessi 98,9 / 151,4, Hinnat 87,3 / 66,3.
+Ensilataus / sen jälkeen, kt (rajat 100 / 500): etusivu 98,3 / 382,9, Palvelut 98,7 / 354,8, Työprosessi 98,9 / 151,4, Hinnat 87,3 / 66,3.
 
 **Ei testattu:** Render, oikea puhelin, oikea Safari eikä lomakkeen lähetys. **Jäi ennalleen:** Kuuran ja Sirun demoissa on yhä taustanvaihtoja (`layout_rules` 9 ja 12 riviä), Työprosessin Ahven-kuvat ovat vanhassa vaaleassa ilmeessä, ja Ahvenen kuvat ovat 1344 px leveitä, joten ne ovat isolla tarkalla näytöllä hieman pehmeitä.
 
