@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Siru · esimerkkisivu, kuvitteellinen kampaamo</title>
+<meta name="description" content="Esimerkkisivu kuvitteelliselle Salonki Sirulle: palvelut kestoineen, ajanvaraus ja aukioloajat. Kaurivon tekemä demo.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Siru · esimerkkisivu, kuvitteellinen kampaamo">
+<meta property="og:description" content="Esimerkkisivu kuvitteelliselle Salonki Sirulle: palvelut kestoineen, ajanvaraus ja aukioloajat. Kaurivon tekemä demo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaurivo.com/demot/siru.html">
+<meta property="og:locale" content="fi_FI">
+<meta property="og:site_name" content="Kaurivo">
+<meta property="og:image" content="https://kaurivo.com/img/ai/siru-pesu.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>@view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}::view-transition-new(root){animation:none}::view-transition-old(root){animation:pyyhi .5s cubic-bezier(.45,0,.15,1) both;mix-blend-mode:normal;z-index:1}@keyframes pyyhi{to{clip-path:inset(100% 0 0)}}</style>
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js');(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('xp-js')})(document.documentElement)</script>
+<link rel="stylesheet" href="../engine/experience/xp.css">
+<style>
+@font-face{font-family:"Familjen Grotesk";src:url(../fonts/familjen-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Karla;src:url(../fonts/karla-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--role-base:#FBFBF9;--role-surface:#2B1F2E;--role-ink:#231A26;--role-accent:#E2B33C;--luumu:#7A3B69}
+*{box-sizing:border-box;margin:0;padding:0}html{-webkit-text-size-adjust:100%}
+body{background:var(--role-base);color:var(--role-ink);font:400 18px/1.6 Karla,sans-serif}@media(min-width:1024px){body{font-size:20px}}
+a{color:inherit}:focus-visible{outline:3px solid var(--luumu);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}figure{margin:0}
+h1,h2,h3,.ft b{font-family:"Familjen Grotesk",sans-serif;font-weight:600;line-height:1;letter-spacing:-.02em}
+h1{font-size:clamp(56px,8vw,120px)}
+h2{font-size:clamp(40px,4.6vw,72px)}
+h3{font-size:clamp(24px,2vw,30px);line-height:1.1}
+.fic{background:var(--role-ink);color:#EFE9F0;font:500 18px/1.3 Karla,sans-serif;padding:12px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.fic a{font-weight:700}
+.w{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.btn{display:inline-block;background:var(--role-accent);color:var(--role-ink);font:700 20px/1 Karla,sans-serif;text-decoration:none;padding:18px 30px;border:0;border-radius:10px;cursor:pointer}
+section{padding:clamp(56px,7vw,120px) 0}
+
+/* hero H5: kaari-ikkuna salonkiin kantaa näkymän; nimi koko leveydeltä kaaren yläreunan yli, aukiolo ja varaus kaaren sivuilla */
+#koti{text-align:center;padding:clamp(20px,2vw,32px) 0 clamp(32px,3vw,48px)}
+#koti .w{max-width:1720px;display:grid;justify-items:center}
+#koti h1{font-size:clamp(96px,27vw,190px);line-height:.84;letter-spacing:-.045em;position:relative;z-index:1}
+.mirror{width:100%;margin-top:14px}
+.mirror img{width:100%;height:clamp(240px,40svh,560px);object-fit:cover;object-position:74% 100%;border-radius:50% 50% 14px 14px / 42% 42% 14px 14px;border:6px solid #E8E1EA}
+.mirror figcaption{font-size:18px;line-height:1.3;padding-top:8px;color:var(--luumu)}
+#koti p#today{margin:14px 0 16px;font-size:clamp(20px,1.6vw,24px);line-height:1.3}
+@media(min-width:700px){#koti h1{font-size:min(16.4vw,34svh,290px);white-space:nowrap}.mirror{margin-top:-7vw}.mirror img{height:clamp(240px,100svh - 340px,96vw)}}
+@media(min-width:1000px){#koti .w{grid-template-columns:minmax(0,1fr) min(62vw,100vw - 460px) minmax(0,1fr);column-gap:clamp(20px,2.4vw,40px);align-items:end}#koti h1{grid-column:1/-1}.mirror{grid-column:2;grid-row:2;margin-top:calc(min(16.4vw,34svh,290px) * -.36)}.mirror img{height:calc(100svh - 150px - min(16.4vw,34svh,290px) * .48)}#koti p#today{grid-column:1;grid-row:2;justify-self:start;text-align:left;margin:0 0 40px;max-width:9em}#koti .btn{grid-column:3;grid-row:2;justify-self:end;margin-bottom:40px;white-space:nowrap}}
+/* matala vaakanäyttö (vaakapuhelin): kuva oikealle, nimi, aukiolo ja varaus sen viereen */
+@media(min-width:700px) and (max-height:600px){#koti{text-align:left;padding:16px 0}#koti .w{grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:32px;justify-items:start}#koti h1{grid-column:1;grid-row:1;align-self:end;font-size:min(10vw,120px)}#koti .mirror{grid-column:2;grid-row:1/5;margin:0;text-align:center}#koti .mirror img{height:max(200px,calc(100svh - 130px))}#koti p#today{grid-column:1;grid-row:2;margin:14px 0 16px;max-width:none}#koti .btn{grid-column:1;grid-row:3;justify-self:start;margin:0}}
+
+/* palvelut: nimi, kesto ja hinta samalla rivillä; varauslinkki valitsee palvelun */
+.sv{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center;margin-top:clamp(28px,3vw,48px)}.sv img{border-radius:16px}.sv figcaption{font-size:18px;padding-top:8px;color:var(--luumu)}@media(max-width:760px){.sv{grid-template-columns:1fr}.sv figure{max-width:360px;order:-1}}
+.svc{list-style:none;display:grid;gap:clamp(24px,2.6vw,40px)}
+.svc li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 32px;align-items:baseline}
+.svc .m{font-weight:700;color:var(--luumu);justify-self:end;text-align:right}.svc p{grid-column:1}.svc a{grid-column:2;grid-row:2;font-weight:700;justify-self:end}
+@media(max-width:600px),(min-width:761px) and (max-width:1199px){.svc li{grid-template-columns:1fr}.svc .m,.svc a{grid-column:1;grid-row:auto;justify-self:start;text-align:left}}
+#palvelut .w>p{margin-top:12px;max-width:40ch}
+
+/* tunnelma: porrastettu kuvasarja */
+.mood{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);margin-top:clamp(28px,3vw,48px);align-items:start}
+.mood figure:nth-child(1){grid-column:1/6}.mood figure:nth-child(2){grid-column:6/10;margin-top:18%}.mood figure:nth-child(3){grid-column:10/13;margin-top:6%}.mood figure:nth-child(3) img{aspect-ratio:3/4;object-fit:cover;object-position:60% 50%;width:100%}
+.mood img{border-radius:16px}.mood figcaption{font-size:18px;padding-top:8px;color:var(--luumu)}
+@media(max-width:760px){.mood{grid-template-columns:1fr 1fr}.mood figure:nth-child(1){grid-column:1/3}.mood figure:nth-child(2){grid-column:1;margin-top:0}.mood figure:nth-child(3){grid-column:1/3;margin-top:0}}
+
+/* ajanvaraus, tumma */
+#ajanvaraus{background:var(--role-surface);color:#F4EEF5}
+#ajanvaraus .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,80px)}
+#ajanvaraus .note{margin-top:14px}
+.bk{display:grid;gap:26px}.bk fieldset{border:0;display:grid;gap:10px}.bk legend{font-weight:700;margin-bottom:10px}
+.opts,.days,.times{display:flex;flex-wrap:wrap;gap:10px}
+.opts label,.times label{position:relative}.opts input,.times input{position:absolute;opacity:0;inset:0}
+.ch{display:block;font:500 18px/1.2 Karla,sans-serif;color:inherit;background:transparent;border:2px solid #6E5A72;border-radius:10px;padding:12px 16px;min-width:80px;text-align:center;cursor:pointer}
+input:checked+.ch,.ch[aria-pressed=true]{background:#F4EEF5;color:var(--role-surface);border-color:#F4EEF5}
+input:focus-visible+.ch{outline:3px solid var(--role-accent);outline-offset:3px}
+.ch:disabled{cursor:not-allowed;color:#BFB2C2;border-style:dashed}
+.ch small{display:block;font-size:18px}
+.nj input,.nj select{font:400 20px/1.3 Karla;color:inherit;background:transparent;border:2px solid #6E5A72;border-radius:10px;padding:14px;min-height:56px}.nj select option{color:var(--role-ink)}
+.js .nj{display:none}html:not(.js) .jsonly{display:none}
+.sum{font:600 clamp(22px,2vw,30px)/1.3 "Familjen Grotesk",sans-serif;color:var(--role-accent)}
+.bk .btn{justify-self:start}
+@media(max-width:860px){#ajanvaraus .w{grid-template-columns:1fr}}
+
+/* aukiolo ja sijainti: keskitetty, hiljainen */
+#aukiolo{text-align:center}
+.hours{margin:20px auto 0;border-collapse:collapse;font-size:clamp(20px,1.6vw,24px)}.hours th{text-align:left;font-weight:400;padding:4px 32px 4px 0}.hours td{font-weight:700;text-align:left}
+address{font-style:normal;margin-top:16px;font-size:clamp(20px,1.6vw,24px)}
+
+.ft{background:#F1ECF2;padding:clamp(28px,3vw,48px) 0}.ft .w{display:grid;grid-template-columns:auto 1fr;gap:8px 40px;align-items:center}
+.ft b{font-size:clamp(36px,4vw,56px);grid-row:span 2}.ft nav{display:flex;gap:8px 28px;flex-wrap:wrap}
+@media(max-width:600px){.ft .w{grid-template-columns:1fr}.ft b{grid-row:auto}}
+.dn{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--role-ink);color:#fff;font:600 18px/1.3 Karla;padding:14px 20px;border-radius:12px;z-index:50;max-width:calc(100% - 32px)}.dn[hidden]{display:none}
+#ajanvaraus :focus-visible{outline-color:#F4EEF5}
+p,figcaption,.sum,.fic span{text-wrap:balance}.ohita{position:absolute;left:-999px;top:8px;z-index:50;background:#fff;color:#111;padding:10px 14px}.ohita:focus{left:8px}.fic a:focus-visible{outline-color:currentColor}.fic a{display:inline-block;padding:3px 0;margin:-3px 0}
+/* osoitin: jokainen painettava vastaa; valittu ja suljettu pysyvät ennallaan */
+.btn,.ch{transition:background-color .16s,color .16s,border-color .16s,transform .16s cubic-bezier(.2,0,0,1)}.btn:active,.ch:not(:disabled):active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:var(--luumu);color:#fff}#ajanvaraus .btn:hover{background:#F4EEF5;color:var(--role-surface)}a:not(.btn):hover{text-decoration-thickness:3px}.ch:not(:disabled):hover,label:hover .ch{border-color:#F4EEF5}label:hover :not(:checked)+.ch,.ch[aria-pressed=false]:not(:disabled):hover{background:#4A3A4E}}
+</style>
+</head>
+<body>
+<a class="ohita" href="#sisalto">Siirry sisältöön</a>
+<aside class="fic" aria-label="Esimerkkisivu"><span>Esimerkkisivu: Salonki Siru on kuvitteellinen yritys, ja kuvat ovat havainnekuvia.</span><a href="../index.html">Takaisin Kaurivoon</a></aside>
+<main id="sisalto">
+<section id="koti" data-hero="H5" data-hero-note="Kaari-ikkuna salonkiin: iso kuva pesupaikasta kaarikehyksessä, nimi koko leveydeltä kaaren yläreunan yli, aukiolo ja varaus kaaren sivuilla">
+<div class="w">
+<h1>Salonki Siru</h1>
+<figure class="mirror" data-xp="rise" data-depicts="kuva: salongin pesupaikka">
+<img src="../img/ai/siru-pesu.webp" width="1248" height="832" alt="Havainnekuva, kuvitteellinen yritys: salongin pesupaikka ja luumunvärinen tuoli" data-ai data-text-free data-relates="Sirun pesu ja hoitokäsittely">
+<figcaption>Havainnekuva, kuvitteellinen yritys</figcaption>
+</figure>
+<p id="today" data-source="research:E9">Auki ti–pe 10–18, la 9–15</p>
+<a class="btn" href="#ajanvaraus">Varaa aika</a>
+</div>
+</section>
+
+<section id="palvelut" data-section="S17" data-composition="rivit" data-need="Asiakas valitsee palvelun keston ja hinnan perusteella ennen ajanvarausta.">
+<div class="w">
+<h2 data-xp="rise" data-depicts="teksti: osion otsikko">Palvelut</h2>
+<div class="sv"><ul class="svc" data-source="research:E1" data-depicts="teksti: palvelut kestoineen">
+<li data-xp="rise" style="--d:0"><h3>Leikkaus</h3><span class="m">noin 45 min · 59 € esimerkkihinta</span><p data-source="research:E8b">Pesu, leikkaus ja muotoilu.</p><a href="#ajanvaraus" data-pick="leikkaus">Varaa tämä</a></li>
+<li data-xp="rise" style="--d:1"><h3>Värjäys</h3><span class="m">noin 2 h · 95 € esimerkkihinta</span><p data-source="research:E8b">Kestoväri tai raidat; sävy sovitaan ensin.</p><a href="#ajanvaraus" data-pick="varjays">Varaa tämä</a></li>
+<li data-xp="rise" style="--d:2"><h3>Hoitokäsittely</h3><span class="m">noin 30 min · 45 € esimerkkihinta</span><p data-source="research:E8b">Hiuspohjan ja hiusten hoito.</p><a href="#ajanvaraus" data-pick="hoito">Varaa tämä</a></li>
+</ul>
+<figure data-xp="rise" style="--d:1" data-depicts="kuva: asiakastuoli"><img src="../img/ai/siru-tuoli.webp" width="928" height="1152" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: salongin asiakastuoli" data-ai data-text-free data-relates="Sirun leikkauspiste"><figcaption>Havainnekuva, kuvitteellinen yritys</figcaption></figure></div>
+</div>
+</section>
+
+<section id="tunnelma" data-section="S05" data-composition="porrastettu kuvasarja">
+<div class="w">
+<h2 data-xp="rise" data-depicts="teksti: osion otsikko">Salongissa</h2>
+<div class="mood">
+<figure data-xp="rise" style="--d:0" data-depicts="kuva: värisävyt"><img src="../img/ai/siru-varit.webp" width="1248" height="832" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: värjäystarvikkeet ja sävymallit" data-ai data-text-free data-relates="Sirun värjäyspalvelu"><figcaption>Värjäys · havainnekuva, kuvitteellinen yritys</figcaption></figure>
+<figure data-xp="rise" style="--d:1" data-depicts="kuva: työpiste"><img src="../img/ai/siru-peili.webp" width="895" height="1120" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: salongin peili ja työpiste" data-ai data-text-free data-relates="Sirun työpiste, jossa leikkaus ja värjäys tehdään"><figcaption>Työpiste · havainnekuva, kuvitteellinen yritys</figcaption></figure>
+<figure data-xp="rise" style="--d:2" data-depicts="kuva: salongin tila"><img src="../img/ai/siru-tila.webp" width="1376" height="768" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: salongin tila" data-ai data-text-free data-relates="Sirun salonki, jonne asiakas tulee"><figcaption>Salonki · havainnekuva, kuvitteellinen yritys</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section id="ajanvaraus" data-section="S09" data-composition="jako" data-need="Salonki tarvitsee ajanvarauksen: palvelu määrää keston ja vapaat alkamisajat.">
+<div class="w">
+<div><h2>Varaa aika</h2><p class="note">Esimerkkilomake: tietoja ei lähetetä.</p></div>
+<form class="bk" onsubmit="return false" data-source="research:E8" data-demo-interaction="Valitse palvelu, päivä ja aika">
+<fieldset><legend>Palvelu</legend><div class="opts">
+<label><input type="radio" name="palvelu" value="leikkaus" checked><span class="ch">Leikkaus</span></label>
+<label><input type="radio" name="palvelu" value="varjays"><span class="ch">Värjäys</span></label>
+<label><input type="radio" name="palvelu" value="hoito"><span class="ch">Hoitokäsittely</span></label>
+</div></fieldset>
+<fieldset><legend>Päivä</legend>
+<div class="days jsonly" id="days"></div>
+<label class="nj">Päivämäärä <input type="date" name="pv"></label>
+<p data-source="research:E9"><span style="white-space:nowrap">Auki ti–pe 10–18,</span> <span style="white-space:nowrap">la 9–15.</span> <span style="white-space:nowrap">Su–ma suljettu.</span></p>
+</fieldset>
+<fieldset><legend>Aika</legend>
+<div class="times jsonly" id="times"></div>
+<label class="nj">Kellonaika <input type="time" name="klo" min="09:00" max="17:30" step="1800"></label>
+</fieldset>
+<p class="sum jsonly" id="sum" aria-live="polite"></p>
+<button class="btn" type="submit" data-demo-cta>Varaa aika</button>
+</form>
+</div>
+</section>
+
+<section id="aukiolo" data-section="S14" data-composition="keskitetty">
+<div class="w">
+<h2 data-xp="rise" data-depicts="teksti: osion otsikko">Aukiolo</h2>
+<table class="hours" data-source="research:E9"><tbody><tr><th>Ti–pe</th><td>10–18</td></tr><tr><th>La</th><td>9–15</td></tr><tr><th>Su–ma</th><td>suljettu</td></tr></tbody></table>
+<address data-source="research:E7">Esimerkkikatu 1, 00100 Kaupunki</address>
+</div>
+</section>
+</main>
+<footer class="ft">
+<div class="w"><b>Siru</b><nav aria-label="Siru"><a href="#palvelut">Palvelut</a><a href="#ajanvaraus">Varaa aika</a><a href="#aukiolo">Aukiolo</a></nav><p>Kuvitteellinen yritys. Sivu on Kaurivon tekemä esimerkki.</p></div>
+</footer>
+<p id="dn" class="dn" role="status" hidden>Esimerkkilomake: tässä esimerkkisivulla mitään ei lähetetä.</p>
+<script>
+(function(){
+var dn=document.getElementById('dn'),tm;document.querySelectorAll('[data-demo-cta]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();dn.hidden=false;clearTimeout(tm);tm=setTimeout(function(){dn.hidden=true},3500)})});
+// aukiolo E9 minuutteina, indeksi = getDay() (0 = su); palvelut E1 + E8
+var O=[null,null,[600,1080],[600,1080],[600,1080],[600,1080],[540,900]],W=['Su','Ma','Ti','Ke','To','Pe','La'];
+var S={leikkaus:['Leikkaus',45,'noin 45 min',59],varjays:['Värjäys',120,'noin 2 h',95],hoito:['Hoitokäsittely',30,'noin 30 min',45]};
+// shortcut: vain kiinteät pyhäpäivät; pääsiäinen ja muut liikkuvat pyhät lisätään, jos demosta tehdään oikea varaus
+var PYHAT=['1.1','6.1','1.5','6.12','24.12','25.12','26.12'];function auki(d){return PYHAT.indexOf(d.getDate()+'.'+(d.getMonth()+1))<0?O[d.getDay()]:null}
+var now=new Date(),o=auki(now);
+function hh(m){return Math.floor(m/60)+(m%60?'.'+('0'+m%60).slice(-2):'')}
+function kl(m){return Math.floor(m/60)+'.'+('0'+m%60).slice(-2)}
+document.getElementById('today').textContent=o?'Tänään auki '+hh(o[0])+'\u2060–\u2060'+hh(o[1]):'Tänään suljettu, auki ti–la';
+var D=document.getElementById('days'),T=document.getElementById('times'),f=document.querySelector('.bk'),days=[],st={s:'leikkaus',d:null,t:null};
+// kun ovet ovat jo auki, valinta alkaa huomisesta: menneitä aikoja ei tarjota
+var alku=o&&now.getHours()*60+now.getMinutes()>=o[0]?1:0;
+for(var i=0;i<7;i++){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+alku+i),x=auki(d);days.push(d);
+ D.insertAdjacentHTML('beforeend','<button type="button" class="ch" data-i="'+i+'" aria-pressed="false"'+(x?'':' disabled')+'>'+W[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'.<small>'+(x?hh(x[0])+'–'+hh(x[1]):'suljettu')+'</small></button>');
+ if(x&&st.d===null)st.d=i}
+// vain alkamisajat, joissa palvelu ehtii valmiiksi ennen sulkemista
+function times(){var x=O[days[st.d].getDay()],dur=S[st.s][1],h='',list=[];for(var m=x[0];m+dur<=x[1];m+=30)list.push(kl(m));
+ if(list.indexOf(st.t)<0)st.t=list[0];
+ T.innerHTML=list.map(function(t){return '<label><input type="radio" name="aika" value="'+t+'"'+(t===st.t?' checked':'')+'><span class="ch">'+t+'</span></label>'}).join('')}
+function sum(){var s=S[st.s],d=days[st.d];D.querySelectorAll('.ch').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.i===st.d))});
+ document.getElementById('sum').textContent=s[0]+', '+s[2]+', esimerkkihinta '+s[3]+' €\u00a0· '+W[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'. klo\u00a0'+st.t}
+function all(){times();sum()}
+D.addEventListener('click',function(e){var b=e.target.closest('.ch');if(b&&!b.disabled){st.d=+b.dataset.i;all()}});
+f.addEventListener('change',function(e){if(e.target.name==='palvelu'){st.s=e.target.value;all()}else if(e.target.name==='aika'){st.t=e.target.value;sum()}});
+document.querySelectorAll('[data-pick]').forEach(function(a){a.addEventListener('click',function(){var r=f.querySelector('input[value="'+a.dataset.pick+'"]');r.checked=true;st.s=r.value;all()})});
+all();
+})();
+</script>
+<script src="../engine/experience/xp.js" defer></script>
+</body>
+</html>

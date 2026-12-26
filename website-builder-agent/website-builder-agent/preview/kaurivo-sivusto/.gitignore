@@ -1,0 +1,2 @@
+# Julkaistava kokonaisuus, julkaise.sh kokoaa. Sisältää postiosoitteen ja fontit, joita ei saa viedä julkiseen repoon.
+dist/

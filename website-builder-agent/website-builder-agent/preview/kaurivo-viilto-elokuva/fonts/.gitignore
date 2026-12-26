@@ -1,0 +1,11 @@
+# ITF Free Font License kieltää jakelun julkisen repositorion kautta (kohta 02). Repo on julkinen.
+# Fontit haetaan paikallisesti: ks. raportti.md, kohta Fontit.
+*.woff2
+# Poikkeus: esimerkkidemojen OFL-fontit (lisenssit LICENSE-*.txt), kopioitu tools/demot.sh:lla.
+!barlow-condensed-latin-700-normal.woff2
+!barlow-latin-400-normal.woff2
+!barlow-latin-600-normal.woff2
+!familjen-grotesk-latin-wght-normal.woff2
+!fraunces-latin-opsz-normal.woff2
+!karla-latin-wght-normal.woff2
+!public-sans-latin-wght-normal.woff2

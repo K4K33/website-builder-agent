@@ -40,7 +40,7 @@ class FinnishFirstSiteTests(unittest.TestCase):
 class PricingPageTests(unittest.TestCase):
     def test_price_list_is_public_and_linked(self):
         page = (SITE / "hinnat" / "index.html").read_text(encoding="utf-8")
-        for price in ("alkaen 990\u00a0€", "1\u00a0900–3\u00a0500\u00a0€", "alkaen 3\u00a0500\u00a0€", "alv 0\u00a0%"):
+        for price in ("alkaen 990\u00a0€", "1\u00a0900–3\u00a0500\u00a0€", "alkaen 3\u00a0500\u00a0€", "Hintoihin ei lisätä arvonlisäveroa."):
             self.assertIn(price, page)
         self.assertIn('"@type": "Offer"', page)
         self.assertIn("../hinnat/", (SITE / "faq" / "index.html").read_text(encoding="utf-8"))

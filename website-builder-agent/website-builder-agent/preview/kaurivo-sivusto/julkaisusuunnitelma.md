@@ -1,0 +1,151 @@
+# Julkaisusuunnitelma: uusi sivusto osoitteeseen kaurivo.com
+
+Laadittu 23.12.2026, päivitetty 25.12.2026 uuteen ilmeeseen. Rakennuskomento `julkaise.sh` ja ohjaustaulukko `ohjaukset.csv` ovat valmiit ja testattu paikallisesti. **Mitään ei ole julkaistu:** Renderiin, `docs/kaurivo/`-kansioon tai verkkotunnukseen ei ole koskettu. Render ja kaurivo.com luettiin vain katseluna.
+
+## 1. Lähtötilanne (tarkistettu 23.12.2026)
+
+| Asia | Nyt |
+|---|---|
+| Palvelu | Render, staattinen sivusto `kaurivo-site` (`srv-dc28vtks728c73bs7050`) |
+| Lähde | haara `main`, julkaistava kansio `website-builder-agent/website-builder-agent/docs/kaurivo`, rakennuskomento `echo Kaurivo` |
+| Automaattijulkaisu | asetuksissa päällä. Viimeisin julkaisu on kuitenkin 24.11.2026 (rajapinnan kautta), vaikka `main` on sen jälkeen muuttunut. Älä luota kumpaankaan suuntaan: kytke pois ennen yhdistämistä. |
+| Ympäristömuuttujat | ei yhtään |
+| Toinen kopio | GitHub Pages julkaisee saman `docs/`-kansion osoitteessa `k4k33.github.io/website-builder-agent/kaurivo/` **jokaisesta `main`-haaran muutoksesta** (`.github/workflows/static.yml`) |
+
+Tärkeä havainto: **hallinnan oikea koti on GitHub Pages, ei kaurivo.com.** `crm.js` ja `kaurivo-admin.js` ohjaavat kirjautumisen sinne, ja reposta löytyvä palvelinkoodi (skannaus, demojen käynnistys, päivittäinen push) hyväksyy pyynnöt vain osoitteesta `k4k33.github.io`. Kun `docs/kaurivo/` jää ennalleen, hallinta jatkaa siellä toimintaansa riippumatta kaurivo.comin vaihdosta.
+
+## 2. Mitä katoaisi, jos kansio vain vaihdettaisiin
+
+| Osoite kaurivo.comissa | Mikä se on | Säilytys |
+|---|---|---|
+| `/admin/` | Asiakashallinta, Supabase-kirjautuminen | Kopioidaan sellaisenaan. Käytä edelleen Pages-osoitetta (ks. yllä). |
+| `/demos/<nimi>/` | 34 asiakas- ja kokeiludemoa sekä `_shared` | Kopioidaan sellaisenaan. Lähetetyt linkit eivät saa katketa. `/demos/` itsessään on jo nyt 404. |
+| `/owner-previews/<nimi>/` | 3 omistajan esikatselua | Kopioidaan sellaisenaan |
+| `/demo-review/` | Lomake: asiakkaan toiveet demosta, FormSubmit | Kopioidaan. Ainoa muutos: `julkaise.sh` vaihtaa vastaanottajaksi hello@kaurivo.com (omistaja 25.12.2026). |
+| `/feedback/` | Asiakaspalaute kertakutsulla, Supabase | Kopioidaan sellaisenaan. **Ei ollut listallasi, mutta katoaisi myös.** |
+| `/thanks/` | FormSubmit-lomakkeiden kiitossivu | Kopioidaan sellaisenaan |
+| `/lab/editorial/`, `/lab/service/` | Vanhat kokeilut | Kopioidaan sellaisenaan |
+| `/assets/` | Edellisten tyylit ja skriptit | Kopioidaan. Ei törmää uuden sivuston kansioihin (`img`, `fonts`, `vendor`, `engine`, `demot`). |
+| Kolme vanhaa demoa: `kukkakauppa-villiviini-v1`, `verhoomo-kudelma-v1`, `visan-pyorahuolto-v1` | Hakevat tyylinsä GitHub Pages -polusta `/website-builder-agent/kaurivo/…` | Ovat kaurivo.comissa rikki **jo nyt**, Pages-osoitteessa toimivat. Kopioidaan sellaisinaan. Korjaantuvat ohjauksella `/website-builder-agent/kaurivo/*` (kohta 3). |
+| `/contact/`-lomake | Lähettää suoraan sivulta FormSubmitin kautta Gmailiin | Säilyy: uusi `/yhteys.html` lähettää FormSubmitilla osoitteeseen hello@kaurivo.com. Osoite on vahvistettu FormSubmitissa, ja testiviesti tuli perille 26.12.2026. |
+| EN/FI-kielivalinta | Englanninkieliset tekstit (`i18n.js`) | Jää pois omistajan päätöksellä 23.12.2026. |
+| `/work/`, `/about/`, `/faq/` | Omat sivut | Sisältö on uusilla sivuilla, ohjaus kohdassa 3 |
+| `/backend/…`, `/README.md`, `/qa_offline.py`, muut `.md` | Tietokantakaavioita ja sisäisiä ohjeita, jotka ovat **nyt julkisesti auki** kaurivo.comissa | Ei kopioida. Samat tiedostot ovat julkisessa repossa, joten tämä ei salaa mitään, mutta ne eivät kuulu yrityksen sivustolle. |
+
+Säilyvistä 284 tiedostosta 280 on samoja kuin nyt kaurivo.comissa (tiivisteet verrattu 25.12.2026). Neljä on uudempia: `assets/i18n.js`, `demo-review/`, `feedback/` ja `thanks/` sisältävät haarassa jo tehdyn alv-korjauksen, joka tulee julkisuuteen vaihdon mukana.
+
+GitHubin automaatiot viittaavat `docs/kaurivo/`-kansioon ja Pages-osoitteisiin, eivät kaurivo.comiin. Ne eivät muutu, kun kansio jää paikalleen.
+
+## 3. Uudelleenohjaukset
+
+Syötä rivit Renderiin sellaisinaan: palvelu → Redirects/Rewrites → Add Rule. Sama taulukko on tiedostossa `ohjaukset.csv`, josta `julkaise.sh` tarkistaa, että jokainen kohde on olemassa ja lähdeosoite vapaa. Muuta taulukkoa siellä. Redirect on Renderissä pysyvä ohjaus (301).
+
+| Source | Destination | Action |
+|---|---|---|
+| `/services` | `/palvelut.html` | Redirect |
+| `/services/` | `/palvelut.html` | Redirect |
+| `/services.html` | `/palvelut.html` | Redirect |
+| `/process` | `/prosessi.html` | Redirect |
+| `/process/` | `/prosessi.html` | Redirect |
+| `/process.html` | `/prosessi.html` | Redirect |
+| `/contact` | `/yhteys.html` | Redirect |
+| `/contact/` | `/yhteys.html` | Redirect |
+| `/contact.html` | `/yhteys.html` | Redirect |
+| `/faq` | `/hinnat.html` | Redirect |
+| `/faq/` | `/hinnat.html` | Redirect |
+| `/faq.html` | `/hinnat.html` | Redirect |
+| `/about` | `/yhteys.html` | Redirect |
+| `/about/` | `/yhteys.html` | Redirect |
+| `/work` | `/palvelut.html` | Redirect |
+| `/work/` | `/palvelut.html` | Redirect |
+| `/privacy` | `/tietosuoja.html` | Redirect |
+| `/privacy/` | `/tietosuoja.html` | Redirect |
+| `/website-builder-agent/kaurivo/*` | `/*` | Redirect |
+
+- Render ohjaa vain, jos osoitteessa **ei** ole tiedostoa. Siksi vanhoja `services/`-, `contact/`- jne. kansioita ei kopioida.
+- **`/hinnat` ja `/hinnat/` eivät tarvitse ohjausta.** Render palvelee tiedoston `x.html` myös osoitteissa `/x` ja `/x/` (todettu kaurivo.comista 25.12.2026: `/index/` ja `/admin/index/` vastaavat 200). Sivun viittaukset alkavat siksi julkaisuversiossa juuresta; muuten `/hinnat/` näkyisi ilman tyylejä.
+- Harjoituspalvelussa tarkistettava: tarvitseeko kauttaviivallinen ja kauttaviivaton osoite oman sääntönsä. Dokumentaatio ei kerro, joten taulukossa on molemmat.
+
+## 4. Hakukoneet ja jakaminen
+
+Tehty 23.12.2026 `gen.py`:hyn, kaikki yhdestä vakiosta `https://kaurivo.com`. 404-sivu ja jakokuva on hyväksytty 24.12.2026:
+
+- **canonical** joka sivulle: etusivu `https://kaurivo.com/`, muut `https://kaurivo.com/<sivu>.html`. Demot ovat jo `noindex`.
+- **og ja twitter:** `og:title`, `og:description` (sivun nykyinen otsikko ja kuvaus, ei uusia tekstejä), `og:type=website`, `og:url`, `og:locale=fi_FI`, `og:site_name=Kaurivo`, `og:image`, `twitter:card=summary_large_image`.
+- **Jakokuva** 1200 × 630, tehdään tabletti-näyttämöstä samalla työkalulla kuin muut tablettikuvat. Hyväksytty 24.12.2026. Siinä näkyy Salonki Siru: merkintä "Havainnekuva, kuvitteellinen yritys" mukaan.
+- **sitemap.xml:** kuusi sivua: `/`, `/palvelut.html`, `/prosessi.html`, `/hinnat.html`, `/yhteys.html`, `/tietosuoja.html`.
+- **robots.txt:** nykyinen pohjana, eli estot säilyvät (`/admin/`, `/demo-review/`, `/feedback/`, `/thanks/`, `/demos/`, `/owner-previews/`, `/lab/`), `/backend/` poistuu, sitemap-rivi säilyy. `/demot/`-kansiota **ei** estetä: estettynä hakukone ei näkisi demojen `noindex`-merkintää.
+- **404.html:** nyt pelkkä "Not Found". Oma sivu on tehty ja hyväksytty 24.12.2026. Renderin dokumentaatio ei mainitse tiedostoa. Harjoituspalvelussa tarkistetaan, palveleeko Render `404.html`-tiedoston itse.
+- Julkaisun jälkeen: sitemap Google Search Consoleen (tarvitsee sinun tilisi).
+
+GitHub Pages jättää vanhan sivuston näkyviin omaan osoitteeseensa. Sen canonical osoittaa kaurivo.comiin, ja ohjaukset vievät siitä uusille sivuille, joten hakukoneongelmaa ei pitäisi tulla.
+
+## 5. Rakennus
+
+`julkaise.sh` kokoaa kaiken kansioon `dist/`, jota ei commitoida (`.gitignore`). Se tekee työn väliaikaisessa kopiossa, joten postiosoite ei koskaan päädy commitoitaviin sivuihin, ja `dist/` syntyy vain, jos kaikki tarkistukset menevät läpi.
+
+1. Kopioi sivujen lähteet ja ajaa `gen.py`:n. Osoite tulee muuttujasta `KAURIVO_OSOITE`, ei koskaan reposta.
+2. Hakee `new-title-bold`- ja `satoshi-variable`-fontit Fontsharesta (osoitteet `fonts/README.md`) ja kopioi repon avoimet fontit ja lisenssit.
+3. Kopioi `docs/kaurivo/`-kansiosta `admin assets demos demo-review feedback lab owner-previews thanks`.
+4. `tools/tarkista.py` tarkistaa tuloksen. Rakennus pysähtyy, ja vanha sivusto jää näkyviin, jos
+   - selosteessa tai muulla uudella sivulla lukee "Luonnos" tai "[Omistaja"
+   - fontti puuttuu tai sen tilalla on muu tiedosto
+   - sisäinen linkki, ankkuri, kuva, tyyli, skripti, iframe tai ohjaus on poikki
+   - säilytettävä kansio tai jonkin vanhan demon `index.html` puuttuu
+   - säilytettävä tiedosto eroaa `docs/kaurivo/`-kansiosta. Ainoa sallittu ero on demotoivelomakkeen vastaanottaja.
+
+Julkaistavaan kansioon tulevat uudesta sivustosta: `index`, `palvelut`, `prosessi`, `hinnat`, `yhteys`, `tietosuoja` ja `404` (`.html`), `site.css`, `sivut.css`, `site.js`, `kohtaus.js`, `nayttamo.js`, `sitemap.xml`, `robots.txt` sekä kansiot `img`, `fonts`, `vendor`, `engine` ja `demot`. Pois jäävät `tools/`, `parts/`, `gen.py`, `.md`-tiedostot ja käytöstä jäänyt `hero.js`. Yhteensä 380 tiedostoa, 8 Mt.
+
+Kokeilu paikallisesti (**vain testiosoitteella**): `RENDER=true KAURIVO_OSOITE=Testiosoite bash julkaise.sh`. Sen jälkeen `bash tools/tarkista_testi.sh` todistaa, että tarkistus pysäyttää viat.
+
+## 6. Vaiheet Renderissä
+
+**Ennen aloitusta tarvitaan:** postiosoite, lupasi julkaisuun ja päätökset kohdasta 9.
+
+**A. Harjoitus erillisellä palvelulla (kaurivo.com ei muutu)**
+1. Luo uusi staattinen sivusto, esim. `kaurivo-sivusto-harjoitus`, haarasta `claude/upbeat-curie-mlma7h`. Automaattijulkaisu pois.
+2. Rakennuskomento `bash website-builder-agent/website-builder-agent/preview/kaurivo-sivusto/julkaise.sh`, julkaistava kansio `website-builder-agent/website-builder-agent/preview/kaurivo-sivusto/dist`.
+3. Muuttujat `PYTHON_VERSION` = `3.13.5` ja `KAURIVO_OSOITE`. Harjoituksessa testiarvo "Testiosoite", ei oikeaa osoitetta.
+4. Otsake `X-Robots-Tag: noindex` poluille `/*`, jotta harjoitus ei päädy hakuun.
+5. Lisää ohjaukset ja tarkista kohdan 7 lista onrender.com-osoitteessa, myös omalla puhelimellasi.
+
+**B. Vaihto nykyisessä palvelussa**
+1. Kytke `kaurivo-site`-palvelun automaattijulkaisu pois. Kirjaa muistiin nykyiset asetukset (kohta 1) ja nykyinen julkaisu `dep-dc2tpnmi0phs73bs8nm0`.
+2. Lisää uudelleenohjaukset. Ne eivät vielä vaikuta, koska vanhoissa osoitteissa on tiedostot.
+3. Vaihda haara, rakennuskomento ja julkaistava kansio sekä lisää muuttujat, nyt oikea osoite. Asetuksen tallennus voi käynnistää julkaisun heti, joten tee tämä vasta, kun olet valmis.
+4. Julkaise ja aja tarkistuslista kaurivo.comissa.
+
+Haaraa ei tarvitse yhdistää `main`iin. Jos se yhdistetään, GitHub Pages julkaisee samalla `docs/kaurivo/`-kansion alv-korjaukset (13 tiedostoa), ja siihen tarvitaan oma lupasi.
+
+**Lomakkeen vahvistus on tehty.** Omistaja aktivoi FormSubmitin, ja testiviesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). FormSubmit voi pyytää vahvistuksen uudelleen kaurivo.comissa, joten tee yksi testi omistajan luvalla heti vaihdon jälkeen. Demotoivelomaketta uudella vastaanottajalla ei ole testattu.
+
+## 7. Tarkistuslista vaihdon jälkeen
+- Kuusi sivua vastaa 200, ja selosteessa on oikea osoite eikä "Luonnos".
+- Jokainen kohdan 3 ohjaus: 301 oikeaan sivuun.
+- `/admin/`, `/feedback/`, `/demo-review/`, `/thanks/`, kaikki `/demos/*/` ja `/owner-previews/*/`: 200 ja sama sisältö kuin ennen (tiivisteiden vertailu; `/demo-review/`-lomakkeen vastaanottaja saa erota).
+- `/backend/schema.sql` ja `/README.md`: 404.
+- `sitemap.xml`, `robots.txt`, canonical ja jakokuva aukeavat.
+- Tekstitiedostot tulevat pakattuina (latausrajat olettavat sen).
+- Hallintaan kirjautuminen Pages-osoitteessa toimii.
+- Lomakkeen testipyyntö tulee perille osoitteeseen hello@kaurivo.com.
+
+## 8. Paluu vanhaan
+1. Render → `kaurivo-site` → Deploys → julkaisu `dep-dc2tpnmi0phs73bs8nm0` → **Rollback**. Vanha rakennus palautuu ilman uutta rakennusta, ja Render kytkee automaattijulkaisun pois.
+2. Ohjauksia ei tarvitse poistaa: ne eivät palaudu, mutta vanhoissa osoitteissa on taas tiedostot, joten ne eivät vaikuta.
+3. Palauta myös asetukset käsin (haara `main`, komento `echo Kaurivo`, kansio `…/docs/kaurivo`). Muuten seuraava julkaisu tuo uuden sivuston takaisin.
+4. Uudet osoitteet (`/palvelut.html` jne.) antavat paluun jälkeen 404. Jos paluu on pysyvä, lisää käänteiset ohjaukset.
+
+Render säilyttää Hobby-tasolla vain viisi edellistä rakennusta. **Tee harjoittelu siksi erillisellä palvelulla:** muuten kuudes yritys hävittäisi paluukohdan. Varalla on aina tämän luettelon kolmas tapa: uusi rakennus `docs/kaurivo/`-kansiosta, joka pysyy koskemattomana.
+
+## 9. Päätettävä ennen julkaisua
+1. Päätetty 23.12.2026: lomake lähettää FormSubmitilla, englanninkielinen versio jää pois.
+2. Jakokuva: hyväksytty 24.12.2026.
+3. 404-sivun teksti: hyväksytty 24.12.2026.
+4. **Avoin:** postiosoite Renderiin.
+5. Päätetty 25.12.2026: seloste kertoo demotoive- ja asiakaspalautelomakkeesta, ja demotoiveet lähetetään osoitteeseen hello@kaurivo.com.
+6. Päätetty 26.12.2026 ja lisätty selosteeseen: demotoiveet 12 kuukautta viimeisestä yhteydenpidosta (GDPR 6(1)(b) ja (f)), asiakaspalaute ja palautekutsut 12 kuukautta lähettämisestä (6(1)(f)). **Poisto tehdään käsin**, joten se tarvitsee toistuvan muistutuksen. Tietokannassa poistojärjestys on palaute, palautejonon rivi ja vasta sitten kutsu, koska edelliset viittaavat kutsuun.
+7. **Avoin:** `/feedback/`-lomake ei toimi kaurivo.comissa, ei myöskään nyt: palvelinfunktio `kaurivo-feedback-submit` hyväksyy pyynnöt vain osoitteesta `https://k4k33.github.io` (todettu 25.12.2026, vastaus 403). Kutsulinkit vievät Pages-osoitteeseen, jossa lomake toimii ja linkittää vanhaan selosteeseen.
+8. **Avoin:** sähköposteissa käytettävä demotoivelinkki vie Pages-kopioon, joka lähettää yhä Gmailiin. Kaurivo.comin kopio lähettää osoitteeseen hello@kaurivo.com mutta vie lähetyksen jälkeen Pagesin kiitossivulle (`_next`).
+9. **Avoin:** etusivun uusi versio (26.12.2026) odottaa omistajan hyväksyntää.
+
+Lähteet: Renderin dokumentaatio (redirects-rewrites, rollbacks, static-sites, python-version), luettu 23.12. ja 25.12.2026.

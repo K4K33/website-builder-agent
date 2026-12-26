@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /demo-review/
+Disallow: /feedback/
+Disallow: /thanks/
+Disallow: /demos/
+Disallow: /owner-previews/
+Disallow: /lab/
+
+Sitemap: https://kaurivo.com/sitemap.xml

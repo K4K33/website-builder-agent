@@ -1,0 +1,290 @@
+# Kaurivon sivusto: tablettihero koko sivuston ilmeeksi, 23.12.2026
+
+Omistaja hyväksyi tablettiheron ja palvelulistan version 1. Tämä kansio korvaa hylätyn ulkoasun; pilotti `preview/kaurivo-viilto-elokuva/` ja prototyyppi `preview/kaurivo-tabletti/` ovat ennallaan vertailua varten. Aja: `python3 gen.py`.
+
+| Hylätty | Tilalla |
+|---|---|
+| Kolmen kuvan ristihäivytys | 3D-tabletti (`hero.js`, `nayttamo.js`, sama kuin prototyypissä) |
+| Koboltin vinoviiva ja vinot kuvakulmat | Poistettu kokonaan. Ei aksenttiväriä. |
+| Numerot 1–4 | Vaiheiden nimet kasvavat kartoituksesta julkaisuun; koko kertoo järjestyksen |
+| Luettelopallot | Toiminnot isoina linkkeinä, sivustotyypit niiden perässä |
+| "Työnäyte"-kuva | Kuuran pöytävaraus tabletilla |
+| Tekstiosioiden ulkoasu | Heron iso New Title otsikoissa, leipä vähintään 20 px, UKK ilman viivoja |
+| Painike | Heron pyöristetty painike kaikkialla, puhelimella koko leveys |
+
+Vanha ja uusi sivu ovat Työprosessissa sen vaiheen vieressä, jonka tulos ne ovat. Tekstit ovat pilotin; vain heron tekstit vaihtuivat hyväksyttyihin. Tablettikuvat: `tools/tabletit.js` (demon oma sivu samassa 3D-näyttämössä, päivämäärät poistettu).
+
+## Mittaukset (emuloitu Chromium)
+- Ensilataus etusivulla: liike 83,9 kt, pysäytyskuva 94,4–99,3 kt (raja 100). 3D 447,3 kt (raja 500). Olettaa gzipin.
+- Tabletti tekstin päällä: 0 / 61 kohtaa leveyksillä 320, 390, 768, 844×390 ja 1440.
+- Ei vaakavieritystä 320–1920 px, 32 linkkiä ja ankkuria kunnossa, valikko Esc ja fokus, 3D estetty → pysäytyskuva.
+- Umpinainen kiinteä palkki kankaan päällä jätti Chromiumissa kankaan alareunan piirtämättä: palkki on heron kohdalla läpinäkyvä.
+
+Omistaja hyväksyi ilmeen koko sivustolle 23.12.2026. Julkaisulupaa ei ole.
+
+## Korjaukset ilmeen hyväksynnän jälkeen, 23.12.2026
+- **€-merkki:** New Titlen € on niin kapea, että poikkiviivat menevät umpeen. € tulee nyt Barlow Condensedista (OFL, oli jo repossa), sovitettuna numeroiden korkeuteen. Fonttitiedostoihin ei koskettu. Ladataan vain Hinnat-sivulla (22 kt).
+- **Tyhjät kohdat herossa:** tekstin vaihto käynnistyy vierityksestä mutta kulkee ajassa loppuun (0,9 s). Raja pyyhkii ylhäältä alas: uusi teksti yläpuolella, vanha alapuolella. Pysähtyneellä ruudulla on aina tasan yksi kokonainen teksti. Mittarit: `tools/kuvasarja.js` (61 pysähdyskohtaa) ja `tools/vaihdot.js` (vierityksen joka ruutu, myös hypyt ja paluu); leveydet 320, 390, 768, 844×390 ja 1440.
+- **Zoho EU:ssa:** omistaja vahvisti (mail.zoho.eu). Selosteen teksti oli jo oikein.
+
+Omistaja hyväksyi €-merkin ja tekstin vaihdon 23.12.2026.
+
+## Postiosoite vasta julkaisussa
+Osoite annetaan Renderin ympäristömuuttujana `KAURIVO_OSOITE`, ei koskaan repoon. `gen.py` lukee sen julkaisun rakennuksessa, kirjoittaa sen tietosuojaselosteeseen ja poistaa Luonnos-merkinnän. Suojaukset: paikallisesti asetettu osoite pysäyttää ajon ennen kirjoitusta, ja Renderissä puuttuva osoite pysäyttää julkaisun. Samassa rakennuksessa haetaan Fontshare-fontit (new-title-bold, satoshi-variable, osoitteet `fonts/README.md`). Julkaistulla sivulla osoite on luonnollisesti julkinen. Asetuksen tallennus vaatii Renderissä uuden rakennuksen ("Save, rebuild, and deploy"); Python vähintään 3.12. Renderin ohje lupaa muuttujat rakennukseen yleisesti, muttei mainitse staattisia sivustoja erikseen: varmista ensimmäisessä rakennuksessa, ettei selosteessa lue "Luonnos". Renderin asetuksia ei ole tehty.
+
+## Laatukierros, 23.12.2026
+Ilme ja tekstit ennallaan. Lähtöpisteet otettiin ennen muutoksia. Kumpikin arvioija näki vain kuvat ja mittaukset, ei koodia eikä aiempia pisteitä. Arvio jury-taidon rubriikilla, ei Awwwardsin oma.
+
+| | Design | Usability | Creativity | Content | Yhteensä |
+|---|---|---|---|---|---|
+| Ennen | 6,5 | 6 | 6,5 | 6,5 | **6,35** |
+| 1. korjauskierroksen jälkeen | 7 | 6,5 | 6,5 | 6,5 | **6,7** |
+
+Toinen kierros (alasivujen valo, demojen siirtymä) tehtiin pisteytyksen jälkeen, eikä sitä pisteytetty uudelleen.
+
+1. **Ajoitus:** tabletti vastaa ensimmäisestä vierityspikselistä ja kääntyy hitaasti myös sivun vieriessä. Otsikon vaihdossa on 36 px:n väli, joten otsikot eivät näytä osuvan toisiinsa.
+2. **Valo ja materiaalit:** pöydän valo saa värinsä sivusta, joka näytöllä on. Lasin heijastus pienenee näytön syttyessä. Pöytä sulautuu heron lopussa seuraavaan osioon. Alasivujen tablettikuvien valo ei enää katkea suoraan reunaan (CSS, kuviin ei koskettu).
+3. **Sujuvuus ja terävyys:** liikkeessä enintään 2x tarkkuus, pysähtyneenä täysi. Peilikuvaa ei piirretä, kun sitä ei näe. Ruudun piirto 390x844@3x: 259 → 48 ms alussa, 241 → 117 ms nousussa, 225 → 114 ms selauksessa (ohjelmistopiirto, vain suhde on vertailukelpoinen). Näytön tekstit luetaan terävämmästä tasosta.
+4. **Sivunvaihto:** raja pyyhkii ylhäältä alas 0,5 s, palkki pysyy paikallaan. Ajettiin 8/8 siirtymässä, vähennetyllä liikkeellä 0/8. Vanha selain: tavallinen lataus.
+5. **Viat:** tabletti leikkautui poikki heron lopussa (Chromium, puhelin ja työpöytä). Pysäytyskuva hypähti latauksessa (CLS 0,154 → 0). `?3d=1` ohitti vähennetyn liikkeen.
+
+Mittaukset: ensilataus liike 84,5 kt, pysäytyskuva 94,8–99,6 kt (raja 100), 3D 447,9 kt (raja 500). Tabletti ei osu tekstiin 61 kohdassa leveyksillä 320, 390, 768, 844×390 ja 1440.
+
+Omistajan pyynnöstä sen jälkeen ("Korjaa molemmat"):
+- **Hintalaskuri poistettu:** hinnat ovat oikein ensimmäisestä ruudusta alkaen.
+- **Hover:** Kaurivon painike kääntyy samalla pyyhkäisyllä kuin sivunvaihto, linkkien alleviivaus vahvistuu. Demojen painikkeet, valintanapit ja Ahvenen kentät vastaavat demon omilla väreillä. Ei kosketuslaitteilla. Tarkistettu 20 kohdetta; valittu nappi pysyy ennallaan.
+
+- **"Pyydä demo" etusivun ensinäkymässä** ("Lisää painike"): painike on ensimmäisen otsikkotekstin alla kaikissa ko'oissa. Puhelimella tabletti siirtyy sen verran alemmas; 320 px:n puhelimella se on aiempaa pienempi.
+
+**Julkaisun valmistelut (omistajan pyyntö):**
+- Jokaisella sivulla canonical-, og- ja twitter-tiedot; `gen.py` kirjoittaa myös `sitemap.xml`- ja `robots.txt`-tiedostot.
+- `img/jakokuva.jpg` (`tools/jakokuva.js`): omistaja hyväksyi 24.12.2026. `404.html`: omistaja hyväksyi 24.12.2026 (ilman tablettia). Se viittaa juureen (`/site.css`), joten se ei toimi alikansiossa.
+- Yhteys-lomake lähettää FormSubmitilla (`LOMAKE` gen.py:ssä, `parts/lomake.js`). Kiitos näytetään vain, kun palvelu vahvistaa lähetyksen; muuten teksti säilyy ja kävijä voi lähettää sen omasta sähköpostistaan. Ilman JavaScriptiä tavallinen lähetys. Testattu jäljitellyillä vastauksilla, **oikeaa viestiä ei ole lähetetty**, eikä vastaanottajan osoitetta ole vahvistettu FormSubmitissa.
+- Tietosuojaseloste päivitetty. FormSubmitin 30 päivän säilytys on sen omasta dokumentaatiosta (23.12.2026). Ehdoissa ei kerrota säilytysmaata, eikä niistä löytynyt käsittelysopimusta.
+
+**Tekstien tarkistus kaikilla sivuilla (omistajan pyyntö):**
+- 404-sivulta poistettu tabletti; otsikko kantaa sivun yksin.
+- Rivitys: johdannot, selitteet ja UKK-kysymykset jakautuvat tasaisiin riveihin, joten yksittäisiä sanoja ei jää viimeiselle riville. Sama kolmessa demossa.
+- Koot: "Mitä tarvitsemme sinulta" ja "Hinnan ehdot" -selitteet 21 → 24 px leveällä, kuten vaiheiden selitteet. Tekstilinkit 21 px, kuten painikkeet.
+- Peräkkäiset vaaleat osiot: kaksinkertainen väli puolitettu (Hinnat, Työprosessi, Tietosuoja, Yhteys).
+- "4‒8 sivua": Satoshin ajatusviiva on 1,4 numeron levyinen, joten leipätekstissä käytetään numeroviivaa (U+2012).
+- Ahven: puhelimen täysleveän painikkeen teksti keskitetty.
+- Sanamuotoja, fontteja ja värejä ei muutettu.
+- Yhteys-lomakkeen verkkosivukenttä hyväksyy osoitteen ilman `https://`-alkua ("yritys.fi").
+
+## Lopputarkistus 24.12.2026
+**Korjattu:** pääsivuilta puuttui selainvälilehden kuvake (`img/favicon.svg` oli olemassa, mutta sitä ei käytetty). Demojen "Takaisin Kaurivoon" -linkin kosketusalue 23 → 29 px, ja demon ilmoituspalkki on nimetty alue ruudunlukijalle.
+
+**Toimivuus, kaikki läpi:** axe 4.14 (WCAG 2.2 AA ja hyvät käytännöt) 9 sivulla ja 2 leveydellä 0 vikaa; näppäimistö ja näkyvä kohdistus; valikko ja Esc; UKK; ei vaakavieritystä 320–1920; linkit; ilman JavaScriptiä; ei ulkoisia pyyntöjä; konsoli puhdas; CLS enintään 0,020; latausrajat; lomake jäljitellyillä vastauksilla; demojen varaus, ajanvaraus, liukusäädin ja tarjouspyyntö; hover; sivunvaihdot.
+
+**Portit (ajettu yksitellen, portteja ei muutettu): kokonaistulos FAIL, 5 porttia 18:sta läpi** (demo_shots, demo_variety, load, no_forms, proof). Muut kaatuvat. Syyt:
+- *Merkinnät puuttuvat:* hero_dna, design_notes, signature ja experience k vaativat merkintöjä ja muistiinpanoja, joita tälle sivustolle ei ole tehty.
+- *Hyväksytty ilme poikkeaa aiemmasta säännöstä:* otsikoiden porrastus ja kasvavat vaihenimet (page_hierarchy, typography_hierarchy, composition, details), kovat värinvaihdot ja 16 px havainnekuvamerkintä (layout_rules), tyhjä tila ja kaksi painiketta (page_rules), tekstimäärä (text_stage), tabletin valo (decor_shadow), valikon 21 px:n painike (raja 24) sekä puuttuva hampurilaisvalikko leveällä (nav_menu).
+- *Muuta:* sähköpostiosoite näkyy kolme kertaa (Yhteys kerran, tietosuojaseloste kahdesti), ja "FormSubmit-lomakepalvelun" jakautuu yhdysmerkin kohdalta. Kumpaakaan ei muutettu.
+- Porttien kontrasti-, ylivuoto- ja konsolirivit menivät läpi. page_rules keskeytyi omaan aikarajaan; puuttuneet neljä sivua leveydellä 1920 ajettiin erikseen.
+
+**Tila: HOLD.** Riippumaton arvio tehtiin tälle versiolle, ks. alla. `demo_origin_gate` ja `release_safety` vaativat konseptikuvat, riippumattoman arvion ja julkisen osoitteen, eikä niitä ajettu.
+
+**Huomio demosta:** Sirun ajanvaraus tarjoaa kuluvalle päivälle myös jo menneitä kellonaikoja.
+
+## Riippumaton arvio 24.12.2026: 6,85
+Uusi arvioija, joka näki vain kuvat ja mittaukset (3D ohjelmistopiirrolla). Design 7,0, Usability 7,0, Creativity 6,5, Content 6,5. Edellinen 6,7 on eri arvioijalta, joten pieni ero ei ole mitattu parannus. Pisteet koskevat versiota ennen alla olevia korjauksia.
+
+**Itsenäiset viat (hyväksytty ilme ei muutu):**
+1. Etusivu vaihtuu pysäytyskuvaan vasta latauksen jälkeen, jos laite ei pysty 3D:hen: sisältö hypähtää (CLS 0,256, oma mittaus, ei arvioijan).
+2. Kaksirivisissä väliotsikoissa kirjaimet koskettavat ("Lopullinen/selviää").
+3. Siru: irrallinen "·" yhteenvedossa puhelimella, menneet kellonajat ja joulupäivä varattavissa, kohdistuskehys heikko tummalla palkilla. Demoista puuttuu "Siirry sisältöön" -linkki.
+4. Logolla ei ole hover-vastetta.
+5. Hinnat-UKK: pilkku puuttuu ("en tiedä vielä, mitä tarvitsen").
+6. Etusivun otsikkotieto 72 merkkiä (suositus 70).
+
+**Korjattu omistajan luvalla ("Korjaa itsenäiset viat"):** 1–5. 3D-tuki kokeillaan ennen ensimmäistä kuvaa (CLS 0,256 → alle 0,001). Osio-otsikoiden riviväli 0,92 → 1. Siru ja Kuura tarjoavat aikoja huomisesta, kun ovet ovat jo auki, ja kiinteät pyhät puuttuvat valinnoista (liikkuvat pyhät eivät ole mukana). Kohta 6 jäi: otsikko on hyväksytty teksti, ja lyhennys vaatii omistajan valinnan.
+
+Riviväli paljasti myös vanhan mittausvian: ruudulla jo olevat kohdat mitattiin ennen kirjainten latautumista, joten Hinnat-sivun kappale odotti näkymättömänä (1440 × 900). Korjattu tiedostossa site.js. Portit ajettiin ennen tätä viimeistä korjausta: 5 läpi, 13 kaatuu kuten ennen, eikä muita uusia vikoja.
+
+**Toimintotestin tulkinta:** 9 riviä kaatuu, samat kuin ennen korjauksia. Kahdeksan johtuu testin tavasta suurentaa teksti (kerroin tulee kahdesti, eli noin 400 %), ja yksi odottaa Yhteys-sivun valikkoon viittä linkkiä, vaikka siellä on tarkoituksella neljä. Sivut eivät veny yli leveydellä 320.
+
+**Omistajan päätettävät (muuttaisivat hyväksyttyä):** etusivun tabletti sammuksissa ensinäkymässä; toinen tyhjä tabletti Yhteys-sivulla; Työprosessin kaksi viimeistä vaihetta ilman kuvaa; palvelujen selitteet kaukana otsikoista; leveä €-merkki; Hinnat-sivun ravintolakuva; esimerkkien taustatarinat.
+
+**Omistajan valinta tableteista ("Etusivu B, Yhteys C"):** etusivun tabletissa on demo heti (aloituskuva 9 → 17 kt, ensilataus 92,6 kt), ja nousuliike säilyi. Yhteys-sivulta poistui tyhjä tabletti; kuvatiedostot img/odottaa-* jäivät talteen käyttämättöminä. Kaarlon teksti siirrettiin otsikon alle ("Siirrä Kaarlon teksti"), jotta sama asettelu ei toistu kolmesti; composition-portin 3 uutta riviä poistuivat.
+
+**Ei korjata:** otsikoiden vaihto näkyy kuvassa kesken 0,9 s pyyhkäisyn, joka on hyväksytty liike. Demojen jakotiedot: demot ovat noindex. Ruutunopeus 9/35 on ohjelmistopiirrosta; oikea puhelin mittaamatta.
+
+## Ei palkkimaisuutta: Tausta A, Alku B, Aika B (24.12.2026)
+Omistajan palaute ja valinnat. Aiemmat kohdat tummista ja vaaleista osioista, 3D-herosta, tablettiriveistä ja hampurilaisvalikosta ovat vanhentuneet.
+
+**Rakenne:** koko sivustolla yksi kiinteä rapattu seinä (`tools/tausta.py` → `img/yo-*.webp`), jonka valo liikkuu vierittäessä. Sisältö häipyy seinään ennen yläpalkkia. Neljä linkkiä ylhäällä 320 px asti; etusivulla ne tulevat esiin alkukohtauksen jälkeen.
+- Etusivu ja Työprosessi: `kohtaus.js` laskee kohtaukset vierityskohdasta ja seuraa niitä pehmeästi molempiin suuntiin. Ilmestymiset (`site.js`) tapahtuvat kerran.
+- Palvelut: tabletissa on oikea Ahven-demo (iframe, haetaan latauksen jälkeen). Heron linkkilista poistui, koska sama luettelo on heti alla.
+- Hinnat: asteikko 990‒3 500 €. Viiva piirtyy; luvut ovat oikein ensimmäisestä ruudusta.
+- Ilman liikettä vaiheet ovat allekkain kuvineen.
+
+**Nimetty poikkeus (omistajan valinta "alku B"): alun kameran vetäytyminen.** Vetäytymisen aikana valokuvan ja tabletin reuna ulottuu hetken koko ruudun leveydelle. Siksi layout_rules A2 kaatuu etusivulla leveydellä 390 liikkeen kanssa. Mittauskohta vaihtelee ajosta toiseen. Porttia ei muutettu.
+
+**Tarkistettu:** layout_rules: viisi sivua läpi, etusivulla vain nimetty poikkeus (vanha sivu: 15 kovaa vaihtoa). nav_menu läpi (320, 390, 768, 1440, `--style inline`). axe 9 sivua × 2 leveyttä: 0 vikaa. Ei vaakavieritystä 320‒1920. Tabletin veto ja vieritys hiirellä, kosketuksella ja näppäimistöllä. Hinnat joka ruudulla. Sama kohtaus alas ja ylös. CLS enintään 0,0004. Ensilataus 93,4 kt, sen jälkeen enintään 182,6 kt. Sisältö näkyy ilman JavaScriptiä.
+
+**Kaatuvat portit:** page_rules (tyhjä tila, piilotetut linkit alussa, `data-hero`-merkinnät; ajo keskeytyi aikarajaan 1920 px:n kohdalla), page_hierarchy, composition, typography_hierarchy ja details (porrastettu palvelulista). Syyt: suuret vaiheotsikot, useat samankokoiset otsikot ja väljyys. Portteja ei muutettu. Riippumaton arvio: ks. alla.
+
+**Omistajan hyväksymät uudet tekstit (24.12.2026):** "Varaus tai tarjouspyyntö suoraan sivulta." ja sen kappale, "Paljonko sivu maksaa?", "Vedä kahvaa kuvassa ja vieritä sivua."
+
+**Demolupaus ensinäkymään (omistajan valinta 24.12.2026, "Lisää lause A"):** "Saat ensin maksuttoman demon."
+
+**Käyttämättä jäi (ei poistettu):** `hero.js`, `nayttamo.js`, `vendor/`, `tools/leveydet.*` ja vanhat tablettikuvat.
+
+## Riippumaton arvio uudesta ilmeestä 24.12.2026: 6,9
+Uusi arvioija, kuvat ja mittaukset kuudelta sivulta (etusivu, Palvelut, Työprosessi, Hinnat, Yhteys, 404). Design 7,0, Usability 7,0, Creativity 6,5, Content 7,0. Edellinen 6,85 oli eri arvioijalta ja eri ilmeestä: ero ei ole mitattu parannus. Arvio ei ole Awwwardsin. Arvioijalla oli taustalla projektin yleisohjeet, joten arvio ei ollut täysin sokea; koodia tai aiempia pisteitä sille ei annettu. Tietosuojaa, demosivuja ja liikkeen tuntumaa ei arvioitu.
+
+**Omat viat (tarkistettu kuvista):**
+1. Aikajanassa on kohtia, joissa vaiheen otsikko on jo poissa eikä seuraava näy vielä (Kartoitus → Demo, Demo → Tarjous).
+2. Tarjouspaperi ja puhelin kulkevat etenemisviivan ja havainnekuvamerkinnän päältä.
+3. Tekstilinkkien ja valikon hover on heikko.
+4. Pysäytetyssä versiossa Tarjous ja Julkaisu ovat ilman kuvaa.
+5. Tabletin demossa kohdistus ei näy mittauksen mukaan kolmessa kohdassa (ei tarkistettu käsin).
+6. Kuuran jakotiedot (demo on noindex), etusivun otsikkotieto 72 merkkiä, koristekuvien mitat.
+
+**Korjattu omistajan luvalla ("Korjaa itsenäiset viat", 24.12.2026):** pisteet koskevat versiota ennen näitä.
+1. Vaiheen teksti vaihtuu kokonaan, kun vaiheen esine tulee esiin. Mihin tahansa vieritys pysähtyy, täsmälleen yksi vaihe on luettavissa (mitattu 31–61 kohdasta, 2 sivua × 2 leveyttä).
+2. Esineet nousevat etenemisviivan takaa, eivät peitä viivaa, nimiä eikä merkintää. Paperi ei peitä vaihetekstiä (25 kohtaa, 2 sivua × 6 kokoa); puhelimessa se poistuu sivulle.
+3. Valikon viiva piirtyy vasemmalta, ja tekstilinkki täyttyy samalla kääntyvällä värillä kuin painike. Vain hiirellä.
+4. Pysäytetyssä versiossa Tarjouksella ja Julkaisulla on kuva olemassa olevasta aineistosta.
+5. Tabletin demossa kohdistus näkyi kolmessa neljästä tarkistetusta kohdasta; ennen/jälkeen-kuvan kehys jäi osin reunan ja kuvan alle, nyt se näkyy kokonaan.
+6. Demoilla on jakotiedot omista otsikoistaan ja kuvauksistaan (noindex säilyi). Koristekuvilla on mitat. Etusivun 72 merkin otsikkotieto jäi: hyväksytty teksti.
+Omistaja hyväksyi korjatun aikajanan 24.12.2026 ("Aikajana kelpaa").
+Lisäksi logo väistyy pysäytetyllä etusivulla, kun otsikko vierii sen kohdalta. Ensilataus 94,1 kt, sen jälkeen 182,6 kt (ilman liikettä 248,9 kt).
+
+**Omistajan päätettävät:** linkit näkyviin jo alussa (nyt vasta alkuvierityksen jälkeen, omistajan pyynnöstä); sama aikajana kahdella sivulla (omistajan pyynnöstä); Hinnat-sivun ravintolakuva; tekstipainotteiset alasivut; Kaarlon esittely ja kuva; logo ja demopainike puhelimen kiinteään palkkiin.
+
+**Ei vikoja:** etusivun "piilotettu teksti" on yläpalkin painike ennen vieritystä. Sarkain ei jää jumiin Yhteys- eikä Palvelut-sivulla (testattu).
+
+## Omistajan hyväksymä suunnitelma: tabletti alkuun, liikkuvat sivukortit (24.12.2026)
+**Muutettu**
+1. Etusivu alkaa tabletista tummalla pöydällä (3D, pysäytyskuva `img/poyta.webp`). Pesutuolin valokuva poistui alusta kokonaan, myös latauksen ja vähennetyn liikkeen ajaksi. Kamera kaartaa tabletin ylle, pöydän valo liikkuu ja sivu jatkuu näytön läpi. Ilman 3D:tä sama matka tehdään kuvalla.
+2. Palvelut: vierityksen ohjaama karuselli, viisi Salonki Sirun pienoissivua.
+3. Pakettitekstit: "Etusivu, palvelut, yhteystiedot ja kuvasi." ja "4‒8 sivua ja esimerkiksi ajanvaraus tai tarjouspyyntö." Palvelut, Hinnat ja UKK yhtenäiset. "Työnäytteet" ja Hinnat-sivun "oma päivitys" poistuivat. Hinnat ennallaan.
+4. Hinnat rullaavat kerran. Fontti Familjen Grotesk Bold, 18 merkkiä, 2,5 kt (`fonts/hinta-bold.woff`). Oikeat luvut ovat HTML:ssä.
+5. Aikajana etenee syvyyssuunnassa vaiheesta toiseen.
+6. Havainnekuvamerkinnät eivät enää mene tekstien päälle.
+
+**Nimetty poikkeus:** karusellin pienoissivut ovat omistajan hyväksymä poikkeus korttikieltoon. Aiempi poikkeus "alun kameran vetäytyminen" ei ole enää voimassa: layout_rules menee läpi kaikilla kuudella sivulla.
+
+**Tarkistettu (Chromium, emuloitu):** layout_rules ja nav_menu läpi. axe 9 sivua × 2 leveyttä: 0 vikaa. Tekstien päällekkäisyys 5 sivua × 2 leveyttä, liike ja pysäytetty: ei osumia. Sama kohtaus alas ja ylös. CLS enintään 0,012. Ensilataus: etusivu 95,8 kt, Palvelut 91,1, Työprosessi 90,4, Hinnat 88,2; sen jälkeen enintään 440 kt. Sisältö näkyy ilman JavaScriptiä.
+
+**Kaatuvat portit (ennen → nyt):** composition 21 → 22, page_hierarchy 101 → 101, typography_hierarchy 23 → 28, details 12 → 8. Uudet rivit johtuvat pääosin pienoissivujen teksteistä ja kuvista sekä etusivun alun merkkimäärästä. Portteja ei muutettu.
+
+**Ei testattu:** oikea puhelin, Safari, Firefox, sulavuus oikealla näytönohjaimella. Muita portteja ei ajettu.
+
+**Omistaja hyväksyi version** ("Uusi versio kelpaa"). Hyväksyntä koskee ilmettä, ei julkaisua.
+
+**Käyttämättä jäi (ei poistettu):** `img/alku.webp`, `img/siru-pesu-alku.webp`, `hero.js`.
+
+## Ei toistoa, kaksi loppua (omistajan hyväksymä suunta, 24.12.2026)
+**Muutettu**
+1. Salonki Siru näkyy vain etusivun alun tabletissa. Sen jälkeen tulevat Ravintola Kuura (kokeiltava pöytävaraus) ja Remontti Ahven (kokeiltava tarjouspyyntö). Mitään ei lähetetä eikä tallenneta.
+2. Aikajana on vain Työprosessi-sivulla, ja sen kaikki näytöt ovat Ahvenen. Etusivulle jäi linkki "Näin työ etenee".
+3. Palvelut: korttikaruselli ja kokeiltava tabletti ovat Kuuran. Liike säilyi. Hinnoissa lukee "Esimerkkihinnat".
+4. Alun sukellus ei himmene: tabletti jää kirkkaana ja kokonaan näkyviin, ja seuraava otsikko nousee sen alta.
+5. Tarjous: demon neljä sivua kutistuvat yksitellen riveiksi, ja "Kiinteä hinta, kirjallisena" lukittuu lopuksi. Ei summia.
+6. Loput: etusivulla tyhjä tabletti syttyy ("Sinun yrityksesi"), Työprosessissa neljä asiaa lentää tablettiin ja siitä rakentuu sivu.
+7. Pienoissivujen ja aikajanan tyylit ovat omassa tiedostossaan (`sivut.css`), jota etusivu ei lataa.
+
+**Tarkistettu (Chromium, emuloitu):** jokainen sivu 390 ja 1440 px, liikesivut useassa vierityskohdassa välivaiheineen; lisäksi 320, 360, 768 ja 844 × 390. layout_rules ja nav_menu läpi. axe 9 sivua × 2 leveyttä: 0 vikaa. CLS enintään 0,020. Sama kohtaus alas ja ylös (kerran ilmestyvät tekstit jäävät näkyviin). Varaus ja tarjouspyyntö hiirellä, varaus myös näppäimistöllä: ei lähetyksiä, ei tallennusta. Vähennetty liike ja versio ilman JavaScriptiä luettavia.
+
+**Lataus (ensilataus / sen jälkeen enintään, kt):** etusivu 98,6 / 470,5; Palvelut 98,4 / 354,6; Työprosessi 98,7 / 151,4; Hinnat 88,2 / 66,3. Mittauspalvelin (`tools/lataus.py`) vastaa nyt toistuviin hakuihin kuten kaurivo.com (ETag, `max-age=0`; otsakkeet tarkistettu). Ilman tätä Palvelut-sivu laskettiin 580 kt:ksi, koska samat kuvat ja fontti haettiin kahdesti kokonaan (sivu ja upotettu demo). Yli 500 kt:n raja siis alittuu vain, jos julkaisupalvelin lähettää ETagin.
+
+**Kaatuvat portit (ennen → nyt):** composition 22 → 21, page_hierarchy 101 → 101, typography_hierarchy 28 → 28, details 8 → 8 (samat rivit). Heikkeni: Ahven esiintyy Työprosessissa 19 kertaa (raja 3) ja Kuura koko sivustolla 9 kertaa (raja 6); molemmat seuraavat pyynnöstä. Uusia osioväliä koskevia rivejä tulee Työprosessin kokoamiskohtauksesta (−248 ja −291 px) ja etusivun lopusta (178 px, raja 144): kiinnitetyt kohtaukset limittyvät tarkoituksella, eikä mikään mene päällekkäin ruudulla. Parani: Siru-toistot ja etusivun aikajanan rivit poistuivat. Portteja ei muutettu.
+
+**Ei testattu:** oikea puhelin, Safari, Firefox, sulavuus oikealla näytönohjaimella.
+
+**Huomioitavaa:** Kuuran esimerkkiaukiolo alkaa klo 16, mutta laajemmassa sivustossa on lounassivu; lounasaikoja ei keksitty (omistaja antoi ajat myöhemmin, ks. alla). Osoitekentässä lukee lomakkeen esimerkki "yritys.fi". Vanhat Siru-kuvat jäivät levylle, mitään ei poistettu.
+
+**Omistaja hyväksyi version** ("Uusi versio kelpaa"). Hyväksyntä koskee ilmettä, ei julkaisua.
+
+## Neljä korjausta omistajan palautteesta (24.12.2026)
+
+1. **Etusivun alku:** pituus 1,5 näytöllistä vieritystä (osio 200lvh ja sen loppu, jossa tabletti poistuu ja seuraava otsikko tulee). Kamera liikkuu koko matkan lähes tasaisesti, ja tabletti kääntyy, oikenee ja kasvaa 85 prosenttiin ruudun korkeudesta (puhelimella leveys rajaa). Teksti on poissa ennen 25 %:n kohtaa. Näyttöä ei himmennetä.
+2. **Kuuran ja Ahvenen kokeilut:** kumpikin on yrityksen oman sivun näköinen pienoissivu (omistajan nimeämä poikkeus korttikieltoon). Vahvistus tulee pienoissivulle samaan kohtaan ilman asettelun muutosta. Tietoja ei lähetetä eikä tallenneta.
+3. **Tarjous-vaihe:** yksi valkoinen asiakirja. Edellinen sivu kutistuu riviksi, ja seuraava kasvaa vapautuvaan tilaan, joten sivut eivät voi mennä päällekkäin. Hinta tulee alareunaan. "Mitä tarvitsemme" -kohdassa otsikko ja painikerivi nousevat paikalleen näytön sisällä.
+4. **Kuuran aukiolot:** "Lounas ti–pe 11–14" etusivulla, korteissa, tabletissa ja demosivulla. Iltavuoro ja pöytävarauksen ajat on nimetty illaksi, joten varausajat 16.30–20.30 eivät ole ristiriidassa lounaan kanssa.
+
+**Verrattuna hyväksyttyyn versioon (FAIL-rivit):** layout_rules 0 → 0, nav_menu 0 → 0, details 8 → 8, composition 21 → 21 (yksi ajo antoi 19, kolme lopullisen version ajoa 21), page_hierarchy 101 → 100, **typography_hierarchy 28 → 32 (heikkeni)**: tarjousasiakirjan mustat tekstit ja otsake lasketaan omiksi tekstitasoikseen. Portteja ei muutettu. axe 0 rikkomusta. CLS enintään 0,02. Ensilataus enintään 99,5 kt ja muu enintään 470,5 kt.
+
+**Ei testattu:** oikea puhelin, Safari, Firefox, sulavuus oikealla näytönohjaimella.
+
+**Omistaja hyväksyi korjatun version** ("Korjattu versio kelpaa"). Hyväksyntä koskee ilmettä, ei julkaisua.
+
+## Tabletin asento ei hyppää hitaalla laitteella (25.12.2026)
+
+**Vika:** hitaalla laitteella 3D vaihtui still-kuvaan kesken näkyvän kohtauksen, ja suoristuva tabletti palasi vinoon. Sama tapahtui toisin päin, jos 3D valmistui vasta, kun kävijä oli jo vierittänyt.
+
+**Korjaus (`kohtaus.js`):** vaihto odottaa molempiin suuntiin, kunnes kumpikaan tabletti ei näy tai alku on lähtöasennossa, joka on kuvassa ja 3D:ssä sama. Hidas laite laskee sillä välin tarkkuutta, alimmillaan noin puoleen. Piirtoala piirretään heti uudelleen tarkkuuden vaihduttua. WebGL-yhteyden katkeaminen vaihtaa yhä heti. Työprosessissa ja muilla sivuilla ei ole 3D:tä, joten vika ei koske niitä.
+
+**Testattu (Chromium, SwiftShader):** 1440×900 ja 390×844, alas ja ylös, hidas laite, `?3d` ja myöhässä valmistuva 3D; lisäksi sivun loppu ja WebGL-katkos (1440). Portit, axe ja CLS ennallaan. Ensilataus enintään 99,7 kt. **Ei testattu:** oikea hidas laite, oikea puhelin, Safari ja Firefox.
+
+## Julkaisukunto (25.12.2026, ei julkaistu)
+
+**Tehty:** kolme tekstikorjausta (`gen.py`, sama teksti FAQ-datassa), `julkaise.sh`, `tools/tarkista.py`, `ohjaukset.csv` ja päivitetty `julkaisusuunnitelma.md`. Julkaisuversiossa viittaukset alkavat juuresta, koska Render palvelee `hinnat.html`-tiedoston myös osoitteessa `/hinnat/`.
+
+**Testattu:** rakennus puhtaassa kloonissa testiosoitteella (osoite ei päätynyt repoon), 13 rikottua kopiota sekä epäonnistunut fontin haku ja puuttuva kansio pysäyttivät rakennuksen. `dist/` tarjoiltuna 390 ja 1440 px: kuusi sivua, 404, `/hinnat/` ja kolme demoa ilman virheitä tai ulkoisia pyyntöjä, 18 ohjausta perille, 284 säilyvää tiedostoa samoja kuin `docs/kaurivo/`. Kuvavertailu edelliseen versioon: vain tekstimuutokset ja selosteen osoite. Ensilataus enintään 99,7 kt. **Ei testattu:** Render itse, lomakkeen lähetys, Safari, Firefox ja oikea puhelin.
+
+**Lisäys 25.12.2026:** selosteeseen kohdat demotoive- ja asiakaspalautelomakkeesta (tosiasiat vanhasta selosteesta, lomakkeiden koodista ja Supabasen asetuksista, asiakastietoja avaamatta), kaksi tekstikorjausta, demotoiveiden vastaanottajaksi hello@kaurivo.com julkaisuversiossa ja ohjaus, joka korjaa kolmen vanhan demon tyylit. Tarkistus vertaa nyt kaikki 284 vanhaa tiedostoa alkuperäisiin. 16 rikottua kopiota pysäytti rakennuksen. Lomakkeita ei lähetetty. Avoimet asiat: `julkaisusuunnitelma.md`, kohta 9.
+
+## Viimeistely (26.12.2026, ei julkaistu)
+
+Ulkoasu, rakenne ja tekstien sisältö ennallaan. Jokainen kohta on oma commitinsa.
+
+| Kohta | Korjattu |
+|---|---|
+| Animaatiot | Valikko ja yläreunan pinta vasta pöydän häivyttyä, kova reuna tabletilla pystyssä, logon ja valikon päällekkäisyys puhelimella; Kuuran sali lähestyy (ennen loittoni); tarjousasiakirjan seuraava sivu tulee pehmeästi; "Mitä tarvitsemme" korostaa vain lentävän palan otsikon; hinnan lopullinen luku ei välähdä ennen rullausta |
+| Puhelin 360 ja 390 px | Rivinvaihdot (väliviivat, aukioloajat, yksinäiset sanat) |
+| Firefox ja WebKit | Lomakkeen kuittaus vieritetään näkyviin, valintalistan nuoli ja vihjetekstin kontrasti samat kaikissa |
+| Nopeus | Näkymätön koeruutu mittaa laitteen ennen 3D:tä: oikea tarkkuus heti, liian hidas jää kuvaan (`tools/koeruutu.js`). Kommentit lyhyemmiksi. |
+| Asettelu | Sirun palvelun nimi ja hinta menivät päällekkäin 761–1199 px:n leveydellä; valmiin kylpyhuoneen kuva tarkemmasta tiedostosta leveillä tarkoilla näytöillä |
+| Oikoluku | "Tältä kampaamon sivu voisi näyttää", "niiden annetaan kuivua", "Poikkeuksia ovat", GDPR-viittausten muoto, "Remontti Ahven" myös esimerkkisivulla |
+
+**Mitattu hidastetulla puhelinprofiililla** (390×844 @3x, 1,6 Mbit/s, 150 ms, prosessori 4x hitaampi, kolmen ajon mediaani, ennen → nyt): etusivun vieritys 21 → 43 kuvaa/s ohjelmallisella piirrolla, pisin ruutu 250 → 133 ms; LCP 0,53–0,84 s ja CLS enintään 0,010 joka sivulla, ennallaan. Ensilataus enintään 99,8 kt (raja 100), sen jälkeen enintään 491,5 kt (raja 500).
+
+**Testattu:** Chromium, Firefox 155 ja WebKit 26.6 (Playwright), 360–2560 px, alas ja ylös, vähennetty liike, ilman JavaScriptiä ja ilman 3D:tä. Rakennus puhtaassa kloonissa ja 16 rikottua kopiota. Portit lähtötasossa: `layout_rules` 0, `nav_menu` 0, `details` 8, `composition` 21, `page_hierarchy` 100, `typography_hierarchy` 32, axe 0. **Ei testattu:** Render, oikea puhelin, oikea Safari ja lomakkeen oikea lähetys. Firefoxissa ei ollut 3D:tä testikoneella, eikä se tue sivunvaihdon pyyhkäisyä: sivu vaihtuu ilman sitä.
+
+**Väitteet ja lupaukset:** omistaja vastasi niihin 26.12.2026, ks. seuraava kohta.
+
+## Kaurivo päätähdeksi, Ahven uusiksi, hinnat (26.12.2026, ei julkaistu)
+
+Omistajan kolme korjausta. Etusivu odottaa omistajan hyväksyntää esikatselusta.
+
+| Kohta | Muutettu |
+|---|---|
+| Etusivu | Tabletti pöydällä säilyi. Kameran liike päättyy nyt Kaurivon oman viestin viereen, eikä Salonki Siru saa omaa ruutua eikä kasva: se vie koko liikkeen ajan noin 7–11 % ruudusta, saman verran kuin pöydällä (mitattu 390 ja 1440 px). Sen jälkeen: mitä teemme, miten demo toimii, esimerkit, hinta ja demopyyntö. Kuura ja Ahven ovat yksi osio, joka mahtuu yhteen tietokoneen ruutuun (1440×900: 689 / 832 px). Kokeilulomakkeet poistuivat etusivulta; ne ovat demoissa. |
+| Ahven | Ennen ja jälkeen -säädin täyttää ensimmäisen ruudun, otsikko ja "Pyydä tarjous" ovat kuvan päällä alhaalla. "Työvaiheet" ja "Työnäyte" ovat yksi osio, jossa iso kuva vaihtuu vinolla pyyhkäisyllä. Koko sivu on yhtä tummaa tilaa. |
+| Hinnat | "Lopullinen hinta, päälle ei lisätä arvonlisäveroa." hintojen vieressä etusivulla ja Hinnat-sivulla, hinnan ehdoissa ja hakukonekuvauksessa. Summat ennallaan. Jakokuvassa ei ole hintaa. |
+| Palvelut | "Kokeile toimintoa jo demossa." ja "Toiminto tulee mukaan, jos sivusi tarvitsee sellaisen." Uusi kysymys "Voinko muokata sivua itse?": molemmissa paketeissa. |
+
+**Uudet etusivun lauseet:** "Suunnittelemme, kirjoitamme ja rakennamme sivusi.", "Lähtökohtana ovat omat palvelusi, värisi ja kuvasi.", "Teemme demon etusivustasi. Näet sen ennen kuin päätät. Tarjous tulee vasta sen jälkeen." ja "Jos sivusi tarvitsee toiminnon, voit kokeilla sitä jo demossa." Ne sanovat samat asiat kuin aiemmin hyväksytyt tekstit.
+
+**Matkalla löytyi ja korjattiin:** iso hinta kasvatti sivua 24–49 px, kun numerot rullasivat (nyt 0 px); säädin jäi nopeassa vedossa kädestä jälkeen (nyt enintään 6 px); iso hinta leikkautui reunasta, jos hintafontti puuttui. Tämän kierroksen ensimmäinen `layout_rules`-ajo mittasi tyhjää sivua väärän polun takia ja näytti turhaan läpäisseeltä. Ajettiin uudelleen oikealla polulla.
+
+**Testattu:** 360, 390, 768 ja 1440 px kuvakaappauksista katsoen, lisäksi säädin kooilla 320×568–1440×900. Chromium, Firefox ja WebKit (Playwright): säädin hiirellä ja näppäimistöllä, esimerkkikuvien klikkaus ja näppäimistö. Sormi testattu vain Chromiumin emulaatiossa. Vähennetty liike, ilman JavaScriptiä ja ilman 3D:tä. Koskemattomat sivut (prosessi, yhteys, tietosuoja, 404, Kuura, Siru) pikselilleen ennallaan. Rakennus puhtaassa kloonissa onnistui, ja rakennuksen tarkistuksen omat testit menivät läpi (17 / 17).
+
+| Portti | Ennen | Nyt |
+|---|---|---|
+| `layout_rules` (seitsemän sivua ja Ahven; 404 julkaisukansiosta) | 0, demoja ei mitattu | 0 |
+| `nav_menu`, `demo_variety`, axe (yhdeksän sivua) | 0 | 0 |
+| `details` / `composition` | 8 / 25 | 8 / 24 |
+| `page_hierarchy` / `typography_hierarchy` | 108 / 32 | 104 / 25 |
+
+Ensilataus / sen jälkeen, kt (rajat 100 / 500): etusivu 98,3 / 382,9, Palvelut 98,7 / 354,8, Työprosessi 98,9 / 151,4, Hinnat 87,3 / 66,3.
+
+**Ei testattu:** Render, oikea puhelin, oikea Safari eikä lomakkeen lähetys. **Jäi ennalleen:** Kuuran ja Sirun demoissa on yhä taustanvaihtoja (`layout_rules` 9 ja 12 riviä), Työprosessin Ahven-kuvat ovat vanhassa vaaleassa ilmeessä, ja Ahvenen kuvat ovat 1344 px leveitä, joten ne ovat isolla tarkalla näytöllä hieman pehmeitä.
+
+**Omistajan vahvistamat lupaukset (26.12.2026):** demo ei sido; kiinteä kirjallinen tarjous demon jälkeen ja loput sivut vasta hyväksynnän jälkeen; lisätoiminnot kirjallisesti ennen työn alkua; hintakysymykseen vastataan jo ennen demoa; laajemmassa sivustossa 4–8 sivua; verkkotunnus ja palvelintila asiakkaan nimissä; "suomalainen itsenäinen verkkosivustudio"; tekstit ja kuvat voi päivittää itse molemmissa paketeissa; ei alv-rekisterissä; toiminto demoon vain tarvittaessa.
+
+Aiemmin vahvistettu: hinnat 990 € ja 1 900–3 500 €, juoksevat kulut ja ajanvarauksen sisältyminen laajempaan sivustoon (23.12.2026), Kaarlon esittely (23.12.2026), maksuton demo ensin (24.12.2026) ja tietojen säilytysajat (26.12.2026).
+
+**Ehdotettu, ei valittu, joten tekstiä ei muutettu:** ylläpidosta sovitaan erikseen; myös logo säilyy uudistuksessa; lomake mainitsee demon tekemisen, kuten seloste; "verkkotunnukseen" → "verkkotunnuksessa".
+
+## Avoinna
+- **Etusivun hyväksyntä** esikatselusta (26.12.2026).
+- Hinnat-sivun otsikko "Lopullinen hinta selviää demon jälkeen." on ristiriidassa uuden lauseen kanssa. Ehdotus: "Tarkka hinta selviää demon jälkeen."
+- **Yhteydenottolomake toimii.** Testiviesti lähetettiin sivun lomakkeella 25.12.2026, omistaja aktivoi FormSubmitin, ja viesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). Uutta testiä ei tehty. Aktivoinnin jälkeistä lähetystä ja sivun kiitosviestiä oikealla vastauksella ei ole nähty. Testi toistetaan omistajan luvalla julkaisun jälkeen.
+- Seloste 26.12.2026: säilytysajat ja käsittelyperusteet lisätty demotoiveille, asiakaspalautteelle ja palautekutsuille omistajan päätöksen mukaan. Poisto tehdään käsin; automaattista poistoa ei ole eikä luvata.
+- Oikeaa puhelinta ja oikeaa Safaria ei testattu. Firefox ja WebKit testattiin Playwrightilla 26.12.2026.
+- Tietosuojaseloste: osoite puuttuu. Lause selaimen muistista korjattiin vastaamaan uutta sivustoa (omistaja hyväksyi 23.12.2026).

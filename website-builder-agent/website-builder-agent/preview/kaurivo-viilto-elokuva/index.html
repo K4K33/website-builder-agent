@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaurivo – näe uusi sivusi ennen kuin päätät</title>
+<meta name="description" content="Kaurivo tekee yrityksellesi ilmaisen demon omista palveluistasi, väreistäsi ja kuvistasi. Näet uuden sivun ennen kuin päätät.">
+<script>
+// Elokuva: liike (ensikuva A) vai juliste C päätetään kerran ennen kuin kuvaa haetaan; esilataus vain valitulle kuvalle. Heikko laite ei hae kuvaa A.
+// Ydinmäärä ratkaisee vain, kun selain kertoo myös muistin: Safari ilmoittaa iPhonessa aina 2 ydintä, vaikka laite on nopea.
+(() => { const d = document.documentElement, n = navigator, c = n.connection || {};
+  const s = matchMedia('(prefers-reduced-motion: reduce)').matches || (n.deviceMemory && n.deviceMemory <= 4) || (n.deviceMemory && n.hardwareConcurrency <= 4) || c.saveData || !('IntersectionObserver' in window);
+  if (s) d.classList.add('static');
+  // ladattu: leipätekstin fontti ja pysäytyskuvaversion seuraava kuva haetaan vasta ensinäkymän jälkeen; samalla käynnillä ne ovat jo välimuistissa.
+  const go = () => d.classList.add('ladattu');
+  try { if (sessionStorage.ladattu) go(); } catch {}
+  addEventListener('load', () => { go(); try { sessionStorage.ladattu = 1; } catch {} });
+  const l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high'; l.type = 'image/avif'; // ilman AVIF-tukea selain ohittaa esilatauksen ja hakee WebP:n heron picture-elementistä
+  l.imageSizes = s ? '(max-aspect-ratio: 11/10) 100vw, 64vw' : '(max-aspect-ratio: 11/10) 124vw, 64vw';
+  l.imageSrcset = [800, 1248].map(w => `img/elokuva/${s ? 'juliste-siru' : 'a'}-${w}.avif ${w}w`).join();
+  document.head.append(l); })();
+</script>
+<link rel="preload" href="fonts/new-title-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script><style>@media (max-width: 767px){.cap-ahven-alku-leveä{--r:0.7117}}@media (min-width: 768px) and (max-width: 899px){.cap-ahven-alku-leveä{--r:1.1594}}@media (min-width: 900px) and (max-width: 1049px){.cap-ahven-alku-leveä{--r:0.7117}}@media (min-width: 1050px) and (max-width: 1429px){.cap-ahven-alku-leveä{--r:0.9699}}@media (min-width: 1430px){.cap-ahven-alku-leveä{--r:1.1594}}@media (max-width: 767px){.cap-ahven-alku-kapea{--r:0.7117}}@media (min-width: 768px) and (max-width: 899px){.cap-ahven-alku-kapea{--r:1.1594}}@media (min-width: 900px) and (max-width: 1439px){.cap-ahven-alku-kapea{--r:0.7117}}@media (min-width: 1440px){.cap-ahven-alku-kapea{--r:0.9699}}@media (max-width: 767px){.cap-ahven-jalki-leveä{--r:0.9824}}@media (min-width: 768px) and (max-width: 899px){.cap-ahven-jalki-leveä{--r:1.1804}}@media (min-width: 900px) and (max-width: 1049px){.cap-ahven-jalki-leveä{--r:0.9824}}@media (min-width: 1050px) and (max-width: 1429px){.cap-ahven-jalki-leveä{--r:1.1175}}@media (min-width: 1430px){.cap-ahven-jalki-leveä{--r:1.1804}}@media (max-width: 767px){.cap-ahven-jalki-kapea{--r:0.9824}}@media (min-width: 768px) and (max-width: 899px){.cap-ahven-jalki-kapea{--r:1.1804}}@media (min-width: 900px) and (max-width: 1439px){.cap-ahven-jalki-kapea{--r:0.9824}}@media (min-width: 1440px){.cap-ahven-jalki-kapea{--r:1.1175}}@media (max-width: 767px){.cap-kuura-ruoka-leveä{--r:0.7358}}@media (min-width: 768px) and (max-width: 899px){.cap-kuura-ruoka-leveä{--r:1.8868}}@media (min-width: 900px) and (max-width: 1049px){.cap-kuura-ruoka-leveä{--r:0.7358}}@media (min-width: 1050px) and (max-width: 1429px){.cap-kuura-ruoka-leveä{--r:1.0923}}@media (min-width: 1430px){.cap-kuura-ruoka-leveä{--r:1.8868}}@media (max-width: 767px){.cap-kuura-ruoka-kapea{--r:0.7358}}@media (min-width: 768px) and (max-width: 899px){.cap-kuura-ruoka-kapea{--r:1.8868}}@media (min-width: 900px) and (max-width: 1439px){.cap-kuura-ruoka-kapea{--r:0.7358}}@media (min-width: 1440px){.cap-kuura-ruoka-kapea{--r:1.0923}}</style>
+<style>.js:not(.ladattu){--body:system-ui,sans-serif}.js.static:not(.ladattu) .shot img{display:none}.js.static:not(.ladattu) .shot picture{display:block;aspect-ratio:var(--r);max-width:calc(70svh * var(--r))}</style>
+<meta name="claude:search" content="Kaurivon oma sivusto, elokuvakokeilu: vierittäessä suljettu lasilevy avautuu kerroksiksi ja kokoutuu kuvitteellisen kampaamon uudeksi sivuksi. Alasivuilla palvelut, työprosessi, hinnat ja yhteydenotto.">
+</head>
+<body>
+<a class="skip" href="#sisalto">Siirry sisältöön</a>
+<header role="banner" class="bar landed" id="bar">
+  <a class="logo" data-logo href="index.html" aria-label="Kaurivo, etusivu"><svg viewBox="28 22 428 300" aria-hidden="true" focusable="false"><path d="M106 27H211V107L106 216Z"/><path class="br" d="M30 314L324 24L454 25Z"/><path d="M208 222L293 170L452 319H296Z"/></svg><svg class="w" viewBox="0 0 10626 1300" aria-hidden="true" focusable="false"><path d="M290 1110L82 1110L82 223L290 223L290 698L482 555L1002 223L1292 223L745 594L1314 1110L1039 1110L580 695L290 882ZM2833 1110L2709 921L1985 921L1862 1110L1612 1110L2210 223L2487 223L3085 1110ZM2083 775L2612 775L2348 372ZM4368 645L4368 223L4576 223L4576 686C4576 834 4521 945 4412 1016C4302 1088 4147 1124 3948 1124C3750 1124 3596 1088 3486 1016C3376 945 3321 834 3321 686L3321 223L3529 223L3529 645C3529 750 3563 827 3630 875C3696 922 3802 946 3948 946C4094 946 4200 922 4267 875C4334 827 4368 750 4368 645ZM5195 1110L4987 1110L4987 223L5855 223C5970 223 6057 247 6118 294C6180 340 6210 417 6210 522C6210 707 6107 805 5899 817L5820 819L5896 868L6197 1110L5933 1110L5591 829L5195 829ZM5195 401L5195 672L5837 672C5893 672 5934 662 5959 641C5983 620 5996 586 5996 538C5996 489 5983 453 5959 433C5935 412 5894 401 5837 401ZM6822 1110L6614 1110L6614 223L6822 223ZM7771 1110L7179 223L7432 223L7912 940L8390 223L8640 223L8048 1110ZM10139 1016C10024 1090 9844 1127 9598 1127C9352 1127 9171 1090 9057 1016C8943 943 8886 826 8886 667C8886 507 8943 391 9057 317C9171 243 9352 206 9598 206C9844 206 10024 243 10139 317C10253 391 10310 507 10310 667C10310 826 10253 943 10139 1016ZM9205 883C9280 926 9411 947 9598 947C9785 947 9915 926 9989 883C10063 840 10100 768 10100 667C10100 565 10063 493 9989 450C9915 407 9785 386 9598 386C9411 386 9280 407 9205 450C9131 493 9093 565 9093 667C9093 768 9131 840 9205 883Z"/></svg></a>
+  <nav class="nav" aria-label="Päävalikko"><a href="palvelut.html">Palvelut</a><a href="prosessi.html">Työprosessi</a><a href="hinnat.html">Hinnat</a><a href="yhteys.html">Yhteys</a><a class="btn" href="yhteys.html">Pyydä demo</a></nav>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="valikko"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="21" y2="16"/></svg>Valikko</button>
+  <a class="burger nojs-menu" href="#alavalikko"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="21" y2="16"/></svg>Valikko</a>
+</header>
+<nav class="sheet" id="valikko" aria-label="Valikko" hidden><a href="palvelut.html">Palvelut</a><a href="prosessi.html">Työprosessi</a><a href="hinnat.html">Hinnat</a><a href="yhteys.html">Yhteys</a><a class="btn" href="yhteys.html">Pyydä demo</a></nav>
+<main id="sisalto">
+<section class="hero film" id="alku" data-hero="lasielokuva" data-signature="lasilevy avautuu kerroksiksi ja kokoutuu uudeksi sivuksi" data-depicts="muutos: suljettu lasilevy avautuu kerroksiksi ja kokoutuu kuvitteellisen kampaamon uudeksi sivuksi" aria-labelledby="h-alku">
+  <div class="stage">
+    <div class="film-box">
+      <picture><source type="image/avif"><img class="poster" alt="Lasilevyn kerrokset koottuna kuvitteellisen kampaamon Salonki Sirun esimerkkisivuksi" width="1248" height="832"></picture>
+      <script>(() => { const s = document.documentElement.classList.contains('static'), [so, im] = document.currentScript.previousElementSibling.children; for (const [el, ext] of [[so, 'avif'], [im, 'webp']]) { el.sizes = s ? '(max-aspect-ratio: 11/10) 100vw, 64vw' : '(max-aspect-ratio: 11/10) 124vw, 64vw'; el.srcset = [800, 1248].map(w => `img/elokuva/${s ? 'juliste-siru' : 'a'}-${w}.${ext} ${w}w`).join(); } })();</script>
+      <noscript><img class="poster" src="img/elokuva/juliste-siru-1248.webp" srcset="img/elokuva/juliste-siru-800.webp 800w, img/elokuva/juliste-siru-1248.webp 1248w" sizes="(max-aspect-ratio: 11/10) 100vw, 64vw" alt="Lasilevyn kerrokset koottuna kuvitteellisen kampaamon Salonki Sirun esimerkkisivuksi" width="1248" height="832"></noscript>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <p class="mark film-mark" data-allow-small>Havainnekuva, kuvitteellinen yritys</p>
+    <div class="moments">
+      <div class="moment m-a"><h1 class="t1" id="h-alku">Näe uusi sivusi ennen kuin päätät.</h1><p class="lead">Teemme verkkosivut ravintoloille, kampaamoille ja remonttiyrityksille.</p><p><a class="btn" href="yhteys.html">Pyydä demo</a></p></div>
+      <div class="moment m-b"><h2 class="t2">Sama yritys, uusi sivu.</h2></div>
+      <div class="moment m-c"><h2 class="t2">Ilmainen demo ennen tarjousta.</h2><p><a class="btn" href="yhteys.html">Pyydä demo</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec split" id="mita" aria-labelledby="h-mita">
+  <div class="txt">
+    <h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-mita">Sivulle tulee se, mitä asiakkaasi tekevät.</h2>
+    <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Jokaiseen demoon tulee yksi asiakkaidesi oma toiminto, jota voit kokeilla.</p>
+    <ul class="can rise-list" data-depicts="teksti: osion teksti tulee esiin kerran">
+      <li><a href="demot/kuura.html#varaus">Pöytävaraus</a></li><li><a href="demot/siru.html#ajanvaraus">Ajanvaraus</a></li><li><a href="demot/ahven.html#tarjous">Tarjouspyyntö</a></li><li><a href="demot/ahven.html">Ennen ja jälkeen</a></li><li><a href="palvelut.html#laajempi">Laajempi sivusto</a></li><li><a href="palvelut.html#uudistus">Vanhan sivun uudistus</a></li><li><a href="palvelut.html#yllapito">Ylläpito</a></li>
+    </ul>
+  </div>
+  <figure class="shot cap-ahven-jalki-leveä pad" style="--pad-bg:#c9d0d2" data-depicts="kuva: Ennen ja jälkeen -toiminto kuvitteellisen remonttiyrityksen demossa: kylpyhuoneen työ vaihe vaiheelta"><picture><source media="(max-width: 767px)" srcset="img/ahven-jalki-m.webp" width="780" height="794"><source media="(max-width: 899px)" srcset="img/ahven-jalki-d.webp" width="1400" height="1186"><source media="(max-width: 1049px)" srcset="img/ahven-jalki-m.webp" width="780" height="794"><source media="(max-width: 1429px)" srcset="img/ahven-jalki-s.webp" width="1160" height="1038"><img src="img/ahven-jalki-d.webp" width="1400" height="1186" alt="Ennen ja jälkeen -toiminto kuvitteellisen remonttiyrityksen demossa: kylpyhuoneen työ vaihe vaiheelta" loading="lazy" decoding="async"></picture><figcaption class="mark" data-allow-small>Havainnekuva, kuvitteellinen yritys</figcaption></figure>
+</section>
+<div class="loppu">
+<section class="sec steps-sec" id="ensin" aria-labelledby="h-ensin">
+  <h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-ensin">Demo ensin. Tarjous vasta sen jälkeen.</h2>
+  <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Demo on maksuton eikä sido sinua mihinkään. Kiinteän tarjouksen saat, kun olet nähnyt demon.</p>
+  <div class="stepline mini" data-stepline data-depicts="teksti: työn vaiheiden nimet kartoituksesta julkaisuun" aria-label="Työn vaiheet">
+    <svg class="cut" aria-hidden="true" focusable="false"><line pathLength="1"/></svg>
+    <ol><li><a href="prosessi.html#kartoitus"><span class="n" aria-hidden="true">1</span>Kartoitus</a></li><li><a href="prosessi.html#demo"><span class="n" aria-hidden="true">2</span>Demo</a></li><li><a href="prosessi.html#toteutus"><span class="n" aria-hidden="true">3</span>Tarjous</a></li><li><a href="prosessi.html#julkaisu"><span class="n" aria-hidden="true">4</span>Julkaisu</a></li></ol>
+  </div>
+  <p class="rise" data-depicts="teksti: osion teksti tulee esiin kerran"><a class="go" href="prosessi.html">Näin työ etenee</a></p>
+</section>
+<section class="sec end" id="aloita" aria-labelledby="h-aloita">
+  <svg class="cut endcut" aria-hidden="true" focusable="false"><line pathLength="1"/></svg>
+  <h2 class="t2 rise" data-depicts="teksti: osion teksti tulee esiin kerran" id="h-aloita">Pyydä oma demo.</h2>
+  <p class="lead rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:1">Kolme tärkeintä palveluasi riittää alkuun.</p>
+  <p class="rise" data-depicts="teksti: osion teksti tulee esiin kerran" style="--i:2"><a class="btn" href="yhteys.html">Pyydä demo</a></p>
+</section>
+</div>
+</main>
+<footer class="foot">
+  <nav aria-label="Alatunniste" id="alavalikko"><a href="index.html">Etusivu</a><a href="palvelut.html">Palvelut</a><a href="prosessi.html">Työprosessi</a><a href="hinnat.html">Hinnat</a><a href="yhteys.html">Yhteys</a><a href="tietosuoja.html">Tietosuoja</a></nav>
+  <p>Kaurivo on suomalainen itsenäinen verkkosivustudio. Sivujen esimerkkiyritykset ovat kuvitteellisia, ja niiden kuvat ovat havainnekuvia.</p>
+</footer>
+<script src="site.js" defer></script>
+<script src="elokuva.js" defer></script>
+</body>
+</html>

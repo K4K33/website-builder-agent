@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ahven · esimerkkisivu, kuvitteellinen remonttiyritys</title>
+<meta name="description" content="Esimerkkisivu kuvitteelliselle remonttiyritys Ahvenelle: kylpyhuone ennen ja jälkeen, työvaiheet kestoineen ja tarjouspyyntö. Kaurivon tekemä demo.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Ahven · esimerkkisivu, kuvitteellinen remonttiyritys">
+<meta property="og:description" content="Esimerkkisivu kuvitteelliselle remonttiyritys Ahvenelle: kylpyhuone ennen ja jälkeen, työvaiheet kestoineen ja tarjouspyyntö. Kaurivon tekemä demo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaurivo.com/demot/ahven.html">
+<meta property="og:locale" content="fi_FI">
+<meta property="og:site_name" content="Kaurivo">
+<meta property="og:image" content="https://kaurivo.com/img/ai/ahven-jalkeen.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>@view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}::view-transition-new(root){animation:none}::view-transition-old(root){animation:pyyhi .5s cubic-bezier(.45,0,.15,1) both;mix-blend-mode:normal;z-index:1}@keyframes pyyhi{to{clip-path:inset(100% 0 0)}}</style>
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js');(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('xp-js')})(document.documentElement)</script>
+<style>
+@font-face{font-family:"Barlow Condensed";src:url(../fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Barlow;src:url(../fonts/barlow-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(../fonts/barlow-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+/* Koko sivu on yksi tumma tila: kuvat nousevat siitä, eikä taustaväri vaihdu */
+:root{--role-base:#10283B;--role-ink:#EEF1F2;--role-accent:#E8641B;--tumma:#13202B;--reuna:clamp(20px,4vw,64px)}
+*{box-sizing:border-box;margin:0;padding:0}html{-webkit-text-size-adjust:100%;scroll-padding-top:20px}
+body{background:var(--role-base);color:var(--role-ink);font:400 18px/1.5 Barlow,sans-serif}@media(min-width:1024px){body{font-size:20px}}
+a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+img{display:block;max-width:100%;height:auto}p{text-wrap:balance}
+h1,h2,h3,.nm{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.95}
+.btn{display:inline-block;background:var(--role-accent);color:var(--tumma);font:600 20px/1 Barlow,sans-serif;text-align:center;text-decoration:none;padding:20px 28px;border:0;border-radius:4px;cursor:pointer}
+.ohita{position:absolute;left:-999px;top:8px;z-index:50;background:#fff;color:#111;padding:10px 14px}.ohita:focus{left:8px}
+
+/* Aloitus: ennen ja jälkeen täyttää ruudun, tekstit ovat kuvan päällä */
+#koti{position:relative;isolation:isolate;display:grid;grid-template:auto minmax(100px,1fr) auto/minmax(0,1fr);min-height:100vh;min-height:100svh;overflow:hidden;--liuku:min(120px,17svh)}
+.yla,.alla{position:relative;z-index:1;pointer-events:none;padding:0 var(--reuna)}#koti a{pointer-events:auto}
+/* tummat liu'ut kulkevat tekstien mukana, joten tekstit erottuvat kaikilla korkeuksilla */
+.yla::before,.alla::before{content:"";position:absolute;z-index:-1;left:0;right:0}.yla::before{top:0;bottom:calc(var(--liuku)*-1);background:linear-gradient(#10283be6,#10283bc4 calc(100% - var(--liuku)),#10283b4d calc(100% - var(--liuku)*.45),#10283b00)}.alla::before{bottom:0;top:calc(var(--liuku)*-1);background:linear-gradient(#10283b00,#10283b47 calc(var(--liuku)*.5),#10283bb3 var(--liuku),#10283be6 60%,#10283b)}
+.fic{display:flow-root;padding-top:14px;font-size:18px;line-height:1.3}.fic a{float:right;font-weight:600;padding:3px 0;margin:-3px 0 -3px 20px}
+.nimet{display:flex;justify-content:space-between;padding-top:14px;font-weight:600;font-size:22px;line-height:1.2}.nimet b{font-weight:600;transition:opacity .15s}.nimet .pois{opacity:0}
+.ba{position:absolute;inset:0;touch-action:pan-y;user-select:none;-webkit-user-select:none}.js .ba{cursor:ew-resize}
+@property --p{syntax:"<percentage>";inherits:true;initial-value:50%}
+.liuku{transition:--p .5s cubic-bezier(.22,1,.36,1)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.ba .af{clip-path:inset(0 0 0 var(--p))}
+.hd{position:absolute;z-index:2;top:0;bottom:0;left:var(--p);width:0;outline:0}html:not(.js) .hd{display:none}
+.hd::before{content:"";position:absolute;top:0;bottom:0;left:-2px;width:4px;background:linear-gradient(#fff0 110px,#fff 200px,#fff 48%,#fff0 60%)}
+.hd i{position:absolute;top:43%;left:-30px;width:60px;height:60px;margin-top:-30px;border-radius:50%;background:var(--role-accent)}
+.hd i::before,.hd i::after{content:"";position:absolute;top:50%;margin-top:-8px;border:8px solid transparent}
+.hd i::before{left:5px;border-right-color:var(--tumma)}.hd i::after{right:5px;border-left-color:var(--tumma)}
+.hd:focus-visible i{outline:4px solid #fff;outline-offset:4px}
+.alla{grid-row:3;padding-bottom:20px;display:grid;gap:18px}
+.nm{font-size:clamp(28px,3vw,44px)}h1{font-size:min(12.1vw,24svh);letter-spacing:-.01em;margin-top:4px}
+.merkki{font-size:18px;line-height:1.3}.alla .merkki{text-align:center}
+
+/* Työvaiheet: yksi kuva, joka vaihtuu vinolla pyyhkäisyllä. Ilman liikettä kuvat nimineen allekkain. */
+#tyo{padding:clamp(72px,9vw,140px) var(--reuna)}
+#tyo h2{font-size:clamp(32px,3.2vw,48px)}
+#tyo ol{list-style:none;display:grid;gap:clamp(56px,7vw,112px);margin-top:28px}
+#tyo img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:var(--kohta,50% 50%);border-radius:6px}
+#tyo .merkki{margin-top:10px}
+#tyo h3{font-size:min(18.4vw,120px);line-height:1;margin-top:18px}
+#tyo .t p{font-weight:600;font-size:clamp(26px,2.7vw,44px);line-height:1.3}
+@media(min-aspect-ratio:1/1){#tyo li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0 40px;align-items:center}#tyo li .t{order:-1}#tyo h3{font-size:min(7.8vw,25svh);margin-top:0}}
+.xp-js #tyo{height:290vh;height:290lvh;padding:0}
+.xp-js .lava{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr);padding:20px var(--reuna)}
+.xp-js #tyo :is(ol,li,figure){display:contents}
+.xp-js #tyo h2{grid-area:1/1;padding-bottom:16px}
+.xp-js #tyo img{grid-area:2/1;height:100%;aspect-ratio:auto;border-radius:0;--a:-16%;--s:0%;--x:calc(var(--a) + var(--w,1)*(100% - var(--a)));clip-path:polygon(var(--s) 0,calc(var(--x) + 16%) 0,var(--x) 100%,0 100%)}
+.xp-js #tyo li+li img{--w:0}
+.xp-js #tyo .t{grid-area:3/1;overflow:hidden;margin-top:14px}
+.xp-js #tyo .t div{transform:translateY(105%);transition:transform .55s cubic-bezier(.22,1,.36,1)}.xp-js #tyo .t.ohi div{transform:translateY(-105%)}.xp-js #tyo .t.nyt div{transform:none}
+.xp-js #tyo h3{margin:0}
+.xp-js #tyo .merkki{grid-area:4/1;margin-top:14px}.xp-js #tyo li+li .merkki{display:none}
+@media(min-aspect-ratio:1/1){
+  .xp-js .lava{grid-template:minmax(0,1fr) auto auto minmax(0,1fr)/2fr 3fr;padding:0 0 0 var(--reuna)}
+  .xp-js #tyo h2{grid-area:1/1;align-self:end;padding:0 0 10px}
+  .xp-js #tyo .t{grid-area:2/1;margin:0 -12vw 0 0}
+  .xp-js #tyo img{grid-area:1/2/5/3;--a:0%;--s:16%}
+  .xp-js #tyo .merkki{grid-area:4/1;align-self:end;margin:0 0 20px}
+}
+
+/* Tarjouspyyntö ja alatunniste samassa tilassa */
+#tarjous{padding:clamp(72px,9vw,140px) var(--reuna);display:grid;gap:36px}
+#tarjous h2{font-size:clamp(48px,6vw,92px)}#tarjous h2+p{margin-top:14px}.alue{margin-top:28px;font-size:clamp(20px,1.7vw,26px);line-height:1.35}.alue b{display:block;font-weight:600}
+.fm{display:grid;gap:18px}
+.fm label{display:grid;gap:6px;font-weight:600;min-width:0}
+.fm input,.fm select,.fm textarea{font:400 20px/1.3 Barlow,sans-serif;color:inherit;background:transparent;border:2px solid #9AA6AE;border-radius:4px;padding:16px;width:100%;min-height:60px}
+.fm select option{color:#13202B}.fm ::placeholder{color:#B4BEC5;opacity:1}.fm select{appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") right 14px center no-repeat}
+.fm textarea{min-height:120px}.fm .btn{justify-self:start}
+footer{padding:0 var(--reuna) clamp(36px,4vw,56px);display:flex;flex-wrap:wrap;gap:12px 40px;align-items:baseline}footer .nm{font-size:clamp(40px,5vw,72px)}footer nav{display:flex;gap:8px 28px;flex-wrap:wrap}footer nav a{padding:3px 0}footer p{flex-basis:100%}
+.dn{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:#13202B;font:600 18px/1.3 Barlow,sans-serif;padding:14px 20px;border-radius:8px;z-index:50;max-width:calc(100% - 32px)}.dn[hidden]{display:none}
+@media(min-width:600px){
+  .alla{grid-template-columns:minmax(0,1fr) auto;align-items:end;padding-bottom:28px;gap:10px 40px}.alla .merkki{grid-column:1/-1;text-align:right}.alla .btn{justify-self:end}h1{font-size:min(9vw,200px,30svh)}
+}
+@media(min-width:801px){
+  #tarjous{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px)}.fm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fm .wd{grid-column:1/-1}
+  .nimet{font-size:26px}
+}
+/* osoitin: jokainen painettava vastaa */
+.btn,.fm input,.fm select,.fm textarea{transition:background-color .16s,color .16s,border-color .16s,transform .16s cubic-bezier(.2,0,0,1)}.btn:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:var(--role-ink)}a:not(.btn):hover{text-decoration-thickness:3px}.fm input:hover,.fm select:hover,.fm textarea:hover{border-color:#EEF1F2}}
+@media(prefers-reduced-motion:reduce){.liuku,.nimet b,.btn,.fm input,.fm select,.fm textarea{transition:none}}
+</style>
+</head>
+<body>
+<a class="ohita" href="#sisalto">Siirry sisältöön</a>
+<main id="sisalto">
+<section id="koti" data-hero="H4" data-hero-note="Katsoja paljastaa muutoksen itse: ennen ja jälkeen täyttää ruudun, nimi ja kehotus kuvan päällä">
+<div class="yla">
+<p class="fic">Esimerkkisivu: Remontti Ahven on kuvitteellinen yritys, ja kuvat ovat havainnekuvia. <a href="../index.html">Takaisin Kaurivoon</a></p>
+<p class="nimet" aria-hidden="true"><b>Ennen</b><b>Jälkeen</b></p>
+</div>
+<div class="ba" data-demo-interaction="Vedä ennen ja jälkeen -kuvaa" data-depicts="muutos: sama kylpyhuone ennen remonttia ja sen jälkeen" data-relates="Ahvenen oma työ: sama kylpyhuone ennen ja jälkeen remontin" data-source="research:E13">
+<img class="bf" src="../img/ai/ahven-ennen.webp" width="1344" height="756" fetchpriority="high" alt="Havainnekuva, kuvitteellinen yritys: kylpyhuone ennen remonttia, vanhat laatat ja kaluste" data-ai data-text-free draggable="false">
+<img class="af" src="../img/ai/ahven-jalkeen.webp" width="1344" height="756" fetchpriority="high" alt="Havainnekuva, kuvitteellinen yritys: sama kylpyhuone remontin jälkeen" data-ai data-text-free draggable="false">
+<span class="hd" role="slider" tabindex="0" aria-label="Ennen ja jälkeen: vedä tai käytä nuolinäppäimiä" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Ennen 50 %, jälkeen 50 %"><i></i></span>
+</div>
+<div class="alla" data-source="research:19">
+<div><p class="nm">Ahven</p><h1>Kylpyhuoneremontit</h1></div>
+<a class="btn" href="#tarjous">Pyydä tarjous</a>
+<p class="merkki">Havainnekuva, kuvitteellinen yritys</p>
+</div>
+</section>
+
+<section id="tyo" data-section="S07" data-composition="aikajana" data-source="research:E10">
+<div class="lava" data-depicts="eteneminen: kylpyhuone vaihe kerrallaan, purusta valmiiksi">
+<h2>Työvaiheet</h2>
+<ol>
+<li><figure><img src="../img/ai/ahven-purku-1040.webp" srcset="../img/ai/ahven-purku-1040.webp 1040w, ../img/ai/ahven-purku.webp 1248w" sizes="(min-aspect-ratio:1/1) 62vw, 100vw" width="1040" height="693" loading="lazy" style="--kohta:46% 60%" alt="Havainnekuva, kuvitteellinen yritys: purettu kylpyhuone" data-ai data-text-free data-relates="Ahvenen työvaihe purku"><figcaption class="merkki">Havainnekuva, kuvitteellinen yritys</figcaption></figure><div class="t"><div><h3>Purku</h3><p>2–3 päivää</p></div></div></li>
+<li><figure><img src="../img/ai/ahven-vedeneristys-800.webp" srcset="../img/ai/ahven-vedeneristys-800.webp 800w, ../img/ai/ahven-vedeneristys.webp 895w" sizes="(min-aspect-ratio:1/1) 62vw, 100vw" width="800" height="1001" loading="lazy" style="--kohta:50% 82%" alt="Havainnekuva, kuvitteellinen yritys: vedeneristetty lattia ja seinä" data-ai data-text-free data-relates="Ahvenen työvaihe vedeneristys"><figcaption class="merkki">Havainnekuva, kuvitteellinen yritys</figcaption></figure><div class="t"><div><h3>Vedeneristys</h3><p>2 päivää</p></div></div></li>
+<li><figure><img src="../img/ai/ahven-laatat.webp" width="1024" height="1024" loading="lazy" style="--kohta:50% 70%" alt="Havainnekuva, kuvitteellinen yritys: laatoitettu seinä" data-ai data-text-free data-relates="Ahvenen työvaihe laatoitus"><figcaption class="merkki">Havainnekuva, kuvitteellinen yritys</figcaption></figure><div class="t"><div><h3>Laatoitus</h3><p>4–6 päivää</p></div></div></li>
+<li><figure><img src="../img/ai/ahven-jalkeen.webp" width="1344" height="756" loading="lazy" style="--kohta:70% 50%" alt="Havainnekuva, kuvitteellinen yritys: valmis kylpyhuone" data-ai data-text-free data-relates="Ahvenen valmis kylpyhuone"><figcaption class="merkki">Havainnekuva, kuvitteellinen yritys</figcaption></figure><div class="t"><div><h3>Kalusteet</h3><p>1–2 päivää</p></div></div></li>
+</ol>
+</div>
+</section>
+
+<section id="tarjous" data-section="S09" data-composition="jako" data-need="Remontin tarjous tarvitsee koon, nykytilan ja toivotun aloituksen ennen hinta-arviota.">
+<div><h2>Pyydä tarjous</h2><p>Esimerkkilomake: tietoja ei lähetetä.</p><p class="alue" data-source="research:E11"><b>Toiminta-alue</b>Kaupunki ja lähikunnat</p></div>
+<form class="fm" onsubmit="return false" data-source="research:E12">
+<label>Kylpyhuoneen koko (m²)<input name="m2" type="number" inputmode="decimal" min="1" max="40" step="0.5"></label>
+<label>Toivottu aloitus<select name="kk"><option value="">Valitse kuukausi</option><option>Tammikuu</option><option>Helmikuu</option><option>Maaliskuu</option><option>Huhtikuu</option><option>Toukokuu</option><option>Kesäkuu</option><option>Heinäkuu</option><option>Elokuu</option><option>Syyskuu</option><option>Lokakuu</option><option>Marraskuu</option><option>Joulukuu</option></select></label>
+<label class="wd">Nykytila<textarea name="nyt" placeholder="Esimerkiksi rakennusvuosi ja mitä on jo uusittu"></textarea></label>
+<label>Nimi<input name="nimi" autocomplete="name"></label>
+<label>Puhelin tai sähköposti<input name="yht" autocomplete="email"></label>
+<button class="btn" type="submit" data-demo-cta>Lähetä tarjouspyyntö</button>
+</form>
+</section>
+</main>
+<footer><p class="nm">Ahven</p><nav aria-label="Ahven"><a href="#tyo">Työvaiheet</a><a href="#tarjous">Tarjous</a></nav><p>Kuvitteellinen yritys. Sivu on Kaurivon tekemä esimerkki.</p></footer>
+<p id="dn" class="dn" role="status" hidden>Esimerkkilomake: tässä esimerkkisivulla mitään ei lähetetä.</p>
+<script>
+(function(){
+var n=document.getElementById('dn'),t;document.querySelectorAll('[data-demo-cta]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();n.hidden=false;clearTimeout(t);t=setTimeout(function(){n.hidden=true},3500)})});
+
+// Ennen ja jälkeen: veto mistä tahansa kuvan kohdasta, napautus siirtää rajan siihen, nuolinäppäimet kahvasta. p = ennen-kuvan osuus vasemmalta.
+var s=document.querySelector('.ba'),h=s.querySelector('.hd'),nimi=document.querySelectorAll('.nimet b'),p=50,veto=null;
+function aseta(v,liuku){
+ p=Math.max(0,Math.min(100,v));s.classList.toggle('liuku',!!liuku);s.style.setProperty('--p',p+'%');
+ var r=Math.round(p),x=p/100*s.clientWidth;h.setAttribute('aria-valuenow',r);
+ h.setAttribute('aria-valuetext',r===0?'Vain jälkeen':r===100?'Vain ennen':'Ennen '+r+' %, jälkeen '+(100-r)+' %');
+ // kuvan nimi väistyy ennen kuin raja osuu siihen
+ nimi[0].classList.toggle('pois',x<nimi[0].offsetLeft+nimi[0].offsetWidth+14);nimi[1].classList.toggle('pois',x>nimi[1].offsetLeft-14)}
+s.addEventListener('pointerdown',function(e){if(!e.button)veto={id:e.pointerId,x:e.clientX,p:parseFloat(getComputedStyle(s).getPropertyValue('--p')),on:false}});
+s.addEventListener('pointermove',function(e){if(!veto||e.pointerId!==veto.id)return;var d=e.clientX-veto.x;
+ if(!veto.on){if(Math.abs(d)<6)return;veto.on=true;veto.x+=d<0?-6:6;s.setPointerCapture(e.pointerId);d=e.clientX-veto.x}
+ aseta(veto.p+d/s.clientWidth*100)});
+s.addEventListener('pointerup',function(e){if(veto&&!veto.on)aseta(e.clientX/s.clientWidth*100,true);veto=null});
+s.addEventListener('pointercancel',function(){veto=null}); // pystysuora veto vierittää sivua
+h.addEventListener('keydown',function(e){var k={ArrowLeft:-5,ArrowDown:-5,ArrowRight:5,ArrowUp:5,PageDown:-25,PageUp:25}[e.key];
+ if(e.key==='Home')aseta(0);else if(e.key==='End')aseta(100);else if(k)aseta(p+k);else return;e.preventDefault()});
+addEventListener('resize',function(){aseta(p)});
+
+// Työvaiheet: vieritys pyyhkii seuraavan kuvan esiin, ja nimi vaihtuu puolivälissä. Pehmeä seuraaminen molempiin suuntiin.
+if(!document.documentElement.classList.contains('xp-js'))return;
+var o=document.getElementById('tyo'),lava=o.querySelector('.lava'),kuvat=o.querySelectorAll('img'),nimet=o.querySelectorAll('.t'),nyt=null,ennen=0,kay=false;
+function kohta(){var r=o.getBoundingClientRect();return Math.max(0,Math.min(1,-r.top/(r.height-lava.offsetHeight)))*(kuvat.length-1)}
+function piirra(a){
+ var k=kohta(),v=0;if(nyt===null)nyt=k;nyt+=(k-nyt)*(1-Math.exp(-Math.min(50,a-ennen)/110));ennen=a;if(Math.abs(k-nyt)<.001)nyt=k;
+ for(var i=1;i<kuvat.length;i++){var x=Math.max(0,Math.min(1,(nyt-i+.85)/.7));x=x*x*(3-2*x);kuvat[i].style.setProperty('--w',x);if(x>=.5)v=i}
+ for(i=0;i<nimet.length;i++)nimet[i].className='t'+(i===v?' nyt':i<v?' ohi':'');
+ kay=nyt!==k;if(kay)requestAnimationFrame(piirra)}
+function heraa(){if(!kay){kay=true;ennen=performance.now();requestAnimationFrame(piirra)}}
+addEventListener('scroll',heraa,{passive:true});addEventListener('resize',heraa);piirra(0);
+})();
+</script>
+</body>
+</html>
