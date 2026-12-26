@@ -299,7 +299,7 @@ page('hinnat.html', 'Hinnat – Kaurivo', 'Yrityssivu alkaen 990 € ja laajempi
   </dl>
 </section>
 <section class="sec end" id="aloita" aria-labelledby="h-aloita">
-  <h2 class="t2h rise" id="h-aloita">Lopullinen hinta selviää demon jälkeen.</h2>
+  <h2 class="t2h rise" id="h-aloita">Tarkka hinta selviää demon jälkeen.</h2>
   <p><a class="btn" href="yhteys.html">Pyydä demo</a></p>
 </section>
 ''' + faq([

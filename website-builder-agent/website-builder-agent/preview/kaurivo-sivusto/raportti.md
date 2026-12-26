@@ -255,7 +255,7 @@ Omistajan kolme korjausta. **Omistaja hyväksyi etusivun** ("Etusivu kelpaa", 26
 |---|---|
 | Etusivu | Tabletti pöydällä säilyi. Kameran liike päättyy nyt Kaurivon oman viestin viereen, eikä Salonki Siru saa omaa ruutua eikä kasva: se vie koko liikkeen ajan noin 7–11 % ruudusta, saman verran kuin pöydällä (mitattu 390 ja 1440 px). Sen jälkeen: mitä teemme, miten demo toimii, esimerkit, hinta ja demopyyntö. Kuura ja Ahven ovat yksi osio, joka mahtuu yhteen tietokoneen ruutuun (1440×900: 689 / 832 px). Kokeilulomakkeet poistuivat etusivulta; ne ovat demoissa. |
 | Ahven | Ennen ja jälkeen -säädin täyttää ensimmäisen ruudun, otsikko ja "Pyydä tarjous" ovat kuvan päällä alhaalla. "Työvaiheet" ja "Työnäyte" ovat yksi osio, jossa iso kuva vaihtuu vinolla pyyhkäisyllä. Koko sivu on yhtä tummaa tilaa. |
-| Hinnat | "Lopullinen hinta, päälle ei lisätä arvonlisäveroa." hintojen vieressä etusivulla ja Hinnat-sivulla, hinnan ehdoissa ja hakukonekuvauksessa. Summat ennallaan. Jakokuvassa ei ole hintaa. |
+| Hinnat | "Lopullinen hinta, päälle ei lisätä arvonlisäveroa." hintojen vieressä etusivulla ja Hinnat-sivulla, hinnan ehdoissa ja hakukonekuvauksessa. Summat ennallaan. Jakokuvassa ei ole hintaa. Otsikko "Lopullinen hinta selviää demon jälkeen." on nyt "Tarkka hinta selviää demon jälkeen.", jottei se ole ristiriidassa uuden lauseen kanssa (omistaja: "Vaihda otsikko", 26.12.2026). |
 | Palvelut | "Kokeile toimintoa jo demossa." ja "Toiminto tulee mukaan, jos sivusi tarvitsee sellaisen." Uusi kysymys "Voinko muokata sivua itse?": molemmissa paketeissa. |
 
 **Uudet etusivun lauseet:** "Suunnittelemme, kirjoitamme ja rakennamme sivusi.", "Lähtökohtana ovat omat palvelusi, värisi ja kuvasi.", "Teemme demon etusivustasi. Näet sen ennen kuin päätät. Tarjous tulee vasta sen jälkeen." ja "Jos sivusi tarvitsee toiminnon, voit kokeilla sitä jo demossa." Ne sanovat samat asiat kuin aiemmin hyväksytyt tekstit.
@@ -282,7 +282,6 @@ Aiemmin vahvistettu: hinnat 990 € ja 1 900–3 500 €, juoksevat kulut ja aja
 **Ehdotettu, ei valittu, joten tekstiä ei muutettu:** ylläpidosta sovitaan erikseen; myös logo säilyy uudistuksessa; lomake mainitsee demon tekemisen, kuten seloste; "verkkotunnukseen" → "verkkotunnuksessa".
 
 ## Avoinna
-- Hinnat-sivun otsikko "Lopullinen hinta selviää demon jälkeen." on ristiriidassa uuden lauseen kanssa. Ehdotus: "Tarkka hinta selviää demon jälkeen."
 - **Yhteydenottolomake toimii.** Testiviesti lähetettiin sivun lomakkeella 25.12.2026, omistaja aktivoi FormSubmitin, ja viesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). Uutta testiä ei tehty. Aktivoinnin jälkeistä lähetystä ja sivun kiitosviestiä oikealla vastauksella ei ole nähty. Testi toistetaan omistajan luvalla julkaisun jälkeen.
 - Seloste 26.12.2026: säilytysajat ja käsittelyperusteet lisätty demotoiveille, asiakaspalautteelle ja palautekutsuille omistajan päätöksen mukaan. Poisto tehdään käsin; automaattista poistoa ei ole eikä luvata.
 - Oikeaa puhelinta ja oikeaa Safaria ei testattu. Firefox ja WebKit testattiin Playwrightilla 26.12.2026.
