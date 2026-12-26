@@ -228,8 +228,42 @@ Lisäksi logo väistyy pysäytetyllä etusivulla, kun otsikko vierii sen kohdalt
 
 **Lisäys 25.12.2026:** selosteeseen kohdat demotoive- ja asiakaspalautelomakkeesta (tosiasiat vanhasta selosteesta, lomakkeiden koodista ja Supabasen asetuksista, asiakastietoja avaamatta), kaksi tekstikorjausta, demotoiveiden vastaanottajaksi hello@kaurivo.com julkaisuversiossa ja ohjaus, joka korjaa kolmen vanhan demon tyylit. Tarkistus vertaa nyt kaikki 284 vanhaa tiedostoa alkuperäisiin. 16 rikottua kopiota pysäytti rakennuksen. Lomakkeita ei lähetetty. Avoimet asiat: `julkaisusuunnitelma.md`, kohta 9.
 
+## Viimeistely (26.12.2026, ei julkaistu)
+
+Ulkoasu, rakenne ja tekstien sisältö ennallaan. Jokainen kohta on oma commitinsa.
+
+| Kohta | Korjattu |
+|---|---|
+| Animaatiot | Valikko ja yläreunan pinta vasta pöydän häivyttyä, kova reuna tabletilla pystyssä, logon ja valikon päällekkäisyys puhelimella; Kuuran sali lähestyy (ennen loittoni); tarjousasiakirjan seuraava sivu tulee pehmeästi; "Mitä tarvitsemme" korostaa vain lentävän palan otsikon; hinnan lopullinen luku ei välähdä ennen rullausta |
+| Puhelin 360 ja 390 px | Rivinvaihdot (väliviivat, aukioloajat, yksinäiset sanat) |
+| Firefox ja WebKit | Lomakkeen kuittaus vieritetään näkyviin, valintalistan nuoli ja vihjetekstin kontrasti samat kaikissa |
+| Nopeus | Näkymätön koeruutu mittaa laitteen ennen 3D:tä: oikea tarkkuus heti, liian hidas jää kuvaan (`tools/koeruutu.js`). Kommentit lyhyemmiksi. |
+| Asettelu | Sirun palvelun nimi ja hinta menivät päällekkäin 761–1199 px:n leveydellä; valmiin kylpyhuoneen kuva tarkemmasta tiedostosta leveillä tarkoilla näytöillä |
+| Oikoluku | "Tältä kampaamon sivu voisi näyttää", "niiden annetaan kuivua", "Poikkeuksia ovat", GDPR-viittausten muoto, "Remontti Ahven" myös esimerkkisivulla |
+
+**Mitattu hidastetulla puhelinprofiililla** (390×844 @3x, 1,6 Mbit/s, 150 ms, prosessori 4x hitaampi, kolmen ajon mediaani, ennen → nyt): etusivun vieritys 21 → 43 kuvaa/s ohjelmallisella piirrolla, pisin ruutu 250 → 133 ms; LCP 0,53–0,84 s ja CLS enintään 0,010 joka sivulla, ennallaan. Ensilataus enintään 99,8 kt (raja 100), sen jälkeen enintään 491,5 kt (raja 500).
+
+**Testattu:** Chromium, Firefox 155 ja WebKit 26.6 (Playwright), 360–2560 px, alas ja ylös, vähennetty liike, ilman JavaScriptiä ja ilman 3D:tä. Rakennus puhtaassa kloonissa ja 16 rikottua kopiota. Portit lähtötasossa: `layout_rules` 0, `nav_menu` 0, `details` 8, `composition` 21, `page_hierarchy` 100, `typography_hierarchy` 32, axe 0. **Ei testattu:** Render, oikea puhelin, oikea Safari ja lomakkeen oikea lähetys. Firefoxissa ei ollut 3D:tä testikoneella, eikä se tue sivunvaihdon pyyhkäisyä: sivu vaihtuu ilman sitä.
+
+**Omistajan vahvistettavat väitteet ja lupaukset (tekstiä ei muutettu):**
+
+1. Demo on maksuton eikä sido mihinkään, ja siinä voi jo kokeilla oman sivun toimintoa ("Jokaiseen demoon yksi oma toiminto").
+2. Kiinteä kirjallinen tarjous vasta demon jälkeen; loput sivut tehdään vasta hyväksytyn tarjouksen jälkeen.
+3. Yrityssivu alkaen 990 €, laajempi sivusto 1 900–3 500 € ja 4–8 sivua.
+4. "Hintoihin ei lisätä arvonlisäveroa."
+5. Verkkotunnus 10–30 €/v ja palvelintila 5–20 €/kk, molemmat asiakkaan nimissä.
+6. Lisätoiminnot hinnoitellaan kirjallisesti ennen työn alkua.
+7. Uudistuksessa nimi ja värit säilyvät ja kaikki muu tehdään uudelleen.
+8. Ylläpitoa tarjotaan, mutta sille ei ole hintaa eikä ehtoja.
+9. Kaarlo vastaa itse jokaiseen yhteydenottoon ja on mukana julkaisuun asti; hintakysymykseen vastataan jo ennen demoa.
+10. "Suomalainen itsenäinen verkkosivustudio".
+11. Lomake ja UKK: tietoja käytetään "vain pyyntöön vastaamiseen", mutta seloste lisää demon tekemisen ja siitä sopimisen.
+12. Seloste: poisto käsin 12 kuukauden kuluttua, Zoho EU:ssa, FormSubmit 30 päivää, ei evästeitä eikä kävijäseurantaa.
+
+Kielihuomio lupauksessa, ei muutettu: "julkaistaan verkkotunnukseen, joka on omissa nimissäsi" → "verkkotunnuksessa".
+
 ## Avoinna
 - **Yhteydenottolomake toimii.** Testiviesti lähetettiin sivun lomakkeella 25.12.2026, omistaja aktivoi FormSubmitin, ja viesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). Uutta testiä ei tehty. Aktivoinnin jälkeistä lähetystä ja sivun kiitosviestiä oikealla vastauksella ei ole nähty. Testi toistetaan omistajan luvalla julkaisun jälkeen.
 - Seloste 26.12.2026: säilytysajat ja käsittelyperusteet lisätty demotoiveille, asiakaspalautteelle ja palautekutsuille omistajan päätöksen mukaan. Poisto tehdään käsin; automaattista poistoa ei ole eikä luvata.
-- Oikeaa puhelinta, Safaria ja Firefoxia ei testattu.
+- Oikeaa puhelinta ja oikeaa Safaria ei testattu. Firefox ja WebKit testattiin Playwrightilla 26.12.2026.
 - Tietosuojaseloste: osoite puuttuu. Lause selaimen muistista korjattiin vastaamaan uutta sivustoa (omistaja hyväksyi 23.12.2026).

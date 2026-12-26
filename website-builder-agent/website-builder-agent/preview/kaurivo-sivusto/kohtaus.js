@@ -42,9 +42,9 @@
       const { luo } = await import('./nayttamo.js'); canvas = $('canvas', nayttamo); const n = await luo(canvas, { pakota, osat: 1 }); await n.valmistele();
       let t = Math.min(devicePixelRatio || 1, 2);
       const gl = n.renderer.getContext();
-      if (!pakota && gl.fenceSync) { // näkymätön koeruutu kertoo hitaan laitteen tarkkuuden; liian hidas jää kuvaan
+      if (!pakota && gl.fenceSync) { // näkymätön koeruutu kertoo hitaan laitteen tarkkuuden; liian hidas jää kuvaan. Taustavälilehden ajastimet ovat hitaita, joten odotetaan näkymistä.
         let ms = 1e9; n.koko(W, H, 1);
-        for (let i = 0; i < 3 && ms > 15; i++) { const a = performance.now(), kesto = () => performance.now() - a; n.sukella(0, L, M); const f = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); do await new Promise(r => setTimeout(r)); while (kesto() < 1500 && gl.getSyncParameter(f, gl.SYNC_STATUS) !== gl.SIGNALED); ms = Math.min(ms, kesto()); }
+        for (let i = 0; i < 3 && ms > 15; i++) { if (document.hidden) await new Promise(r => document.addEventListener('visibilitychange', r, { once: true })); const a = performance.now(), kesto = () => performance.now() - a; n.sukella(0, L, M); const f = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); do await new Promise(r => setTimeout(r)); while (kesto() < 1500 && gl.getSyncParameter(f, gl.SYNC_STATUS) !== gl.SIGNALED); ms = Math.min(ms, kesto()); }
         t = Math.min(t, Math.sqrt(60 / ms)); if (t < 1) return litteaksi();
       }
       canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); litteaksi(); });
