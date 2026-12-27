@@ -53,9 +53,10 @@ a{color:inherit}h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}ul,ol{list-style:none;pad
 .t1 p{margin-top:18px;font-size:clamp(20px,1.7vw,25px);line-height:1.42;max-width:24em}
 .t1 .btn{margin-top:28px}
 .lava{position:relative}
-/* Pöytä = 3D:n ensimmäinen ruutu (tools/tabletit.js poyta). --tl tabletin leveys, --tx/--ty vasen yläkulma */
+/* Pöytä = 3D:n ensimmäinen ruutu (tools/tabletit.js poyta): pohjalla näyttö pimeänä, .paalla sama päällä ja .sivulla näytön vierivä sivu. --tl tabletin leveys, --tx/--ty vasen yläkulma */
 .nayttamo{--haive:0%;--tl:min(76vw,(100svh - 545px)*1.13);--tx:calc(50vw - var(--tl)/2);--ty:72px;position:absolute;inset:0;overflow:hidden;background:#0b0c0e}
-.poyta{position:absolute;max-width:none;width:calc(var(--tl)*4.2857);left:calc(var(--tx) - var(--tl)*2.2);top:calc(var(--ty) - var(--tl)*.8);transform-origin:63% 36.6%}
+.poyta{position:absolute;container-type:inline-size;aspect-ratio:18/17;width:calc(var(--tl)*4.2857);left:calc(var(--tx) - var(--tl)*2.2);top:calc(var(--ty) - var(--tl)*.8);transform-origin:63% 36.6%}.poyta img{width:100%;max-width:none}.paalla{position:absolute;inset:0}.liike .paalla{opacity:0}html:not(.js) .paalla{background:url(img/poyta-paalla.webp) 0 0/100% 100%}
+.sivulla{position:absolute;left:0;top:0;width:24cqw;height:34.34cqw;overflow:hidden;border-radius:1.31cqw;transform-origin:0 0;transform:matrix3d(0.64315,-0.12307,0,calc(0.00237/var(--k)),-0.05242,0.24840,0,calc(-0.00478/var(--k)),0,0,1,0,calc(52.14330*var(--k)),calc(23.23500*var(--k)),0,1)}html:not(.liike) .sivulla{display:none}
 .koti canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 .kolme canvas{opacity:1;transition:opacity .3s}.kolme .poyta{visibility:hidden;transition:visibility 0s .3s}.kolme .nayttamo{background-color:#0b0c0e00;transition:background-color 0s .3s}
 .t1{position:relative;z-index:3;min-height:100svh;padding:96px var(--reuna) 62px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
@@ -65,7 +66,7 @@ a{color:inherit}h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}ul,ol{list-style:none;pad
 /* Pysäytettynä pöytä häipyy seinään */
 html:not(.liike) .nayttamo{-webkit-mask:linear-gradient(#000 50%,#0000);mask:linear-gradient(#000 50%,#0000)}
 /* Liikkeessä seuraava otsikko nousee tabletin alta (kohtaus.js) */
-.liike .hero{height:200vh;height:200lvh}.liike:not(.kolme) .nayttamo{-webkit-mask:linear-gradient(#0000,#000 var(--haive),#000 calc(100% - var(--haive)),#0000 calc(100% + 1px));mask:linear-gradient(#0000,#000 var(--haive),#000 calc(100% - var(--haive)),#0000 calc(100% + 1px))}
+.liike .hero{height:260vh;height:260lvh}.liike:not(.kolme) .nayttamo{-webkit-mask:linear-gradient(#0000,#000 var(--haive),#000 calc(100% - var(--haive)),#0000 calc(100% + 1px));mask:linear-gradient(#0000,#000 var(--haive),#000 calc(100% - var(--haive)),#0000 calc(100% + 1px))}
 .liike .lava{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 .liike .t1{position:absolute;left:0;right:0;min-height:0;padding-block:0;bottom:calc(100lvh - 100svh + 62px)}
 .liike .lava>.merkinta{bottom:calc(100lvh - 100svh + 18px)}
@@ -102,14 +103,14 @@ figcaption{margin-top:14px;font:500 18px/1.3 var(--leipa)}
 .t3h{font:700 clamp(44px,12vw,56px)/1 var(--otsikko);text-wrap:balance}.t3h+p{margin-top:16px}
 .esim{display:grid;gap:36px}.esim figure{position:relative;display:flex;flex-direction:column;align-items:flex-start}.esim .go{margin-top:16px}.esim .go::after{content:"";position:absolute;inset:0}.esim figcaption{margin-top:4px}.esim p+p{margin-top:20px}
 .nakyma,.pari{width:100%;display:grid;gap:6px;position:relative;overflow:hidden;border-radius:16px}.esim img{width:100%;height:100%;object-fit:cover}.nakyma,.pari{aspect-ratio:16/9}.pari{grid-template-columns:1fr 1fr}.liike .pari img{position:absolute;inset:0}
-html:not(.js) [data-src]:not(.nayttamo *){display:none}
+html:not(.js) [data-src]{display:none}img:not([src]){visibility:hidden}
 /* Hinta: yksi iso luku. Sen fontti haetaan vasta ensilatauksen jälkeen. */
 .js.koti:not(.ladattu) .hinta{font-family:Arial,sans-serif}.maksaa{display:grid;gap:40px}.maksaa :is(h2,p)>span{display:block}.maksaa h2 .hinta{font-size:clamp(96px,31vw,150px);margin:-.1em 0 -.1em -.05em}
 /* Etusivun loppu: tyhjä tabletti pöydällä syttyy */
 html:not(.liike) .loppu .lt{padding-top:44px}
 .loppu .lava{min-height:100svh;overflow:hidden}.lt{position:relative;z-index:2;padding:88px var(--reuna) 0}.lt .btn{margin-top:28px}
 .tyhja{--syty:1;position:absolute;left:50%;top:66%;width:min(125vw,72vh);transform:translate(-50%,-50%)}.tyhja img{width:100%;-webkit-mask:radial-gradient(closest-side,#000 62%,#0000);mask:radial-gradient(closest-side,#000 62%,#0000)}.kolme .tyhja{visibility:hidden}
-.tyhja>div{position:relative;container-type:inline-size}.naytto{--k:tan(atan2(1cqw,1px));position:absolute;left:0;top:0;width:55cqw;height:78.6cqw;transform-origin:0 0;transform:matrix3d(0.75327,-0.24963,0,calc(0.00085/var(--k)),0.25320,0.47470,0,calc(-0.00192/var(--k)),0,0,1,0,calc(14.99938*var(--k)),calc(24.07708*var(--k)),0,1);border-radius:3.4cqw;background:var(--luu);color:var(--yo);opacity:var(--syty)}.naytto b{position:absolute;left:4cqw;top:20cqw;font:700 20cqw/.93 var(--otsikko)}@supports not (width:calc(1px*tan(atan2(1cqw,1px)))){.naytto{display:none}} /* kulmat mitattu kuvasta */
+.tyhja>div{position:relative;container-type:inline-size}:is(.naytto,.sivulla){--k:tan(atan2(1cqw,1px))}.naytto{position:absolute;left:0;top:0;width:55cqw;height:78.6cqw;transform-origin:0 0;transform:matrix3d(0.75327,-0.24963,0,calc(0.00085/var(--k)),0.25320,0.47470,0,calc(-0.00192/var(--k)),0,0,1,0,calc(14.99938*var(--k)),calc(24.07708*var(--k)),0,1);border-radius:3.4cqw;background:var(--luu);color:var(--yo);opacity:var(--syty)}.naytto b{position:absolute;left:4cqw;top:20cqw;font:700 20cqw/.93 var(--otsikko)}@supports not (width:calc(1px*tan(atan2(1cqw,1px)))){:is(.naytto,.sivulla){display:none}} /* kulmat mitattu kuvasta */
 .liike .loppu{height:230vh;height:230lvh}.loppu canvas{-webkit-mask:linear-gradient(#0000,#000 9%,#000 95%,#0000);mask:linear-gradient(#0000,#000 9%,#000 95%,#0000)}
 
 /* Alasivujen alut */

@@ -4,27 +4,28 @@
   const juuri = document.documentElement; if (!juuri.classList.contains('liike')) return;
   const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
   const c1 = x => Math.min(1, Math.max(0, x)), va = (p, a, b) => { const t = c1((p - a) / (b - a)); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
-  const hero = $('.hero'), otos = $('.otos'); let W, H, S, kapea, L, M; // W ja H: kiinnitetty näkymä, S: korkeus iPhonen osoitepalkin ollessa esillä
+  const hero = $('.hero'), otos = $('.otos'); let W, H, S, kapea, L, M, matka; // W ja H: kiinnitetty näkymä, S: korkeus iPhonen osoitepalkin ollessa esillä
   const koko = (e, w, suhde = 1.393) => { e.style.setProperty('--w', w + 'px'); e.style.width = w + 'px'; e.style.height = w * suhde + 'px'; };
   const nayta = (e, o) => { e.style.opacity = o; e.style.visibility = o < .01 ? 'hidden' : 'visible'; };
   // Laitteen paksuus: päällekkäiset levyt
   $$('.laite[data-paksu]').forEach(l => l.insertAdjacentHTML('afterbegin', [0, 1, 2, 3, 4, 5, 6].map(i => `<b style="transform:translateZ(${-i * 1.7 - .6}px)"></b>`).join('')));
 
-  // Hero: kamera laskeutuu tabletin ylle, ja teksti vaihtuu samassa näkymässä. Esimerkkisivu ei saa omaa ruutua (omistaja 26.12.2026).
+  // Hero: musta näyttö syttyy ja sen sivu vierii hieman (omistaja 27.12.2026). Sitten kamera laskeutuu tabletin ylle, ja teksti vaihtuu samassa näkymässä. Esimerkkisivu ei saa omaa ruutua (omistaja 26.12.2026).
   // Pysäytyskuva tekee saman liikkeen litteänä, kunnes 3D on valmis tai jos laite ei jaksa sitä.
-  const nayttamo = hero && $('.nayttamo', hero), poyta = hero && $('.poyta', hero), t1 = hero && $('.t1', hero), t2 = hero && $('.t2', hero), loppu = $('.loppu'), tyhja = loppu && $('.tyhja', loppu); let kolme = null, canvas = null, lopussa = false, tarkkuus = 1, hitaat = [], vaihto = null, vanha = false;
+  const nayttamo = hero && $('.nayttamo', hero), poyta = hero && $('.poyta', hero), paalla = hero && $('.paalla', hero), t1 = hero && $('.t1', hero), t2 = hero && $('.t2', hero), loppu = $('.loppu'), tyhja = loppu && $('.tyhja', loppu); let kolme = null, canvas = null, lopussa = false, tarkkuus = 1, hitaat = [], vaihto = null, vanha = false;
   if (hero) $('.lava', hero).append(t2);
   const YLA = 92, alla = (h, x, y, l = W * .92) => { const w = Math.min(l, h / 1.393); h = w * 1.393; return { x: x - w / 2, y: Math.max(YLA, y - h / 2), w, h }; }; // YLA: valikon alareuna
   function mittaaHero() { // tabletin paikka luetaan pysäytyskuvasta (site.css .poyta); luvut ovat samat kuin siellä
     const l = poyta.offsetWidth / 4.2857; L = { x: poyta.offsetLeft + 2.2 * l, y: poyta.offsetTop + .8 * l, w: l, h: .8832 * l };
     // Pystyssä tabletti vie saman alan kuin pöydällä. s ja k: litteän kuvan koko ja keskikohta.
     const ala = kapea ? t2.offsetTop - 24 : H - 56, tila = ala - YLA, w = Math.min(l * .56, tila / 1.393), x = lev => kapea ? W / 2 : W - t1.firstElementChild.offsetLeft - lev / 2;
-    M = alla(tila, x(w), (YLA + ala) / 2, w); M.s = Math.min(.86, tila / L.h); M.k = x(l * M.s); if (kolme) kolme.koko(W, H, tarkkuus);
+    M = alla(tila, x(w), (YLA + ala) / 2, w); M.s = Math.min(.86, tila / L.h); M.k = x(l * M.s); matka = hero.offsetHeight / H - 1; if (kolme) kolme.koko(W, H, tarkkuus);
   }
-  function piirraHero(p) {
+  function piirraHero(q) { // matka on heron vieritys ruutuina. Viimeinen ruutu on kameran; sitä ennen näyttö syttyy ja sivu vierii.
+    const p = c1(q * matka - matka + 1), a = c1(q * matka / (matka - 1)), valo = va(a, 0, .5), v = c1((a - .4) / .6), vieri = mix(v, va(v, 0, 1), .5);
     const pois = c1((p - .01) / .21); nayta(t1, 1 - pois); t1.style.transform = kapea ? `translateY(${pois * 7}vh)` : `translateX(${-pois * 9}vw)`; hero.classList.toggle('teemme', p >= .3); // teksti väistyy poispäin tabletista, uusi vaihtuu kokonaan
-    if (kolme) { if (!lopussa) kolmena(() => kolme.sukella(p, L, M)); } else {
-      const t = mix(p, va(p, 0, 1), .3);
+    if (kolme) { if (!lopussa) kolmena(() => kolme.sukella(p, L, M, valo, vieri)); } else {
+      const t = mix(p, va(p, 0, 1), .3); paalla.style.opacity = valo ** .45; paalla.lastElementChild.firstElementChild.style.transform = `translateY(${-27.4 * vieri}%)`; // sama kirkkaus ja sama matka kuin 3D:ssä (nayttamo.js)
       poyta.style.transform = `translate(${t * (M.k - L.x - L.w / 2)}px,${t * (M.y + M.h / 2 - L.y - L.h / 2)}px) scale(${M.s ** t})`; nayttamo.style.setProperty('--haive', va(p, .3, .8) * 26 + '%');
     }
     juuri.classList.toggle('ohi', p >= .78); // valikko ja yläreunan seinä vasta, kun pöydän valo on häipynyt yläreunasta
@@ -59,9 +60,9 @@
       vaihto = () => { kolme = n; tarkenna(t); juuri.classList.add('kolme'); juuri.dataset.hero = '3d'; }; vaihda();
     } catch { litteaksi(); }
   }
-  // 3D ja kuva vaihtuvat vain, kun tabletti ei näy tai on lähtöasennossa, jottei asento hyppää.
-  const vaihda = () => { if (vaihto && !paikka(1).lahi && !(paikka(0).p && paikka(0).lahi)) { const f = vaihto; vaihto = null; f(); } };
-  function litteaksi() { kolme = vaihto = null; juuri.classList.remove('kolme'); juuri.dataset.hero = 'kuva'; if (poyta.dataset.src) { const i = new Image(); i.src = poyta.dataset.src; i.decode().then(() => { poyta.src = i.src; }, () => {}); } kohtaukset.forEach(s => s.piirra(s.p)); }
+  // 3D ja kuva vaihtuvat vain, kun tabletti ei näy tai kamera on vielä paikallaan, jottei asento hyppää.
+  const vaihda = () => { if (vaihto && !paikka(1).lahi && !(paikka(0).p * matka > matka - 1 && paikka(0).lahi)) { const f = vaihto; vaihto = null; f(); } };
+  function litteaksi() { kolme = vaihto = null; juuri.classList.remove('kolme'); juuri.dataset.hero = 'kuva'; $$('.poyta [data-iso]').forEach(e => { const i = new Image(); i.src = e.dataset.iso; i.decode().then(() => { e.src = i.src; }, () => {}); }); kohtaukset.forEach(s => s.piirra(s.p)); }
   function tahti(ms) { // hidas laite: ensin tarkkuus alas, sitten litteä kuva heti, kun vaihto ei näy
     hitaat.push(ms); if (hitaat.length < 14) return; const ka = hitaat.reduce((a, b) => a + b) / hitaat.length; hitaat = [];
     if (ka > 26 && tarkkuus > 1) tarkenna(Math.max(1, tarkkuus * .7)); else if (ka > 60 && !/[?&]3d/.test(location.search)) { vaihto = litteaksi; if (tarkkuus > .5) tarkenna(tarkkuus * .7); }

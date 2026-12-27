@@ -39,7 +39,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connectio
 <main id="sisalto">
 <section class="hero" aria-labelledby="h-alku">
 <div class="lava">
-  <div class="nayttamo"><img class="poyta" src="img/poyta.webp" data-src="img/poyta-iso.webp" width="1800" height="1700" alt="Tabletti tummalla pöydällä. Näytöllä on kuvitteellisen kampaamon Salonki Sirun etusivu." fetchpriority="high"><canvas aria-hidden="true"></canvas></div>
+  <div class="nayttamo"><div class="poyta"><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/poyta-paalla.webp"><img src="img/poyta.webp" data-iso="img/poyta-iso.webp" width="1800" height="1700" alt="Tabletti tummalla pöydällä. Näytöllä on kuvitteellisen kampaamon Salonki Sirun etusivu." fetchpriority="high"></picture><div class="paalla"><img data-src="img/poyta-paalla.webp" data-iso="img/poyta-paalla-iso.webp" width="1800" height="1700" alt=""><span class="sivulla"><img data-src="img/siru-0.webp" width="1024" height="2048" alt=""></span></div></div><canvas aria-hidden="true"></canvas></div>
   <div class="t1">
     <h1 class="iso" id="h-alku">Tarvitseeko yrityksesi uudet verkkosivut?</h1>
     <p>Teemme verkkosivut ravintoloille, kampaamoille ja remontti&shy;yrityksille.<br>Saat ensin maksuttoman demon.</p>

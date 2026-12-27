@@ -6,10 +6,10 @@
 
   // Vasta ensilatauksen jälkeen: alun tarkka kuva pienen tilalle, kohtausten kuvat ja tabletin demo
   const lataa = () => {
-    const nakyva = e => e.getClientRects().length && !e.matches('.liike .poyta'); // toisen esitystavan kuvia (liike / pysäytetty) ei haeta
+    const nakyva = e => e.getClientRects().length; // toisen esitystavan kuvia (liike / pysäytetty) ei haeta
     const hae = e => {
       if (e.tagName !== 'IMG') { e.src = e.dataset.src; return; }
-      const i = new Image(); i.src = innerWidth > 899 && devicePixelRatio > 1.4 && e.dataset.iso || e.dataset.src; i.decode().then(() => { e.src = i.src; e.removeAttribute('data-src'); }, () => {});
+      const i = new Image(); i.src = innerWidth > 899 && devicePixelRatio > 1.4 && !e.matches('.liike .poyta *') && e.dataset.iso || e.dataset.src; /* liikkeessä 3D korvaa pöydän kuvat */ i.decode().then(() => { e.src = i.src; e.removeAttribute('data-src'); }, () => {});
     };
     // Korttien kuvat ja fontit haetaan vasta, kun ne lähestyvät ruutua
     const es = document.querySelector('.esittely'), kortit = () => { const k = $$('.esittely [data-src]').filter(nakyva); es.classList.add('haettu'); k.forEach(hae); };

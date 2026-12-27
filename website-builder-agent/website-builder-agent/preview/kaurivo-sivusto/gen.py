@@ -127,7 +127,7 @@ def page(fn, title, desc, main, cur=None, extra_head='', early_head='', scripts=
 '''
     # 404 näkyy missä tahansa osoitteessa, ja Render palvelee tiedoston hinnat.html myös osoitteessa /hinnat/: viittaukset alkavat juuresta. Esikatselu toimii alikansiossa, joten siellä ne jäävät suhteellisiksi.
     if fn == '404.html' or os.environ.get('RENDER'):
-        out = re.sub(r'(href|src|srcset)="(?!#|/|https?:|mailto:)', r'\1="/', out).replace(', img/', ', /img/').replace('"./vendor/', '"/vendor/')
+        out = re.sub(r'(href|src|srcset|iso)="(?!#|/|https?:|mailto:)', r'\1="/', out).replace(', img/', ', /img/').replace('"./vendor/', '"/vendor/')
     open(fn, 'w', encoding='utf-8').write(out)
 
 
