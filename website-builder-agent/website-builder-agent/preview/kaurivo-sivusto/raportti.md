@@ -339,8 +339,44 @@ Koossa 360×560 tulos on samansuuntainen. Siirtymän aikana HTML haetaan palveli
 
 **Jäi ennalleen:** Ahven-demossa painike osuu otsikon viimeiseen kirjaimeen 600–626 px:n levyisellä näytöllä (pieni tabletti).
 
+## Uusi alku, nousevat hinnat, nopeampi valikko, Sauma ja yksi maininta (27.12.2026, ei julkaistu)
+
+Omistajan viisi kohtaa. "Muu ulkoasu pysyy." Odottaa omistajan hyväksyntää ja kokeilua oikealla iPhonella.
+
+| Kohta | Nyt |
+|---|---|
+| Etusivun alku | Tabletti makaa näkyvällä pöydällä näyttö mustana. Vierittäessä näyttö syttyy, sen sivu vierii vähän alaspäin, ja vasta sitten jatkuu entinen kohtaus. Sama järjestys toimii takaisin ylös ja myös silloin, kun 3D ei lataudu. Vähennetyllä liikkeellä ja ilman JavaScriptiä näyttö on heti päällä. |
+| Hinnat | Luku nousee kerran, kun hinta tulee näkyviin: 100 → 990, 1 010 → 1 900 ja 2 610 → 3 500 €, 10 euron askelin noin 1,5 sekunnissa. Se ei hypi, pienene eikä muuta leveyttä. Ruudunlukija saa aina oikean hinnan. Korvaa 27.12. aamun ratkaisun, jossa puhelin näytti hinnan ilman liikettä. |
+| Valikko | Työprosessin ensimmäinen teksti on mukana jo HTML:ssä eikä odota skriptiä. Leipätekstin fontti haetaan heti, ja Chrome hakee sivun jo sormen osuessa linkkiin. |
+| Sauma | "Remontti Ahven" on kaikkialla "Remontti Sauma": demo, etusivu, työprosessi, tarjous, kuvien tekstit ja tiedostonimet. PRH:n avoimesta yrityshausta nimellä ei löytynyt yritystä 27.12.2026. Vanhat raporttiosiot ja vanhat esikatselut säilyttävät entisen nimen. |
+| Havainnekuvat | Merkintä poistui kuvien vierestä, demojen yläreunasta ja tabletin näytöltä. Etusivun, Palvelujen, Työprosessin, Hintojen ja demojen viimeinen teksti on "Esimerkkiyritykset ovat kuvitteellisia ja kuvat havainnekuvia." Yhteys, Tietosuoja ja 404 ovat ilman mainintaa, koska niillä ei ole demokuvia. |
+
+**Valikko ennen → nyt**, napautuksesta siihen, että koko ensimmäisen näkymän teksti on luettavissa. Chromium 390×660, prosessori 4x hidastettu, mediaani, ms:
+
+| Sivu | Verkko 100 ms, 10 Mbit/s | Ilman verkkoviivettä | Oikealla fontilla (verkko) |
+|---|---|---|---|
+| Palvelut | 362 → 262 | 193 → 172 | 572 → 303 |
+| Työprosessi | 881 → 272 | 571 → 235 | 881 → 564 |
+| Hinnat | 369 → 257 | 167 → 168 | 447 → 257 |
+| Yhteys | 341 → 254 | 166 → 156 | 442 → 254 |
+| Etusivu (logosta) | 357 → 273 | 151 → 162 | 574 → 431 |
+
+Suurin syy oli Työprosessi: sen ensimmäinen teksti odotti skriptiä ja 0,42 sekunnin häivytystä. Toinen syy oli fontti, jota pyydettiin vasta tyylien jälkeen. WebKitissä (ei prosessorin hidastusta, 100 ms pyyntöä kohti) Työprosessi 703 → 348 ms, muut ennallaan (278–306 → 284–330 ms). Jäljellä oleva aika on lähinnä verkkoa: palvelin pyytää selainta tarkistamaan jokaisen tiedoston uudelleen (`max-age=0`). Sen voi korjata vain Renderin välimuistiotsakkeella, johon ei koskettu.
+
+**Kuvat:** musta ja syttynyt tabletti, tabletin sivu ja jakokuva on renderöity sivuston omasta 3D-kohtauksesta ja demoista (`tools/tabletit.js`, `tools/jakokuva.js`). Uusia kuvia ei generoitu. Jakokuvassa on yhä yksi pieni merkintä, koska kuva näkyy viesteissä ilman sivua.
+
+**Säännöt ja tarkistukset:** maininnan sääntö on ohjeissa (`kaurivo-build` 1d, osiokirjasto, rubriikki, oppilista). `tools/tarkista.py` pysäyttää rakennuksen, jos maininta puuttuu, toistuu, ei ole viimeisenä tai vanha merkintä palaa. `page_rules` hyväksyy tekoälykuvat, kun luettava maininta on sivun viimeinen teksti; piilotettu ja keskellä sivua oleva maininta kaatuu yhä (testisivut `engine/scroll/test/fixtures/ai/`).
+
+**Matkalla löytyi ja korjattiin:** matalalla puhelimella ilman JavaScriptiä tabletti peitti osan otsikosta (320×568, 360×560 ja 375×600). Vika oli jo vanhassa versiossa. Työprosessin pysäytetyn version väli UKK:hon palautettiin, kun kuvamerkintä poistui sen yläpuolelta.
+
+**Testattu:** WebKit ja Chromium 390×660, 360×560 ja 1440×900, kaikki sivut ja demot alusta loppuun kuvista katsoen (vierityskohtausten sivut puolen ruudun välein, demot 0,8 ja Yhteys sekä Tietosuoja 0,9 ruudun välein), alun välivaiheet ylös ja alas, 3D:llä ja ilman. Alku 21 / 21 ja hinnat 64 / 64 tarkistusta kummallakin selaimella. Vähennetty liike, ilman JavaScriptiä ja kaatunut skripti. Rakennus puhtaassa kloonissa ja sen omat testit (21 / 21), 3D:n koeruutu 5 / 5. Portit: `layout_rules` (myös demot), `nav_menu`, `decor_shadow`, `demo_variety` ja axe 0; `details`, `composition`, `page_hierarchy`, `typography_hierarchy` ja `text_stage` yhtä monta riviä kuin ennen samalla ajotavalla. Ensilataus / sen jälkeen enintään, kt: etusivu 95,3 / 398,7 (vähennetty liike 99,0), Palvelut 99,6 / 355,2, Työprosessi 99,7 / 193,5, Hinnat 87,8 / 66,3.
+
+**Ei testattu:** oikea iPhone, oikea Safari liikkuvine osoitepalkkeineen, oikea näytönohjain eikä Render. iPhonella kannattaa katsoa avaus sekä valikon nopeus: Safari ei hae sivua ennakkoon sormen osuessa linkkiin, joten siellä hyöty tulee vain tekstistä ja fontista.
+
+**Jäi ennalleen:** tabletti on 390×660-puhelimella alussa pieni (noin 125 px leveä), koska teksti vie tilan. Kuvat, joita mikään sivu ei enää käytä, ovat yhä kansiossa: `tabletti-700/900`, `siru-1…4` ja `sauma-tabletti-700/1100`. Sauma-demon painike osuu otsikon viimeiseen kirjaimeen 600–628 px:n levyisellä näytöllä.
+
 ## Avoinna
 - **Yhteydenottolomake toimii.** Testiviesti lähetettiin sivun lomakkeella 25.12.2026, omistaja aktivoi FormSubmitin, ja viesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). Uutta testiä ei tehty. Aktivoinnin jälkeistä lähetystä ja sivun kiitosviestiä oikealla vastauksella ei ole nähty. Testi toistetaan omistajan luvalla julkaisun jälkeen.
 - Seloste 26.12.2026: säilytysajat ja käsittelyperusteet lisätty demotoiveille, asiakaspalautteelle ja palautekutsuille omistajan päätöksen mukaan. Poisto tehdään käsin; automaattista poistoa ei ole eikä luvata.
-- Oikeaa puhelinta ja oikeaa Safaria ei testattu. Firefox ja WebKit testattiin Playwrightilla 26.12.2026.
+- Oikeaa puhelinta ja oikeaa Safaria ei testattu. WebKit testattiin Playwrightilla 27.12.2026, Firefox 26.12.2026.
 - Tietosuojaseloste: osoite puuttuu. Lause selaimen muistista korjattiin vastaamaan uutta sivustoa (omistaja hyväksyi 23.12.2026).
