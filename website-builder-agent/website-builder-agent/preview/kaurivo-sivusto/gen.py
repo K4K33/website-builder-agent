@@ -56,26 +56,26 @@ def kortti(yritys, nimi, kuvaus, luokka, sisalto):
 sk = lambda luokka, sisalto, nimi='': f'<div class="sk {luokka}" ' + (f'data-demo-frame role="img" aria-label="{nimi}"' if nimi else 'data-demo-frame') + f'>{sisalto}<i class="varjo"></i></div>'
 pk = lambda n, w, h, c='': f'<span class="k {c}">{kuva("kortti/" + n, w, h)}</span>'
 
-# Remontti Ahvenen sivu osina, sama ilme, tekstit ja järjestys kuin demossa (demot/ahven.html): demosivu, puhelimen sivu ja tarjouksen rivit
-AHVEN_ALKU = '<span class="k ba">' + kuva('kortti/ahven-ennen', 960, 540, iso='ai/ahven-ennen') + kuva('kortti/ahven-jalkeen', 960, 540, c='uusi', iso='ai/ahven-jalkeen') + '</span><i class="kahva"></i><span class="ej"><b>Ennen</b><b>Jälkeen</b></span><b class="nm">Ahven</b><b class="o">Kylpyhuoneremontit</b><span class="n">Pyydä tarjous</span>'
-AHVEN = [
-    ('Ennen ja jälkeen', 'av av-etu', AHVEN_ALKU),
-    ('Työvaiheet', 'av av-tyo', '<b class="nm">Työvaiheet</b>' + pk('ahven-purku', 640, 426) + '<b class="o">Purku</b><span class="pv">2–3 päivää</span>'),
+# Remontti Sauman sivu osina, sama ilme, tekstit ja järjestys kuin demossa (demot/sauma.html): demosivu, puhelimen sivu ja tarjouksen rivit
+SAUMA_ALKU = '<span class="k ba">' + kuva('kortti/sauma-ennen', 960, 540, iso='ai/sauma-ennen') + kuva('kortti/sauma-jalkeen', 960, 540, c='uusi', iso='ai/sauma-jalkeen') + '</span><i class="kahva"></i><span class="ej"><b>Ennen</b><b>Jälkeen</b></span><b class="nm">Sauma</b><b class="o">Kylpyhuoneremontit</b><span class="n">Pyydä tarjous</span>'
+SAUMA = [
+    ('Ennen ja jälkeen', 'av av-etu', SAUMA_ALKU),
+    ('Työvaiheet', 'av av-tyo', '<b class="nm">Työvaiheet</b>' + pk('sauma-purku', 640, 426) + '<b class="o">Purku</b><span class="pv">2–3 päivää</span>'),
     ('Tarjouspyyntö', 'av av-tar', '<b class="o">Pyydä tarjous</b><span class="kk"><span>Kylpyhuoneen koko (m²)<i></i></span><span>Toivottu aloitus<i></i></span><span>Nykytila<i class="iso-k"></i></span></span><span class="n">Lähetä tarjouspyyntö</span>'),
 ]
-AHVEN_SIVU = '<div class="sivu">' + ''.join(sk(c, x) for _, c, x in AHVEN) + '</div>'
+SAUMA_SIVU = '<div class="sivu">' + ''.join(sk(c, x) for _, c, x in SAUMA) + '</div>'
 laite = lambda c, sis, nimi: f'<div class="laite {c}" data-paksu><div class="ruutu" data-demo-frame role="img" aria-label="{nimi}">{sis}</div></div>'
 
 
 def aikajana(otsikko):
     """Yhden otoksen aikajana (vain työprosessi). Esineet ovat vaiheiden kuvina; kohtaus.js siirtää ne yhteen tilaan. Ilman liikettä ne näkyvät vaiheiden vieressä."""
-    vanha = '<div class="av-vanha"><b class="t">Remontti Ahven</b><span class="a">Kylpyhuoneremontit</span><span class="l"><u>Etusivu</u><u>Palvelut</u><u>Kuvia</u><u>Linkit</u><u>Vieraskirja</u><u>Yhteystiedot</u></span><span class="s"><b>Tervetuloa kotisivuillemme!</b><span>Purku, vedeneristys, laatoitus ja kalusteet.</span><span>Toiminta-alue: Kaupunki ja lähikunnat</span><em>Parhaiten toimii 1024 x 768 -resoluutiolla.</em></span></div>'
-    levea = f'<div class="av av-lev">{AHVEN_ALKU}</div>'
-    rivit = ''.join(f'<li>{sk(c, x, "Remontti Ahvenen esimerkkisivu: " + n)}<span>{n}</span></li>' for n, c, x in AHVEN)
+    vanha = '<div class="av-vanha"><b class="t">Remontti Sauma</b><span class="a">Kylpyhuoneremontit</span><span class="l"><u>Etusivu</u><u>Palvelut</u><u>Kuvia</u><u>Linkit</u><u>Vieraskirja</u><u>Yhteystiedot</u></span><span class="s"><b>Tervetuloa kotisivuillemme!</b><span>Purku, vedeneristys, laatoitus ja kalusteet.</span><span>Toiminta-alue: Kaupunki ja lähikunnat</span><em>Parhaiten toimii 1024 x 768 -resoluutiolla.</em></span></div>'
+    levea = f'<div class="av av-lev">{SAUMA_ALKU}</div>'
+    rivit = ''.join(f'<li>{sk(c, x, "Remontti Sauman esimerkkisivu: " + n)}<span>{n}</span></li>' for n, c, x in SAUMA)
     esineet = [laite('levea-l vanha', vanha, 'Kuvitteellisen remonttiyrityksen vanha sivu: sininen yläpalkki, linkkilista ja pieni teksti'),
-               laite('tabu', AHVEN_SIVU, 'Samalle yritykselle tehty demo: kylpyhuone ennen ja jälkeen remontin, työvaiheet ja tarjouspyyntö'),
-               f'<div class="tarjous"><p class="otsake"><b>Tarjous</b><span>Remontti Ahven</span></p><ul>{rivit}</ul><strong>Kiinteä hinta, kirjallisena</strong></div>',
-               '<div class="ryhma">' + laite('levea-l', levea, 'Valmis sivu tietokoneella') + laite('puhelin', AHVEN_SIVU, 'Sama sivu puhelimella') + '</div>']
+               laite('tabu', SAUMA_SIVU, 'Samalle yritykselle tehty demo: kylpyhuone ennen ja jälkeen remontin, työvaiheet ja tarjouspyyntö'),
+               f'<div class="tarjous"><p class="otsake"><b>Tarjous</b><span>Remontti Sauma</span></p><ul>{rivit}</ul><strong>Kiinteä hinta, kirjallisena</strong></div>',
+               '<div class="ryhma">' + laite('levea-l', levea, 'Valmis sivu tietokoneella') + laite('puhelin', SAUMA_SIVU, 'Sama sivu puhelimella') + '</div>']
     return f'''<section class="aika" id="vaiheet" aria-label="{otsikko}">
   <div class="otos lava">
     <div class="esineet"></div>
@@ -161,8 +161,8 @@ page('index.html', 'Kaurivo – verkkosivut ravintoloille, kampaamoille ja remon
     <figcaption>{LABEL}</figcaption>
   </figure>
   <figure>
-    <span class="pari">{kuva("kortti/ahven-ennen", 960, 540, "Kylpyhuone ennen remonttia: vanhat laatat ja kaluste.")}{kuva("kortti/ahven-jalkeen", 960, 540, "Sama kylpyhuone remontin jälkeen.", "uusi")}</span>
-    <a class="go" href="{DEMO}ahven.html#tarjous">Kokeile tarjouspyyntöä</a>
+    <span class="pari">{kuva("kortti/sauma-ennen", 960, 540, "Kylpyhuone ennen remonttia: vanhat laatat ja kaluste.")}{kuva("kortti/sauma-jalkeen", 960, 540, "Sama kylpyhuone remontin jälkeen.", "uusi")}</span>
+    <a class="go" href="{DEMO}sauma.html#tarjous">Kokeile tarjouspyyntöä</a>
     <figcaption>{LABEL}</figcaption>
   </figure>
 </section>
@@ -254,7 +254,7 @@ page('prosessi.html', 'Työprosessi – Kaurivo', 'Demo ensin, päätös sitten.
       <div><dt>Verkkotunnus</dt><dd>Omissa nimissäsi. Kulut näet <a href="hinnat.html#ehdot">hintasivulta</a>.</dd></div>
     </dl>
     <figure><div class="laite tabu" data-paksu><div class="ruutu" data-demo-frame role="img" aria-label="Tabletti, jonka näytölle kuva, tekstit, yhteystiedot ja verkkotunnus kokoontuvat valmiiksi sivuksi"><div class="av av-koo">
-      <span class="pala p1">{pk("ahven-laatat", 640, 640)}</span><span class="pala p2"><b>Laatoitus</b><span>4–6 päivää</span></span><span class="pala p3"><b>Pyydä tarjous</b><span>Kaupunki ja lähikunnat</span></span><span class="pala p4">yritys.fi</span>
+      <span class="pala p1">{pk("sauma-laatat", 640, 640)}</span><span class="pala p2"><b>Laatoitus</b><span>4–6 päivää</span></span><span class="pala p3"><b>Pyydä tarjous</b><span>Kaupunki ja lähikunnat</span></span><span class="pala p4">yritys.fi</span>
     </div></div></div><figcaption>{LABEL}</figcaption></figure>
   </div>
 </section>

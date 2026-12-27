@@ -2,7 +2,7 @@
 // Demon sisältö on sen omaa; Kaurivon ilmoituspalkki poistetaan (merkintä on kuvan alla) ja päivämäärät jätetään pois, jotta kuva ei vanhene.
 const { chromium } = require('playwright'), { execFileSync } = require('child_process'), fs = require('fs'), path = require('path');
 // p = asento (hero-liikkeen kohta); alhaalla = kaappaus vierityksen loppupäässä, koska loppuasennossa näyttö on vieritetty loppuun
-const KUVAT = [{ nimi: 'kuura', osio: '#varaus', p: .36 }, { nimi: 'ahven', osio: null, p: 1, alhaalla: true }, { nimi: 'poyta' }];
+const KUVAT = [{ nimi: 'kuura', osio: '#varaus', p: .36 }, { nimi: 'sauma', osio: null, p: 1, alhaalla: true }, { nimi: 'poyta' }];
 (async () => {
   const tmp = process.argv[2], juuri = path.join(__dirname, '..'), b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   await Promise.all(KUVAT.filter(k => !process.argv[3] || k.nimi === process.argv[3]).map(async k => {

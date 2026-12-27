@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
 dist, ohjaukset, lahteet, vanhat = os.path.abspath(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4:]
-SIVUT = ['index.html', 'palvelut.html', 'prosessi.html', 'hinnat.html', 'yhteys.html', 'tietosuoja.html', '404.html', 'demot/kuura.html', 'demot/siru.html', 'demot/ahven.html', 'sitemap.xml', 'robots.txt']
+SIVUT = ['index.html', 'palvelut.html', 'prosessi.html', 'hinnat.html', 'yhteys.html', 'tietosuoja.html', '404.html', 'demot/kuura.html', 'demot/siru.html', 'demot/sauma.html', 'sitemap.xml', 'robots.txt']
 FONTIT = ['new-title-bold.woff2', 'satoshi-variable.woff2']
 SALLITTU = {'demo-review/index.html': (b'action="https://formsubmit.co/hello.kaurivo@gmail.com"', b'action="https://formsubmit.co/hello@kaurivo.com"')}  # ainoa ero vanhoihin tiedostoihin
 virheet = []
