@@ -333,9 +333,9 @@ Koossa 360×560 tulos on samansuuntainen. Siirtymän aikana HTML haetaan palveli
 
 **Matkalla löytyi ja korjattiin:** vähennetyllä liikkeellä puhelin peitti uudessa Julkaisu-kuvassa otsikon lopun (360 ja 390 px); tarjouksen rivinimi kävi tabletilla hetken paperin reunan yli.
 
-**Testattu:** WebKit 390×660 ja 360×560: päällekkäiset tekstit, hinnat ja tyhjät kohdat ruutu ruudulta hitaasti, nopeasti ja edestakaisin vierittäen, lisäksi videolta. 390, 360, 768 ja 1440 px: näkymät samat kuin ennen. Chromium, Firefox ja WebKit ilman sivuvirheitä, vähennetty liike ja ilman JavaScriptiä. Portit kuten 26.12.: `layout_rules` 0 (myös demot), `nav_menu`, `decor_shadow`, `demo_variety` ja axe 0, `details` 8, `composition` 24, `page_hierarchy` 104, `typography_hierarchy` 25. Ensilataus / sen jälkeen, kt: etusivu 98,7 / 383,0, Palvelut 99,5 / 355,2, Työprosessi 99,6 / 152,4, Hinnat 87,6 / 66,3.
+**Testattu:** WebKit 390×660 ja 360×560: päällekkäiset tekstit, hinnat ja tyhjät kohdat ruutu ruudulta hitaasti, nopeasti ja edestakaisin vierittäen, lisäksi videolta. Rakennus puhtaassa kloonissa ja sen omat testit (17 / 17). 390, 360, 768 ja 1440 px: näkymät samat kuin ennen. Chromium, Firefox ja WebKit ilman sivuvirheitä, vähennetty liike ja ilman JavaScriptiä. Portit kuten 26.12.: `layout_rules` 0 (myös demot), `nav_menu`, `decor_shadow`, `demo_variety` ja axe 0, `details` 8, `composition` 24, `page_hierarchy` 104, `typography_hierarchy` 25. Ensilataus / sen jälkeen, kt: etusivu 98,7 / 383,0, Palvelut 99,5 / 355,2, Työprosessi 99,6 / 152,4, Hinnat 87,6 / 66,3.
 
-**Ei testattu:** oikea iPhone, oikea Safari liikkuvine osoitepalkkeineen eikä Render. 3D laskettiin täällä ilman näytönohjainta, joten sen ajat ovat todellista pidempiä ja vain suhde on vertailukelpoinen.
+**Ei testattu:** oikea iPhone, oikea Safari liikkuvine osoitepalkkeineen eikä Render. Vanha tekstien päällekkäisyys toistui täällä vain himmeänä 1–3 ruudun ajan, joten kohta kannattaa katsoa iPhonella. 3D laskettiin täällä ilman näytönohjainta, joten sen ajat ovat todellista pidempiä ja vain suhde on vertailukelpoinen.
 
 **Jäi ennalleen:** Ahven-demossa painike osuu otsikon viimeiseen kirjaimeen 600–626 px:n levyisellä näytöllä (pieni tabletti).
 
