@@ -55,11 +55,11 @@ def kortti(yritys, nimi, kuvaus, luokka, sisalto):
 sk = lambda luokka, sisalto, nimi='': f'<div class="sk {luokka}" ' + (f'data-demo-frame role="img" aria-label="{nimi}"' if nimi else 'data-demo-frame') + f'>{sisalto}<i class="varjo"></i></div>'
 pk = lambda n, w, h, c='': f'<span class="k {c}">{kuva("kortti/" + n, w, h)}</span>'
 
-# Remontti Ahvenen sivu osina: samat osat ovat demosivu, puhelimen sivu ja tarjouksen rivit. Tekstit demot/ahven.html.
+# Remontti Ahvenen sivu osina, sama ilme, tekstit ja järjestys kuin demossa (demot/ahven.html): demosivu, puhelimen sivu ja tarjouksen rivit
+AHVEN_ALKU = '<span class="k ba">' + kuva('kortti/ahven-ennen', 960, 540, iso='ai/ahven-ennen') + kuva('kortti/ahven-jalkeen', 960, 540, c='uusi', iso='ai/ahven-jalkeen') + '</span><i class="kahva"></i><span class="ej"><b>Ennen</b><b>Jälkeen</b></span><b class="nm">Ahven</b><b class="o">Kylpyhuoneremontit</b><span class="n">Pyydä tarjous</span>'
 AHVEN = [
-    ('Etusivu', 'av av-etu', pk('ahven-jalkeen', 960, 540, 'iso') + '<b class="nm">Ahven</b><b class="o">Kylpyhuone\u00adremontit</b><span class="n">Pyydä tarjous</span>'),
-    ('Työvaiheet', 'av av-tyo', '<b class="o">Työvaiheet</b><span class="vv">' + ''.join(f'<span><b>{a}</b><i>{b}</i><span>{c}</span></span>' for a, b, c in [('Purku', '2–3 päivää', 'Vanhat pinnat puretaan ja jätteet viedään pois.'), ('Vedeneristys', '2 päivää', 'Lattia ja seinät eristetään, ja niiden annetaan kuivua.'), ('Laatoitus', '4–6 päivää', 'Lattia ja seinät laatoitetaan ja saumataan.'), ('Kalusteet', '1–2 päivää', 'Kalusteet ja hanat asennetaan, ja tila siivotaan.')]) + '</span>'),
-    ('Työnäyte', 'av av-nay', '<b class="o">Työnäyte</b>' + pk('ahven-purku', 640, 426, 'k1') + pk('ahven-vedeneristys', 400, 500, 'k2') + pk('ahven-laatat', 640, 640, 'k3')),
+    ('Ennen ja jälkeen', 'av av-etu', AHVEN_ALKU),
+    ('Työvaiheet', 'av av-tyo', '<b class="nm">Työvaiheet</b>' + pk('ahven-purku', 640, 426) + '<b class="o">Purku</b><span class="pv">2–3 päivää</span>'),
     ('Tarjouspyyntö', 'av av-tar', '<b class="o">Pyydä tarjous</b><span class="kk"><span>Kylpyhuoneen koko (m²)<i></i></span><span>Toivottu aloitus<i></i></span><span>Nykytila<i class="iso-k"></i></span></span><span class="n">Lähetä tarjouspyyntö</span>'),
 ]
 AHVEN_SIVU = '<div class="sivu">' + ''.join(sk(c, x) for _, c, x in AHVEN) + '</div>'
@@ -69,10 +69,10 @@ laite = lambda c, sis, nimi: f'<div class="laite {c}" data-paksu><div class="ruu
 def aikajana(otsikko):
     """Yhden otoksen aikajana (vain työprosessi). Esineet ovat vaiheiden kuvina; kohtaus.js siirtää ne yhteen tilaan. Ilman liikettä ne näkyvät vaiheiden vieressä."""
     vanha = '<div class="av-vanha"><b class="t">Remontti Ahven</b><span class="a">Kylpyhuoneremontit</span><span class="l"><u>Etusivu</u><u>Palvelut</u><u>Kuvia</u><u>Linkit</u><u>Vieraskirja</u><u>Yhteystiedot</u></span><span class="s"><b>Tervetuloa kotisivuillemme!</b><span>Purku, vedeneristys, laatoitus ja kalusteet.</span><span>Toiminta-alue: Kaupunki ja lähikunnat</span><em>Parhaiten toimii 1024 x 768 -resoluutiolla.</em></span></div>'
-    levea = '<div class="av av-lev">' + pk('ahven-jalkeen', 960, 540) + '<span class="yla"><b>Ahven</b><span>Työvaiheet</span><span>Työnäyte</span><span>Tarjous</span></span><b class="o">Kylpyhuone\u00adremontit</b><span class="n">Pyydä tarjous</span></div>'
+    levea = f'<div class="av av-lev">{AHVEN_ALKU}</div>'
     rivit = ''.join(f'<li>{sk(c, x, "Remontti Ahvenen esimerkkisivu: " + n)}<span>{n}</span></li>' for n, c, x in AHVEN)
     esineet = [laite('levea-l vanha', vanha, 'Kuvitteellisen remonttiyrityksen vanha sivu: sininen yläpalkki, linkkilista ja pieni teksti'),
-               laite('tabu', AHVEN_SIVU, 'Samalle yritykselle tehty demo: kylpyhuoneen kuva, nimi ja tarjouspyyntö'),
+               laite('tabu', AHVEN_SIVU, 'Samalle yritykselle tehty demo: kylpyhuone ennen ja jälkeen remontin, työvaiheet ja tarjouspyyntö'),
                f'<div class="tarjous"><p class="otsake"><b>Tarjous</b><span>Remontti Ahven</span></p><ul>{rivit}</ul><strong>Kiinteä hinta, kirjallisena</strong></div>',
                '<div class="ryhma">' + laite('levea-l', levea, 'Valmis sivu tietokoneella') + laite('puhelin', AHVEN_SIVU, 'Sama sivu puhelimella') + '</div>']
     return f'''<section class="aika" id="vaiheet" aria-label="{otsikko}">
@@ -251,7 +251,7 @@ page('prosessi.html', 'Työprosessi – Kaurivo', 'Demo ensin, päätös sitten.
       <div><dt>Verkkotunnus</dt><dd>Omissa nimissäsi. Kulut näet <a href="hinnat.html#ehdot">hintasivulta</a>.</dd></div>
     </dl>
     <figure><div class="laite tabu" data-paksu><div class="ruutu" data-demo-frame role="img" aria-label="Tabletti, jonka näytölle kuva, tekstit, yhteystiedot ja verkkotunnus kokoontuvat valmiiksi sivuksi"><div class="av av-koo">
-      <span class="pala p1">{pk("ahven-laatat", 640, 640)}</span><span class="pala p2"><b>Laatoitus</b><span>Lattia ja seinät laatoitetaan ja saumataan.</span></span><span class="pala p3"><b>Pyydä tarjous</b><span>Kaupunki ja lähikunnat</span></span><span class="pala p4">yritys.fi</span>
+      <span class="pala p1">{pk("ahven-laatat", 640, 640)}</span><span class="pala p2"><b>Laatoitus</b><span>4–6 päivää</span></span><span class="pala p3"><b>Pyydä tarjous</b><span>Kaupunki ja lähikunnat</span></span><span class="pala p4">yritys.fi</span>
     </div></div></div><figcaption>{LABEL}</figcaption></figure>
   </div>
 </section>

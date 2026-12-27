@@ -93,7 +93,7 @@
     selitteet.forEach((e, i) => e.classList.toggle('nyt', i === nyt));
   }
 
-  // Aikajana: vaiheiden esineet ovat peräkkäin syvyydessä, ja kamera kulkee niiden luo. Ohitettu esine jää oikealta kameran taakse, seuraava odottaa hämärässä edessä.
+  // Aikajana: vaiheiden esineet ovat peräkkäin syvyydessä, ja kamera kulkee niiden luo. Ohitettu esine jää oikealta kameran taakse himmenemättä, ja seuraava on jo näkyvissä sen takana: näkymä ei ole missään kohdassa tyhjä.
   const o = otos && { esineet: $$('.vaihe figure', otos).map(f => f.firstElementChild), vaiheet: $$('.vaihe', otos), rata: $('.rata i', otos), nimet: $$('.rata span', otos) }, seinat = $$('.seina'); let E;
   if (o) $('.esineet', otos).append(...o.esineet);
   // Tasanteet: [alku, loppu] vierityksessä. Demon sivu vierii toisella, tarjous kootaan kolmannella ja julkaistu sivu vierii neljännellä.
@@ -105,24 +105,23 @@
     koko(vanha, w, .62); koko(demo, tw); ryhma.style.width = rw + 'px'; ryhma.style.height = kokoR + 'px';
     const lev = $('.levea-l', ryhma), puh = $('.puhelin', ryhma), llw = kapea ? rw : rw * .92; koko(lev, llw, .62); lev.style.transform = `translate3d(0,${kapea ? 0 : (kokoR - llw * .62) / 2}px,0)`;
     koko(puh, lw * (kapea ? .8 : 1), 2.05); puh.style.setProperty('--w', lw * 1.1 + 'px'); puh.style.transform = `translate3d(${rw - lw * (kapea ? .8 : 1) - (kapea ? rw * .03 : 0)}px,${kapea ? kokoR * .2 : 0}px,60px)`;
-    // Tarjous: yksi asiakirja, jossa on otsake, neljä riviä ja hinta.
-    const reuna = kapea ? 20 : 30, otsake = Math.min(kapea ? 52 : 72, th * .2), lev2 = tb - 2 * reuna, lista = th - otsake - reuna * .7, rivi = lista * .19, iso = Math.min(lista / 1.42, lev2); tarjous.style.width = tb + 'px'; tarjous.style.height = th + 'px'; tarjous.style.setProperty('--r', reuna + 'px'); tarjous.style.fontSize = Math.min(20, tb / 16) + 'px'; tarjous.firstElementChild.style.height = otsake + 'px'; E.t = { rivi, lista, lev2, iso, otsake, reuna };
-    E.hinta.style.fontSize = Math.min(lev2 / 6.8, 64) + 'px'; E.hinta.style.top = otsake + rivi * 4 + (th - otsake - rivi * 4) / 2 + 'px';
-    E.osat.forEach(li => { li.firstElementChild.style.width = iso + 'px'; li.style.fontSize = Math.min(kapea ? 20 : 25, rivi * .55, tb / 12) + 'px'; });
+    // Tarjous: yksi asiakirja, jossa on otsake, rivi jokaiselle demon osalle ja hinta.
+    const reuna = kapea ? 20 : 30, otsake = Math.min(kapea ? 52 : 72, th * .2), lev2 = tb - 2 * reuna, lista = th - otsake - reuna * .7, maara = o.esineet[2].querySelectorAll('li').length, rivi = Math.min(lista * .76 / maara, tb * .42), iso = Math.min(lista / 1.42, lev2); tarjous.style.width = tb + 'px'; tarjous.style.height = th + 'px'; tarjous.style.setProperty('--r', reuna + 'px'); tarjous.style.fontSize = Math.min(20, tb / 16) + 'px'; tarjous.firstElementChild.style.height = otsake + 'px'; E.t = { rivi, lista, lev2, iso, otsake, reuna, vali: .76 / maara };
+    E.hinta.style.fontSize = Math.min(lev2 / 6.8, 64) + 'px'; E.hinta.style.top = (otsake + rivi * maara + th) / 2 + 'px';
+    E.osat.forEach(li => { li.firstElementChild.style.width = iso + 'px'; li.style.fontSize = Math.min(kapea ? 20 : 25, rivi * .55, (lev2 - rivi * .62 - 20) / 7.4) + 'px'; /* pisin nimi mahtuu kuvan viereen */ });
   }
   function piirraOtos(p) {
     const x = kohta(p), nyt = Math.min(3, Math.round(x));
     o.esineet.forEach((e, i) => {
-      const r = i - x, [w, h] = E.koot[i], ohi = Math.max(0, -r), s = 1 / (1 + 1.25 * Math.max(i === 2 ? Math.max(r, 0) : r, -.62)), tulo = i === 2 ? [.45, .54] : i === 3 ? [.36, .5] : [.5, .74], lahto = i === 1 ? [.22, .4] : i === 2 ? [.34, .5] : [.24, .44], nakyy = r > 0 ? 1 - va(r, ...tulo) : 1 - va(ohi, ...lahto); // asiakirja ei ole koskaan ruudulla yhtä aikaa toisen esineen kanssa
-      if (nakyy < .01) { e.style.visibility = 'hidden'; return; } e.style.visibility = 'visible';
-      const dx = r > 0 ? (1 - s) * E.w * (kapea ? .3 : .84) : (s - 1) * w * 1.5, dy = r > 0 ? -(1 - s) * h * (kapea ? .3 : .5) : (s - 1) * h * .56, kulma = i === 2 ? -5 : -13;
-      e.style.transform = `translate3d(${E.X - w / 2 + dx}px,${E.Y - h / 2 + dy}px,0) scale(${s}) rotateY(${kulma - 10 * Math.min(1, Math.max(r, 0)) - (i === 2 ? 0 : 20 * ohi)}deg) rotateX(${i === 2 ? 0 : 3}deg)`;
-      e.style.opacity = nakyy; e.style.zIndex = 9 - i; e.style.filter = r > .01 ? `brightness(${mix(1, .16, va(r, 0, .9))})` : 'none';
+      const r = i - x, [w, h] = E.koot[i], ohi = Math.max(0, -r), s = 1 / (1 + 1.25 * Math.max(r, -.62)), dx = r > 0 ? (1 - s) * E.w * (kapea ? .3 : .84) : (s - 1) * w * 1.5, dy = r > 0 ? -(1 - s) * h * (kapea ? .3 : .5) : (s - 1) * h * .56;
+      if (r > .8 || E.X + dx - s * w / 2 > W * 1.1) { e.style.visibility = 'hidden'; return; } e.style.visibility = 'visible';
+      e.style.transform = `translate3d(${E.X - w / 2 + dx}px,${E.Y - h / 2 + dy}px,0) scale(${s}) rotateY(${(i === 2 ? -5 : -13) - 10 * Math.max(r, 0) - 20 * ohi}deg) rotateX(${i === 2 ? 0 : 3}deg)`;
+      e.style.opacity = 1 - va(r, .6, .8); e.style.zIndex = 9 - i; e.style.filter = r > .01 ? `brightness(${mix(1, .16, va(r, .3, 1))})` : 'none';
     });
     const vieri = (sivu, t) => { sivu.style.transform = `translateY(${-t * (sivu.offsetHeight - sivu.parentNode.clientHeight)}px)`; }, tasa = t => mix(t, va(t, 0, 1), .5);
-    vieri(E.demo, tasa(sisalla(p, 1)) * .27); vieri(E.puh, tasa(c1(sisalla(p, 3) * 1.12 - .06)));
+    vieri(E.demo, tasa(sisalla(p, 1)) * .5); vieri(E.puh, tasa(c1(sisalla(p, 3) * 1.12 - .06)));
     // Sivut tulevat asiakirjaan yksi kerrallaan. Edellinen kutistuu riviksi, ja seuraava kasvaa vapautuvaan tilaan: korkeuksien summa on aina listan korkeus, joten mikään ei mene päällekkäin.
-    const t = sisalla(p, 2), { rivi, lista, lev2, iso, otsake, reuna } = E.t, vaihe = i => va(t, .06 + i * .19, .22 + i * .19); let y = otsake;
+    const t = sisalla(p, 2), { rivi, lista, lev2, iso, otsake, reuna, vali } = E.t, vaihe = i => va(t, .06 + i * vali, .06 + (i + .84) * vali); let y = otsake;
     E.osat.forEach((li, i) => {
       const tuli = i ? vaihe(i - 1) : 1, u = vaihe(i), h = mix(mix(0, lista - i * rivi, tuli), rivi, u), w = Math.min((h - rivi * .12) / 1.42, iso), k = Math.max(0, w / iso);
       li.style.visibility = tuli < .04 ? 'hidden' : 'inherit'; li.style.opacity = c1(tuli * 4); li.style.transform = `translate(${reuna + mix((lev2 - w) / 2, 0, u)}px,${y}px)`;
