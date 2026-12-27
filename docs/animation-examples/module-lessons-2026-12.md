@@ -35,7 +35,7 @@ Enintään **yksi** pinned-kohtaus per sivu. Kaksi peräkkäistä sticky-osiota 
 - Kohdistus kuvan reunaan (esim. y = 0.8): kamera puristuu reunaan ja ruutuun jää maata/taivasta. Valitse kohteet, jotka eivät ole aivan reunassa, tai hyväksy rajaus.
 - Pitkä merkkiteksti mobiilissa leikkautui kummaltakin puolelta → ratkaistu "above"-sijoituksella, mutta pidä merkit lyhyinä (≤ 30 merkkiä).
 - Reduced-motion-tilassa kapealla näytöllä merkkien tekstit menivät päällekkäin → staattisessa mobiilinäkymässä näytetään vain pisteet; kuvatekstit kertovat saman.
-- "Havainnekuva"-merkintä vain ensimmäisessä kuvatekstissä katosi vierittäessä → oma `.k-pin__note`, näkyy koko kohtauksen ajan.
+- "Havainnekuva"-merkintä vain ensimmäisessä kuvatekstissä katosi vierittäessä → oma `.k-pin__note`, näkyy koko kohtauksen ajan. (Korvattu 27.12.2026: ei merkintää kohtaukseen, yksi maininta sivun lopussa, kaurivo-build 1d.)
 
 **Milloin käyttää**: kuntokartoitus, valmiin työn yksityiskohdat (liitokset, listat, pinnat), yksi iso työmaakuva, tuote jossa on 2–4 eroa.
 **Milloin EI**: kuva alle ~1600 px tai pehmeä; kohtia vain 1 (käytä tavallista kuvaa); kuvassa ihmisiä kasvot näkyvissä (zoomaus tuntuu tungettelevalta); sivulla jo toinen pinned-kohtaus; asiakas haluaa rauhallisen sivun.

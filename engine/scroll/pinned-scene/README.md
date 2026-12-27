@@ -16,7 +16,6 @@ Käytä, kun yhdessä hyvässä kuvassa on 2–4 kohtaa, jotka kannattaa näytt�
 <section class="k-pin" data-k-pin style="--k-aspect:1.6" aria-label="OSION AIHE">
   <div class="k-pin__stage">
     <div class="k-pin__media"><img src="KUVA" width="LEVEYS" height="KORKEUS" alt="KUVAUS"></div>
-    <p class="k-pin__note">Havainnekuva</p>            <!-- pakollinen, jos kuva ei ole yrityksen oma -->
     <div class="k-pin__marks">
       <p class="k-pin__mark" data-k-at="0.18,0.4" data-k-x="0.33" data-k-y="0.76"><span>LYHYT MERKKI</span></p>
     </div>

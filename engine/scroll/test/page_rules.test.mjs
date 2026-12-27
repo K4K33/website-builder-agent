@@ -168,7 +168,10 @@ for (const [w, opts] of Object.entries(sizes)) {
       // AI-generated pictures ([data-ai]) must say they are illustrations: in their alt or in their figure/caption group
       // the label must be visible text next to the picture (figure / [data-ai-group] / two levels up), not only alt (owner 6.12.)
       const shownText = el => !!el && el.getBoundingClientRect().height > 0 && getComputedStyle(el).visibility !== 'hidden';
-      const aiUnlabelled = [...view.querySelectorAll('img[data-ai]')].filter(i => { if (i.getBoundingClientRect().width < 40) return false;
+      // 27.12. (omistaja): kuvien viereen ei toisteta merkintää; sen korvaa yksi luettava maininta, joka on sivun viimeinen näkyvä teksti
+      let aiLast; for (const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); tw.nextNode();) { const n = tw.currentNode; if (n.data.trim() && !n.parentElement.closest('script, style, noscript') && shownText(n.parentElement)) aiLast = n; }
+      const aiMention = !!aiLast && /havainnekuv/i.test(aiLast.data) && parseFloat(getComputedStyle(aiLast.parentElement).fontSize) >= 16;
+      const aiUnlabelled = aiMention ? [] : [...view.querySelectorAll('img[data-ai]')].filter(i => { if (i.getBoundingClientRect().width < 40) return false;
         const box = i.closest('figure, [data-ai-group]') || i.parentElement?.parentElement || i.parentElement;
         return ![...box.querySelectorAll('*')].some(e => e !== i && shownText(e) && [...e.childNodes].some(n => n.nodeType === 3 && /havainnekuva/i.test(n.textContent))); }).map(i => (i.currentSrc || i.src).split('/').pop());
       // CSS brace balance per stylesheet: one stray '}' silently drops every rule after it (v10 intro bug)
@@ -184,7 +187,7 @@ for (const [w, opts] of Object.entries(sizes)) {
     vw.cssBad.push(...await page.evaluate(async () => { const out = []; for (const l of document.querySelectorAll('link[rel=stylesheet]')) { if (new URL(l.href).host !== location.host) continue;
       const c = (await (await fetch(l.href)).text()).replace(/\/\*[\s\S]*?\*\//g, '').replace(/"[^"]*"|'[^']*'/g, ''); let d = 0; for (const ch of c) { if (ch === '{') d++; else if (ch === '}' && --d < 0) break; } if (d !== 0) out.push(l.getAttribute('href') + (d < 0 ? ' extra }' : ' unclosed {')); } return out; }));
     check(vw.cssBad.length === 0, `${tag} stylesheets have balanced braces${vw.cssBad.length ? ' - ' + vw.cssBad.join(' | ') : ''}`);
-    check(vw.aiUnlabelled.length === 0, `${tag} AI pictures ([data-ai]) carry a visible havainnekuva label (not only alt)${vw.aiUnlabelled.length ? ' - ' + vw.aiUnlabelled.join(' | ') : ''}`);
+    check(vw.aiUnlabelled.length === 0, `${tag} AI pictures ([data-ai]) are marked: one readable havainnekuva mention as the last text of the page, or a visible label by the picture (not only alt)${vw.aiUnlabelled.length ? ' - ' + vw.aiUnlabelled.join(' | ') : ''}`);
     check(vw.needless.length === 0, `${tag} form/FAQ/price-list sections record why the business needs them (data-need, >= 20 chars)${vw.needless.length ? ' - ' + vw.needless.join(' | ') : ''}`);
     check(vw.shotCrop.length === 0, `${tag} page screenshots are not cropped sideways (object-fit:cover vs height attribute)${vw.shotCrop.length ? ' - ' + vw.shotCrop.join(' | ') : ''}`);
     check(vw.dupPics.length === 0, `${tag} no picture shown twice on the page${vw.dupPics.length ? ' - ' + vw.dupPics.join(' | ') : ''}`);

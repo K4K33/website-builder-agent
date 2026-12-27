@@ -17,7 +17,6 @@ Ei häivytystä eikä kuvan vaihtoa. Käyttää pinned-scene-moottoria (lataa se
   <a class="k-pin__skip" href="#SEURAAVA_OSIO">Ohita animaatio</a>
   <div class="k-pin__stage">
     <figure class="k-reveal__figure">
-      <p class="k-pin__note">Havainnekuva</p>        <!-- vain jos kuvat eivät ole yrityksen omia -->
       <div class="k-reveal__shot k-reveal__before" data-label="Ennen"><img src="ENNEN" width="W" height="H" alt="Ennen: …"></div>
       <div class="k-reveal__shot k-reveal__layer" data-label="VÄLIVAIHE"><img src="VÄLIVAIHE" width="W" height="H" alt="…"></div> <!-- valinnainen -->
       <div class="k-reveal__shot k-reveal__layer" data-label="Valmis"><img src="JÄLKEEN" width="W" height="H" alt="Valmis: …"></div>

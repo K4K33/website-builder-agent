@@ -68,12 +68,12 @@
  },
  "S01": {
   "name": "laite-esittely",
-  "what": "Oikea sivu selain- ja puhelinkehyksessä porrastettuna; kuvakaappaus Playwrightilla, näkyvä havainnekuvamerkintä.",
+  "what": "Oikea sivu selain- ja puhelinkehyksessä porrastettuna; kuvakaappaus Playwrightilla, maininta esimerkeistä sivun lopussa.",
   "heroes": [
    "H8",
    "H11"
   ],
-  "good": "kehys ei peitä toista kehystä eikä tekstiä; havainnekuvamerkintä näkyy",
+  "good": "kehys ei peitä toista kehystä eikä tekstiä",
   "principle": "Näyttää lopputuloksen oikeana: katsoja näkee työn ennen kuin lukee siitä.",
   "moods": [
    "todistava",
@@ -88,7 +88,7 @@
  },
  "S02": {
   "name": "ennen ja jälkeen",
-  "what": "Saman yrityksen vanha ja uusi sivu rinnakkain tai vetäjällä (näppäimistö + kosketus). Keksitty vanha sivu merkitään havainnekuvaksi.",
+  "what": "Saman yrityksen vanha ja uusi sivu rinnakkain tai vetäjällä (näppäimistö + kosketus). Keksityn vanhan sivun kattaa sivun lopun maininta.",
   "heroes": [
    "H8",
    "H16"

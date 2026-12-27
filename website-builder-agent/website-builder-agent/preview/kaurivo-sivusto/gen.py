@@ -16,7 +16,7 @@ SANA = open('parts/sanamerkki.svg').read()
 K = '<svg viewBox="28 22 428 300" aria-hidden="true" focusable="false"><path d="M106 27H211V107L106 216Z"/><path class="br" d="M30 314L324 24L454 25Z"/><path d="M208 222L293 170L452 319H296Z"/></svg>'
 ENNAKKO = '<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>'  # Chrome hakee sivun jo, kun sormi koskee linkkiä; muut selaimet ohittavat
 SIVUT_CSS = '\n<link rel="stylesheet" href="sivut.css">'  # pienoissivujen tyylit, vain palvelut ja työprosessi
-LABEL = 'Havainnekuva, kuvitteellinen yritys'
+MAININTA = 'Esimerkkiyritykset ovat kuvitteellisia ja kuvat havainnekuvia.'  # kerran, sivun viimeisenä tekstinä (omistaja 27.12.2026); ei merkintöjä kuvien viereen
 DEMO = 'demot/'
 SEINA = '<div class="seina" aria-hidden="true"><i class="y1"></i><i class="y2"></i></div>'
 VAIHEET = [('Kartoitus', 'Luemme nykyisen sivusi ja selvitämme, mitä asiakkaasi etsivät.'), ('Demo', 'Teemme etusivustasi maksuttoman demon omista palveluistasi.'), ('Tarjous', 'Jos demo miellyttää, saat kiinteän kirjallisen tarjouksen.'), ('Julkaisu', 'Sivusto julkaistaan verkkotunnukseen, joka on omissa nimissäsi.')]
@@ -79,9 +79,8 @@ def aikajana(otsikko):
     return f'''<section class="aika" id="vaiheet" aria-label="{otsikko}">
   <div class="otos lava">
     <div class="esineet"></div>
-    <ol class="vaiheet">{''.join(f'<li class="vaihe{"" if i else " nyt"}"><div><h2>{n}</h2><p>{t}</p></div><figure>{k}<figcaption>{LABEL}</figcaption></figure></li>' for i, ((n, t), k) in enumerate(zip(VAIHEET, esineet)))}</ol>
+    <ol class="vaiheet">{''.join(f'<li class="vaihe{"" if i else " nyt"}"><div><h2>{n}</h2><p>{t}</p></div><figure>{k}</figure></li>' for i, ((n, t), k) in enumerate(zip(VAIHEET, esineet)))}</ol>
     <div class="rata" aria-hidden="true"><i></i>{''.join(f'<span>{n}</span>' for n, _ in VAIHEET)}</div>
-    <p class="merkinta">{LABEL}</p>
   </div>
 </section>'''
 
@@ -122,7 +121,8 @@ def page(fn, title, desc, main, cur=None, extra_head='', early_head='', scripts=
 </main>
 <footer class="foot">
   <nav aria-label="Alatunniste" id="alavalikko"><a href="index.html">Etusivu</a>{''.join(f'<a href="{h}">{t}</a>' for h, t in NAV)}<a href="tietosuoja.html">Tietosuoja</a></nav>
-  <p>Kaurivo on suomalainen itsenäinen verkkosivustudio. Sivujen esimerkkiyritykset ovat kuvitteellisia, ja niiden kuvat ovat havainnekuvia.</p>
+  <p>Kaurivo on suomalainen itsenäinen verkkosivustudio.</p>{f"""
+  <p>{MAININTA}</p>""" if '<img' in main else ''}
 </footer>
 {scripts}
 </body>
@@ -158,12 +158,10 @@ page('index.html', 'Kaurivo – verkkosivut ravintoloille, kampaamoille ja remon
   <figure>
     <span class="nakyma">{kuva("ai/kuura-sali", 1376, 768, "Kuvitteellisen ravintolan sali talvi-iltana: katetut pöydät ja palavat kynttilät.")}</span>
     <a class="go" href="{DEMO}kuura.html#varaus">Kokeile pöytävarausta</a>
-    <figcaption>{LABEL}</figcaption>
   </figure>
   <figure>
     <span class="pari">{kuva("kortti/sauma-ennen", 960, 540, "Kylpyhuone ennen remonttia: vanhat laatat ja kaluste.")}{kuva("kortti/sauma-jalkeen", 960, 540, "Sama kylpyhuone remontin jälkeen.", "uusi")}</span>
     <a class="go" href="{DEMO}sauma.html#tarjous">Kokeile tarjouspyyntöä</a>
-    <figcaption>{LABEL}</figcaption>
   </figure>
 </section>
 <section class="sec maksaa" id="hinta" aria-labelledby="h-hinta">
@@ -208,14 +206,13 @@ page('palvelut.html', 'Palvelut – Kaurivo', 'Kaurivo suunnittelee, kirjoittaa 
   </div>
   <figure class="kokeile">
     <div class="laite"><div class="ruutu"><iframe title="Ravintola Kuuran esimerkkisivu: ruokalista, sali ja pöytävaraus" data-src="''' + DEMO + '''kuura.html"></iframe><noscript><iframe title="Ravintola Kuuran esimerkkisivu" src="''' + DEMO + '''kuura.html"></iframe></noscript></div></div>
-    <figcaption><span class="ohje">Vieritä sivua ja kokeile pöytävarausta.</span>''' + LABEL + '''</figcaption>
+    <figcaption>Vieritä sivua ja kokeile pöytävarausta.</figcaption>
   </figure>''') + f'''
 <section class="sec" id="vertailu" aria-labelledby="h-vertailu">
   <h2 class="t2h rise" id="h-vertailu">Mikä näistä sopii sinulle?</h2>
   <div class="esittely">
   <div class="naytos lava">
     {''.join(f'<div class="paketti" id="{i}"><div class="selite"><h3>{n}</h3><p>{t}</p></div><ul class="kortit">{"".join(k)}</ul></div>' for i, n, t, k in PAKETIT)}
-    <p class="merkinta">{LABEL}</p>
   </div>
   </div>
   <ul class="palvelut">
@@ -255,7 +252,7 @@ page('prosessi.html', 'Työprosessi – Kaurivo', 'Demo ensin, päätös sitten.
     </dl>
     <figure><div class="laite tabu" data-paksu><div class="ruutu" data-demo-frame role="img" aria-label="Tabletti, jonka näytölle kuva, tekstit, yhteystiedot ja verkkotunnus kokoontuvat valmiiksi sivuksi"><div class="av av-koo">
       <span class="pala p1">{pk("sauma-laatat", 640, 640)}</span><span class="pala p2"><b>Laatoitus</b><span>4–6 päivää</span></span><span class="pala p3"><b>Pyydä tarjous</b><span>Kaupunki ja lähikunnat</span></span><span class="pala p4">yritys.fi</span>
-    </div></div></div><figcaption>{LABEL}</figcaption></figure>
+    </div></div></div></figure>
   </div>
 </section>
 ''' + faq([
@@ -290,7 +287,7 @@ page('hinnat.html', 'Hinnat – Kaurivo', 'Yrityssivu alkaen 990 € ja laajempi
 <section class="sec split" id="yksilollinen" aria-labelledby="h-yksilollinen">
   <div class="txt"><h2 class="t2h rise" id="h-yksilollinen">Lisätoiminnot sovitaan etukäteen.</h2>
   <p class="lead rise">Verkkokauppa, integraatiot ja animaatiot hinnoitellaan kirjallisesti ennen työn alkua.</p></div>
-  <figure class="kuva"><img data-src="img/kuura-ikkunapoyta.webp" width="1493" height="640" alt="Katettu pöytä kahdelle kuvitteellisessa ravintolassa"><noscript><style>.kuva [data-src]{{display:none}}</style><img src="img/kuura-ikkunapoyta.webp" width="1493" height="640" alt="Katettu pöytä kahdelle kuvitteellisessa ravintolassa"></noscript><figcaption>{LABEL}</figcaption></figure>
+  <figure class="kuva"><img data-src="img/kuura-ikkunapoyta.webp" width="1493" height="640" alt="Katettu pöytä kahdelle kuvitteellisessa ravintolassa"><noscript><style>.kuva [data-src]{{display:none}}</style><img src="img/kuura-ikkunapoyta.webp" width="1493" height="640" alt="Katettu pöytä kahdelle kuvitteellisessa ravintolassa"></noscript></figure>
 </section>
 <section class="sec need" id="ehdot" aria-labelledby="h-ehdot">
   <h2 class="t2h rise" id="h-ehdot">Hinnan ehdot.</h2>

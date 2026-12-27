@@ -1,10 +1,15 @@
 // Tablettikuvat demoista samasta 3D-näyttämöstä kuin hero: node tools/tabletit.js <väliaikaiskansio> [nimi]
-// Demon sisältö on sen omaa; Kaurivon ilmoituspalkki poistetaan (merkintä on kuvan alla) ja päivämäärät jätetään pois, jotta kuva ei vanhene.
+// Demon sisältö on sen omaa; paluulinkki Kaurivoon poistetaan ja päivämäärät jätetään pois, jotta kuva ei vanhene.
 const { chromium } = require('playwright'), { execFileSync } = require('child_process'), fs = require('fs'), path = require('path');
 // p = asento (hero-liikkeen kohta); alhaalla = kaappaus vierityksen loppupäässä, koska loppuasennossa näyttö on vieritetty loppuun
 const KUVAT = [{ nimi: 'kuura', osio: '#varaus', p: .36 }, { nimi: 'sauma', osio: null, p: 1, alhaalla: true }, { nimi: 'poyta' }];
 (async () => {
   const tmp = process.argv[2], juuri = path.join(__dirname, '..'), b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  if (!process.argv[3] || process.argv[3] === 'siru') { // kaikkien kohtausten näyttösivu (nayttamo.js, hero.html): Siru-demon alku ilman JavaScriptiä, jolloin aukiolo on kiinteä eikä "Tänään suljettu"
+    const s = await b.newPage({ viewport: { width: 480, height: 672 }, deviceScaleFactor: 1024 / 480, javaScriptEnabled: false }); await s.goto('http://localhost:8771/kaurivo-sivusto/demot/siru.html', { waitUntil: 'networkidle' });
+    await s.screenshot({ path: `${tmp}/siru-0.png`, fullPage: true, clip: { x: 0, y: 0, width: 480, height: 960 }, style: 'html{scrollbar-width:none}.fic{display:none}' }); await s.close();
+    execFileSync('python3', ['-c', `from PIL import Image; Image.open('${tmp}/siru-0.png').convert('RGB').resize((1024,2048),Image.LANCZOS).save('${juuri}/img/siru-0.webp',quality=82,method=6)`]); console.log('siru-0', fs.statSync(`${juuri}/img/siru-0.webp`).size);
+  }
   await Promise.all(KUVAT.filter(k => !process.argv[3] || k.nimi === process.argv[3]).map(async k => {
     if (k.nimi === 'poyta') { // etusivun alun pysäytyskuvat = 3D:n ensimmäinen ruutu näyttö pimeänä ja päällä. Tulostetut luvut kuuluvat tiedostoon site.css (.poyta, .sivulla) ja parts/hero.html.
       const W = 1800, H = 1700, w = 420, r = { x: 924, y: 336, w, h: 900 };

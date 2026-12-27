@@ -51,14 +51,12 @@ h1,h2,h3,.nm{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-heig
 .hd:focus-visible i{outline:4px solid #fff;outline-offset:4px}
 .alla{grid-row:3;padding-bottom:20px;display:grid;gap:18px}
 .nm{font-size:clamp(28px,3vw,44px)}h1{font-size:min(12.1vw,24svh);letter-spacing:-.01em;margin-top:4px}
-.merkki{font-size:18px;line-height:1.3}.alla .merkki{text-align:center}
 
 /* Työvaiheet: yksi kuva, joka vaihtuu vinolla pyyhkäisyllä. Ilman liikettä kuvat nimineen allekkain. */
 #tyo{padding:clamp(72px,9vw,140px) var(--reuna)}
 #tyo h2{font-size:clamp(32px,3.2vw,48px)}
 #tyo ol{list-style:none;display:grid;gap:clamp(56px,7vw,112px);margin-top:28px}
 #tyo img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:var(--kohta,50% 50%);border-radius:6px}
-#tyo .merkki{margin-top:10px}
 #tyo h3{font-size:min(18.4vw,120px);line-height:1;margin-top:18px}
 #tyo .t p{font-weight:600;font-size:clamp(26px,2.7vw,44px);line-height:1.3}
 @media(min-aspect-ratio:1/1){#tyo li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0 40px;align-items:center}#tyo li .t{order:-1}#tyo h3{font-size:min(7.8vw,25svh);margin-top:0}}
@@ -71,13 +69,11 @@ h1,h2,h3,.nm{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-heig
 .xp-js #tyo .t{grid-area:3/1;overflow:hidden;margin-top:14px}
 .xp-js #tyo .t div{transform:translateY(105%);transition:transform .55s cubic-bezier(.22,1,.36,1)}.xp-js #tyo .t.ohi div{transform:translateY(-105%)}.xp-js #tyo .t.nyt div{transform:none}
 .xp-js #tyo h3{margin:0}
-.xp-js #tyo .merkki{grid-area:4/1;margin-top:14px}.xp-js #tyo li+li .merkki{display:none}
 @media(min-aspect-ratio:1/1){
   .xp-js .lava{grid-template:minmax(0,1fr) auto auto minmax(0,1fr)/2fr 3fr;padding:0 0 0 var(--reuna)}
   .xp-js #tyo h2{grid-area:1/1;align-self:end;padding:0 0 10px}
   .xp-js #tyo .t{grid-area:2/1;margin:0 -12vw 0 0}
   .xp-js #tyo img{grid-area:1/2/5/3;--a:0%;--s:16%}
-  .xp-js #tyo .merkki{grid-area:4/1;align-self:end;margin:0 0 20px}
 }
 
 /* Tarjouspyyntö ja alatunniste samassa tilassa */
@@ -91,7 +87,7 @@ h1,h2,h3,.nm{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-heig
 footer{padding:0 var(--reuna) clamp(36px,4vw,56px);display:flex;flex-wrap:wrap;gap:12px 40px;align-items:baseline}footer .nm{font-size:clamp(40px,5vw,72px)}footer nav{display:flex;gap:8px 28px;flex-wrap:wrap}footer nav a{padding:3px 0}footer p{flex-basis:100%}
 .dn{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:#13202B;font:600 18px/1.3 Barlow,sans-serif;padding:14px 20px;border-radius:8px;z-index:50;max-width:calc(100% - 32px)}.dn[hidden]{display:none}
 @media(min-width:600px){
-  .alla{grid-template-columns:minmax(0,1fr) auto;align-items:end;padding-bottom:28px;gap:10px 40px}.alla .merkki{grid-column:1/-1;text-align:right}.alla .btn{justify-self:end}h1{font-size:min(9vw,200px,30svh)}
+  .alla{grid-template-columns:minmax(0,1fr) auto;align-items:end;padding-bottom:28px;gap:10px 40px}.alla .btn{justify-self:end}h1{font-size:min(9vw,200px,30svh)}
 }
 @media(min-width:801px){
   #tarjous{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px)}.fm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fm .wd{grid-column:1/-1}
@@ -108,7 +104,7 @@ footer{padding:0 var(--reuna) clamp(36px,4vw,56px);display:flex;flex-wrap:wrap;g
 <main id="sisalto">
 <section id="koti" data-hero="H4" data-hero-note="Katsoja paljastaa muutoksen itse: ennen ja jälkeen täyttää ruudun, nimi ja kehotus kuvan päällä">
 <div class="yla">
-<p class="fic">Esimerkkisivu: Remontti Sauma on kuvitteellinen yritys, ja kuvat ovat havainnekuvia. <a href="../index.html">Takaisin Kaurivoon</a></p>
+<p class="fic"><a href="../index.html">Takaisin Kaurivoon</a></p>
 <p class="nimet" aria-hidden="true"><b>Ennen</b><b>Jälkeen</b></p>
 </div>
 <div class="ba" data-demo-interaction="Vedä ennen ja jälkeen -kuvaa" data-depicts="muutos: sama kylpyhuone ennen remonttia ja sen jälkeen" data-relates="Sauman oma työ: sama kylpyhuone ennen ja jälkeen remontin" data-source="research:E13">
@@ -119,7 +115,6 @@ footer{padding:0 var(--reuna) clamp(36px,4vw,56px);display:flex;flex-wrap:wrap;g
 <div class="alla" data-source="research:19">
 <div><p class="nm">Sauma</p><h1>Kylpyhuoneremontit</h1></div>
 <a class="btn" href="#tarjous">Pyydä tarjous</a>
-<p class="merkki">Havainnekuva, kuvitteellinen yritys</p>
 </div>
 </section>
 
@@ -127,10 +122,10 @@ footer{padding:0 var(--reuna) clamp(36px,4vw,56px);display:flex;flex-wrap:wrap;g
 <div class="lava" data-depicts="eteneminen: kylpyhuone vaihe kerrallaan, purusta valmiiksi">
 <h2>Työvaiheet</h2>
 <ol>
-<li><figure><img src="../img/ai/sauma-purku-1040.webp" srcset="../img/ai/sauma-purku-1040.webp 1040w, ../img/ai/sauma-purku.webp 1248w" sizes="(min-aspect-ratio:1/1) 62vw, 100vw" width="1040" height="693" loading="lazy" style="--kohta:46% 60%" alt="Havainnekuva, kuvitteellinen yritys: purettu kylpyhuone" data-ai data-text-free data-relates="Sauman työvaihe purku"><figcaption class="merkki">Havainnekuva, kuvitteellinen yritys</figcaption></figure><div class="t"><div><h3>Purku</h3><p>2–3 päivää</p></div></div></li>
-<li><figure><img src="../img/ai/sauma-vedeneristys-800.webp" srcset="../img/ai/sauma-vedeneristys-800.webp 800w, ../img/ai/sauma-vedeneristys.webp 895w" sizes="(min-aspect-ratio:1/1) 62vw, 100vw" width="800" height="1001" loading="lazy" style="--kohta:50% 82%" alt="Havainnekuva, kuvitteellinen yritys: vedeneristetty lattia ja seinä" data-ai data-text-free data-relates="Sauman työvaihe vedeneristys"><figcaption class="merkki">Havainnekuva, kuvitteellinen yritys</figcaption></figure><div class="t"><div><h3>Vedeneristys</h3><p>2 päivää</p></div></div></li>
-<li><figure><img src="../img/ai/sauma-laatat.webp" width="1024" height="1024" loading="lazy" style="--kohta:50% 70%" alt="Havainnekuva, kuvitteellinen yritys: laatoitettu seinä" data-ai data-text-free data-relates="Sauman työvaihe laatoitus"><figcaption class="merkki">Havainnekuva, kuvitteellinen yritys</figcaption></figure><div class="t"><div><h3>Laatoitus</h3><p>4–6 päivää</p></div></div></li>
-<li><figure><img src="../img/ai/sauma-jalkeen.webp" width="1344" height="756" loading="lazy" style="--kohta:70% 50%" alt="Havainnekuva, kuvitteellinen yritys: valmis kylpyhuone" data-ai data-text-free data-relates="Sauman valmis kylpyhuone"><figcaption class="merkki">Havainnekuva, kuvitteellinen yritys</figcaption></figure><div class="t"><div><h3>Kalusteet</h3><p>1–2 päivää</p></div></div></li>
+<li><figure><img src="../img/ai/sauma-purku-1040.webp" srcset="../img/ai/sauma-purku-1040.webp 1040w, ../img/ai/sauma-purku.webp 1248w" sizes="(min-aspect-ratio:1/1) 62vw, 100vw" width="1040" height="693" loading="lazy" style="--kohta:46% 60%" alt="Havainnekuva, kuvitteellinen yritys: purettu kylpyhuone" data-ai data-text-free data-relates="Sauman työvaihe purku"></figure><div class="t"><div><h3>Purku</h3><p>2–3 päivää</p></div></div></li>
+<li><figure><img src="../img/ai/sauma-vedeneristys-800.webp" srcset="../img/ai/sauma-vedeneristys-800.webp 800w, ../img/ai/sauma-vedeneristys.webp 895w" sizes="(min-aspect-ratio:1/1) 62vw, 100vw" width="800" height="1001" loading="lazy" style="--kohta:50% 82%" alt="Havainnekuva, kuvitteellinen yritys: vedeneristetty lattia ja seinä" data-ai data-text-free data-relates="Sauman työvaihe vedeneristys"></figure><div class="t"><div><h3>Vedeneristys</h3><p>2 päivää</p></div></div></li>
+<li><figure><img src="../img/ai/sauma-laatat.webp" width="1024" height="1024" loading="lazy" style="--kohta:50% 70%" alt="Havainnekuva, kuvitteellinen yritys: laatoitettu seinä" data-ai data-text-free data-relates="Sauman työvaihe laatoitus"></figure><div class="t"><div><h3>Laatoitus</h3><p>4–6 päivää</p></div></div></li>
+<li><figure><img src="../img/ai/sauma-jalkeen.webp" width="1344" height="756" loading="lazy" style="--kohta:70% 50%" alt="Havainnekuva, kuvitteellinen yritys: valmis kylpyhuone" data-ai data-text-free data-relates="Sauman valmis kylpyhuone"></figure><div class="t"><div><h3>Kalusteet</h3><p>1–2 päivää</p></div></div></li>
 </ol>
 </div>
 </section>
@@ -147,7 +142,7 @@ footer{padding:0 var(--reuna) clamp(36px,4vw,56px);display:flex;flex-wrap:wrap;g
 </form>
 </section>
 </main>
-<footer><p class="nm">Sauma</p><nav aria-label="Sauma"><a href="#tyo">Työvaiheet</a><a href="#tarjous">Tarjous</a></nav><p>Kuvitteellinen yritys. Sivu on Kaurivon tekemä esimerkki.</p></footer>
+<footer><p class="nm">Sauma</p><nav aria-label="Sauma"><a href="#tyo">Työvaiheet</a><a href="#tarjous">Tarjous</a></nav><p>Sivu on Kaurivon tekemä esimerkki.<br>Esimerkkiyritykset ovat kuvitteellisia ja kuvat havainnekuvia.</p></footer>
 <p id="dn" class="dn" role="status" hidden>Esimerkkilomake: tässä esimerkkisivulla mitään ei lähetetä.</p>
 <script>
 (function(){

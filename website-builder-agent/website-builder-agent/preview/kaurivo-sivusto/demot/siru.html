@@ -31,7 +31,7 @@ h1,h2,h3,.ft b{font-family:"Familjen Grotesk",sans-serif;font-weight:600;line-he
 h1{font-size:clamp(56px,8vw,120px)}
 h2{font-size:clamp(40px,4.6vw,72px)}
 h3{font-size:clamp(24px,2vw,30px);line-height:1.1}
-.fic{font:500 18px/1.3 Karla,sans-serif;padding:14px max(clamp(20px,4vw,56px),calc(50% - 804px)) 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.fic a{font-weight:700}
+.fic{font:500 18px/1.3 Karla,sans-serif;padding:14px max(clamp(20px,4vw,56px),calc(50% - 804px)) 0;text-align:right}.fic a{font-weight:700}
 .w{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
 .btn{display:inline-block;background:var(--role-accent);color:var(--role-ink);font:700 20px/1 Karla,sans-serif;text-decoration:none;padding:18px 30px;border:0;border-radius:10px;cursor:pointer}
 section{padding:clamp(56px,7vw,120px) 0}
@@ -42,7 +42,6 @@ section{padding:clamp(56px,7vw,120px) 0}
 #koti h1{font-size:clamp(96px,27vw,190px);line-height:.84;letter-spacing:-.045em;position:relative;z-index:1}
 .mirror{width:100%;margin-top:14px}
 .mirror img{width:100%;height:clamp(240px,40svh,560px);object-fit:cover;object-position:74% 100%;border-radius:50% 50% 14px 14px / 42% 42% 14px 14px;border:6px solid #E8E1EA}
-.mirror figcaption{font-size:18px;line-height:1.3;padding-top:8px;color:var(--luumu)}
 #koti p#today{margin:14px 0 16px;font-size:clamp(20px,1.6vw,24px);line-height:1.3}
 @media(min-width:700px){#koti h1{font-size:min(16.4vw,34svh,290px);white-space:nowrap}.mirror{margin-top:-7vw}.mirror img{height:clamp(240px,100svh - 340px,96vw)}}
 @media(min-width:1000px){#koti .w{grid-template-columns:minmax(0,1fr) min(62vw,100vw - 460px) minmax(0,1fr);column-gap:clamp(20px,2.4vw,40px);align-items:end}#koti h1{grid-column:1/-1}.mirror{grid-column:2;grid-row:2;margin-top:calc(min(16.4vw,34svh,290px) * -.36)}.mirror img{height:calc(100svh - 150px - min(16.4vw,34svh,290px) * .48)}#koti p#today{grid-column:1;grid-row:2;justify-self:start;text-align:left;margin:0 0 40px;max-width:9em}#koti .btn{grid-column:3;grid-row:2;justify-self:end;margin-bottom:40px;white-space:nowrap}}
@@ -50,7 +49,7 @@ section{padding:clamp(56px,7vw,120px) 0}
 @media(min-width:700px) and (max-height:600px){#koti{text-align:left;padding:16px 0}#koti .w{grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:32px;justify-items:start}#koti h1{grid-column:1;grid-row:1;align-self:end;font-size:min(10vw,120px)}#koti .mirror{grid-column:2;grid-row:1/5;margin:0;text-align:center}#koti .mirror img{height:max(200px,calc(100svh - 130px))}#koti p#today{grid-column:1;grid-row:2;margin:14px 0 16px;max-width:none}#koti .btn{grid-column:1;grid-row:3;justify-self:start;margin:0}}
 
 /* palvelut: nimi, kesto ja hinta samalla rivillä; varauslinkki valitsee palvelun */
-.sv{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center;margin-top:clamp(28px,3vw,48px)}.sv img{border-radius:16px}.sv figcaption{font-size:18px;padding-top:8px;color:var(--luumu)}@media(max-width:760px){.sv{grid-template-columns:1fr}.sv figure{max-width:360px;order:-1}}
+.sv{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center;margin-top:clamp(28px,3vw,48px)}.sv img{border-radius:16px}@media(max-width:760px){.sv{grid-template-columns:1fr}.sv figure{max-width:360px;order:-1}}
 .svc{list-style:none;display:grid;gap:clamp(24px,2.6vw,40px)}
 .svc li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 32px;align-items:baseline}
 .svc .m{font-weight:700;color:var(--luumu);justify-self:end;text-align:right}.svc p{grid-column:1}.svc a{grid-column:2;grid-row:2;font-weight:700;justify-self:end}
@@ -89,7 +88,7 @@ address{font-style:normal;margin-top:16px;font-size:clamp(20px,1.6vw,24px)}
 .ft b{font-size:clamp(36px,4vw,56px);grid-row:span 2}.ft nav{display:flex;gap:8px 28px;flex-wrap:wrap}
 @media(max-width:600px){.ft .w{grid-template-columns:1fr}.ft b{grid-row:auto}}
 .dn{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--role-ink);color:#fff;font:600 18px/1.3 Karla;padding:14px 20px;border-radius:12px;z-index:50;max-width:calc(100% - 32px)}.dn[hidden]{display:none}
-p,figcaption,.sum,.fic span{text-wrap:balance}.ohita{position:absolute;left:-999px;top:8px;z-index:50;background:#fff;color:#111;padding:10px 14px}.ohita:focus{left:8px}.fic a:focus-visible{outline-color:currentColor}.fic a{display:inline-block;padding:3px 0;margin:-3px 0}
+p,figcaption,.sum{text-wrap:balance}.ohita{position:absolute;left:-999px;top:8px;z-index:50;background:#fff;color:#111;padding:10px 14px}.ohita:focus{left:8px}.fic a:focus-visible{outline-color:currentColor}.fic a{display:inline-block;padding:3px 0;margin:-3px 0}
 /* osoitin: jokainen painettava vastaa; valittu ja suljettu pysyvät ennallaan */
 .btn,.ch{transition:background-color .16s,color .16s,border-color .16s,transform .16s cubic-bezier(.2,0,0,1)}.btn:active,.ch:not(:disabled):active{transform:scale(.97)}
 @media(hover:hover) and (pointer:fine){.btn:hover{background:var(--luumu);color:#fff}a:not(.btn):hover{text-decoration-thickness:3px}.ch:not(:disabled):hover,label:hover .ch{border-color:var(--luumu)}label:hover :not(:checked)+.ch,.ch[aria-pressed=false]:not(:disabled):hover{background:#F1ECF2}}
@@ -97,14 +96,13 @@ p,figcaption,.sum,.fic span{text-wrap:balance}.ohita{position:absolute;left:-999
 </head>
 <body>
 <a class="ohita" href="#sisalto">Siirry sisältöön</a>
-<aside class="fic" aria-label="Esimerkkisivu"><span>Esimerkkisivu: Salonki Siru on kuvitteellinen yritys, ja kuvat ovat havainnekuvia.</span><a href="../index.html">Takaisin Kaurivoon</a></aside>
+<aside class="fic" aria-label="Esimerkkisivu"><a href="../index.html">Takaisin Kaurivoon</a></aside>
 <main id="sisalto">
 <section id="koti" data-hero="H5" data-hero-note="Kaari-ikkuna salonkiin: iso kuva pesupaikasta kaarikehyksessä, nimi koko leveydeltä kaaren yläreunan yli, aukiolo ja varaus kaaren sivuilla">
 <div class="w">
 <h1>Salonki Siru</h1>
 <figure class="mirror" data-xp="rise" data-depicts="kuva: salongin pesupaikka">
 <img src="../img/ai/siru-pesu.webp" width="1248" height="832" alt="Havainnekuva, kuvitteellinen yritys: salongin pesupaikka ja luumunvärinen tuoli" data-ai data-text-free data-relates="Sirun pesu ja hoitokäsittely">
-<figcaption>Havainnekuva, kuvitteellinen yritys</figcaption>
 </figure>
 <p id="today" data-source="research:E9">Auki ti–pe 10–18, la 9–15</p>
 <a class="btn" href="#ajanvaraus">Varaa aika</a>
@@ -119,7 +117,7 @@ p,figcaption,.sum,.fic span{text-wrap:balance}.ohita{position:absolute;left:-999
 <li data-xp="rise" style="--d:1"><h3>Värjäys</h3><span class="m">noin 2 h · 95 € esimerkkihinta</span><p data-source="research:E8b">Kestoväri tai raidat; sävy sovitaan ensin.</p><a href="#ajanvaraus" data-pick="varjays">Varaa tämä</a></li>
 <li data-xp="rise" style="--d:2"><h3>Hoitokäsittely</h3><span class="m">noin 30 min · 45 € esimerkkihinta</span><p data-source="research:E8b">Hiuspohjan ja hiusten hoito.</p><a href="#ajanvaraus" data-pick="hoito">Varaa tämä</a></li>
 </ul>
-<figure data-xp="rise" style="--d:1" data-depicts="kuva: asiakastuoli"><img src="../img/ai/siru-tuoli.webp" width="928" height="1152" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: salongin asiakastuoli" data-ai data-text-free data-relates="Sirun leikkauspiste"><figcaption>Havainnekuva, kuvitteellinen yritys</figcaption></figure></div>
+<figure data-xp="rise" style="--d:1" data-depicts="kuva: asiakastuoli"><img src="../img/ai/siru-tuoli.webp" width="928" height="1152" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: salongin asiakastuoli" data-ai data-text-free data-relates="Sirun leikkauspiste"></figure></div>
 </div>
 </section>
 
@@ -127,9 +125,9 @@ p,figcaption,.sum,.fic span{text-wrap:balance}.ohita{position:absolute;left:-999
 <div class="w">
 <h2 data-xp="rise" data-depicts="teksti: osion otsikko">Salongissa</h2>
 <div class="mood">
-<figure data-xp="rise" style="--d:0" data-depicts="kuva: värisävyt"><img src="../img/ai/siru-varit.webp" width="1248" height="832" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: värjäystarvikkeet ja sävymallit" data-ai data-text-free data-relates="Sirun värjäyspalvelu"><figcaption>Värjäys · havainnekuva, kuvitteellinen yritys</figcaption></figure>
-<figure data-xp="rise" style="--d:1" data-depicts="kuva: työpiste"><img src="../img/ai/siru-peili.webp" width="895" height="1120" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: salongin peili ja työpiste" data-ai data-text-free data-relates="Sirun työpiste, jossa leikkaus ja värjäys tehdään"><figcaption>Työpiste · havainnekuva, kuvitteellinen yritys</figcaption></figure>
-<figure data-xp="rise" style="--d:2" data-depicts="kuva: salongin tila"><img src="../img/ai/siru-tila.webp" width="1376" height="768" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: salongin tila" data-ai data-text-free data-relates="Sirun salonki, jonne asiakas tulee"><figcaption>Salonki · havainnekuva, kuvitteellinen yritys</figcaption></figure>
+<figure data-xp="rise" style="--d:0" data-depicts="kuva: värisävyt"><img src="../img/ai/siru-varit.webp" width="1248" height="832" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: värjäystarvikkeet ja sävymallit" data-ai data-text-free data-relates="Sirun värjäyspalvelu"><figcaption>Värjäys</figcaption></figure>
+<figure data-xp="rise" style="--d:1" data-depicts="kuva: työpiste"><img src="../img/ai/siru-peili.webp" width="895" height="1120" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: salongin peili ja työpiste" data-ai data-text-free data-relates="Sirun työpiste, jossa leikkaus ja värjäys tehdään"><figcaption>Työpiste</figcaption></figure>
+<figure data-xp="rise" style="--d:2" data-depicts="kuva: salongin tila"><img src="../img/ai/siru-tila.webp" width="1376" height="768" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: salongin tila" data-ai data-text-free data-relates="Sirun salonki, jonne asiakas tulee"><figcaption>Salonki</figcaption></figure>
 </div>
 </div>
 </section>
@@ -167,7 +165,7 @@ p,figcaption,.sum,.fic span{text-wrap:balance}.ohita{position:absolute;left:-999
 </section>
 </main>
 <footer class="ft">
-<div class="w"><b>Siru</b><nav aria-label="Siru"><a href="#palvelut">Palvelut</a><a href="#ajanvaraus">Varaa aika</a><a href="#aukiolo">Aukiolo</a></nav><p>Kuvitteellinen yritys. Sivu on Kaurivon tekemä esimerkki.</p></div>
+<div class="w"><b>Siru</b><nav aria-label="Siru"><a href="#palvelut">Palvelut</a><a href="#ajanvaraus">Varaa aika</a><a href="#aukiolo">Aukiolo</a></nav><p>Sivu on Kaurivon tekemä esimerkki.<br>Esimerkkiyritykset ovat kuvitteellisia ja kuvat havainnekuvia.</p></div>
 </footer>
 <p id="dn" class="dn" role="status" hidden>Esimerkkilomake: tässä esimerkkisivulla mitään ei lähetetä.</p>
 <script>

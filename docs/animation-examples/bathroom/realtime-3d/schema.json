@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "kaurivo/scroll/build3d",
   "title": "Procedural 3D build (module C) – a cutaway room renovated on scroll",
-  "description": "JSON inside <script type=\"application/json\" data-k-params> in a section[data-k-build3d]. Every value is optional; omitted values use DEFAULTS in build3d.js. Units: metres, colours as CSS hex. Illustration only – label it 'Havainnekuva'.",
+  "description": "JSON inside <script type=\"application/json\" data-k-params> in a section[data-k-build3d]. Every value is optional; omitted values use DEFAULTS in build3d.js. Units: metres, colours as CSS hex. Illustration only: the page ends with one visible mention (kaurivo-build 1d).",
   "type": "object",
   "properties": {
     "length": { "type": "string", "pattern": "^[0-9]+vh$", "default": "700vh", "description": "~100vh per stage." },

@@ -7,7 +7,7 @@ kalusteet → valot**. Kaikki määritellään parametreilla (huoneen mitat, laa
 kalusteet ja niiden paikat). Three.js r160 (MIT, `vendor/`). Käyttää pinned-scene-moottoria.
 
 **Vain kun toimiala sopii** (kylpyhuone- ja märkätilaremontit, laatoitus, saneeraus) eikä aitoja vaihekuvia ole.
-Aina havainnekuva: `.k-pin__note` "Havainnekuva" pakollinen; ei koskaan esitetä yrityksen kohteena.
+Aina havainnekuva: maininta sivun lopussa pakollinen (kaurivo-build 1d), ei merkintää kohtaukseen; ei koskaan esitetä yrityksen kohteena.
 
 ## Mitä moottori takaa (testattu `engine/scroll/test/build3d.test.mjs`)
 - **Purku**: vanhat laatat katoavat paikallaan, ylimmät rivit ensin; ne eivät putoa eivätkä jää kasoiksi.
@@ -30,7 +30,6 @@ Aina havainnekuva: `.k-pin__note` "Havainnekuva" pakollinen; ei koskaan esitetä
   <div class="k-pin__stage">
     <canvas class="k-build3d__canvas" aria-hidden="true"></canvas>
     <img class="k-build3d__poster" src="JULISTE.webp" width="1600" height="1000" alt="Havainnekuva valmiista …">
-    <p class="k-pin__note">Havainnekuva</p>
     <div class="k-pin__captions">
       <div data-k-at="0,0.19"><h3>Purku</h3><p>…</p></div>
       <!-- yksi kuvateksti per vaihe, välit = stages -->

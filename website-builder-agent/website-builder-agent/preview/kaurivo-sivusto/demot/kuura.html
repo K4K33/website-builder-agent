@@ -31,11 +31,10 @@ h1,h2,h3,.ft b{font-family:Fraunces,serif;font-weight:600;font-style:normal;font
 h1{font-size:clamp(60px,10vw,150px);letter-spacing:-.02em}
 h2{font-size:clamp(40px,5vw,80px);letter-spacing:-.01em}
 h3{font-size:clamp(23px,2vw,30px);line-height:1.15;font-variation-settings:"opsz" 36}
-.fic{position:absolute;z-index:1;top:0;left:0;right:0;font:500 18px/1.3 "Public Sans",sans-serif;padding:14px max(clamp(20px,4vw,56px),calc(50% - 624px)) 0;display:flex;justify-content:space-between;gap:6px 24px;flex-wrap:wrap}.fic a{font-weight:600}
+.fic{position:absolute;z-index:1;top:0;left:0;right:0;font:500 18px/1.3 "Public Sans",sans-serif;padding:14px max(clamp(20px,4vw,56px),calc(50% - 624px)) 0;text-align:right}.fic a{font-weight:600}
 .fic::before{content:"";position:absolute;z-index:-1;inset:0 0 -110px;background:linear-gradient(#18231fe6,#18231fc4 calc(100% - 110px),#18231f4d calc(100% - 50px),#18231f00)}
 .w{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
 .btn{display:inline-block;background:var(--role-accent);color:#fff;font:600 20px/1 "Public Sans",sans-serif;text-decoration:none;padding:20px 32px;border:0;border-radius:99px;cursor:pointer}
-.cap{font-size:18px;padding-top:10px;color:var(--koivu)}
 section{padding:clamp(56px,7vw,120px) 0}
 
 /* hero H16: paikka ja tunne ensin; ikkunapöytä sulaa sivun tummaan, ja nimi, aukiolo ja varaus ovat samassa näkymässä. Kuvaa ei suurenneta yli oman kokonsa (1493 × 640). */
@@ -45,11 +44,11 @@ section{padding:clamp(56px,7vw,120px) 0}
 .pano::after{content:"";position:absolute;inset:0;background:linear-gradient(#18231f00 58%,#18231f4d 74%,#18231fc4 90%,#18231f)}
 @media(min-width:1494px){.pano::after{background:linear-gradient(90deg,#18231f,#18231f80 6%,#18231f00 18% 82%,#18231f80 94%,#18231f),linear-gradient(#18231f00 58%,#18231f4d 74%,#18231fc4 90%,#18231f)}}
 .xp-js .pano img{transform:scale(1.06);transition:transform 6s cubic-bezier(.22,1,.36,1)}.xp-js .pano.on img{transform:none}
-.info{position:relative;flex:1;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 48px}.info .cap{font-size:18px;padding-top:12px}@media(min-width:700px){.info .cta{text-align:right}}
+.info{position:relative;flex:1;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 48px}@media(min-width:700px){.info .cta{text-align:right}}
 .info p{font-size:clamp(20px,1.6vw,24px);margin-top:10px}
 /* tumma liuku kulkee tekstin mukana, joten teksti erottuu kuvasta kaikilla korkeuksilla */
 .info::before{content:"";position:absolute;z-index:-1;left:-50vw;right:-50vw;top:-80px;bottom:-60px;background:linear-gradient(#18231f00,#18231f99 80px,#18231fd9 60%,#18231f)}
-@media(max-width:599px) and (max-height:500px){#koti h1{font-size:50px}.info{gap:14px}.info p{font-size:18px;line-height:1.35;margin-top:6px}.info .cap{padding-top:6px}.info .btn{padding:17px 28px}}
+@media(max-width:599px) and (max-height:500px){#koti h1{font-size:50px}.info{gap:14px}.info p{font-size:18px;line-height:1.35;margin-top:6px}.info .btn{padding:17px 28px}}
 
 /* ruokalista: rivit ja kaksi annoskuvaa */
 #ruoka .w{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(28px,5vw,88px);align-items:center}
@@ -58,14 +57,13 @@ section{padding:clamp(56px,7vw,120px) 0}
 .menu p{grid-column:1}.menu .h{grid-column:2;grid-row:1;color:var(--koivu);font-weight:600;white-space:nowrap}
 .dish{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.dish figure:nth-child(2){margin-top:10%}
 .dish img,.tila img{border-radius:14px}
-.dcap{grid-column:1/-1;font-size:18px;color:var(--koivu)}.dish figcaption{font-size:18px;padding-top:8px;color:var(--koivu)}
+.dish figcaption{font-size:18px;padding-top:8px;color:var(--koivu)}
 @media(max-width:860px){#ruoka .w{grid-template-columns:1fr}}@media(max-width:600px){.dish figure:nth-child(2){margin-top:0}.menu li{grid-template-columns:1fr}.menu .h{grid-column:1;grid-row:auto}}
 
 /* tila */
 .tila{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:end}
 .tila .pics{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:end}
 .tila p{margin-top:16px;font-size:clamp(20px,1.6vw,24px)}
-.tila figcaption{grid-column:1/-1;font-size:18px;color:var(--koivu)}
 @media(max-width:860px){.tila{grid-template-columns:1fr}}
 
 /* pöytävaraus: päivä, seurue, aika */
@@ -98,16 +96,16 @@ address{font-style:normal;margin-top:20px;font-size:clamp(20px,1.6vw,24px)}
 .ft{text-align:center;padding:clamp(40px,5vw,80px) 0 clamp(28px,3vw,44px)}
 .ft b{display:block;font-size:clamp(56px,9vw,130px)}.ft nav{display:flex;justify-content:center;gap:8px 32px;flex-wrap:wrap;margin:16px 0}
 .dn{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:#18231F;font:600 18px/1.3 "Public Sans";padding:14px 20px;border-radius:12px;z-index:50;max-width:calc(100% - 32px)}.dn[hidden]{display:none}
-p,figcaption,.sum,.fic span{text-wrap:balance}.ohita{position:absolute;left:-999px;top:8px;z-index:50;background:#fff;color:#111;padding:10px 14px}.ohita:focus{left:8px}.fic a:focus-visible{outline-color:currentColor}.fic a{display:inline-block;padding:3px 0;margin:-3px 0}
+p,figcaption,.sum{text-wrap:balance}.ohita{position:absolute;left:-999px;top:8px;z-index:50;background:#fff;color:#111;padding:10px 14px}.ohita:focus{left:8px}.fic a:focus-visible{outline-color:currentColor}.fic a{display:inline-block;padding:3px 0;margin:-3px 0}
 /* osoitin: jokainen painettava vastaa; valittu ja suljettu pysyvät ennallaan */
 .btn,.bk .ch,.ps button{transition:background-color .16s,color .16s,border-color .16s,transform .16s cubic-bezier(.2,0,0,1)}.btn:active,.bk .ch:not(:disabled):active{transform:scale(.97)}
 @media(hover:hover) and (pointer:fine){.btn:hover{background:var(--role-ink);color:var(--role-base)}a:not(.btn):hover{text-decoration-thickness:3px}.bk .ch:not(:disabled):hover,.bk label:hover .ch,.ps button:hover{border-color:var(--role-ink)}.times label:hover :not(:checked)+.ch,.bk .ch[aria-pressed=false]:not(:disabled):hover,.ps button:hover{background:#34463E}}
-.upotus .fic,.upotus .ohita{display:none}.upotus #koti{padding-top:0}
+.upotus :is(.fic,.ohita,.maininta){display:none}.upotus #koti{padding-top:0}
 </style>
 </head>
 <body>
 <a class="ohita" href="#sisalto">Siirry sisältöön</a>
-<aside class="fic" aria-label="Esimerkkisivu"><span>Esimerkkisivu: Ravintola Kuura on kuvitteellinen yritys, ja kuvat ovat havainnekuvia.</span><a href="../index.html">Takaisin Kaurivoon</a></aside>
+<aside class="fic" aria-label="Esimerkkisivu"><a href="../index.html">Takaisin Kaurivoon</a></aside>
 <main id="sisalto">
 <section id="koti" data-hero="H16" data-hero-note="Paikka ja tunne ensin: ikkunapöydän panoraama sulaa sivun tummaan, nimi, päivän aukiolo ja varaus samassa näkymässä">
 <figure class="pano" data-depicts="kuva: kuvitteellisen ravintolan ikkunapöytä talvi-illassa">
@@ -115,7 +113,7 @@ p,figcaption,.sum,.fic span{text-wrap:balance}.ohita{position:absolute;left:-999
 </figure>
 <div class="w info">
 <div><h1>Kuura</h1><p id="today" data-source="research:E4"><span style="white-space:nowrap">Lounas ti–pe 11–14.</span> <span style="white-space:nowrap">Ilta ti–to 16–22,</span> <span style="white-space:nowrap">pe–la 16–23</span></p></div>
-<div class="cta"><a class="btn" href="#varaus">Varaa pöytä</a><p class="cap">Havainnekuva, kuvitteellinen yritys</p></div>
+<div class="cta"><a class="btn" href="#varaus">Varaa pöytä</a></div>
 </div>
 </section>
 
@@ -133,7 +131,6 @@ p,figcaption,.sum,.fic span{text-wrap:balance}.ohita{position:absolute;left:-999
 <div class="dish" data-source="research:E5">
 <figure data-xp="rise" style="--d:1" data-depicts="kuva: päivän keitto"><img src="../img/kortti/kuura-keitto.webp" width="760" height="951" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: juureskeitto lautasella" data-ai data-text-free data-relates="Kuuran ruokalistan päivän keitto"><figcaption>Päivän keitto</figcaption></figure>
 <figure data-xp="rise" style="--d:2" data-depicts="kuva: kauden pääruoka"><img src="../img/kortti/kuura-paaruoka.webp" width="760" height="951" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: kala ja uunijuurekset lautasella" data-ai data-text-free data-relates="Kuuran ruokalistan kauden pääruoka"><figcaption>Kauden pääruoka</figcaption></figure>
-<p class="dcap">Havainnekuva, kuvitteellinen yritys</p>
 </div>
 </div>
 </section>
@@ -144,7 +141,6 @@ p,figcaption,.sum,.fic span{text-wrap:balance}.ohita{position:absolute;left:-999
 <div class="pics">
 <figure data-xp="rise" style="--d:0" data-depicts="kuva: ravintolan sali"><img src="../img/kortti/kuura-sali.webp" width="900" height="502" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: ravintolan sali illalla" data-ai data-text-free data-relates="Kuuran sali, jonne pöydän varaa"></figure>
 <figure data-xp="rise" style="--d:1" data-depicts="kuva: katettu pöytä"><img src="../img/kortti/kuura-kattaus.webp" width="760" height="760" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: katettu pöytä" data-ai data-text-free data-relates="Kuuran kattaus"></figure>
-<figcaption>Havainnekuva, kuvitteellinen yritys</figcaption>
 </div>
 </div>
 </section>
@@ -178,12 +174,12 @@ p,figcaption,.sum,.fic span{text-wrap:balance}.ohita{position:absolute;left:-999
 <table class="hours" data-source="research:E4"><tbody><tr><th>Lounas ti–pe</th><td>11–14</td></tr><tr><th>Ilta ti–to</th><td>16–22</td></tr><tr><th>Ilta pe–la</th><td>16–23</td></tr><tr><th>Su–ma</th><td>suljettu</td></tr></tbody></table>
 <address data-source="research:E7">Esimerkkikatu 1, 00100 Kaupunki</address>
 </div>
-<figure data-xp="rise" data-depicts="kuva: ravintolan sisäänkäynti"><img src="../img/ai/kuura-sisaankaynti.webp" width="1248" height="832" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: ravintolan sisäänkäynti talvi-iltana" data-ai data-text-free data-relates="Kuuran sisäänkäynti, josta vieras tulee"><figcaption>Sisäänkäynti · havainnekuva, kuvitteellinen yritys</figcaption></figure>
+<figure data-xp="rise" data-depicts="kuva: ravintolan sisäänkäynti"><img src="../img/ai/kuura-sisaankaynti.webp" width="1248" height="832" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: ravintolan sisäänkäynti talvi-iltana" data-ai data-text-free data-relates="Kuuran sisäänkäynti, josta vieras tulee"><figcaption>Sisäänkäynti</figcaption></figure>
 </div>
 </section>
 </main>
 <footer class="ft">
-<div class="w"><b>Kuura</b><nav aria-label="Kuura"><a href="#ruoka">Ruokalista</a><a href="#tila">Sali</a><a href="#varaus">Varaa pöytä</a></nav><p>Kuvitteellinen yritys. Sivu on Kaurivon tekemä esimerkki.</p></div>
+<div class="w"><b>Kuura</b><nav aria-label="Kuura"><a href="#ruoka">Ruokalista</a><a href="#tila">Sali</a><a href="#varaus">Varaa pöytä</a></nav><p>Sivu on Kaurivon tekemä esimerkki.<span class="maininta"><br>Esimerkkiyritykset ovat kuvitteellisia ja kuvat havainnekuvia.</span></p></div>
 </footer>
 <p id="dn" class="dn" role="status" hidden>Esimerkkilomake: tässä esimerkkisivulla mitään ei lähetetä.</p>
 <script>

@@ -30,6 +30,9 @@ say(ov.includes('Alla jäävä') && ov.includes('Pieni tausta') && !ov.includes(
 // page_rules: the empty-area rule on an 8 px grid (owner 14.12.) still fails genuinely empty sections, exactly as the old 24 px grid did
 for (const g of ['8', '24']) { const r = node('./page_rules.test.mjs', ['engine/scroll/test/fixtures/empty-grid.html', 'a', '--empty-grid', g]), l = fails(r).filter(x => x.includes('% empty'));
   say(l.length > 0 && l.every(x => x.includes('tyhja70') && x.includes('tyhja65') && x.includes('tekstityhja') && !x.includes('tiivis55')), `empty-grid ${g} px: 70 %, 65 % and one-line sections fail, 55 % passes${l[0] ? ': ' + l[0].slice(6, 200) : ' (no line)'}`); }
+// page_rules: AI pictures need a visible mention (owner 27.12.: one as the last text of the page); alt or hidden text and a mention in the middle fail
+{ const A = 'engine/scroll/test/fixtures/ai/', p = ['ok.html', 'bad-hidden.html', 'bad-middle.html'], l = node('./page_rules.test.mjs', [A + p[0], ...p]).stdout.split('\n').filter(x => x.includes('AI pictures'));
+  for (const f of p) { const own = l.filter(x => x.includes(` ${f}@`)), want = f === 'ok.html' ? 'PASS' : 'FAIL'; say(own.length > 0 && own.every(x => x.startsWith(want)), `ai/${f}: the picture rule gives ${want}${own.length ? '' : ' (no line)'}`); } }
 // no_forms: pictures with form fields, undeclared screenshots, the Kuura booking form and fields inside a demo frame fail
 const F = 'engine/scroll/test/fixtures/forms/', fg = node('./no_forms.test.mjs', [F + 'index.html', 'index.html']);
 say(fg.status === 0, `forms good passes (live form outside frames, declared screenshot)${fg.status ? '\n' + fails(fg).join('\n') : ''}`);

@@ -29,6 +29,6 @@
     "section": "<section class=\"k-pin\" data-k-pin style=\"--k-aspect:W/H\"> … </section>",
     "caption": "<div data-k-at=\"FROM,TO\"> heading + one or two sentences </div>  (inside .k-pin__captions; ranges must cover 0..1 without gaps)",
     "marker": "<p class=\"k-pin__mark\" data-k-at=\"FROM,TO\" data-k-x=\"0..1\" data-k-y=\"0..1\" [data-k-pref=\"left\"]><span>label, max ~30 chars</span></p>",
-    "note": "<p class=\"k-pin__note\">Havainnekuva</p> — required whenever the image is not the company's own verified photo"
+    "note": "optional <p class=\"k-pin__note\">; not used for illustration labels: when the image is not the company's own photo, the page ends with one visible mention (kaurivo-build 1d)"
   }
 }

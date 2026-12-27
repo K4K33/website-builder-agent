@@ -1,5 +1,5 @@
 """Julkaistavan kansion tarkistus, julkaise.sh ajaa. python3 tools/tarkista.py <dist> <ohjaukset.csv> <docs/kaurivo> <säilyvät kansiot...>
-Virhe pysäyttää rakennuksen: seloste kesken, fontti puuttuu, sisäinen linkki tai viittaus poikki, säilytettävä kansio puuttuu tai sen tiedosto on muuttunut."""
+Virhe pysäyttää rakennuksen: seloste kesken, maininta esimerkeistä puuttuu tai toistuu, fontti puuttuu, sisäinen linkki tai viittaus poikki, säilytettävä kansio puuttuu tai sen tiedosto on muuttunut."""
 import csv, functools, os, re, sys
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
@@ -7,6 +7,7 @@ from urllib.parse import unquote, urlsplit
 dist, ohjaukset, lahteet, vanhat = os.path.abspath(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4:]
 SIVUT = ['index.html', 'palvelut.html', 'prosessi.html', 'hinnat.html', 'yhteys.html', 'tietosuoja.html', '404.html', 'demot/kuura.html', 'demot/siru.html', 'demot/sauma.html', 'sitemap.xml', 'robots.txt']
 FONTIT = ['new-title-bold.woff2', 'satoshi-variable.woff2']
+MAININTA, MERKINTA = 'Esimerkkiyritykset ovat kuvitteellisia ja kuvat havainnekuvia.', 'avainnekuva, kuvitteellinen yritys'  # maininta kerran kuvallisen sivun lopussa, merkintä vain alt-tekstissä
 SALLITTU = {'demo-review/index.html': (b'action="https://formsubmit.co/hello.kaurivo@gmail.com"', b'action="https://formsubmit.co/hello@kaurivo.com"')}  # ainoa ero vanhoihin tiedostoihin
 virheet = []
 lue = functools.cache(lambda f: open(os.path.join(dist, f), encoding='utf-8', errors='replace').read())
@@ -50,7 +51,11 @@ for lahde, perilla in ohjaus.items():
     if kohde('index.html', lahde): virheet.append(f'ohjaus {lahde} ei toimi: osoitteessa on tiedosto')
 
 for f in SIVUT:
-    if not os.path.isfile(os.path.join(dist, f)): virheet.append(f'sivu puuttuu: {f}')
+    if not os.path.isfile(os.path.join(dist, f)): virheet.append(f'sivu puuttuu: {f}'); continue
+    if f.endswith('.html'):
+        s = lue(f); loppu = re.sub(r'<[^>]+>', '', s[s.rfind('<footer'):s.rfind('</footer>')]).strip()
+        if s.count(MAININTA) != ('<img' in s) or loppu.endswith(MAININTA) != ('<img' in s): virheet.append(f'{f}: maininta esimerkeistä ei ole kerran sivun lopussa')
+        if MERKINTA in re.sub(r'alt="[^"]*"', '', s): virheet.append(f'{f}: vanha havainnekuvamerkintä näkyvissä')
 for k in vanhat:
     if not os.path.isdir(os.path.join(dist, k)): virheet.append(f'säilytettävä kansio puuttuu: {k}')
 for k in ('admin', 'demo-review', 'feedback', 'thanks'):
