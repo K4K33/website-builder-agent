@@ -1,5 +1,5 @@
 /* Vain palvelut ja työprosessi */
-/* Samassa paikassa vaihtuvat tekstit: vanha on kokonaan poissa ennen kuin uusi alkaa näkyä. Kahta ei näy koskaan yhtä aikaa. */
+/* Samassa paikassa vaihtuvat tekstit: vanha on poissa ennen kuin uusi näkyy. */
 .liike{--pois:opacity .12s,transform .4s var(--ease);--esiin:opacity .28s .14s,transform .46s .1s var(--ease)}
 /* Pienoissivut: mitat osuuksia sivun leveydestä (cqw), tekstit ja värit demot/-sivuilta */
 @font-face{font-family:AhvenT;src:url(fonts/barlow-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
@@ -17,7 +17,7 @@
 .ku-var .iso{height:47cqw}.ku-var .iso img{object-position:50% 56%}.ku-var .o{top:52cqw}.ku .v{display:flex;gap:2cqw}.ku .v i{flex:1 1 auto;padding:3cqw 1cqw;border-radius:2.6cqw;box-shadow:inset 0 0 0 1px #6f8078;font-style:normal;font-weight:600;font-size:4.6cqw;text-align:center}.ku .v .on{background:#eef2f1;color:#18231f}
 .ku-var .v:nth-of-type(2){top:70cqw}.ku-var .v:nth-of-type(3){top:86.5cqw}.ku-var .v:nth-of-type(4){top:103cqw}
 .ku-lou .iso{height:72cqw}.ku-lou .iso img{object-position:50% 72%}.ku-lou .o{top:77cqw;font-size:17cqw}.ku-lou .rr{top:105cqw}.ku-lou .tk{top:114cqw}.ku-lou .ke{top:95cqw;color:#c9b79c;font-weight:600}
-/* Ahven: sama tumma tila kuin demossa. Aloitus (.ba, .kahva, .ej) on sama tabletissa, puhelimessa, tarjouksessa ja leveällä näytöllä. */
+/* Ahven: sama tumma tila kuin demossa. Aloitus (.ba, .kahva, .ej) on sama joka laitteessa. */
 .av{background:#10283b;color:#eef1f2;font-family:'Arial Narrow',sans-serif}:is(.ladattu,:root:not(.js)) .av{font-family:AhvenT,sans-serif}:is(.ladattu,:root:not(.js)) .av :is(.o,.nm,.p2 b){font-family:Barlow,sans-serif}.av .o,.av .nm{font-weight:700;line-height:.95}.av .n{padding:4cqw 6cqw;border-radius:1cqw;background:#e8641b;color:#13202b;text-align:center}
 .av .ba{inset:0}.ba .uusi{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}.av .ba img{object-position:70% 50%}
 .ba::after{content:"";position:absolute;inset:0;background:linear-gradient(#10283bd9,#10283b00 24%,#10283b00 48%,#10283be0 72%,#10283b),linear-gradient(#fff,#fff) 50% 44%/.9cqw 62% no-repeat}

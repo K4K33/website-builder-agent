@@ -18,7 +18,7 @@
   };
   if (document.readyState === 'complete') lataa(); else addEventListener('load', () => setTimeout(lataa)); // vasta load-tapahtuman jälkeen, jotta kuvat eivät kilpaile ensilatauksen kanssa
 
-  // Sama seinä koko sivulla: valo kulkee sen yli vierityksen mukana. Vähennetyllä liikkeellä valo pysyy paikallaan.
+  // Sama seinä koko sivulla: valo kulkee vierityksen mukana.
   const valo = () => {
     if (hero && !d.classList.contains('liike')) { const k = scrollY / innerHeight; d.classList.toggle('ohi', k > .7); d.classList.toggle('vetaytyy', k > .2 && k <= .7); } // logo väistyy, kun otsikko vierii sen kohdalta
     if (rm) return;
@@ -32,7 +32,7 @@
 
   // Tekstit ja hinnat ilmestyvät kerran ja jäävät näkyviin myös ylös vieritettäessä.
   if (!d.classList.contains('static')) {
-    // Hinta nousee kerran oikeaan lukuun: kymppi kerrallaan, kaikki samaa tahtia. Valmis luku pitää leveyden paikallaan, ja ruudunlukija saa koko ajan oikean hinnan.
+    // Hinta nousee kerran, kymppi kerrallaan. Valmis luku pitää leveyden, ja ruudunlukija saa aina oikean hinnan.
     const nosta = async h => {
       const hinta = h.textContent; await Promise.race([document.fonts.load('700 40px Hinta', hinta), new Promise(r => setTimeout(r, 1200))]).catch(() => {});
       h.innerHTML = `<span class="vain-lukija">${hinta}</span><span aria-hidden="true">${hinta.replace(/\d[\d ]*\d/g, n => `<span>${n.replace(/\d/g, '<b>$&</b>')}</span>`)}</span>`;
@@ -47,7 +47,7 @@
     const sisaan = el => { if (el.classList.contains('in')) return; el.classList.add('in'); if (el.matches('.hinta')) nosta(el); };
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { sisaan(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     const nakyvat = () => $$('.rise:not(.in),.asteikko:not(.in),.hinta:not(.in)').forEach(el => el.getBoundingClientRect().top < innerHeight ? sisaan(el) : io.observe(el));
-    // Siirtymä lähtee vain, jos selain on jo piirtänyt alkutilan: ensimmäinen tarkistus ensimmäisen ruudun jälkeen. Oikeat kirjaimet siirtävät rivejä: mitataan uudelleen.
+    // Siirtymä lähtee vain jo piirretystä alkutilasta. Oikeat kirjaimet siirtävät rivejä: mitataan uudelleen.
     requestAnimationFrame(() => setTimeout(() => { nakyvat(); document.fonts.ready.then(nakyvat); }));
   }
 })();

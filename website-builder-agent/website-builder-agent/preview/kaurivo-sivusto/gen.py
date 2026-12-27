@@ -14,6 +14,7 @@ LOMAKE = 'https://formsubmit.co/hello@kaurivo.com'  # vastaanottaja; uusi osoite
 NAV = [('palvelut.html', 'Palvelut'), ('prosessi.html', 'Työprosessi'), ('hinnat.html', 'Hinnat'), ('yhteys.html', 'Yhteys')]
 SANA = open('parts/sanamerkki.svg').read()
 K = '<svg viewBox="28 22 428 300" aria-hidden="true" focusable="false"><path d="M106 27H211V107L106 216Z"/><path class="br" d="M30 314L324 24L454 25Z"/><path d="M208 222L293 170L452 319H296Z"/></svg>'
+ENNAKKO = '<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>'  # Chrome hakee sivun jo, kun sormi koskee linkkiä; muut selaimet ohittavat
 SIVUT_CSS = '\n<link rel="stylesheet" href="sivut.css">'  # pienoissivujen tyylit, vain palvelut ja työprosessi
 LABEL = 'Havainnekuva, kuvitteellinen yritys'
 DEMO = 'demot/'
@@ -78,7 +79,7 @@ def aikajana(otsikko):
     return f'''<section class="aika" id="vaiheet" aria-label="{otsikko}">
   <div class="otos lava">
     <div class="esineet"></div>
-    <ol class="vaiheet">{''.join(f'<li class="vaihe"><div><h2>{n}</h2><p>{t}</p></div><figure>{k}<figcaption>{LABEL}</figcaption></figure></li>' for (n, t), k in zip(VAIHEET, esineet))}</ol>
+    <ol class="vaiheet">{''.join(f'<li class="vaihe{"" if i else " nyt"}"><div><h2>{n}</h2><p>{t}</p></div><figure>{k}<figcaption>{LABEL}</figcaption></figure></li>' for i, ((n, t), k) in enumerate(zip(VAIHEET, esineet)))}</ol>
     <div class="rata" aria-hidden="true"><i></i>{''.join(f'<span>{n}</span>' for n, _ in VAIHEET)}</div>
     <p class="merkinta">{LABEL}</p>
   </div>
@@ -102,9 +103,11 @@ def page(fn, title, desc, main, cur=None, extra_head='', early_head='', scripts=
 <meta name="description" content="{desc}">
 {SIIRTYMA}{early_head}{'<meta name="robots" content="noindex">' if fn == '404.html' else jako(fn, title, desc)}
 <link rel="preload" href="fonts/new-title-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add('js')</script>{extra_head}
+{ENNAKKO}
 </head>
 <body>
 <a class="skip" href="#sisalto">Siirry sisältöön</a>

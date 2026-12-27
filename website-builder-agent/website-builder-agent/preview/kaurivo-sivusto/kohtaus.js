@@ -1,5 +1,4 @@
-// Vierityskohtaukset: etusivun tabletit ja esimerkit, palvelujen kortit, työprosessin aikajana ja sivun kokoaminen.
-// Tilat lasketaan vierityskohdasta, vieritys on selaimen oma. Ajetaan vain, kun html-luokka on "liike".
+// Vierityskohtaukset. Tilat lasketaan vierityskohdasta, vieritys on selaimen oma. Vain, kun html-luokka on "liike".
 (() => {
   const juuri = document.documentElement; if (!juuri.classList.contains('liike')) return;
   const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
@@ -10,7 +9,7 @@
   // Laitteen paksuus: päällekkäiset levyt
   $$('.laite[data-paksu]').forEach(l => l.insertAdjacentHTML('afterbegin', [0, 1, 2, 3, 4, 5, 6].map(i => `<b style="transform:translateZ(${-i * 1.7 - .6}px)"></b>`).join('')));
 
-  // Hero: musta näyttö syttyy ja sen sivu vierii hieman (omistaja 27.12.2026). Sitten kamera laskeutuu tabletin ylle, ja teksti vaihtuu samassa näkymässä. Esimerkkisivu ei saa omaa ruutua (omistaja 26.12.2026).
+  // Hero (omistaja 27.12.2026): näyttö syttyy ja sivu vierii, sitten kamera laskeutuu tabletin ylle ja teksti vaihtuu. Esimerkki ei saa omaa ruutua.
   // Pysäytyskuva tekee saman liikkeen litteänä, kunnes 3D on valmis tai jos laite ei jaksa sitä.
   const nayttamo = hero && $('.nayttamo', hero), poyta = hero && $('.poyta', hero), paalla = hero && $('.paalla', hero), t1 = hero && $('.t1', hero), t2 = hero && $('.t2', hero), loppu = $('.loppu'), tyhja = loppu && $('.tyhja', loppu); let kolme = null, canvas = null, lopussa = false, tarkkuus = 1, hitaat = [], vaihto = null, vanha = false;
   if (hero) $('.lava', hero).append(t2);
@@ -21,7 +20,7 @@
     const ala = kapea ? t2.offsetTop - 24 : H - 56, tila = ala - YLA, w = Math.min(l * .56, tila / 1.393), x = lev => kapea ? W / 2 : W - t1.firstElementChild.offsetLeft - lev / 2;
     M = alla(tila, x(w), (YLA + ala) / 2, w); M.s = Math.min(.86, tila / L.h); M.k = x(l * M.s); matka = hero.offsetHeight / H - 1; if (kolme) kolme.koko(W, H, tarkkuus);
   }
-  function piirraHero(q) { // matka on heron vieritys ruutuina. Viimeinen ruutu on kameran; sitä ennen näyttö syttyy ja sivu vierii.
+  function piirraHero(q) { // matka: heron vieritys ruutuina. Viimeinen ruutu on kameran.
     const p = c1(q * matka - matka + 1), a = c1(q * matka / (matka - 1)), valo = va(a, 0, .5), v = c1((a - .4) / .6), vieri = mix(v, va(v, 0, 1), .5);
     const pois = c1((p - .01) / .21); nayta(t1, 1 - pois); t1.style.transform = kapea ? `translateY(${pois * 7}vh)` : `translateX(${-pois * 9}vw)`; hero.classList.toggle('teemme', p >= .3); // teksti väistyy poispäin tabletista, uusi vaihtuu kokonaan
     if (kolme) { if (!lopussa) kolmena(() => kolme.sukella(p, L, M, valo, vieri)); } else {
@@ -72,7 +71,7 @@
   const portaat = $$('.portaat span'); let siirtymat;
   const piirraPortaat = p => { const t = va(p, .3, 1); portaat.forEach((e, i) => { e.style.transform = `translateX(${(t - 1) * siirtymat[i]}px)`; }); };
 
-  // Esimerkit: sali lähestyy ja ilta syttyy, kun kuva nousee ruutuun. Vino raja paljastaa valmiin kylpyhuoneen.
+  // Esimerkit: sali lähestyy ja ilta syttyy. Vino raja paljastaa valmiin kylpyhuoneen.
   const sali = $('.nakyma img'), uusiK = $('.pari .uusi');
   const piirraSali = p => { const t = va(p, 0, 1); sali.style.transform = `scale(${mix(1, 1.12, t)})`; sali.style.filter = `brightness(${mix(.3, 1, t)})`; };
   const piirraPari = p => { const x = mix(-18, 118, va(p, .12, .95)); uusiK.style.clipPath = `polygon(0 0,${x + 16}% 0,${x - 16}% 100%,0 100%)`; };
@@ -98,7 +97,7 @@
     selitteet.forEach((e, i) => e.classList.toggle('nyt', i === nyt));
   }
 
-  // Aikajana: esineet ovat peräkkäin syvyydessä, ja kamera kulkee niiden luo. Ohitettu jää kameran taakse himmenemättä, ja seuraava näkyy jo sen takana: ruutu ei ole koskaan tyhjä.
+  // Aikajana: esineet ovat peräkkäin syvyydessä. Seuraava näkyy jo ohitetun takana: ruutu ei ole koskaan tyhjä.
   const o = otos && { esineet: $$('.vaihe figure', otos).map(f => f.firstElementChild), vaiheet: $$('.vaihe', otos), rata: $('.rata i', otos), nimet: $$('.rata span', otos) }, seinat = $$('.seina'); let E;
   if (o) $('.esineet', otos).append(...o.esineet);
   // Tasanteet: [alku, loppu] vierityksessä
@@ -126,7 +125,7 @@
     });
     const vieri = (sivu, matka, t) => { sivu.style.transform = `translateY(${-t * matka}px)`; }, tasa = t => mix(t, va(t, 0, 1), .5);
     vieri(E.demo, E.matka[0], tasa(sisalla(p, 1)) * .5); vieri(E.puh, E.matka[1], tasa(c1(sisalla(p, 3) * 1.12 - .06)));
-    // Edellinen sivu kutistuu riviksi, ja seuraava kasvaa vapautuvaan tilaan: korkeuksien summa on aina listan korkeus.
+    // Edellinen sivu kutistuu riviksi ja seuraava kasvaa: korkeuksien summa on aina listan korkeus.
     const t = sisalla(p, 2), { rivi, lista, lev2, iso, otsake, reuna, vali } = E.t, vaihe = i => va(t, .06 + i * vali, .06 + (i + .84) * vali); let y = otsake;
     E.osat.forEach((li, i) => {
       const tuli = i ? vaihe(i - 1) : 1, u = vaihe(i), h = mix(mix(0, lista - i * rivi, tuli), rivi, u), w = Math.min((h - rivi * .12) / 1.42, iso), k = Math.max(0, w / iso);
@@ -158,7 +157,7 @@
     tarpeet.forEach((e, i) => { if (i <= nyt) e.classList.add('tullut'); e.classList.toggle('nyt', i === nyt); e.classList.toggle('muu', i !== nyt && p < .9); }); // kapealla nimet vaihtuvat, leveällä muut himmenevät, kunnes sivu on valmis
   }
 
-  // Pehmeä seuranta molempiin suuntiin: hiiren rullan askeleet eivät näy. Ruudun ulkopuolella kohtaus siirtyy suoraan kohdalleen.
+  // Pehmeä seuranta molempiin suuntiin. Ruudun ulkopuolella kohtaus siirtyy suoraan kohdalleen.
   // ennen: kohtaus alkaa jo, kun osa nousee ruutuun. tulo: koko kohtaus kuuluu nousuun.
   const kohtaukset = [hero && { osa: hero, piirra: piirraHero, mittaa: mittaaHero }, portaat[0] && { osa: portaat[0].parentNode, piirra: piirraPortaat, mittaa: () => { siirtymat = portaat.map(e => e.offsetLeft - portaat[0].offsetLeft); }, tulo: .75 }, sali && { osa: $('.nakyma'), piirra: piirraSali, tulo: .8 }, uusiK && { osa: $('.pari'), piirra: piirraPari, tulo: .85 }, loppu && { osa: loppu, piirra: piirraLoppu, mittaa: mittaaLoppu, ennen: .6 },
     naytos && { osa: naytos.closest('.esittely'), piirra: piirraKortit, mittaa: mittaaKortit }, otos && { osa: otos.closest('.aika'), piirra: piirraOtos, mittaa: mittaaOtos }, kokoa && { osa: kokoa, piirra: piirraKokoa, mittaa: mittaaKokoa }].filter(Boolean);
@@ -173,7 +172,7 @@
   };
   const lava = $('.lava'), svh = document.body.appendChild(document.createElement('i')); svh.style.cssText = 'position:fixed;top:0;height:100svh;visibility:hidden';
   const mitat = () => [lava.clientWidth, lava.clientHeight, svh.offsetHeight || innerHeight], mittaa = () => { [W, H, S] = mitat(); kapea = W < 768; for (const s of kohtaukset) s.mittaa?.(); kohtaukset.forEach(lue); for (const s of kohtaukset) s.piirra(s.p = s.kohde); };
-  // iPhonen osoitepalkki muuttaa ikkunaa kesken vierityksen: mitataan uudelleen vain, jos kohtausten koko muuttui
+  // iPhonen osoitepalkki muuttaa ikkunaa vierityksessä: mitataan vain, jos kohtausten koko muuttui
   mittaa(); addEventListener('resize', () => { if (mitat().join() !== [W, H, S].join()) mittaa(); }); document.fonts.ready.then(mittaa);
   if (hero) { addEventListener('touchstart', () => { viime = performance.now(); }, { passive: true }); const heti = () => setTimeout(lataa3d, 60); if (document.readyState === 'complete') heti(); else addEventListener('load', heti); }
   addEventListener('scroll', () => { viime = performance.now(); if (kaynnissa) return; kaynnissa = true; edellinen = performance.now() - 16; requestAnimationFrame(askel); }, { passive: true });
