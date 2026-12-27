@@ -32,14 +32,19 @@
 
   // Tekstit ja hinnat ilmestyvät kerran ja jäävät näkyviin myös ylös vieritettäessä.
   if (!d.classList.contains('static')) {
-    // Hinnan numerot rullaavat paikalleen kerran, puhelimella ja kosketuksella eivät lainkaan (site.css). Oikea luku on HTML:ssä ja ruudunlukijalla koko ajan; rullan jälkeen palautetaan alkuperäinen teksti.
-    if (!matchMedia('(min-width:768px) and (pointer:fine)').matches) $$('.hinta').forEach(h => h.classList.add('in', 'esilla'));
-    const rullaa = async h => {
-      const luku = h.textContent; let n = 0; await Promise.race([document.fonts.load('700 40px Hinta', luku), new Promise(r => setTimeout(r, 1200))]).catch(() => {}); h.classList.add('esilla');
-      h.innerHTML = `<span class="vain-lukija">${luku}</span><span aria-hidden="true">${luku.replace(/\d/g, x => `<span class="nro"><i style="--r:${+x + 10};--d:${n++}">${Array.from({ length: +x + 11 }, (_, k) => `<b>${k % 10}</b>`).join('')}</i></span>`)}</span>`;
-      setTimeout(() => { h.textContent = luku; }, 1500 + n * 70);
+    // Hinta nousee kerran oikeaan lukuun: kymppi kerrallaan, kaikki samaa tahtia. Valmis luku pitää leveyden paikallaan, ja ruudunlukija saa koko ajan oikean hinnan.
+    const nosta = async h => {
+      const hinta = h.textContent; await Promise.race([document.fonts.load('700 40px Hinta', hinta), new Promise(r => setTimeout(r, 1200))]).catch(() => {});
+      h.innerHTML = `<span class="vain-lukija">${hinta}</span><span aria-hidden="true">${hinta.replace(/\d[\d ]*\d/g, n => `<span>${n.replace(/\d/g, '<b>$&</b>')}</span>`)}</span>`;
+      const luvut = [...h.lastChild.children].map(e => [...e.children]).map(m => [m, +m.map(b => b.textContent).join('')]); let alku, askel = 0;
+      const ruutu = t => {
+        askel = Math.min(89, askel + 2, Math.round((t - (alku ??= t)) / 16.7)); // hitaallakin laitteella luku nousee enintään 20 kerrallaan eikä hyppää
+        for (const [m, n] of luvut) { const nyt = String(Math.max(0, n - (89 - askel) * 10)).padStart(m.length); m.forEach((b, k) => { b.dataset.n = nyt[k]; }); }
+        h.classList.add('esilla'); if (askel < 89) requestAnimationFrame(ruutu); else h.textContent = hinta;
+      };
+      requestAnimationFrame(ruutu);
     };
-    const sisaan = el => { if (el.classList.contains('in')) return; el.classList.add('in'); if (el.matches('.hinta')) rullaa(el); };
+    const sisaan = el => { if (el.classList.contains('in')) return; el.classList.add('in'); if (el.matches('.hinta')) nosta(el); };
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { sisaan(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     const nakyvat = () => $$('.rise:not(.in),.asteikko:not(.in),.hinta:not(.in)').forEach(el => el.getBoundingClientRect().top < innerHeight ? sisaan(el) : io.observe(el));
     // Siirtymä lähtee vain, jos selain on jo piirtänyt alkutilan: ensimmäinen tarkistus ensimmäisen ruudun jälkeen. Oikeat kirjaimet siirtävät rivejä: mitataan uudelleen.
