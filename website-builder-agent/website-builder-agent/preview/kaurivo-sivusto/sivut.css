@@ -42,7 +42,7 @@ html:not(.liike) .laite{position:relative;--w:min(100%,300px);width:300px;max-wi
 html:not(.liike) .ryhma{position:relative;padding-bottom:60px;max-width:600px}html:not(.liike) .ryhma .puhelin{position:absolute;right:0;bottom:0;left:auto;top:auto;width:min(130px,33%);aspect-ratio:1/2.05;border-radius:20px}html:not(.liike) .puhelin .ruutu{inset:6px;border-radius:14px}
 
 /* Mitä tarvitsemme: palat kokoontuvat tyhjään tablettiin */
-.kokoa{padding:clamp(72px,8vw,120px) var(--reuna) 40px}.kokoa figure{margin-top:56px}
+.kokoa{padding:clamp(72px,8vw,120px) var(--reuna) 20px}.kokoa figure{margin-top:56px}
 .av-koo{--pohja:1;overflow:visible;background:color-mix(in srgb,#10283b calc(var(--pohja)*100%),#14161a);border-radius:inherit;font-size:4.4cqw;line-height:1.35}
 .pala{position:absolute;display:block}.p4{inset:3.4cqw 5cqw auto;padding:2.2cqw 5cqw;border-radius:99px;background:#eef1f2;color:#13202b;font-weight:600}.p1{inset:16cqw 5cqw auto;height:64cqw}.p1 .k{height:100%}.p2{left:5cqw;right:5cqw;top:86cqw;font-size:6.8cqw;font-weight:600}.p2 b{display:block;font-weight:700;font-size:18cqw;line-height:.95}.p3{left:5cqw;right:5cqw;top:122cqw;display:flex;align-items:center;gap:5cqw}.p3 b{padding:3.6cqw 5cqw;border-radius:1cqw;background:#e8641b;color:#13202b}
 .liike .kokoa{height:470vh;height:470lvh;padding:0}.liike .kokoa .lava{perspective:1800px;padding:88px var(--reuna) 0}.liike .kokoa figure{margin:0}.liike .kokoa .ruutu{overflow:visible;background:#14161a}
