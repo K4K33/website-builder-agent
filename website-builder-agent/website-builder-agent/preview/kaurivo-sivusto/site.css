@@ -133,7 +133,9 @@ html:not(.liike) .loppu .lt{padding-top:44px}
 .palvelu{font:600 clamp(23px,6.2vw,28px)/1.25 var(--leipa);margin-bottom:12px}
 .asteikko .lead{margin-top:16px;max-width:19em}.alv{margin-top:clamp(40px,4.4vw,64px)}
 .hinnat~.need .need-l dt{font:700 clamp(28px,7.6vw,38px)/1.15 var(--leipa);letter-spacing:-.02em}.hinnat~.need .need-l .hintana{font-family:Hinta,var(--leipa)}
-.js:not(.static) .asteikko:not(.in) .jana{transform:scaleY(0)}.js:not(.static) .hinta:not(.esilla){opacity:0}.js:not(.static) .asteikko:not(.in)>div{opacity:.4;transform:translateY(18px)}
+.js:not(.static) .asteikko:not(.in) .jana{transform:scaleY(0)}
+/* Rulla vain leveällä näytöllä ja hiirellä: puhelimella ja kosketuksella oikea hinta näkyy heti */
+@media(min-width:768px) and (pointer:fine){.js:not(.static) .hinta:not(.esilla){opacity:0}.js:not(.static) .asteikko:not(.in)>div{opacity:.4;transform:translateY(18px)}}
 .asteikko.in .jana{transition:transform 1.6s cubic-bezier(.45,0,.15,1)}.asteikko.in>div{transition:opacity .9s var(--ease),transform .9s var(--ease)}.asteikko.in>div+div{transition-delay:.62s}
 
 /* UKK */

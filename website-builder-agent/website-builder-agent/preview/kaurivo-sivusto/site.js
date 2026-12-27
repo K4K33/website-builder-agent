@@ -33,7 +33,8 @@
 
   // Tekstit ja hinnat ilmestyvät kerran ja jäävät näkyviin myös ylös vieritettäessä.
   if (!d.classList.contains('static')) {
-    // Hinnan numerot rullaavat paikalleen kerran. Oikea luku on HTML:ssä ja ruudunlukijalla koko ajan; rullan jälkeen palautetaan alkuperäinen teksti.
+    // Hinnan numerot rullaavat paikalleen kerran, puhelimella ja kosketuksella eivät lainkaan (site.css). Oikea luku on HTML:ssä ja ruudunlukijalla koko ajan; rullan jälkeen palautetaan alkuperäinen teksti.
+    if (!matchMedia('(min-width:768px) and (pointer:fine)').matches) $$('.hinta').forEach(h => h.classList.add('in', 'esilla'));
     const rullaa = async h => {
       const luku = h.textContent; let n = 0; await Promise.race([document.fonts.load('700 40px Hinta', luku), new Promise(r => setTimeout(r, 1200))]).catch(() => {}); h.classList.add('esilla');
       h.innerHTML = `<span class="vain-lukija">${luku}</span><span aria-hidden="true">${luku.replace(/\d/g, x => `<span class="nro"><i style="--r:${+x + 10};--d:${n++}">${Array.from({ length: +x + 11 }, (_, k) => `<b>${k % 10}</b>`).join('')}</i></span>`)}</span>`;
