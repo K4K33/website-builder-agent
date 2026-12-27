@@ -6,15 +6,14 @@
 
   // Vasta ensilatauksen jälkeen: alun tarkka kuva pienen tilalle, kohtausten kuvat ja tabletin demo
   const lataa = () => {
-    d.classList.add('ladattu');
+    const nakyva = e => e.getClientRects().length && !e.matches('.liike .poyta'); // toisen esitystavan kuvia (liike / pysäytetty) ei haeta
     const hae = e => {
-      if (!e.getClientRects().length || e.matches('.liike .poyta')) return; // toisen esitystavan kuvia (liike / pysäytetty) ei haeta
       if (e.tagName !== 'IMG') { e.src = e.dataset.src; return; }
       const i = new Image(); i.src = innerWidth > 899 && devicePixelRatio > 1.4 && e.dataset.iso || e.dataset.src; i.decode().then(() => { e.src = i.src; e.removeAttribute('data-src'); }, () => {});
     };
     // Korttien kuvat ja fontit haetaan vasta, kun ne lähestyvät ruutua
-    const es = document.querySelector('.esittely'), kortit = () => { es.classList.add('haettu'); es.querySelectorAll('[data-src]').forEach(hae); };
-    $$('[data-src]').forEach(e => { if (!es?.contains(e)) hae(e); });
+    const es = document.querySelector('.esittely'), kortit = () => { const k = $$('.esittely [data-src]').filter(nakyva); es.classList.add('haettu'); k.forEach(hae); };
+    const heti = $$('[data-src]').filter(e => !es?.contains(e) && nakyva(e)); d.classList.add('ladattu'); heti.forEach(hae); // luokka vasta luvun jälkeen: muuten selain laskisi koko sivun asettelun kahdesti
     if (es && 'IntersectionObserver' in window) { const io = new IntersectionObserver(x => { if (x.some(e => e.isIntersecting)) { io.disconnect(); kortit(); } }, { rootMargin: '60% 0px' }); io.observe(es); } else if (es) kortit();
   };
   if (document.readyState === 'complete') lataa(); else addEventListener('load', () => setTimeout(lataa)); // vasta load-tapahtuman jälkeen, jotta kuvat eivät kilpaile ensilatauksen kanssa
@@ -28,7 +27,7 @@
     y2.forEach(e => { e.style.opacity = v; e.style.transform = `translate(${(1 - k) * 6 - 3}%,${-k * 5}%)`; });
   };
   let odottaa = false;
-  valo(); addEventListener('resize', valo);
+  requestAnimationFrame(valo); addEventListener('resize', valo); // ennen ensimmäistä ruutua, mutta vasta asettelun jälkeen
   addEventListener('scroll', () => { if (odottaa) return; odottaa = true; requestAnimationFrame(() => { odottaa = false; valo(); }); }, { passive: true });
 
   // Tekstit ja hinnat ilmestyvät kerran ja jäävät näkyviin myös ylös vieritettäessä.

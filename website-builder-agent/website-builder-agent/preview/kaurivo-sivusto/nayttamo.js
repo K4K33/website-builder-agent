@@ -42,12 +42,12 @@ function runko(w, h, t, r, b) {
 const levy = (w, h, r) => { const s = new THREE.Shape(); keha(w, h, r).forEach(([x, y], i) => i ? s.lineTo(x, y) : s.moveTo(x, y)); return new THREE.ShapeGeometry(s); };
 
 // Valaistus: studion valolaatikot, jotka näkyvät heijastuksina lasissa ja rungon reunassa
-function studio(renderer, lasille) {
+function studio(g, lasille) {
   const s = new THREE.Scene(), box = (x, y, z, w, h, v) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(v, v, v * 1.04), side: 2 })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
   s.background = new THREE.Color(.022, .024, .028);
   if (lasille) { box(-6.5, 7.6, -8.5, 6.5, 2.6, 3.2); box(1.5, 10.5, -8, 12, .7, 2.2); box(8, 2, -5, .8, 8, .9); }
   else { box(-3.5, 6.5, -9, 8, 3.4, 3.4); box(9, 3, 1, 1.4, 9, 9); box(-9, 2, 2, 1, 9, 7); box(0, 1.2, 10, 14, 1.1, 7); box(0, 10, 3, 9, 1.6, 3); }
-  const g = new THREE.PMREMGenerator(renderer), t = g.fromScene(s, lasille ? .02 : .015).texture; g.dispose(); return t;
+  return g.fromScene(s, lasille ? .02 : .015).texture;
 }
 
 const NAYTTO = {
@@ -99,11 +99,12 @@ const POYTA = {
     }`
 };
 
-export async function luo(canvas, { base = '', pakota = false, osat = 5 } = {}) {
+// rako() odotetaan raskaiden vaiheiden välissä, jotta selain ehtii piirtää ja vastata kosketukseen.
+export async function luo(canvas, { base = '', pakota = false, osat = 5, rako = () => {} } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: !pakota });
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1; renderer.setClearColor(TAUSTA, 0); // horisontin yli näkyy sivun seinä
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 1, .1, 60);
-  scene.environment = studio(renderer);
+  await rako(); const valot = new THREE.PMREMGenerator(renderer); scene.environment = studio(valot); await rako(); const lasinValo = studio(valot, true); valot.dispose(); await rako();
 
   const lataa = async i => {
     const b = await createImageBitmap(await (await fetch(`${base}img/siru-${i}.webp`)).blob());
@@ -114,7 +115,7 @@ export async function luo(canvas, { base = '', pakota = false, osat = 5 } = {}) 
   const tab = new THREE.Group(); scene.add(tab);
   const metalli = new THREE.MeshStandardMaterial({ color: 0x9aa0a8, metalness: 1, roughness: .26, envMapIntensity: 1.3 });
   tab.add(new THREE.Mesh(runko(W, H, T, R, .045), metalli));
-  const lasi = new THREE.Mesh(levy(W - .055, H - .055, R - .0275), new THREE.MeshPhysicalMaterial({ color: 0x020203, roughness: .07, metalness: 0, envMapIntensity: .14, clearcoat: 1, clearcoatRoughness: .03, envMap: studio(renderer, true) }));
+  const lasi = new THREE.Mesh(levy(W - .055, H - .055, R - .0275), new THREE.MeshPhysicalMaterial({ color: 0x020203, roughness: .07, metalness: 0, envMapIntensity: .14, clearcoat: 1, clearcoatRoughness: .03, envMap: lasinValo }));
   lasi.position.z = T / 2 + .002; tab.add(lasi);
   const kamera = new THREE.Mesh(new THREE.CircleGeometry(.022, 24), new THREE.MeshStandardMaterial({ color: 0x1b2230, roughness: .2, metalness: .6 }));
   kamera.position.set(0, H / 2 - BEZEL / 2, T / 2 + .004); tab.add(kamera);
@@ -188,7 +189,7 @@ export async function luo(canvas, { base = '', pakota = false, osat = 5 } = {}) 
   return {
     piirra, sukella, syty, nayta, renderer,
     koko(w, h, dpr) { vw = w; vh = h; renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); const k = Math.min(1, 900 / Math.max(w, h)); poyta.getRenderTarget().setSize(Math.round(w * k), Math.round(h * k)); },
-    async valmistele() { kuvat.forEach(t => renderer.initTexture(t)); await renderer.compileAsync(scene, cam); }
+    async valmistele() { await rako(); kuvat.forEach(t => renderer.initTexture(t)); await rako(); await renderer.compileAsync(scene, cam); }
   };
 }
 // Sivun vieritys näytöllä: pehmeä alku ja loppu, tasainen keskiosa
