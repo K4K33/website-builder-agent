@@ -39,7 +39,7 @@
 .liike .tarjous{max-width:none;box-shadow:3px 4px 0 #a9afb5}.liike .otsake{height:auto;font-size:inherit;white-space:nowrap}.liike .tarjous li{position:absolute;left:0;top:0;display:block}.liike .tarjous .sk{transform-origin:0 0;border-radius:14px}.liike .tarjous li>span{position:absolute;left:0;top:0;white-space:nowrap}.liike .tarjous strong{position:absolute;left:var(--r);padding:0;white-space:nowrap;transform-origin:0 50%}
 /* Ilman liikettä laitteet seisovat vaiheiden vieressä */
 html:not(.liike) .laite{position:relative;--w:min(100%,300px);width:300px;max-width:100%;aspect-ratio:1/1.393;border-radius:27px}html:not(.liike) .laite .ruutu{inset:13px;border-radius:15px}html:not(.liike) .levea-l{width:min(100%,560px);aspect-ratio:1/.62;border-radius:14px}html:not(.liike) .levea-l .ruutu{inset:9px;border-radius:7px}
-html:not(.liike) .ryhma{position:relative;padding-bottom:60px;max-width:600px}html:not(.liike) .ryhma .puhelin{position:absolute;right:0;bottom:0;left:auto;top:auto;width:130px;aspect-ratio:1/2.05;border-radius:20px}html:not(.liike) .puhelin .ruutu{inset:6px;border-radius:14px}
+html:not(.liike) .ryhma{position:relative;padding-bottom:60px;max-width:600px}html:not(.liike) .ryhma .puhelin{position:absolute;right:0;bottom:0;left:auto;top:auto;width:min(130px,33%);aspect-ratio:1/2.05;border-radius:20px}html:not(.liike) .puhelin .ruutu{inset:6px;border-radius:14px}
 
 /* Mitä tarvitsemme: palat kokoontuvat tyhjään tablettiin */
 .kokoa{padding:clamp(72px,8vw,120px) var(--reuna) 40px}.kokoa figure{margin-top:56px}

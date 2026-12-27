@@ -273,7 +273,7 @@ Omistajan kolme korjausta. **Omistaja hyväksyi etusivun** ("Etusivu kelpaa", 26
 
 Ensilataus / sen jälkeen, kt (rajat 100 / 500): etusivu 98,3 / 382,9, Palvelut 98,7 / 354,8, Työprosessi 98,9 / 151,4, Hinnat 87,3 / 66,3.
 
-**Ei testattu:** Render, oikea puhelin, oikea Safari eikä lomakkeen lähetys. **Jäi ennalleen:** Kuuran ja Sirun demojen taustanvaihdot (`layout_rules` 9 ja 12 riviä; poistettu seuraavassa kohdassa), Työprosessin Ahven-kuvat ovat vanhassa vaaleassa ilmeessä, ja Ahvenen kuvat ovat 1344 px leveitä, joten ne ovat isolla tarkalla näytöllä hieman pehmeitä.
+**Ei testattu:** Render, oikea puhelin, oikea Safari eikä lomakkeen lähetys. **Jäi ennalleen:** Kuuran ja Sirun demojen taustanvaihdot (`layout_rules` 9 ja 12 riviä; poistettu seuraavassa kohdassa), Työprosessin Ahven-kuvat ovat vanhassa vaaleassa ilmeessä (päivitetty 27.12.2026), ja Ahvenen kuvat ovat 1344 px leveitä, joten ne ovat isolla tarkalla näytöllä hieman pehmeitä.
 
 **Omistajan vahvistamat lupaukset (26.12.2026):** demo ei sido; kiinteä kirjallinen tarjous demon jälkeen ja loput sivut vasta hyväksynnän jälkeen; lisätoiminnot kirjallisesti ennen työn alkua; hintakysymykseen vastataan jo ennen demoa; laajemmassa sivustossa 4–8 sivua; verkkotunnus ja palvelintila asiakkaan nimissä; "suomalainen itsenäinen verkkosivustudio"; tekstit ja kuvat voi päivittää itse molemmissa paketeissa; ei alv-rekisterissä; toiminto demoon vain tarvittaessa.
 
@@ -304,6 +304,40 @@ Nuo 86 riviä ovat vanhoja ja koskevat muuta kuin kaistaleita: porrastetut kuvat
 **Testattu:** 360, 390, 768 ja 1440 px kuvakaappauksista katsoen, lisäksi aloitus kooilla 320×568–2560×1440. Aloituksen tekstien kontrasti pikseleistä vähintään 8:1 (Kuura) ja 6:1 (Siru). Varaus hiirellä ja näppäimistöllä Chromiumissa, Firefoxissa ja WebKitissä; WebKit piilottaa kohdistuskehyksen nuolinäppäimen jälkeen, kuten ennenkin. Suljettu päivä ja aukiolopäivä, vähennetty liike ja ilman JavaScriptiä. Palvelut-sivun tabletti kahdessa koossa ja lataus 98,7 / 355,2 kt. Rakennus puhtaassa kloonissa ja sen omat testit (17 / 17).
 
 **Ei testattu:** oikea puhelin, oikea Safari eikä Render. Kuuran aloituskuva on 640 px korkea ja näkyy puhelimella nyt isompana, joten se on tarkalla näytöllä hieman pehmeämpi kuin ennen (suurennos noin 2, sama kuin tarkalla kannettavalla).
+
+## Puhelimen viat (27.12.2026, ei julkaistu)
+
+Omistaja: "Korjaa puhelimen viat. Ulkoasu ja tekstit pysyvät samoina." Odottaa omistajan hyväksyntää ja kokeilua oikealla iPhonella.
+
+| Vika | Korjaus |
+|---|---|
+| Työprosessi: vaiheen vaihtuessa kaksi tekstiä päällekkäin | Vanha teksti on kokonaan poissa, ennen kuin uusi alkaa näkyä. Sama korjaus "Mitä tarvitsemme" -kohtaan, aikajanaan, Palvelujen pakettiteksteihin ja etusivun alkuun. |
+| Tabletissa ja tarjouksessa vanha Ahven-demo | Kuvat ovat nykyisestä demosta: Ennen/Jälkeen-aloitus, Työvaiheet (Purku, Laatoitus) ja tarjouspyyntö. Tarjouksen rivejä on kolme: Ennen ja jälkeen, Työvaiheet, Tarjouspyyntö (ennen neljä). |
+| Tyhjä näkymä Demo- ja Tarjous-vaiheen välissä | Seuraava kuva tulee esiin, ennen kuin edellinen poistuu. Sama myös Kartoitus→Demo ja Tarjous→Julkaisu. |
+| Hintojen numerorulla näytti vääriä lukuja | Puhelimella ja kosketuksella oikea hinta näkyy heti. Rulla jäi vain leveälle näytölle ja hiirelle. |
+| Sivunvaihto takkusi | Pyyhkäisy (view transition) vain hiirellä. 3D valmistellaan lyhyinä paloina, kun kävijä ei vieritä eikä kosketa. Osoitepalkin liike ei enää mittaa ja piirrä sivua uudelleen. |
+
+**Sivunvaihto ennen → nyt**, WebKit 390×660, kolmen kierroksen mediaani, ms:
+
+| Siirtymä | Uusi sivu näkyy | Siirtymä valmis | Pisin pysähdys |
+|---|---|---|---|
+| Etusivu → Palvelut | 125 → 38 | 652 → 38 | 103 → 80 |
+| Palvelut → Työprosessi | 119 → 64 | 654 → 64 | 132 → 115 |
+| Työprosessi → Hinnat | 41 → 20 | 598 → 20 | 80 → 53 |
+| Hinnat → Yhteys | 70 → 20 | 605 → 20 | 89 → 53 |
+| Yhteys → Etusivu | 52 → 26 | 707 → 26 | 371 → 200 |
+
+Koossa 360×560 tulos on samansuuntainen. Siirtymän aikana HTML haetaan palvelimelta ja tyylit, skriptit ja fontit selaimen muistista. Raskain työ on etusivun 3D: ennen kaksi yhtenäistä 299 ja 417 ms:n pysähdystä heti latauksen jälkeen, nyt yhdeksän 16–208 ms:n palaa, joiden välissä sivu vastaa.
+
+**Ruudun ulkopuolella:** levossa ja ruudun ulkopuolella ei yhtään animaatioruutua, 3D-piirtoa eikä tyylimuutosta. Kymmenen osoitepalkin liikettä etusivulla: 70 → 0 piirtoa, 29 → 1 ms.
+
+**Matkalla löytyi ja korjattiin:** vähennetyllä liikkeellä puhelin peitti uudessa Julkaisu-kuvassa otsikon lopun (360 ja 390 px); tarjouksen rivinimi kävi tabletilla hetken paperin reunan yli.
+
+**Testattu:** WebKit 390×660 ja 360×560: päällekkäiset tekstit, hinnat ja tyhjät kohdat ruutu ruudulta hitaasti, nopeasti ja edestakaisin vierittäen, lisäksi videolta. 390, 360, 768 ja 1440 px: näkymät samat kuin ennen. Chromium, Firefox ja WebKit ilman sivuvirheitä, vähennetty liike ja ilman JavaScriptiä. Portit kuten 26.12.: `layout_rules` 0 (myös demot), `nav_menu`, `decor_shadow`, `demo_variety` ja axe 0, `details` 8, `composition` 24, `page_hierarchy` 104, `typography_hierarchy` 25. Ensilataus / sen jälkeen, kt: etusivu 98,7 / 383,0, Palvelut 99,5 / 355,2, Työprosessi 99,6 / 152,4, Hinnat 87,6 / 66,3.
+
+**Ei testattu:** oikea iPhone, oikea Safari liikkuvine osoitepalkkeineen eikä Render. 3D laskettiin täällä ilman näytönohjainta, joten sen ajat ovat todellista pidempiä ja vain suhde on vertailukelpoinen.
+
+**Jäi ennalleen:** Ahven-demossa painike osuu otsikon viimeiseen kirjaimeen 600–626 px:n levyisellä näytöllä (pieni tabletti).
 
 ## Avoinna
 - **Yhteydenottolomake toimii.** Testiviesti lähetettiin sivun lomakkeella 25.12.2026, omistaja aktivoi FormSubmitin, ja viesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). Uutta testiä ei tehty. Aktivoinnin jälkeistä lähetystä ja sivun kiitosviestiä oikealla vastauksella ei ole nähty. Testi toistetaan omistajan luvalla julkaisun jälkeen.
