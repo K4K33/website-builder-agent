@@ -37,7 +37,7 @@ def faq(qs, need='Kävijä kysyy nämä ennen kuin pyytää demoa; vastaus sivul
     ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
         {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in qs]}
     return f'''<section class="sec faq-sec" id="ukk" data-section="S11" data-need="{html.escape(need)}" aria-labelledby="h-ukk">
-  <h2 class="t2h rise" id="h-ukk">Usein kysyttyä.</h2>
+  <h2 class="t2h" id="h-ukk">Usein kysyttyä.</h2>
   <div class="faq">{items}</div>
 </section>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'''
@@ -69,7 +69,7 @@ laite = lambda c, sis, nimi: f'<div class="laite {c}" data-paksu><div class="ruu
 
 
 def aikajana(otsikko):
-    """Yhden otoksen aikajana (vain työprosessi). Esineet ovat vaiheiden kuvina; kohtaus.js siirtää ne yhteen tilaan. Ilman liikettä ne näkyvät vaiheiden vieressä."""
+    """Yhden otoksen aikajana (vain työprosessi). Esineet ovat vaiheiden kuvina; prosessi.js siirtää ne yhteen tilaan. Ilman liikettä ne näkyvät vaiheiden vieressä."""
     vanha = '<div class="av-vanha"><b class="t">Remontti Sauma</b><span class="a">Kylpyhuoneremontit</span><span class="l"><u>Etusivu</u><u>Palvelut</u><u>Kuvia</u><u>Linkit</u><u>Vieraskirja</u><u>Yhteystiedot</u></span><span class="s"><b>Tervetuloa kotisivuillemme!</b><span>Purku, vedeneristys, laatoitus ja kalusteet.</span><span>Toiminta-alue: Kaupunki ja lähikunnat</span><em>Parhaiten toimii 1024 x 768 -resoluutiolla.</em></span></div>'
     levea = f'<div class="av av-lev">{SAUMA_ALKU}</div>'
     rivit = ''.join(f'<li>{sk(c, x, "Remontti Sauman esimerkkisivu: " + n)}<span>{n}</span></li>' for n, c, x in SAUMA)
@@ -148,11 +148,11 @@ page('index.html', 'Kaurivo – verkkosivut ravintoloille, kampaamoille ja remon
      open('parts/hero.html', encoding='utf-8').read() + f'''
 <section class="sec" id="ensin" aria-labelledby="h-ensin">
   <h2 class="t2h portaat" id="h-ensin"><span>Teemme demon etusivustasi. </span><span>Näet sen ennen kuin päätät. </span><span>Tarjous tulee vasta sen jälkeen.</span></h2>
-  <p class="lead rise">Demo on maksuton eikä sido sinua mihinkään.</p>
+  <p class="lead">Demo on maksuton eikä sido sinua mihinkään.</p>
   <p class="acts"><a class="go" href="prosessi.html">Näin työ etenee</a></p>
 </section>
 <section class="sec esim" id="esimerkit" aria-labelledby="h-esim" data-stagger="teksti on toisen kuvan päällä, ja kuvat päättyvät samalle alalinjalle">
-  <div class="rise">
+  <div>
     <h2 class="t3h" id="h-esim">Varaus tai tarjouspyyntö suoraan sivulta.</h2>
     <p>Ravintolan asiakas varaa pöydän, kampaamon asiakas ajan ja remontin tilaaja pyytää tarjouksen.</p>
     <p>Jos sivusi tarvitsee toiminnon, voit kokeilla sitä jo demossa.</p>
@@ -211,7 +211,7 @@ page('palvelut.html', 'Palvelut – Kaurivo', 'Kaurivo suunnittelee, kirjoittaa 
     <figcaption>Vieritä sivua ja kokeile pöytävarausta.</figcaption>
   </figure>''') + f'''
 <section class="sec" id="vertailu" aria-labelledby="h-vertailu">
-  <h2 class="t2h rise" id="h-vertailu">Mikä näistä sopii sinulle?</h2>
+  <h2 class="t2h" id="h-vertailu">Mikä näistä sopii sinulle?</h2>
   <div class="esittely">
   <div class="naytos lava">
     {''.join(f'<div class="paketti" id="{i}"><div class="selite"><h3>{n}</h3><p>{t}</p></div><ul class="kortit">{"".join(k)}</ul></div>' for i, n, t, k in PAKETIT)}
@@ -223,10 +223,10 @@ page('palvelut.html', 'Palvelut – Kaurivo', 'Kaurivo suunnittelee, kirjoittaa 
   </ul>
 </section>
 <section class="sec" id="toiminnot" aria-labelledby="h-toiminnot">
-  <h2 class="t2h rise" id="h-toiminnot">Kokeile toimintoa jo demossa.</h2>
-  <p class="lead rise">Ravintolalle pöytävaraus, kampaamolle ajanvaraus, remonttiyritykselle tarjouspyyntö ja ennen ja jälkeen <span style="white-space:nowrap">-vertailu</span>.</p>
-  <p class="lead rise">Toiminto tulee mukaan, jos sivusi tarvitsee sellaisen.</p>
-  <p class="acts rise"><a class="go" href="{DEMO}kuura.html#varaus">Kokeile pöytävarausta</a> <a class="btn" href="yhteys.html">Pyydä demo</a></p>
+  <h2 class="t2h" id="h-toiminnot">Kokeile toimintoa jo demossa.</h2>
+  <p class="lead">Ravintolalle pöytävaraus, kampaamolle ajanvaraus, remonttiyritykselle tarjouspyyntö ja ennen ja jälkeen <span style="white-space:nowrap">-vertailu</span>.</p>
+  <p class="lead">Toiminto tulee mukaan, jos sivusi tarvitsee sellaisen.</p>
+  <p class="acts"><a class="go" href="{DEMO}kuura.html#varaus">Kokeile pöytävarausta</a> <a class="btn" href="yhteys.html">Pyydä demo</a></p>
 </section>
 ''' + faq([
     ('Mikä ero on yrityssivulla ja laajemmalla sivustolla?', 'Yrityssivussa on etusivu, palvelut, yhteystiedot ja kuvasi. Laajemmassa sivustossa on 4\u2060–\u20608\u00a0sivua ja esimerkiksi ajanvaraus tai tarjouspyyntö. Omat kuvasi kuuluvat molempiin.'),
@@ -263,11 +263,11 @@ page('prosessi.html', 'Työprosessi – Kaurivo', 'Demo ensin, päätös sitten.
     ('Kenen nimissä verkkotunnus on?', 'Sinun. Sivusto julkaistaan verkkotunnukseen, joka on omissa nimissäsi.'),
 ], need='Prosessista kysytään hintaa, tarjouksen ajankohtaa ja verkkotunnuksen omistusta ennen kuin demo pyydetään.') + '''
 <section class="sec end" id="sitoumus" aria-labelledby="h-sitoumus">
-  <h2 class="t2h rise" id="h-sitoumus">Demo ei sido sinua mihinkään.</h2>
+  <h2 class="t2h" id="h-sitoumus">Demo ei sido sinua mihinkään.</h2>
   <p><a class="btn" href="yhteys.html">Pyydä demo</a></p>
 </section>
 ''', cur='prosessi.html', extra_head=SIVUT_CSS + open('parts/hero-head.html', encoding='utf-8').read(),
-     scripts='<script src="site.js" defer onerror="document.documentElement.classList.remove(\'js\',\'liike\')"></script>\n<script src="kohtaus.js" defer onerror="document.documentElement.classList.remove(\'liike\')"></script>')
+     scripts='<script src="site.js" defer onerror="document.documentElement.classList.remove(\'js\',\'liike\')"></script>\n<script src="prosessi.js" defer onerror="document.documentElement.classList.remove(\'liike\')"></script>\n<script src="kohtaus.js" defer onerror="document.documentElement.classList.remove(\'liike\')"></script>')
 
 # ---------------- hinnat ----------------
 page('hinnat.html', 'Hinnat – Kaurivo', 'Yrityssivu alkaen 990 € ja laajempi sivusto 1 900–3 500 €. Lopullinen hinta, päälle ei lisätä arvonlisäveroa. Kiinteä kirjallinen tarjous demon jälkeen.',
@@ -287,13 +287,13 @@ page('hinnat.html', 'Hinnat – Kaurivo', 'Yrityssivu alkaen 990 € ja laajempi
   </div>
   <p class="palvelu alv">Lopullinen hinta, päälle ei lisätä arvonlisäveroa.</p>''') + f'''
 <section class="sec split" id="yksilollinen" aria-labelledby="h-yksilollinen">
-  <div class="txt"><h2 class="t2h rise" id="h-yksilollinen">Lisätoiminnot sovitaan etukäteen.</h2>
-  <p class="lead rise">Verkkokauppa, integraatiot ja animaatiot hinnoitellaan kirjallisesti ennen työn alkua.</p></div>
+  <div class="txt"><h2 class="t2h" id="h-yksilollinen">Lisätoiminnot sovitaan etukäteen.</h2>
+  <p class="lead">Verkkokauppa, integraatiot ja animaatiot hinnoitellaan kirjallisesti ennen työn alkua.</p></div>
   <figure class="kuva"><img data-src="img/kuura-ikkunapoyta.webp" width="1493" height="640" alt="Katettu pöytä kahdelle kuvitteellisessa ravintolassa"><noscript><style>.kuva [data-src]{{display:none}}</style><img src="img/kuura-ikkunapoyta.webp" width="1493" height="640" alt="Katettu pöytä kahdelle kuvitteellisessa ravintolassa"></noscript></figure>
 </section>
 <section class="sec need" id="ehdot" aria-labelledby="h-ehdot">
-  <h2 class="t2h rise" id="h-ehdot">Hinnan ehdot.</h2>
-  <dl class="need-l rise-list">
+  <h2 class="t2h" id="h-ehdot">Hinnan ehdot.</h2>
+  <dl class="need-l">
     <div><dt>Arvonlisävero</dt><dd>Lopullinen hinta, päälle ei lisätä arvonlisäveroa.</dd></div>
     <div><dt>Demon jälkeen</dt><dd>Kiinteä kirjallinen tarjous, kun olet nähnyt demon.</dd></div>
     <div><dt class="hintana">10–30 €/v</dt><dd>Verkkotunnus omissa nimissäsi.</dd></div>
@@ -301,7 +301,7 @@ page('hinnat.html', 'Hinnat – Kaurivo', 'Yrityssivu alkaen 990 € ja laajempi
   </dl>
 </section>
 <section class="sec end" id="aloita" aria-labelledby="h-aloita">
-  <h2 class="t2h rise" id="h-aloita">Tarkka hinta selviää demon jälkeen.</h2>
+  <h2 class="t2h" id="h-aloita">Tarkka hinta selviää demon jälkeen.</h2>
   <p><a class="btn" href="yhteys.html">Pyydä demo</a></p>
 </section>
 ''' + faq([
@@ -337,12 +337,12 @@ page('yhteys.html', 'Pyydä oma demo – Kaurivo', 'Pyydä Kaurivolta ilmainen d
     <p class="tila" id="tila" role="status" tabindex="-1" hidden></p>
   </form>''', ' data-need="Demopyyntö on sivuston ainoa yhteydenottotapa, joten lomake kysyy vain demoon tarvittavat tiedot."') + '''
 <section class="sec" id="jalkeen" aria-labelledby="h-jalkeen">
-  <h2 class="t2h rise" id="h-jalkeen">Mitä tapahtuu seuraavaksi.</h2>
-  <p class="lead rise">Luemme kertomasi ja nykyisen sivusi. Teemme etusivustasi demon ja kerromme, kun se on valmis. Tarjous tulee vasta demon jälkeen.</p>
+  <h2 class="t2h" id="h-jalkeen">Mitä tapahtuu seuraavaksi.</h2>
+  <p class="lead">Luemme kertomasi ja nykyisen sivusi. Teemme etusivustasi demon ja kerromme, kun se on valmis. Tarjous tulee vasta demon jälkeen.</p>
 </section>
 <section class="sec" id="kaarlo" aria-labelledby="h-kaarlo">
-  <h2 class="t2h rise" id="h-kaarlo">Hei, olen Kaarlo.</h2>
-  <p class="lead rise">Vastaan itse jokaiseen yhteydenottoon ja olen mukana ensimmäisestä demosta julkaisuun asti.</p>
+  <h2 class="t2h" id="h-kaarlo">Hei, olen Kaarlo.</h2>
+  <p class="lead">Vastaan itse jokaiseen yhteydenottoon ja olen mukana ensimmäisestä demosta julkaisuun asti.</p>
 </section>
 ''' + faq([
     ('Mitä lomakkeeseen kannattaa kirjoittaa?', 'Lyhyt kuvaus yrityksestäsi, nykyisestä sivustasi ja tavoitteistasi riittää.'),

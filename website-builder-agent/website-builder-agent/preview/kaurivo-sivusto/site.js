@@ -1,4 +1,4 @@
-// Yhteinen: jälkilataus, seinän valo, valikko etusivun alun jälkeen, otsikoiden nousu.
+// Yhteinen: jälkilataus, seinän valo, valikko etusivun alun jälkeen, tekstien ja hintojen nousu.
 (() => {
   const d = document.documentElement, $$ = s => [...document.querySelectorAll(s)];
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches, hero = document.querySelector('.hero'), y1 = $$('.y1'), y2 = $$('.y2');
@@ -30,30 +30,46 @@
   requestAnimationFrame(valo); addEventListener('resize', valo); // ennen ensimmäistä ruutua, mutta vasta asettelun jälkeen
   addEventListener('scroll', () => { if (odottaa) return; odottaa = true; requestAnimationFrame(() => { odottaa = false; valo(); }); }, { passive: true });
 
-  // Tekstit ja hinnat ilmestyvät kerran ja jäävät näkyviin myös ylös vieritettäessä.
+  // Tekstit ja hinnat ilmestyvät kerran, kun ne ovat selvästi ruudulla. Aloitettu menee loppuun, ohitettu on valmis, eikä valmis palaa enää näihin joukkoihin.
   if (!d.classList.contains('static')) {
-    // Hinta nousee 2,5 s ruudun keskivaiheilla. Kesken poistunut alkaa alusta, valmis jää. Valmis luku pitää leveyden, ja ruudunlukija saa oikean hinnan.
-    const hinnat = new Set($$('.hinta')), esilla = new Set(); let lepo;
+    // Hinta nousee 2,5 s ruudun keskivaiheilla. Valmis luku pitää leveyden, ja ruudunlukija saa oikean hinnan.
+    const hinnat = new Set($$('.hinta')), asteikko = document.querySelector('.asteikko');
     const nosta = async h => {
       hinnat.delete(h); const hinta = h.textContent; await Promise.race([document.fonts.load('700 40px Hinta', hinta), new Promise(r => setTimeout(r, 1200))]).catch(() => {});
       h.innerHTML = `<span class="vain-lukija">${hinta}</span><span aria-hidden="true">${hinta.replace(/\d[\d ]*\d/g, n => `<span>${n.replace(/\d/g, '<b>$&</b>')}</span>`)}</span>`;
       const luvut = [...h.lastChild.children].map(e => [...e.children]).map(m => [m, +m.map(b => b.textContent).join('')]); let alku, askel = 0;
       const ruutu = t => {
-        if (!esilla.has(h)) { h.textContent = hinta; h.classList.remove('esilla'); hinnat.add(h); return; }
         const k = Math.min(1, Math.max(0, t - (alku ??= t) - 200) / 2500); askel = Math.min(89, askel + 2, Math.round(89 * k * (2 - k))); // ensin 0,2 s esiin; hitaallakin laitteella luku nousee enintään 20 kerrallaan eikä hyppää
         for (const [m, n] of luvut) { const nyt = String(Math.max(0, n - (89 - askel) * 10)).padStart(m.length); m.forEach((b, k) => { b.dataset.n = nyt[k]; }); }
         h.classList.add('esilla'); if (askel < 89) requestAnimationFrame(ruutu); else h.textContent = hinta;
       };
       requestAnimationFrame(ruutu);
     };
-    // Sivun alussa ja lopussa hinta ei aina pääse keskelle: lepo riittää.
-    const katso = levossa => hinnat.forEach(h => { const r = h.getBoundingClientRect(), k = (r.top + r.bottom) / 2 / innerHeight; if (esilla.has(h) && (k > .15 && k < .58 || levossa && k > 0 && k < 1)) nosta(h); });
-    const seuraa = () => { clearTimeout(lepo); if (esilla.size) { katso(); lepo = setTimeout(katso, 600, true); } };
-    const hio = new IntersectionObserver(es => { es.forEach(e => esilla[e.isIntersecting ? 'add' : 'delete'](e.target)); seuraa(); }); hinnat.forEach(h => hio.observe(h)); addEventListener('scroll', seuraa, { passive: true });
-    const sisaan = el => el.classList.add('in');
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { sisaan(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-    const nakyvat = () => $$('.rise:not(.in),.asteikko:not(.in)').forEach(el => el.getBoundingClientRect().top < innerHeight ? sisaan(el) : io.observe(el));
-    // Siirtymä lähtee vain jo piirretystä alkutilasta. Oikeat kirjaimet siirtävät rivejä: mitataan uudelleen.
-    requestAnimationFrame(() => setTimeout(() => { nakyvat(); document.fonts.ready.then(nakyvat); }));
+    // Otsikko nousee rivi kerrallaan maskin takaa, leipäteksti ja painikkeet seuraavat 80 ms:n välein. Rivit ovat omina osinaan vain nousun ajan.
+    let tekstit = [], nyt, vapaa = 0, heti = Infinity, y0 = 0, lepo;
+    const rivit = ({ firstChild: n }) => { const r = document.createRange(), tulos = []; let y; for (const m of n.data.matchAll(/\S+\s*/g)) { r.setStart(n, m.index); r.setEnd(n, m.index + 1); const { top } = r.getBoundingClientRect(); if (Math.abs(top - y) < 5) tulos[tulos.length - 1] += m[0]; else tulos.push(m[0]); y = top; } return tulos; };
+    const nouse = (e, y, opacity) => { const l = e.animate([{ transform: `translateY(${y})`, opacity }, { transform: 'none', opacity: 1 }], { duration: 700, delay: vapaa - nyt, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }); vapaa += 80; return l; };
+    const katso = levossa => { // ensin luetaan, sitten kirjoitetaan
+      nyt = performance.now(); const H = innerHeight, hyppy = nyt < heti, uudet = [];
+      tekstit = tekstit.filter(e => {
+        const k = e.closest('.liike :is(.vaihe,.selite,.kokoa .need-l>div,.lava>.t2)'), r = e.getBoundingClientRect(); // k: kohtauksen teksti odottaa vuoroaan (kohtaus.js)
+        if (r.top >= H * (hyppy ? 1 : levossa ? .95 : .8) || k && !k.matches('.nyt,.tullut')) return true;
+        uudet.push([e, !hyppy && r.bottom > 0 && (!k || k.matches('.nyt')) && (e.matches('h2,h3,dt,span') ? rivit(e) : 1)]);
+      });
+      hinnat.forEach(h => { const r = h.getBoundingClientRect(), k = (r.top + r.bottom) / 2 / H; if (r.bottom < 0) { hinnat.delete(h); h.classList.add('esilla'); } else if (k > .15 && k < .58 || levossa && k > 0 && k < 1) nosta(h); }); // sivun alussa ja lopussa hinta ei aina pääse keskelle: lepo riittää
+      if (asteikko?.getBoundingClientRect().top < H) asteikko.classList.add('in');
+      vapaa = Math.min(Math.max(vapaa, nyt), nyt + 400);
+      for (const [e, r] of uudet) {
+        e.classList.remove('tulossa'); if (!r) continue; if (r === 1) { nouse(e, '20px', 0); continue; }
+        const teksti = e.textContent; e.classList.add('riveina'); e.innerHTML = r.map(x => `<span class="rivi"><span>${x}</span></span>`).join('');
+        [...e.children].map(x => nouse(x.firstChild, 'calc(100% + .4em)', 1)).pop().onfinish = () => { e.textContent = teksti; e.classList.remove('riveina'); };
+      }
+    };
+    const seuraa = () => { if (Math.abs(scrollY - y0) > innerHeight * .9) heti = performance.now() + 800; y0 = scrollY; clearTimeout(lepo); katso(); lepo = setTimeout(katso, 600, true); }; // hyppy (ankkuri, palautettu kohta) näkyy heti kuten ensinäkymä
+    // Vasta ensimmäisen piirron jälkeen: ensinäkymä ei piiloudu, ja janan siirtymä lähtee piirretystä alkutilasta.
+    requestAnimationFrame(() => setTimeout(() => {
+      tekstit = $$('main :is(h2:not(.portaat),h3,dt,p,dd,details,figcaption,.portaat>span,figure>.go,.maksaa .palvelu)').filter(e => !e.matches('form *,.tarjous *,.kortti *,details *,.hinta') && !e.querySelector('.hinta')); y0 = scrollY;
+      katso(true); heti = 0; tekstit.forEach(e => e.classList.add('tulossa')); window.tekstit = katso; addEventListener('scroll', seuraa, { passive: true }); new ResizeObserver(seuraa).observe(document.body); // koko muuttuu, kun fontti vaihtuu tai vastaus avataan
+    }));
   }
 })();

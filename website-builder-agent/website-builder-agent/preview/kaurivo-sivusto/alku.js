@@ -1,7 +1,7 @@
 // Etusivun tabletit ja esimerkkikuvat. kohtaus.js kutsuu tätä ja ajaa kohtaukset vierityksestä.
-window.etusivu = ({ $, $$, c1, va, mix, koko, YLA }) => {
+window.etusivu = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
   const juuri = document.documentElement, hero = $('.hero'), nayttamo = $('.nayttamo', hero), pinta = $('.pinta', hero), poyta = $('.poyta', hero), tab = $('.laite', nayttamo), ruutu = tab.lastElementChild, sivu = ruutu.firstElementChild, t1 = $('.t1', hero), t2 = $('.t2', hero), loppu = $('.loppu'), tyhja = $('.tyhja', loppu);
-  let W, H, S, kapea, L, M, T, matka, piirretty, kolme = null, canvas = null, kesto = 0, lopussa = false, tarkkuus = 1, hitaat = [], vaihto = null, vanha = false;
+  let W, H, S, kapea, L, M, T, matka, piirretty, kolme = null, canvas = null, kesto = 0, lopussa = false, tarkkuus = 1, hitaat = [], vaihto = null, vanha = false; const rinnalla = [t2];
 
   // Vaiheet ruutuina, eivät koskaan päällekkäin: a) makaa mustana, b) nousee suoraksi ja lähelle yhä mustana, c) syttyy, d) sivu vierii ja tabletti pysyy paikallaan.
   // 3D ja kuva saavat saman asennon, ja näytön sivu on molemmissa sama kuva. Korkeus: site.css .matka
@@ -16,7 +16,7 @@ window.etusivu = ({ $, $$, c1, va, mix, koko, YLA }) => {
   }
   function piirraAlku(q) {
     const s = q * matka, b = c1((s - A) / (B - A)), v = c1((s - D[0]) / (D[1] - D[0])), pois = c1((s - .02) / (A - .07));
-    t1.style.opacity = 1 - pois; t1.style.visibility = pois > .99 ? 'hidden' : 'visible'; t1.style.transform = kapea ? `translateY(${pois * 7}vh)` : `translateX(${-pois * 9}vw)`; hero.classList.toggle('teemme', b > .5); juuri.classList.toggle('ohi', b === 1);
+    t1.style.opacity = 1 - pois; t1.style.visibility = pois > .99 ? 'hidden' : 'visible'; t1.style.transform = kapea ? `translateY(${pois * 7}vh)` : `translateX(${-pois * 9}vw)`; vuoro(rinnalla, b > .5 ? 0 : -1); juuri.classList.toggle('ohi', b === 1);
     ruutu.style.opacity = va(s, ...C); sivu.style.transform = `translateY(${-Math.round(mix(v, va(v, 0, 1), .5) * M.sivu * devicePixelRatio) / devicePixelRatio}px)`; // kokonaisiin pikseleihin: teksti pysyy terävänä
     tab.style.visibility = b && !(kolme && b < 1) ? 'visible' : 'hidden'; if (b === piirretty) return;
     const lahi = va(b, .08, 1), vino = 1 - va(b, .04, .84), x = mix(L.x, M.x, lahi), y = mix(L.y, M.y, lahi), u = L.u * (M.u / L.u) ** lahi, d = mix(ALKU.d, 9, lahi), kallistus = ALKU.kallistus * vino, kierto = ALKU.kierto * vino, nousu = 3 * va(b, 0, .6), haive = va(b, .45, .95);

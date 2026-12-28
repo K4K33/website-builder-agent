@@ -1,6 +1,6 @@
 /* Vain palvelut ja työprosessi */
-/* Samassa paikassa vaihtuvat tekstit: vanha on poissa ennen kuin uusi näkyy. */
-.liike{--pois:opacity .12s,transform .4s var(--ease);--esiin:opacity .28s .14s,transform .46s .1s var(--ease)}
+/* Samassa paikassa vaihtuvat tekstit: vain .nyt näkyy, ja vaihto on heti valmis. Ensimmäisen kerran nousu: site.js. */
+.liike :is(.vaihe,.selite):not(.nyt){opacity:0}
 /* Pienoissivut: mitat osuuksia sivun leveydestä (cqw), tekstit ja värit demot/-sivuilta */
 @font-face{font-family:SaumaT;src:url(fonts/barlow-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:SaumaT;src:url(fonts/barlow-latin-600-normal.woff2) format('woff2');font-weight:600 700;font-display:swap}
@@ -46,14 +46,14 @@ html:not(.liike) .ryhma{position:relative;padding-bottom:60px;max-width:600px}ht
 .av-koo{--pohja:1;overflow:visible;background:color-mix(in srgb,#10283b calc(var(--pohja)*100%),#14161a);border-radius:inherit;font-size:4.4cqw;line-height:1.35}
 .pala{position:absolute;display:block}.p4{inset:3.4cqw 5cqw auto;padding:2.2cqw 5cqw;border-radius:99px;background:#eef1f2;color:#13202b;font-weight:600}.p1{inset:16cqw 5cqw auto;height:64cqw}.p1 .k{height:100%}.p2{left:5cqw;right:5cqw;top:86cqw;font-size:6.8cqw;font-weight:600}.p2 b{display:block;font-weight:700;font-size:18cqw;line-height:.95}.p3{left:5cqw;right:5cqw;top:122cqw;display:flex;align-items:center;gap:5cqw}.p3 b{padding:3.6cqw 5cqw;border-radius:1cqw;background:#e8641b;color:#13202b}
 .liike .kokoa{height:470vh;height:470lvh;padding:0}.liike .kokoa .lava{perspective:1800px;padding:88px var(--reuna) 0}.liike .kokoa figure{margin:0}.liike .kokoa .ruutu{overflow:visible;background:#14161a}
-.liike .kokoa .need-l{display:block;position:relative;margin-top:22px}.liike .kokoa .need-l>div{position:absolute;left:0;right:0;top:0;opacity:0;visibility:hidden;transform:translateY(20px);transition:var(--pois),visibility 0s .12s}.liike .kokoa .need-l .nyt{opacity:1;visibility:visible;transform:none;transition:var(--esiin)}.liike .kokoa .t2h{font-size:clamp(44px,15vw,72px)}
+.liike .kokoa .need-l{display:block;position:relative;margin-top:22px}.liike .kokoa .need-l>div{position:absolute;left:0;right:0;top:0}.liike .kokoa .need-l>:not(.nyt){visibility:hidden}.liike .kokoa .t2h{font-size:clamp(44px,15vw,72px)}
 @media(min-width:768px){
   .liike .kokoa .lava{padding-top:max(13vh,102px)}.liike .kokoa .t2h{font-size:min(6.6vw,12.4vh);max-width:7em}.liike .kokoa .need-l{width:46%}
 }
 /* Puhelin vaakatasossa: tarpeet yksi kerrallaan */
 @media(min-width:768px) and (min-height:501px){
   .liike .kokoa .need-l{display:grid;grid-template-columns:1fr 1fr;gap:5vh 3vw;width:46%;margin-top:6vh}
-  .liike .kokoa .need-l>div{position:static}.liike .kokoa .need-l .tullut{opacity:1;visibility:visible;transform:none;transition:opacity .5s,transform .7s var(--ease)}.liike .kokoa .need-l :is(dt,dd){transition:color .4s}.liike .kokoa .need-l .muu :is(dt,dd){color:#adb3ba}.liike .kokoa .need-l dt{font-size:clamp(28px,3.4vw,54px)}.liike .kokoa .need-l dd{font-size:clamp(18px,1.55vw,24px)}
+  .liike .kokoa .need-l>div{position:static}.liike .kokoa .need-l>.tullut{visibility:visible}.liike .kokoa .need-l :is(dt,dd){transition:color .4s}.liike .kokoa .need-l .muu :is(dt,dd){color:#adb3ba}.liike .kokoa .need-l dt{font-size:clamp(28px,3.4vw,54px)}.liike .kokoa .need-l dd{font-size:clamp(18px,1.55vw,24px)}
 }
 @media(min-width:900px){html:not(.liike) .kokoa .lava{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:6vw;align-items:center}html:not(.liike) .kokoa .t2h{grid-column:1/-1}html:not(.liike) .kokoa .need-l{align-self:start}}
 
@@ -67,7 +67,7 @@ html:not(.liike) .esineet,html:not(.liike) .rata{display:none!important}
 .liike .otos{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;perspective:1800px}
 /* Esineet nousevat viivan takaa eivätkä peitä nimiä */
 .liike .otos{--viiva:calc(100lvh - 100svh + 9vh)}.liike .esineet{position:absolute;inset:0;perspective:1800px;clip-path:inset(0 0 calc(var(--viiva) + 3px))}
-.liike .vaiheet{display:block;padding:0}.liike .vaihe{position:absolute;z-index:2;left:var(--reuna);right:20px;top:88px}.liike .vaihe{opacity:0;transform:translateY(4vh);transition:var(--pois)}.liike .vaihe.mennyt{transform:translateY(-4vh)}.liike .vaihe.nyt{opacity:1;transform:none;transition:var(--esiin)}.liike .vaihe figure{display:none}
+.liike .vaiheet{display:block;padding:0}.liike .vaihe{position:absolute;z-index:2;left:var(--reuna);right:20px;top:88px}.liike .vaihe figure{display:none}
 .esineet>*{position:absolute;left:0;top:0}
 .kulkee .esineet>*,.kulkee .kortti{will-change:transform} /* vain liikkeen ajan: pysähtynyt teksti piirtyy terävänä */
 .rata{position:absolute;left:var(--reuna);right:var(--reuna);bottom:var(--viiva);height:3px;border-radius:2px;background:#e9ebed3d}.rata i{position:absolute;inset:0;background:var(--luu);transform-origin:0 0;transform:scaleX(0);border-radius:2px}
@@ -92,7 +92,7 @@ html:not(.liike) .esineet,html:not(.liike) .rata{display:none!important}
 .nimi{white-space:nowrap;margin-top:12px;font:600 20px/1.3 var(--leipa);text-align:center}
 
 .liike .esittely{height:620vh;height:620lvh}.liike .naytos{padding:0}
-.liike .selite{position:absolute;z-index:200;left:var(--reuna);right:var(--reuna);top:72px;opacity:0;transform:translateY(20px);transition:var(--pois)}.liike .selite.nyt{opacity:1;transform:none;transition:var(--esiin)}
+.liike .selite{position:absolute;z-index:200;left:var(--reuna);right:var(--reuna);top:72px}
 .liike .kortit{display:block;margin:0}.liike .kortti{position:absolute;left:0;top:0;max-width:none}
 
 .hakemisto .kokeile{margin-top:48px}
