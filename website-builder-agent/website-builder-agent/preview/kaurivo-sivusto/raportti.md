@@ -375,8 +375,55 @@ Suurin syy oli Työprosessi: sen ensimmäinen teksti odotti skriptiä ja 0,42 se
 
 **Jäi ennalleen:** tabletti on 390×660-puhelimella alussa pieni (noin 125 px leveä), koska teksti vie tilan. Kuvat, joita mikään sivu ei enää käytä, ovat yhä kansiossa: `tabletti-700/900`, `siru-1…4` ja `sauma-tabletti-700/1100`. Sauma-demon painike osuu otsikon viimeiseen kirjaimeen 600–628 px:n levyisellä näytöllä.
 
+## Tabletti suoristuu mustana, kuvat ja hinnat ajalla, napit heti (28.12.2026, ei julkaistu)
+
+Omistajan neljä kohtaa. "Muu ulkoasu ja tekstit pysyvät." Odottaa omistajan hyväksyntää ja kokeilua oikealla iPhonella. Korvaa 27.12. alun, jossa näyttö syttyi jo pöydällä, vieritykseen sidotut esimerkkikuvat ja hintojen 1,5 sekunnin nousun.
+
+| Kohta | Nyt |
+|---|---|
+| Etusivun alku | **a)** Tabletti makaa pöydällä näyttö mustana, ja teksti väistyy (0–0,35 ruutua vieritystä). **b)** Tabletti nousee mustana, kääntyy täysin suoraksi (0°) ja tulee lähelle (0,35–1,5). Puhelimella se täyttää 88 % ruudun leveydestä. **c)** Näyttö syttyy vasta suorana ja paikallaan (1,6–2,1). **d)** Näytön sivu vierii alusta ajanvaraukseen asti (2,2–4,4; 80 % sivusta), ja tabletti pysyy paikallaan, suorana ja yhtä isona. Järjestys on sama 3D:ssä, litteässä kuvassa ja takaisin ylös vieritettäessä. Näytön kuva on 1 024 px leveä; 390 px:n puhelin tarvitsee 3x-näytöllä 943 px. Vähennetyllä liikkeellä ja ilman JavaScriptiä näyttö on heti päällä. |
+| Esimerkkikuvat | "Ennen" näkyy 1,5 s, vaihto kestää 2,5 s ja valmis jää näkyviin. Kuuran salissa valot syttyvät samalla ajastuksella. Vaihto alkaa, kun kuva on kunnolla näkyvissä (80 % kuvasta tai 60 % ruudun korkeudesta), eikä vieritys vaikuta siihen. Napautus tai Enter toistaa; demo avautuu kuvan alla olevasta linkistä. |
+| Hinnat | Nousu alkaa, kun hinta on ruudun keskivaiheilla (55–57 % korkeudesta), ja kestää 2,5 s. Nopean pyyhkäisyn pysähdyttyä luku nousee vielä noin 2 s. Luku ei hypi, pienene eikä muuta leveyttä, ja ruudunlukija saa aina oikean hinnan. |
+| Napit ja linkit | Painallus näkyy heti sormen osuessa ja on täysi 60 ms:ssa, joka sivulla ja demossa (`painallus.js`; pelkkä `:active` tulee kosketuksella liian myöhään). Vierityksen aloitus peruu sen, joten nappi ei välähdä. `touch-action: manipulation` on kaikilla napeilla ja linkeillä. |
+
+**Mikä viivytti napautusta**
+1. 3D:n valmistelu varasi selaimen yhdellä kertaa jopa 1,1–1,3 sekunniksi (prosessori 4x hidastettuna). Työ on nyt paloina, joista pisin on noin 80 ms. 3D tulee näkyviin noin sekunnin myöhemmin; sitä ennen näkyy sama kuva litteänä.
+2. Hidas näytönohjain keräsi 3D-ruutuja jonoon, ja painallus odotti jonon perällä. Seuraava ruutu piirretään nyt vasta edellisen valmistuttua, joten hidas laite näyttää vähemmän 3D-ruutuja sekunnissa. Pysähtyessä asento on aina oikea (13 / 13 kohtaa, 119 ohitettua ruutua).
+3. Kylpyhuonekuvan viisto pyyhkäisy käytti `clip-path`-liikettä, jonka WebKit piirsi uudelleen joka ruudussa: ruutuväli 3x-näytöllä 49–52 ms. Sama pyyhkäisy tehdään nyt siirroilla, ja väli on 16 ms.
+
+Napautus pian latauksen jälkeen, etusivu 390×660, prosessori 4x hidastettuna, kolme toistoa, sormen nostosta klikkaukseen:
+
+| Latauksesta | 0,2 s | 0,4 s | 0,7 s | 1,0 s | 1,5 s | 2,2 s |
+|---|---|---|---|---|---|---|
+| Ennen, hitain | 22 ms | 24 ms | 9 ms | **643 ms** | 8 ms | 9 ms |
+| Nyt, hitain | 23 ms | 12 ms | 21 ms | **17 ms** | 14 ms | 14 ms |
+
+**Painallus näkyy** sormen osumasta, mediaani / hitain, ms:
+
+| Sivu | Chromium, prosessori 4x | WebKit |
+|---|---|---|
+| Etusivu, 3D liikkeessä | 71 / 91 | 55 / 67 |
+| Etusivu, litteä | 54 / 87 | 37 / 51 |
+| Palvelut | 55 / 71 | 43 / 55 |
+| Työprosessi | 54 / 96 | 42 / 46 |
+| Hinnat | 57 / 70 | 40 / 47 |
+| Yhteys | 56 / 70 | 40 / 46 |
+| Tietosuoja | 56 / 69 | 42 / 47 |
+| 404 | 34 / 69 | ei ajettu |
+| Kuura / Sauma / Siru | 55 / 70, 59 / 63, 58 / 69 | 33 / 49, 55 / 81, 35 / 41 |
+
+**Sivunvaihdot** ovat ennallaan. Napautuksesta luettavaan tekstiin, mediaani, ennen → nyt. Chromium (prosessori 4x, 100 ms, 10 Mbit/s): Palvelut 230 → 223, Työprosessi 258 → 268, Hinnat 165 → 173, Yhteys 152 → 166, Etusivu 210 → 170 ms. WebKit (100 ms pyyntöä kohti): 360 → 332, 381 → 358, 295 → 292, 302 → 301, 309 → 315 ms. Luvut ovat pienempiä kuin 27.12., koska kone oli vapaampi; ennen ja nyt mitattiin peräkkäin.
+
+**Matkalla löytyi ja korjattiin** ennen tätä versiota: painallusliike olisi vienyt kuvan napautuksen demolinkille ja kaventanut linkin kosketusaluetta kesken painalluksen. Molemmille on nyt testi.
+
+**Testattu:** WebKit ja Chromium 390×660 ja 360×560, työpöytä 1440×900, lisäksi Firefox (litteä alku ja esimerkkikuvat). Alun järjestys 9 / 9 tarkistusta jokaisessa yhdistelmässä (3D ja litteä, ylös ja alas), ja vaiheet a–d katsottiin kuvasarjoista: Chromium 390, 360 ja 1440 px, WebKit 390 ja 360 px. Esimerkkikuvat 15 / 15 ja hinnat 24 / 24 joka ajossa. 3D:n koeruutu 5 / 5. Portit: `layout_rules` (myös demot), `nav_menu`, `decor_shadow`, `demo_variety` ja axe 0; `details`, `composition`, `page_hierarchy`, `typography_hierarchy` ja `text_stage` yhtä monta riviä kuin ennen. Ensilataus / sen jälkeen enintään, kt: etusivu 98,2 / 484,0 (vähennetty liike 99,8), Palvelut 98,0 / 356,3, Työprosessi 98,0 / 193,5, Hinnat 89,1 / 66,3. Rajat 100 ja 500 ovat ennallaan. Testit: `tools/alkutesti.js`, `esimtesti.js`, `hintatesti.js` ja `painallustesti.js`.
+
+**Ei testattu:** oikea iPhone ja oikea Safari (liikkuvat osoitepalkit, takaisin-paluu välimuistista, napautuksen tuntuma), oikean puhelimen näytönohjain ja 3D:n nopeus, Render. Tässä koneessa 3D piirretään prosessorilla. Siksi 3D-etusivun painallustesti ajetaan noin kolmasosan piirtotarkkuudella; täydellä tarkkuudella muutama napautus näkyi vasta 100–190 ms:ssa. Juuri avatussa selaimessa WebGL:n ensimmäinen käynnistys varaa tällä koneella kerran noin puoli sekuntia. Se on selaimen yksi oma kutsu, jota ei voi jakaa, ja se oli myös vanhassa versiossa.
+
+**Huomattavaa:** puhelimella "Suunnittelemme, kirjoitamme ja rakennamme sivusi." on nyt tablettikohtauksen jälkeen, leveällä näytöllä tabletin vieressä. Tekstit ovat samat.
+
 ## Avoinna
 - **Yhteydenottolomake toimii.** Testiviesti lähetettiin sivun lomakkeella 25.12.2026, omistaja aktivoi FormSubmitin, ja viesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). Uutta testiä ei tehty. Aktivoinnin jälkeistä lähetystä ja sivun kiitosviestiä oikealla vastauksella ei ole nähty. Testi toistetaan omistajan luvalla julkaisun jälkeen.
 - Seloste 26.12.2026: säilytysajat ja käsittelyperusteet lisätty demotoiveille, asiakaspalautteelle ja palautekutsuille omistajan päätöksen mukaan. Poisto tehdään käsin; automaattista poistoa ei ole eikä luvata.
-- Oikeaa puhelinta ja oikeaa Safaria ei testattu. WebKit testattiin Playwrightilla 27.12.2026, Firefox 26.12.2026.
+- Oikeaa puhelinta ja oikeaa Safaria ei testattu. WebKit ja Firefox testattiin Playwrightilla 28.12.2026.
 - Tietosuojaseloste: osoite puuttuu. Lause selaimen muistista korjattiin vastaamaan uutta sivustoa (omistaja hyväksyi 23.12.2026).
