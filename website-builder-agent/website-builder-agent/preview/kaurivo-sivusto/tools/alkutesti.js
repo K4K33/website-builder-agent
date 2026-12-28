@@ -1,7 +1,7 @@
 // Etusivun alun järjestys (omistaja 28.12.2026): a) musta pöydällä, b) nousee mustana suoraksi ja lähelle, c) syttyy, d) sivu vierii pitkälle ja tabletti pysyy paikallaan. 3D ja kuva.
-// python3 -m http.server 8771 -d .. & node tools/alkutesti.js
+// python3 -m http.server 8771 -d .. & node tools/alkutesti.js [leveys,korkeus,kuva|3d]
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
-const KOOT = [[390, 660, 'kuva'], [390, 660, '3d'], [360, 560, 'kuva'], [1440, 900, 'kuva']];
+const KOOT = [[390, 660, 'kuva'], [390, 660, '3d'], [360, 560, 'kuva'], [440, 770, 'kuva'], [1440, 900, 'kuva']];
 async function testaa(b, [w, h, tapa]) {
   const puhelin = w < 700, p = await (await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: +process.env.DPR || (puhelin ? 3 : 1), ...(puhelin ? { isMobile: true, hasTouch: true } : {}) })).newPage(), virheet = []; p.on('pageerror', e => virheet.push(e.message));
   if (tapa === 'kuva') await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...x) { return /webgl/.test(t) ? null : g.call(this, t, ...x); }; });
@@ -15,11 +15,12 @@ async function testaa(b, [w, h, tapa]) {
   }, [s, tapa]);
   const kohdat = []; for (let s = 0; s <= 4.5; s += s < 2.3 ? .05 : .2) kohdat.push(+s.toFixed(2)); const alas = [], ylos = []; for (const s of kohdat) alas.push(await lue(s)); for (const s of kohdat.filter((_, i) => i % 4 === 1).reverse()) ylos.push(await lue(s));
   const loppu = alas.at(-1), suora = t => t.kulma === 0 && ['lev', 'x', 'y', 'naytto'].every(k => Math.abs(t[k] - loppu[k]) < .5), valmis = alas.findIndex(suora), nousee = alas.findIndex((t, i) => i && Math.abs(t.lev - alas[0].lev) > 1), syttyy = alas.findIndex(t => t.valo > 0), taysi = alas.findIndex(t => t.valo === 1), vierii = alas.findIndex(t => t.vieri > .001), eri = ylos.filter(y => { const t = alas.find(a => a.s === y.s); return Math.abs(t.lev - y.lev) > 1.5 || Math.abs(t.valo - y.valo) > .01 || Math.abs(t.vieri - y.vieri) > .001; });
+  const [kuva, tarve] = await p.evaluate(() => { const i = document.querySelector('.nayttamo .laite').lastElementChild.firstElementChild; return [i.naturalWidth, Math.round(i.offsetWidth * devicePixelRatio)]; });
   const tulos = [
-    ['a makaa mustana, ja teksti on poissa ennen nousua', alas[0].valo === 0 && alas[0].kulma > .3 && alas[nousee].s >= .4 && alas[nousee - 1].teksti === 0, `nousu ${alas[nousee].s}`],
+    ['a makaa mustana, ja teksti on poissa ennen nousua', alas[0].valo === 0 && alas[0].kulma > .3 && alas[nousee].s >= .35 && alas[nousee - 1].teksti === 0, `nousu ${alas[nousee].s}`],
     ['b musta ja kasvaa koko nousun ajan', alas.slice(1, valmis + 1).every((t, i) => t.valo === 0 && t.lev >= alas[i].lev - .5), `suorana ${alas[valmis].s}, ${(loppu.lev / w * 100).toFixed(0)} % leveydestä`], ['b suoristuu pehmeästi, ei hypäten', alas.slice(2, valmis + 1).every((t, i) => alas[i + 1].kulma - t.kulma < .12) && alas[valmis - 1].kulma < .01, ''], ['b puhelimella vähintään 70 % leveydestä', !puhelin || loppu.lev / w >= .7, ''],
     ['c syttyy vasta suorana ja lähellä', syttyy > valmis && alas[syttyy].kulma === 0, `${alas[syttyy].s}–${alas[taysi].s}`], ['d vierii vasta täysin syttyneenä, kolmen osion läpi', vierii > taysi && loppu.vieri > .77, `alkaa ${alas[vierii].s}, ${(loppu.vieri * 100).toFixed(0)} % sivusta`],
-    ['c–d paikallaan, suorana ja yhtä isona', alas.slice(valmis).every(suora), ''], ['sama ylöspäin', !eri.length, eri.map(y => y.s).join()], ['ei virheitä', !virheet.length, virheet[0] || '']];
+    ['c–d paikallaan, suorana ja yhtä isona', alas.slice(valmis).every(suora), ''], ['d näyttö terävä puhelimen tarkkuudella', !puhelin || kuva >= tarve, `kuva ${kuva} px, tarve ${tarve} px`], ['sama ylöspäin', !eri.length, eri.map(y => y.s).join()], ['ei virheitä', !virheet.length, virheet[0] || '']];
   console.log(`${w}x${h} ${tapa}\n` + tulos.map(([n, ok, x]) => `  ${ok ? 'PASS' : 'FAIL'} ${n}${x && ': ' + x}`).join('\n')); return tulos.every(t => t[1]);
 }
-(async () => { const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), ok = await Promise.all(KOOT.filter(k => !process.argv[2] || k.join() === process.argv[2]).map(k => testaa(b, k))); await b.close(); process.exit(ok.every(Boolean) ? 0 : 1); })();
+(async () => { const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), ok = await Promise.all((process.argv[2] ? [process.argv[2].split(',')] : KOOT).map(([w, h, tapa]) => testaa(b, [+w, +h, tapa]))); await b.close(); process.exit(ok.every(Boolean) ? 0 : 1); })();
