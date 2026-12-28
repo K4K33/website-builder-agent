@@ -42,7 +42,7 @@
   const askel = nyt => {
     const vali = nyt - edellinen, osuus = 1 - Math.exp(-Math.min(64, vali) / 85); edellinen = nyt; let kesken = false; kohtaukset.forEach(lue);
     oma?.ennen?.(kaynnissa === 2 && vali);
-    for (const s of kohtaukset) { const ero = s.kohde - s.p; if (!ero) continue; s.p = Math.abs(ero) < .0004 || !s.lahi ? s.kohde : s.p + ero * osuus; s.piirra(s.p); if (s.p !== s.kohde) kesken = true; }
+    for (const s of kohtaukset) { const ero = s.kohde - s.p; if (!ero && !s.elaa) continue; s.p = Math.abs(ero) < .0004 || !s.lahi ? s.kohde : s.p + ero * osuus; s.elaa = s.piirra(s.p, s.lahi ? Math.min(200, vali) : Infinity); if (s.p !== s.kohde || s.elaa) kesken = true; } // elaa: aloitettu liike menee loppuun, vaikka vieritys pysähtyy
     if (oma?.vaihda?.()) kesken = true; kaynnissa = kesken && 2; juuri.classList.toggle('kulkee', kesken); if (kesken) requestAnimationFrame(askel);
   };
   const lava = $('.lava'), svh = document.body.appendChild(document.createElement('i')); svh.style.cssText = 'position:fixed;top:0;height:100svh;visibility:hidden';
