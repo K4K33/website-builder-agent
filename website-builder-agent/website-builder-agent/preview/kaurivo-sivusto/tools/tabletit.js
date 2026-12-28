@@ -5,27 +5,32 @@ const { chromium } = require('playwright'), { execFileSync } = require('child_pr
 const KUVAT = [{ nimi: 'kuura', osio: '#varaus', p: .36 }, { nimi: 'sauma', osio: null, p: 1, alhaalla: true }, { nimi: 'poyta' }];
 (async () => {
   const tmp = process.argv[2], juuri = path.join(__dirname, '..'), b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  if (!process.argv[3] || process.argv[3] === 'siru') { // kaikkien kohtausten näyttösivu (nayttamo.js, hero.html): Siru-demon alku ilman JavaScriptiä, jolloin aukiolo on kiinteä eikä "Tänään suljettu"
-    const s = await b.newPage({ viewport: { width: 480, height: 672 }, deviceScaleFactor: 1024 / 480, javaScriptEnabled: false }); await s.goto('http://localhost:8771/kaurivo-sivusto/demot/siru.html', { waitUntil: 'networkidle' });
-    await s.screenshot({ path: `${tmp}/siru-0.png`, fullPage: true, clip: { x: 0, y: 0, width: 480, height: 960 }, style: 'html{scrollbar-width:none}.fic{display:none}' }); await s.close();
-    execFileSync('python3', ['-c', `from PIL import Image; Image.open('${tmp}/siru-0.png').convert('RGB').resize((1024,2048),Image.LANCZOS).save('${juuri}/img/siru-0.webp',quality=82,method=6)`]); console.log('siru-0', fs.statSync(`${juuri}/img/siru-0.webp`).size);
+  if (!process.argv[3] || process.argv[3] === 'siru') { // näyttösivu: Siru-demo alusta ajanvaraukseen (siru-sivu, hero.html) ja sen alku pysäytyskuvien näytölle (siru-0). Kello on kiinteä, ja aukiolo on sama kuin ilman JavaScriptiä.
+    const u = 'http://localhost:8771/kaurivo-sivusto/demot/siru.html', c = await b.newContext({ viewport: { width: 480, height: 687 }, deviceScaleFactor: 1024 / 480, reducedMotion: 'reduce' }), s = await c.newPage(); await s.clock.setFixedTime(new Date('2026-06-09T08:00:00')); await s.goto(u, { waitUntil: 'networkidle' });
+    await s.evaluate(async auki => { document.querySelectorAll('img').forEach(i => i.loading = 'eager'); await Promise.all([...document.images].map(i => i.decode())); await document.fonts.ready; document.querySelector('#today').textContent = auki; document.querySelectorAll('#days .ch,#sum').forEach(e => { e.innerHTML = e.innerHTML.replace(/ \d+\.\d+\./, ''); }); }, (await (await fetch(u)).text()).match(/id="today"[^>]*>([^<]*)</)[1]);
+    await s.screenshot({ path: `${tmp}/siru.png`, fullPage: true, style: 'html{scrollbar-width:none}.fic{display:none!important}' }); await c.close();
+    execFileSync('python3', ['-c', `from PIL import Image; i=Image.open('${tmp}/siru.png').convert('RGB'); i.crop((0,0,1024,2048)).save('${juuri}/img/siru-0.webp',quality=82,method=6); i.crop((0,0,1024,8350)).save('${juuri}/img/siru-sivu.webp',quality=45,method=6)`]); console.log('siru-0', fs.statSync(`${juuri}/img/siru-0.webp`).size, 'siru-sivu', fs.statSync(`${juuri}/img/siru-sivu.webp`).size);
   }
   await Promise.all(KUVAT.filter(k => !process.argv[3] || k.nimi === process.argv[3]).map(async k => {
-    if (k.nimi === 'poyta') { // etusivun alun pysäytyskuvat = 3D:n ensimmäinen ruutu näyttö pimeänä ja päällä. Tulostetut luvut kuuluvat tiedostoon site.css (.poyta, .sivulla) ja parts/hero.html.
-      const W = 1800, H = 1700, w = 420, r = { x: 924, y: 336, w, h: 900 };
-      for (const [tiedosto, k2, laatu, valo] of [['poyta', 1, 58, 0], ['poyta-iso', 2, 74, 0], ['poyta-paalla', 1, 58, 1], ['poyta-paalla-iso', 2, 74, 1]]) {
-        const n = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: k2 }); await n.goto('http://localhost:8771/kaurivo-sivusto/tools/koe.html'); await n.waitForFunction(() => document.title === 'ok', null, { timeout: 60000 });
-        const t = await n.evaluate(([r, valo]) => {
-          const g = n.renderer.render; let s, c; n.renderer.render = (a, b) => { s = a; c = b; g.call(n.renderer, a, b); }; const h = n.sukella(0, r).h; r = { ...r, h }; const t = n.sukella(0, r, r, valo);
-          s.traverse(o => { if (o.material?.uniforms?.valo) { const { width, height } = o.geometry.parameters; t.kulmat = [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([x, y]) => { const v = o.localToWorld(o.position.clone().set(x * width / 2, y * height / 2, 0)).project(c); return [(v.x + 1) * 50, (1 - v.y) * 50 * innerHeight / innerWidth]; }); t.suhde = height / width; } }); return t;
-        }, [r, valo]); await n.screenshot({ path: `${tmp}/${tiedosto}.png` }); await n.close();
-        execFileSync('python3', ['-c', `from PIL import Image; Image.open('${tmp}/${tiedosto}.png').convert('RGB').save('${juuri}/img/${tiedosto}.webp', quality=${laatu}, method=6)`]);
-        console.log(tiedosto, W * k2, H * k2, fs.statSync(`${juuri}/img/${tiedosto}.webp`).size, 'suhteessa tabletin leveyteen: leveys', (W / t.w).toFixed(4), 'vasen', (t.x / t.w).toFixed(4), 'ylä', (t.y / t.w).toFixed(4), 'tabletin korkeus', (t.h / t.w).toFixed(4));
-        if (tiedosto === 'poyta') { // .sivulla: suorakaide a × b (prosenttia kuvan leveydestä) näytön neljään kulmaan
-          const a = 24, b = a * t.suhde, [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = t.kulmat, sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3, d1 = x1 - x2, d2 = x3 - x2, e1 = y1 - y2, e2 = y3 - y2, n = d1 * e2 - d2 * e1, g = (sx * e2 - d2 * sy) / n, h = (d1 * sy - sx * e1) / n, f = v => v.toFixed(5);
-          console.log(`.sivulla{width:${a}cqw;height:${b.toFixed(2)}cqw;transform:matrix3d(${f((x1 - x0 + g * x1) / a)},${f((y1 - y0 + g * y1) / a)},0,calc(${f(g / a)}/var(--k)),${f((x3 - x0 + h * x3) / b)},${f((y3 - y0 + h * y3) / b)},0,calc(${f(h / b)}/var(--k)),0,0,1,0,calc(${f(x0)}*var(--k)),calc(${f(y0)}*var(--k)),0,1)}`);
-        }
-      } return;
+    if (k.nimi === 'poyta') { // etusivun alku: 3D:n ensimmäinen ruutu näyttö pimeänä ja päällä, sama pöytä tyhjänä ja makaava tabletti yksinään. Asento on sama kuin tiedostossa alku.js (ALKU), ja osuudet kuvan leveydestä kuuluvat sen funktioon mittaaAlku.
+      const W = 1800, H = 1700, ALKU = { d: 12.952, kallistus: Math.PI / 2 - .88, kierto: .46 }, paikka = { u: .0509787, x: .6230479, y: .2774451 };
+      const kuva = async (nimi, leveys, korkeus, asento, tila, tee) => {
+        const n = await b.newPage({ viewport: { width: leveys, height: korkeus }, deviceScaleFactor: tila.k || 1 }); await n.goto('http://localhost:8771/kaurivo-sivusto/tools/koe.html'); await n.waitForFunction(() => document.title === 'ok', null, { timeout: 60000 });
+        await n.evaluate(([a, tila]) => {
+          const g = n.renderer.render; let s, c; n.renderer.render = (x, y) => { s = x; c = y; g.call(n.renderer, x, y); }; n.nosta(a); if (!tila.vain) return;
+          s.children.forEach(o => { if (o.isGroup) o.visible = tila.vain === 'tabletti'; if (o.isReflector) { o.visible = tila.vain === 'pöytä'; o.material.uniforms.korkeus.value = 1.1; } }); document.body.style.background = 'none'; g.call(n.renderer, s, c); // pöydälle jää pehmeä varjo
+        }, [asento, tila]); await n.screenshot({ path: `${tmp}/${nimi}.png`, omitBackground: true }); await n.close();
+        execFileSync('python3', ['-c', `from PIL import Image\ni=Image.open('${tmp}/${nimi}.png')\n${tee}`]); console.log(nimi, fs.statSync(`${juuri}/img/${nimi}.webp`).size);
+      }, talleta = (nimi, laatu) => `i.convert('RGB').save('${juuri}/img/${nimi}.webp', quality=${laatu}, method=6)`, poydalla = { ...ALKU, u: paikka.u * W, x: paikka.x * W, y: paikka.y * W };
+      for (const [nimi, k, laatu, valo] of [['poyta', 1, 58, 0], ['poyta-iso', 2, 74, 0], ['poyta-paalla', 1, 42, 1], ['poyta-paalla-iso', 2, 74, 1]]) await kuva(nimi, W, H, { ...poydalla, valo }, { k }, talleta(nimi, laatu));
+      await kuva('poyta-tyhja', W, H, poydalla, { vain: 'pöytä' }, talleta('poyta-tyhja', 50));
+      // Makaava tabletti oikaistaan suorakaiteeksi: tabletin taso ja 0,15 yksikön marginaali. Selaimen 3D-muunnos (alku.js) palauttaa sen täsmälleen samaan asentoon.
+      await kuva('tabletti-makaa', 1500, 1400, { ...ALKU, u: 310, x: 730, y: 640 }, { vain: 'tabletti' }, `
+import numpy as np
+w,h=640,869; t,r,d,u=${ALKU.kallistus},${ALKU.kierto},${ALKU.d},310; X=lambda x,y:np.array([x*np.cos(r)-y*np.sin(r),(x*np.sin(r)+y*np.cos(r))*np.cos(t),-(x*np.sin(r)+y*np.cos(r))*np.sin(t)])
+o,a,b=X(-1.65,2.24),X(3.3/w,0),X(0,-4.48/h); n=d-o[2]; f=lambda k,c,m:[(c*(d*(i==2)-v[2])+m*u*d*v[k])/n for i,v in enumerate((a,b,o))]
+i.transform((w,h),Image.PERSPECTIVE,f(0,730,1)+f(1,640,-1)+[-a[2]/n,-b[2]/n],Image.BICUBIC).save('${juuri}/img/tabletti-makaa.webp',quality=50,alpha_quality=50,method=6)`);
+      return;
     }
     {
     const s = await b.newPage({ viewport: { width: 480, height: 672 }, deviceScaleFactor: 1024 / 480, reducedMotion: 'reduce' });

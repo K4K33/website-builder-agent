@@ -1,4 +1,4 @@
-// Koeruutu ennen 3D:tä (kohtaus.js): nopea laite saa 3D:n, liian hidas ja katkennut yhteys jäävät kuvaan, eikä taustavälilehti vie 3D:tä.
+// Koeruutu ennen 3D:tä (nayttamo.js, kaynnista): nopea laite saa 3D:n, liian hidas ja katkennut yhteys jäävät kuvaan, eikä taustavälilehti vie 3D:tä.
 // python3 -m http.server 8771 -d .. & node tools/koeruutu.js
 const { chromium } = require('playwright');
 (async () => { const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); let ok = true;

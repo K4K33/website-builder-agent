@@ -1,6 +1,6 @@
 // Tabletti-näyttämö: oikea 3D-kappale (Three.js r160). Vie yhden asian: luo(canvas) → { piirra(p, kehys), koko(w, h, dpr) }.
-// sukella(p, alku, maali, valo, vieri) on etusivun alku: tabletti lepää pöydällä musta näyttö ylöspäin, näyttö syttyy (valo 0…1) ja sen sivu vierii hieman (vieri 0…1). Sitten kamera laskeutuu suoraan tabletin ylle (p), ja lopussa koko tabletti mahtuu ruutuun. alku ja maali = { x, y, w, h } (CSS-px).
-// syty(p, maali) on etusivun loppu: sama tabletti tyhjänä ja pimeänä, kamera suoristuu ja näyttö syttyy. Näytön kuva vaihdetaan: nayta(canvas) tai nayta().
+// nosta(asento) on etusivun alku: tabletti nousee pöydältä kohti kameraa musta näyttö edellä, kunnes se on täysin suorassa. Näytön sivu on HTML:ää sen päällä.
+// syty(p, maali) on etusivun loppu: sama tabletti tyhjänä ja pimeänä, kamera suoristuu ja näyttö syttyy. Näytön kuva annetaan kerran: nayta(canvas).
 // piirra(p, kehys) nostaa tabletin pystyyn; sitä käyttää enää tools/tabletit.js. kehys on alue, jonka sisään tabletti mahtuu.
 import * as THREE from 'three';
 import { Reflector } from './vendor/Reflector.js';
@@ -8,7 +8,7 @@ import { Reflector } from './vendor/Reflector.js';
 const W = 3, H = 4.18, T = .125, R = .27, BEZEL = .13;      // tabletti: leveys, korkeus, paksuus, kulmasäde, kehys
 const SW = W - 2 * BEZEL, SH = H - 2 * BEZEL, SR = .15;      // näyttö
 const PAGE = 10240 / 1024 * SW;                              // koko demosivun korkeus samassa mitassa
-export const TAUSTA = 0x0b0c0e;
+export const TAUSTA = 0x0b0c0e, KULMA = .88;                // kameran korkeuskulma pöydän yllä
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const vali = (p, a, b) => { const t = clamp((p - a) / (b - a)); return t * t * t * (t * (6 * t - 15) + 10); };
@@ -45,7 +45,7 @@ const levy = (w, h, r) => { const s = new THREE.Shape(); keha(w, h, r).forEach((
 function studio(g, lasille) {
   const s = new THREE.Scene(), box = (x, y, z, w, h, v) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(v, v, v * 1.04), side: 2 })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
   s.background = new THREE.Color(.022, .024, .028);
-  if (lasille) { box(-6.5, 7.6, -8.5, 6.5, 2.6, 3.2); box(1.5, 10.5, -8, 12, .7, 2.2); box(8, 2, -5, .8, 8, .9); }
+  if (lasille) { box(-6.5, 7.6, -8.5, 6.5, 2.6, 3.2); box(1.5, 10.5, -8, 12, .7, 2.2); box(8, 2, -5, .8, 8, .9); if (lasille > 1) { box(-2, 12, -1.2, 9, 1.8, 1.5); box(-3.4, 8.8, 4.6, 5, 2.2, 2.6); } } // 2: heijastus näkyy myös nousevassa ja suorassa lasissa
   else { box(-3.5, 6.5, -9, 8, 3.4, 3.4); box(9, 3, 1, 1.4, 9, 9); box(-9, 2, 2, 1, 9, 7); box(0, 1.2, 10, 14, 1.1, 7); box(0, 10, 3, 9, 1.6, 3); }
   return g.fromScene(s, lasille ? .02 : .015).texture;
 }
@@ -67,7 +67,7 @@ const NAYTTO = {
     }`
 };
 const POYTA = {
-  uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, jalki: { value: new THREE.Vector4() }, kulma: { value: 0 }, korkeus: { value: 0 }, hehku: { value: 0 }, heijastus: { value: 0 }, haipyy: { value: 0 }, piiri: { value: 1e4 }, ruutu: { value: 1 }, keila: { value: new THREE.Vector4(0, 0, 8, 1) }, silma: { value: new THREE.Vector3() } },
+  uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, jalki: { value: new THREE.Vector4() }, kulma: { value: 0 }, korkeus: { value: 0 }, hehku: { value: 0 }, heijastus: { value: 0 }, haipyy: { value: 0 }, piiri: { value: 1e4 }, nakyy: { value: 1 }, ruutu: { value: 1 }, keila: { value: new THREE.Vector4(0, 0, 8, 1) }, silma: { value: new THREE.Vector3() } },
   vertexShader: `
     uniform mat4 textureMatrix; uniform sampler2D s0, s1, s2, s3, s4; uniform float vieri; varying vec4 vUv; varying vec3 vW; flat varying vec3 vValo;
     vec3 sivu(float y){ float i = clamp(floor(y), 0., 4.); vec2 u = vec2(.5, y - i);
@@ -76,7 +76,7 @@ const POYTA = {
       vValo = vec3(0.); for (int i = 0; i < 8; i++) { float f = (float(i) + .5) / 8.; vValo += sivu((vieri + f * ${SH}) / ${PAGE.toFixed(5)} * 5.) * (.5 + f) / 8.; } // näkyvän sivun keskiväri, alaosa painottuu
       vUv = textureMatrix * vec4(position, 1.); vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
   fragmentShader: `
-    uniform vec3 color; uniform sampler2D tDiffuse; uniform vec4 jalki; uniform float kulma, korkeus, hehku, heijastus, haipyy, piiri, ruutu; uniform vec4 keila; uniform vec3 silma; varying vec4 vUv; varying vec3 vW; flat varying vec3 vValo;
+    uniform vec3 color; uniform sampler2D tDiffuse; uniform vec4 jalki; uniform float kulma, korkeus, hehku, heijastus, haipyy, piiri, nakyy, ruutu; uniform vec4 keila; uniform vec3 silma; varying vec4 vUv; varying vec3 vW; flat varying vec3 vValo;
     float n(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
     float hila(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); vec2 e = vec2(1., 0.); vec4 h = fract(sin(vec4(dot(i, vec2(127.1, 311.7)), dot(i + e.xy, vec2(127.1, 311.7)), dot(i + e.yx, vec2(127.1, 311.7)), dot(i + e.xx, vec2(127.1, 311.7)))) * 43758.5453); return mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y); }
     float pinta(vec2 p){ return hila(p * vec2(.7, 2.6)) * .5 + hila(p * vec2(1.9, 7.) + 7.) * .3 + hila(p * vec2(6., 21.) + 3.) * .2; } // harjattu kivi: kameran liike näkyy pinnassa
@@ -94,8 +94,8 @@ const POYTA = {
       col = mix(col, color * .25, clamp(lahi * .85 / (1. + korkeus * 2.2) + laaja * .5 / (1. + korkeus * .5), 0., .95)); // kontaktivarjo
       col = mix(color, col, exp(-pow(r2 / 60., 2.)));
       col = mix(col, color, haipyy * (1. - smoothstep(0., .16, gl_FragCoord.y / ruutu))); // heron lopussa pöytä sulautuu seuraavan osion pohjaan
-      float nakyy = exp(-pow(r2 / piiri, 2.)); // pöytä häipyy reunoiltaan sivun seinään
-      gl_FragColor = vec4((col + (n(gl_FragCoord.xy + 17.) - .5) / 255.) * nakyy, nakyy);
+      float peitto = nakyy * exp(-pow(r2 / piiri, 2.)); // pöytä häipyy sivun seinään
+      gl_FragColor = vec4((col + (n(gl_FragCoord.xy + 17.) - .5) / 255.) * peitto, peitto);
     }`
 };
 
@@ -104,13 +104,13 @@ export async function luo(canvas, { base = '', pakota = false, osat = 5, rako = 
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: !pakota });
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1; renderer.setClearColor(TAUSTA, 0); // horisontin yli näkyy sivun seinä
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 1, .1, 60);
-  await rako(); const valot = new THREE.PMREMGenerator(renderer); scene.environment = studio(valot); await rako(); const lasinValo = studio(valot, true); valot.dispose(); await rako();
+  await rako(); const valot = new THREE.PMREMGenerator(renderer); scene.environment = studio(valot); await rako(); const lasinValo = studio(valot, 1); await rako(); const nousunValo = studio(valot, 2); valot.dispose(); await rako();
 
   const lataa = async i => {
     const b = await createImageBitmap(await (await fetch(`${base}img/siru-${i}.webp`)).blob());
     const t = new THREE.Texture(b); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy()); t.needsUpdate = true; return t;
   };
-  const kuvat = await Promise.all([0, 1, 2, 3, 4].slice(0, osat).map(lataa)); while (kuvat.length < 5) kuvat.push(kuvat[0]); // sukellus näyttää vain sivun alun
+  const kuvat = await Promise.all([0, 1, 2, 3, 4].map(i => i < osat ? lataa(i) : null)); // sivustolla näytön sivu on HTML:ää, joten se ei tarvitse yhtään (osat: 0)
 
   const tab = new THREE.Group(); scene.add(tab);
   const metalli = new THREE.MeshStandardMaterial({ color: 0x9aa0a8, metalness: 1, roughness: .26, envMapIntensity: 1.3 });
@@ -142,7 +142,7 @@ export async function luo(canvas, { base = '', pakota = false, osat = 5, rako = 
     cam.position.set(0, my + Math.sin(korotus) * et, Math.cos(korotus) * et); cam.lookAt(0, my, 0); cam.updateMatrixWorld();
     const r = sovita((bw, bh) => Math.min(kehys.w / bw, kehys.h / bh), kehys.x + kehys.w / 2, kehys.y + kehys.h / 2);
     nm.uniforms.vieri.value = mix(0, PAGE - SH, vieritys(p));
-    pu.piiri.value = 1e4; poydalle(asento, yaw, clamp(nousu / .06), loppu); renderer.render(scene, cam); return r;
+    pu.piiri.value = 1e4; pu.nakyy.value = 1; poydalle(asento, yaw, clamp(nousu / .06), loppu); renderer.render(scene, cam); return r;
   }
   // Sovitus: kuvataso skaalataan ja siirretään niin, että tabletin rajat osuvat haluttuun kohtaan.
   function sovita(skaala, kx, ky) {
@@ -159,18 +159,14 @@ export async function luo(canvas, { base = '', pakota = false, osat = 5, rako = 
     pu.korkeus.value = Math.max(0, tab.position.y - H / 2 * Math.cos(asento) - T / 2 * Math.abs(Math.sin(asento))); pu.hehku.value = 1; pu.heijastus.value = heijastus; pu.haipyy.value = haipyy; pu.ruutu.value = canvas.height; pu.silma.value.copy(cam.position);
   }
   const keskella = m => [m.x + m.w / 2, m.y + m.h / 2], mahdu = m => (bw, bh) => Math.min(m.w / bw, m.h / bh);
-  // Sukellus: yksi kaari. Kamera nousee tabletin ylle ja suoristuu, koko muuttuu tasaisella suhteella. Päällä oleva näyttö ei mene ruudun yli.
-  function sukella(p, alku, maali = alku, valo = 1, vieri = 0) {
-    const kaari = mix(p, vali(p, 0, 1), .3), lahesty = kaari, siirto = kaari, et = mix(13, 9, kaari);
-    tab.position.set(0, T / 2, 0); tab.rotation.set(-Math.PI / 2, mix(.46, 0, kaari) - .3 * Math.sin(Math.PI * p), 0, 'YXZ'); tab.updateMatrixWorld();
-    const korotus = mix(.88, Math.PI / 2 - .012, kaari); cam.position.set(0, Math.sin(korotus) * et, Math.cos(korotus) * et); cam.lookAt(0, 0, 0); cam.updateMatrixWorld();
-    const [ax, ay] = keskella(alku), [mx, my] = keskella(maali), r = sovita((bw, bh) => Math.exp(mix(Math.log(mahdu(alku)(bw, bh)), Math.log(mahdu(maali)(bw, bh)), lahesty)), mix(ax, mx, siirto), mix(ay, my, siirto));
-    nm.uniforms.vieri.value = vieri * 1.5; nm.uniforms.valo.value = valo; // 1.5: ensimmäinen kuvapala riittää 1.56:een
-    // Valo pöydällä: keila lähtee kameran takaa vasemmalta ja kulkee tabletin yli. Pimeän näytön aikana se on tabletin kohdalla, leveämpi ja kirkkaampi: pöytä näkyy joka puolella.
-    pu.keila.value.set(mix(mix(-.6, -1.9, valo), 2.6, vali(p, 0, .7)), mix(mix(.2, 1.1, valo), -1.8, vali(p, 0, .7)), mix(mix(18, 9, valo), 5, kaari), mix(1.82, 1.02, valo) + .5 * Math.sin(Math.PI * clamp(p / .7)));
-    metalli.envMapIntensity = 1.3 + 1.1 * Math.sin(Math.PI * clamp(p / .75)); scene.environmentRotation?.set(0, 1.1 * kaari, 0);
-    poydalle(-Math.PI / 2, tab.rotation.y, 0, 0); pu.hehku.value = valo; pu.piiri.value = Math.exp(mix(Math.log(1e3), Math.log(1.2), vali(p, .3, .96))); renderer.render(scene, cam);
-    return r;
+  // Nousu pöydältä: kamera katsoo koko ajan tabletin keskipisteeseen samasta kulmasta, tabletti kääntyy sitä kohti ja tulee lähemmäs.
+  // Asento tulee kohtaus.js:stä, joka piirtää samoilla luvuilla litteän version: x, y keskipiste ja u pikseliä yksikköä kohden, d etäisyys, kallistus ja kierto kulmina kohtisuorasta, nousu korkeus pöydästä, haive 0…1 pöytä häipyy seinään.
+  function nosta({ x, y, u, d, kallistus, kierto, nousu = 0, haive = 0, valo = 0 }) { // valo vain pysäytyskuviin (tools/tabletit.js)
+    tab.position.set(0, T / 2 + nousu, 0); tab.rotation.set(-KULMA - kallistus, 0, kierto, 'XYZ'); tab.updateMatrixWorld();
+    cam.position.set(0, tab.position.y + Math.sin(KULMA) * d, Math.cos(KULMA) * d); cam.lookAt(tab.position); cam.updateMatrixWorld();
+    const f = .1 / (u * d); cam.projectionMatrix.makePerspective(-x * f, (vw - x) * f, y * f, (y - vh) * f, .1, 60); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+    nm.uniforms.vieri.value = 0; nm.uniforms.valo.value = valo; pu.keila.value.set(mix(-.6, -1.9, valo), mix(.2, 1.1, valo), mix(18, 9, valo), mix(1.82, 1.02, valo)); metalli.envMapIntensity = 1.3; scene.environmentRotation?.set(0, 0, 0); lasi.material.envMap = nousunValo;
+    poydalle(-KULMA - kallistus, kierto, 0, 0); pu.hehku.value = valo; pu.piiri.value = 1e3; pu.nakyy.value = 1 - haive; renderer.render(scene, cam);
   }
   // Syttyminen: tyhjä tabletti odottaa pöydällä vinossa. Kamera suoristuu, ja näytön valo leviää pöydälle.
   function syty(p, maali) {
@@ -178,19 +174,28 @@ export async function luo(canvas, { base = '', pakota = false, osat = 5, rako = 
     tab.position.set(0, T / 2, 0); tab.rotation.set(-Math.PI / 2, mix(-.62, -.10, kaari), 0, 'YXZ'); tab.updateMatrixWorld();
     const korotus = mix(.72, 1.28, kaari); cam.position.set(0, Math.sin(korotus) * 11, Math.cos(korotus) * 11); cam.lookAt(0, 0, 0); cam.updateMatrixWorld();
     sovita(mahdu(maali), ...keskella(maali)); nm.uniforms.vieri.value = 0; nm.uniforms.valo.value = valo;
-    pu.keila.value.set(mix(-2.4, 1.6, kaari), mix(1.6, -1, kaari), 7, 1.02); metalli.envMapIntensity = 1.6; scene.environmentRotation?.set(0, -.7 * kaari, 0);
-    poydalle(-Math.PI / 2, tab.rotation.y, 0, 0); pu.hehku.value = valo * .8; pu.piiri.value = 13; renderer.render(scene, cam);
+    pu.keila.value.set(mix(-2.4, 1.6, kaari), mix(1.6, -1, kaari), 7, 1.02); metalli.envMapIntensity = 1.6; scene.environmentRotation?.set(0, -.7 * kaari, 0); lasi.material.envMap = lasinValo;
+    poydalle(-Math.PI / 2, tab.rotation.y, 0, 0); pu.hehku.value = valo * .8; pu.piiri.value = 13; pu.nakyy.value = 1; renderer.render(scene, cam);
   }
-  let oma; // lopun näyttökuva
-  function nayta(kuva) {
-    if (kuva && !oma) { oma = new THREE.CanvasTexture(kuva); oma.flipY = false; oma.colorSpace = THREE.SRGBColorSpace; oma.anisotropy = kuvat[0].anisotropy; }
-    kuvat.forEach((t, i) => { nm.uniforms['s' + i].value = pu['s' + i].value = kuva ? oma : t; });
+  function nayta(kuva) { // lopun näyttökuva
+    const t = new THREE.CanvasTexture(kuva); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy()); kuvat.forEach((_, i) => { nm.uniforms['s' + i].value = pu['s' + i].value = t; });
   }
   return {
-    piirra, sukella, syty, nayta, renderer,
+    piirra, nosta, syty, nayta, renderer,
     koko(w, h, dpr) { vw = w; vh = h; renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); const k = Math.min(1, 900 / Math.max(w, h)); poyta.getRenderTarget().setSize(Math.round(w * k), Math.round(h * k)); },
-    async valmistele() { await rako(); kuvat.forEach(t => renderer.initTexture(t)); await rako(); await renderer.compileAsync(scene, cam); }
+    async valmistele() { await rako(); kuvat.forEach(t => t && renderer.initTexture(t)); await rako(); await renderer.compileAsync(scene, cam); }
   };
+}
+// Etusivu (alku.js): valmis näyttämö ja sen tarkkuus. Koeruutu kertoo hitaan laitteen tarkkuuden; liian hidas heittää virheen ja jää kuvaan.
+export async function kaynnista(canvas, { pakota, rako, koko, asento }) {
+  const n = await luo(canvas, { pakota, osat: 0, rako }), gl = n.renderer.getContext(); await n.valmistele(); let t = Math.min(devicePixelRatio || 1, 2);
+  if (!pakota && gl.fenceSync) {
+    let ms = 1e9; n.koko(...koko(), 1);
+    for (let i = 0; i < 3 && ms > 15; i++) { await rako(); const a = performance.now(), kesto = () => performance.now() - a; n.nosta(asento()); const f = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); do await new Promise(r => setTimeout(r)); while (kesto() < 1500 && gl.getSyncParameter(f, gl.SYNC_STATUS) !== gl.SIGNALED); ms = Math.min(ms, kesto()); }
+    t = Math.min(t, Math.sqrt(60 / ms)); if (t < 1) throw Error('hidas laite');
+  }
+  const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 1024; c.height = 2048; x.fillStyle = '#e9ebed'; x.fillRect(0, 0, 1024, 2048); x.fillStyle = '#0b0c0e'; x.font = '700 372px NewTitle, "Arial Narrow", sans-serif'; x.fillText('Sinun', 72, 620); x.fillText('yrityksesi', 72, 968);
+  n.nayta(c); await rako(); return [n, t]; // lopun näyttö
 }
 // Sivun vieritys näytöllä: pehmeä alku ja loppu, tasainen keskiosa
 export const vieritys = p => { const t = clamp((p - .43) / .43), a = .16; return t < a ? t * t / (2 * a * (1 - a)) : t > 1 - a ? 1 - (1 - t) ** 2 / (2 * a * (1 - a)) : (t - a / 2) / (1 - a); };

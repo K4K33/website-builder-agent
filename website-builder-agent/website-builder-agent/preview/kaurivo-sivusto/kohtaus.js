@@ -3,69 +3,10 @@
   const juuri = document.documentElement; if (!juuri.classList.contains('liike')) return;
   const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
   const c1 = x => Math.min(1, Math.max(0, x)), va = (p, a, b) => { const t = c1((p - a) / (b - a)); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
-  const hero = $('.hero'), otos = $('.otos'); let W, H, S, kapea, L, M, matka; // W ja H: kiinnitetty näkymä, S: korkeus iPhonen osoitepalkin ollessa esillä
+  const otos = $('.otos'), YLA = 92; let W, H, S, kapea; // YLA: valikon alareuna. W ja H: kiinnitetty näkymä, S: korkeus iPhonen osoitepalkin ollessa esillä
   const koko = (e, w, suhde = 1.393) => { e.style.setProperty('--w', w + 'px'); e.style.width = w + 'px'; e.style.height = w * suhde + 'px'; };
-  const nayta = (e, o) => { e.style.opacity = o; e.style.visibility = o < .01 ? 'hidden' : 'visible'; };
   // Laitteen paksuus: päällekkäiset levyt
   $$('.laite[data-paksu]').forEach(l => l.insertAdjacentHTML('afterbegin', [0, 1, 2, 3, 4, 5, 6].map(i => `<b style="transform:translateZ(${-i * 1.7 - .6}px)"></b>`).join('')));
-
-  // Hero (omistaja 27.12.2026): näyttö syttyy ja sivu vierii, sitten kamera laskeutuu tabletin ylle ja teksti vaihtuu. Esimerkki ei saa omaa ruutua.
-  // Pysäytyskuva tekee saman liikkeen litteänä, kunnes 3D on valmis tai jos laite ei jaksa sitä.
-  const nayttamo = hero && $('.nayttamo', hero), poyta = hero && $('.poyta', hero), paalla = hero && $('.paalla', hero), t1 = hero && $('.t1', hero), t2 = hero && $('.t2', hero), loppu = $('.loppu'), tyhja = loppu && $('.tyhja', loppu); let kolme = null, canvas = null, lopussa = false, tarkkuus = 1, hitaat = [], vaihto = null, vanha = false;
-  if (hero) $('.lava', hero).append(t2);
-  const YLA = 92, alla = (h, x, y, l = W * .92) => { const w = Math.min(l, h / 1.393); h = w * 1.393; return { x: x - w / 2, y: Math.max(YLA, y - h / 2), w, h }; }; // YLA: valikon alareuna
-  function mittaaHero() { // tabletin paikka luetaan pysäytyskuvasta (site.css .poyta); luvut ovat samat kuin siellä
-    const l = poyta.offsetWidth / 4.2857; L = { x: poyta.offsetLeft + 2.2 * l, y: poyta.offsetTop + .8 * l, w: l, h: .8832 * l };
-    // Pystyssä tabletti vie saman alan kuin pöydällä. s ja k: litteän kuvan koko ja keskikohta.
-    const ala = kapea ? t2.offsetTop - 24 : H - 56, tila = ala - YLA, w = Math.min(l * .56, tila / 1.393), x = lev => kapea ? W / 2 : W - t1.firstElementChild.offsetLeft - lev / 2;
-    M = alla(tila, x(w), (YLA + ala) / 2, w); M.s = Math.min(.86, tila / L.h); M.k = x(l * M.s); matka = hero.offsetHeight / H - 1; if (kolme) kolme.koko(W, H, tarkkuus);
-  }
-  function piirraHero(q) { // matka: heron vieritys ruutuina. Viimeinen ruutu on kameran.
-    const p = c1(q * matka - matka + 1), a = c1(q * matka / (matka - 1)), valo = va(a, 0, .5), v = c1((a - .4) / .6), vieri = mix(v, va(v, 0, 1), .5);
-    const pois = c1((p - .01) / .21); nayta(t1, 1 - pois); t1.style.transform = kapea ? `translateY(${pois * 7}vh)` : `translateX(${-pois * 9}vw)`; hero.classList.toggle('teemme', p >= .3); // teksti väistyy poispäin tabletista, uusi vaihtuu kokonaan
-    if (kolme) { if (!lopussa) kolmena(() => kolme.sukella(p, L, M, valo, vieri)); } else {
-      const t = mix(p, va(p, 0, 1), .3); paalla.style.opacity = valo ** .45; paalla.lastElementChild.firstElementChild.style.transform = `translateY(${-27.4 * vieri}%)`; // sama kirkkaus ja sama matka kuin 3D:ssä (nayttamo.js)
-      poyta.style.transform = `translate(${t * (M.k - L.x - L.w / 2)}px,${t * (M.y + M.h / 2 - L.y - L.h / 2)}px) scale(${M.s ** t})`; nayttamo.style.setProperty('--haive', va(p, .3, .8) * 26 + '%');
-    }
-    juuri.classList.toggle('ohi', p >= .78); // valikko ja yläreunan seinä vasta, kun pöydän valo on häipynyt yläreunasta
-  }
-  // Loppu: tyhjä tabletti pöydällä syttyy. Ilman 3D:tä sama tapahtuu valmiissa kuvassa.
-  let T;
-  function mittaaLoppu() { const lt = $('.lt', loppu), alku = lt.offsetTop + lt.offsetHeight + 22, tila = S - alku - 24; T = kapea ? alla(tila, W / 2, alku + tila / 2, W * .8) : alla(Math.min(H * .74, H - YLA - 24), W * .72, H * .53, W * .42); tyhja.style.cssText = `left:${T.x + T.w / 2}px;top:${T.y + T.h / 2}px;width:${Math.min(T.h * 1.3, W * 1.25)}px`; }
-  function piirraLoppu(p) { if (kolme) { if (lopussa) kolmena(() => kolme.syty(p, T)); } else { tyhja.style.setProperty('--syty', va(p, .34, .62)); tyhja.firstElementChild.style.transform = `scale(${mix(.86, 1, va(p, 0, .85))})`; } }
-  // 3D piirretään vain, kun tabletti on ruudulla. Muuten piirto jää odottamaan paluuta.
-  const paikka = l => kohtaukset.find(s => s.osa === (l ? loppu : hero)), kolmena = f => { vanha = !paikka(lopussa).lahi; if (!vanha) f(); };
-  function naytonKuva() {
-    const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 1024; c.height = 2048; x.fillStyle = '#e9ebed'; x.fillRect(0, 0, 1024, 2048); x.fillStyle = '#0b0c0e'; x.font = '700 372px NewTitle, "Arial Narrow", sans-serif'; x.fillText('Sinun', 72, 620); x.fillText('yrityksesi', 72, 968); return c;
-  }
-  function siirra(loppuun) { // yksi canvas, kaksi paikkaa
-    lopussa = loppuun; (loppuun ? $('.lava', loppu) : nayttamo).prepend(canvas); if (!loppuun) nayttamo.append(canvas); kolme.nayta(loppuun ? naytonKuva() : null); piirraTabletti();
-  }
-  const piirraTabletti = () => { const s = paikka(lopussa); s.piirra(s.p); }, tarkenna = t => { tarkkuus = t; kolme.koko(W, H, t); piirraTabletti(); }; // koon vaihto tyhjentää piirtoalan
-  // Raskas valmistelu paloina ja vain, kun kävijä ei vieritä tai kosketa: napautus ei jää odottamaan.
-  let viime = -1e9; const rako = async () => { do await new Promise(r => requestAnimationFrame(() => setTimeout(r, 40))); while (performance.now() - viime < 200); };
-  async function lataa3d() {
-    const pakota = /[?&]3d/.test(location.search);
-    try {
-      const { luo } = await import('./nayttamo.js'); await rako(); canvas = $('canvas', nayttamo); const n = await luo(canvas, { pakota, osat: 1, rako }); await n.valmistele();
-      let t = Math.min(devicePixelRatio || 1, 2);
-      const gl = n.renderer.getContext();
-      if (!pakota && gl.fenceSync) { // koeruutu kertoo hitaan laitteen tarkkuuden; liian hidas jää kuvaan
-        let ms = 1e9; n.koko(W, H, 1);
-        for (let i = 0; i < 3 && ms > 15; i++) { await rako(); const a = performance.now(), kesto = () => performance.now() - a; n.sukella(0, L, M); const f = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); do await new Promise(r => setTimeout(r)); while (kesto() < 1500 && gl.getSyncParameter(f, gl.SYNC_STATUS) !== gl.SIGNALED); ms = Math.min(ms, kesto()); }
-        t = Math.min(t, Math.sqrt(60 / ms)); if (t < 1) return litteaksi();
-      }
-      canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); litteaksi(); });
-      vaihto = () => { kolme = n; tarkenna(t); juuri.classList.add('kolme'); juuri.dataset.hero = '3d'; }; vaihda();
-    } catch { litteaksi(); }
-  }
-  // 3D ja kuva vaihtuvat vain, kun tabletti ei näy tai kamera on vielä paikallaan, jottei asento hyppää.
-  const vaihda = () => { if (vaihto && !paikka(1).lahi && !(paikka(0).p * matka > matka - 1 && paikka(0).lahi)) { const f = vaihto; vaihto = null; f(); } };
-  function litteaksi() { kolme = vaihto = null; juuri.classList.remove('kolme'); juuri.dataset.hero = 'kuva'; $$('.poyta [data-iso]').forEach(e => { const i = new Image(); i.src = e.dataset.iso; i.decode().then(() => { e.src = i.src; }, () => {}); }); kohtaukset.forEach(s => s.piirra(s.p)); }
-  function tahti(ms) { // hidas laite: ensin tarkkuus alas, sitten litteä kuva heti, kun vaihto ei näy
-    hitaat.push(ms); if (hitaat.length < 14) return; const ka = hitaat.reduce((a, b) => a + b) / hitaat.length; hitaat = [];
-    if (ka > 26 && tarkkuus > 1) tarkenna(Math.max(1, tarkkuus * .7)); else if (ka > 60 && !/[?&]3d/.test(location.search)) { vaihto = litteaksi; if (tarkkuus > .5) tarkenna(tarkkuus * .7); }
-  }
 
   // Demon kulku: lauseet lähtevät samasta reunasta ja liukuvat portaiksi, kun otsikko nousee ruutuun
   const portaat = $$('.portaat span'); let siirtymat;
@@ -159,21 +100,21 @@
 
   // Pehmeä seuranta molempiin suuntiin. Ruudun ulkopuolella kohtaus siirtyy suoraan kohdalleen.
   // ennen: kohtaus alkaa jo, kun osa nousee ruutuun. tulo: koko kohtaus kuuluu nousuun.
-  const kohtaukset = [hero && { osa: hero, piirra: piirraHero, mittaa: mittaaHero }, portaat[0] && { osa: portaat[0].parentNode, piirra: piirraPortaat, mittaa: () => { siirtymat = portaat.map(e => e.offsetLeft - portaat[0].offsetLeft); }, tulo: .75 }, sali && { osa: $('.nakyma'), piirra: piirraSali, tulo: .8 }, uusiK && { osa: $('.pari'), piirra: piirraPari, tulo: .85 }, loppu && { osa: loppu, piirra: piirraLoppu, mittaa: mittaaLoppu, ennen: .6 },
+  const etusivu = window.etusivu?.({ $, $$, c1, va, mix, koko, YLA }); // alku.js
+  const kohtaukset = [...(etusivu?.kohtaukset || []), portaat[0] && { osa: portaat[0].parentNode, piirra: piirraPortaat, mittaa: () => { siirtymat = portaat.map(e => e.offsetLeft - portaat[0].offsetLeft); }, tulo: .75 }, sali && { osa: $('.nakyma'), piirra: piirraSali, tulo: .8 }, uusiK && { osa: $('.pari'), piirra: piirraPari, tulo: .85 },
     naytos && { osa: naytos.closest('.esittely'), piirra: piirraKortit, mittaa: mittaaKortit }, otos && { osa: otos.closest('.aika'), piirra: piirraOtos, mittaa: mittaaOtos }, kokoa && { osa: kokoa, piirra: piirraKokoa, mittaa: mittaaKokoa }].filter(Boolean);
   let kaynnissa = false, edellinen = 0;
   // Ensin luetaan, sitten kirjoitetaan: selain laskee asettelun kerran ruudussa.
   const lue = s => { const { top, bottom, height } = s.osa.getBoundingClientRect(), e = (s.ennen || 0) * H; s.lahi = bottom > 0 && top < H; s.kohde = s.tulo ? c1((H - top) / (H * s.tulo)) : c1((e - top) / (height - H + e)); };
   const askel = nyt => {
     const vali = nyt - edellinen, osuus = 1 - Math.exp(-Math.min(64, vali) / 85); edellinen = nyt; let kesken = false; kohtaukset.forEach(lue);
-    if (kolme) { if (kaynnissa === 2 && paikka(lopussa).lahi) tahti(vali); if (paikka(!lopussa).lahi) siirra(!lopussa); else if (vanha && paikka(lopussa).lahi) piirraTabletti(); }
+    etusivu?.ennen(kaynnissa === 2 && vali);
     for (const s of kohtaukset) { const ero = s.kohde - s.p; if (!ero) continue; s.p = Math.abs(ero) < .0004 || !s.lahi ? s.kohde : s.p + ero * osuus; s.piirra(s.p); if (s.p !== s.kohde) kesken = true; }
-    vaihda(); kaynnissa = kesken && 2; juuri.classList.toggle('kulkee', kesken); if (kesken) requestAnimationFrame(askel);
+    etusivu?.vaihda(); kaynnissa = kesken && 2; juuri.classList.toggle('kulkee', kesken); if (kesken) requestAnimationFrame(askel);
   };
   const lava = $('.lava'), svh = document.body.appendChild(document.createElement('i')); svh.style.cssText = 'position:fixed;top:0;height:100svh;visibility:hidden';
-  const mitat = () => [lava.clientWidth, lava.clientHeight, svh.offsetHeight || innerHeight], mittaa = () => { [W, H, S] = mitat(); kapea = W < 768; for (const s of kohtaukset) s.mittaa?.(); kohtaukset.forEach(lue); for (const s of kohtaukset) s.piirra(s.p = s.kohde); };
+  const mitat = () => [lava.clientWidth, lava.clientHeight, svh.offsetHeight || innerHeight], mittaa = () => { [W, H, S] = mitat(); kapea = W < 768; for (const s of kohtaukset) s.mittaa?.(W, H, S, kapea); kohtaukset.forEach(lue); for (const s of kohtaukset) s.piirra(s.p = s.kohde); };
   // iPhonen osoitepalkki muuttaa ikkunaa vierityksessä: mitataan vain, jos kohtausten koko muuttui
   mittaa(); addEventListener('resize', () => { if (mitat().join() !== [W, H, S].join()) mittaa(); }); document.fonts.ready.then(mittaa);
-  if (hero) { addEventListener('touchstart', () => { viime = performance.now(); }, { passive: true }); const heti = () => setTimeout(lataa3d, 60); if (document.readyState === 'complete') heti(); else addEventListener('load', heti); }
-  addEventListener('scroll', () => { viime = performance.now(); if (kaynnissa) return; kaynnissa = true; edellinen = performance.now() - 16; requestAnimationFrame(askel); }, { passive: true });
+  addEventListener('scroll', () => { if (kaynnissa) return; kaynnissa = true; edellinen = performance.now() - 16; requestAnimationFrame(askel); }, { passive: true });
 })();
