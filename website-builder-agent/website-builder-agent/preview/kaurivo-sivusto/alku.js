@@ -1,4 +1,4 @@
-// Etusivun alku ja loppu: sama tabletti pöydällä, 3D:nä (nayttamo.js) tai kuvana. kohtaus.js kutsuu tätä ja ajaa kohtaukset vierityksestä. Muut sivut eivät lataa tätä.
+// Vain etusivu: alun ja lopun tabletti pöydällä, 3D:nä (nayttamo.js) tai kuvana, sekä esimerkkikuvat. kohtaus.js kutsuu tätä ja ajaa kohtaukset vierityksestä.
 window.etusivu = ({ $, $$, c1, va, mix, koko, YLA }) => {
   const juuri = document.documentElement, hero = $('.hero'), nayttamo = $('.nayttamo', hero), pinta = $('.pinta', hero), poyta = $('.poyta', hero), tab = $('.laite', nayttamo), ruutu = tab.lastElementChild, sivu = ruutu.firstElementChild, t1 = $('.t1', hero), t2 = $('.t2', hero), loppu = $('.loppu'), tyhja = $('.tyhja', loppu);
   let W, H, S, kapea, L, M, T, matka, piirretty, kolme = null, canvas = null, lopussa = false, tarkkuus = 1, hitaat = [], vaihto = null, vanha = false;
@@ -52,6 +52,14 @@ window.etusivu = ({ $, $$, c1, va, mix, koko, YLA }) => {
     hitaat.push(ms); if (hitaat.length < 14) return; const ka = hitaat.reduce((a, b) => a + b) / hitaat.length; hitaat = [];
     if (ka > 26 && tarkkuus > 1) tarkenna(Math.max(1, tarkkuus * .7)); else if (ka > 60 && !pakota) { vaihto = litteaksi; if (tarkkuus > .5) tarkenna(tarkkuus * .7); }
   }
+  // Esimerkkikuvat ajan mukaan (omistaja 28.12.2026): kun kuva on kunnolla näkyvissä, "ennen" näkyy 1,5 s ja vaihtuu 2,5 sekunnissa (site.css .soi). Valmis jää näkyviin, ja napautus toistaa.
+  [['.nakyma', 'Toista salin valojen syttyminen'], ['.pari', 'Toista kylpyhuone ennen ja jälkeen remontin']].forEach(([valitsin, nimi]) => {
+    const e = $(valitsin), kuvat = $$('img', e), nappi = document.createElement('button'); let nakyy = false, valmis = false; nappi.type = 'button'; nappi.setAttribute('aria-label', nimi); e.append(nappi);
+    const soita = () => { if (nakyy && !valmis && kuvat.every(i => !i.dataset.src && i.complete)) e.classList.add('soi'); };
+    kuvat.at(-1).addEventListener('transitionend', () => { valmis = true; }); kuvat.forEach(i => i.addEventListener('load', () => setTimeout(soita))); // site.js poistaa data-src:n heti kuvan vaihdon jälkeen
+    nappi.addEventListener('click', () => { valmis = false; nakyy = true; e.classList.remove('soi'); e.offsetWidth; soita(); });
+    new IntersectionObserver(x => { const { intersectionRect: r, boundingClientRect: k, isIntersecting } = x.at(-1); nakyy = r.height >= Math.min(k.height * .8, innerHeight * .6); soita(); if (!isIntersecting && !valmis) e.classList.remove('soi'); }, { threshold: [0, .2, .4, .6, .8, 1] }).observe(e);
+  });
   addEventListener('touchstart', koski, { passive: true }); addEventListener('scroll', koski, { passive: true }); const heti = () => setTimeout(lataa3d, 60); if (document.readyState === 'complete') heti(); else addEventListener('load', heti);
   return {
     kohtaukset: [alku, lopetus], vaihda,

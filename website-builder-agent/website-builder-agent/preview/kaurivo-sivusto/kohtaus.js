@@ -12,11 +12,6 @@
   const portaat = $$('.portaat span'); let siirtymat;
   const piirraPortaat = p => { const t = va(p, .3, 1); portaat.forEach((e, i) => { e.style.transform = `translateX(${(t - 1) * siirtymat[i]}px)`; }); };
 
-  // Esimerkit: sali lähestyy ja ilta syttyy. Vino raja paljastaa valmiin kylpyhuoneen.
-  const sali = $('.nakyma img'), uusiK = $('.pari .uusi');
-  const piirraSali = p => { const t = va(p, 0, 1); sali.style.transform = `scale(${mix(1, 1.12, t)})`; sali.style.filter = `brightness(${mix(.3, 1, t)})`; };
-  const piirraPari = p => { const x = mix(-18, 118, va(p, .12, .95)); uusiK.style.clipPath = `polygon(0 0,${x + 16}% 0,${x - 16}% 100%,0 100%)`; };
-
   // Tasanne: kohde pysyy hetken paikallaan ennen seuraavaan siirtymistä
   const tasanne = (x, a, max) => { const k = Math.min(max - 1, Math.floor(x)); return k + va(x - k, a, 1 - a); };
 
@@ -101,7 +96,7 @@
   // Pehmeä seuranta molempiin suuntiin. Ruudun ulkopuolella kohtaus siirtyy suoraan kohdalleen.
   // ennen: kohtaus alkaa jo, kun osa nousee ruutuun. tulo: koko kohtaus kuuluu nousuun.
   const etusivu = window.etusivu?.({ $, $$, c1, va, mix, koko, YLA }); // alku.js
-  const kohtaukset = [...(etusivu?.kohtaukset || []), portaat[0] && { osa: portaat[0].parentNode, piirra: piirraPortaat, mittaa: () => { siirtymat = portaat.map(e => e.offsetLeft - portaat[0].offsetLeft); }, tulo: .75 }, sali && { osa: $('.nakyma'), piirra: piirraSali, tulo: .8 }, uusiK && { osa: $('.pari'), piirra: piirraPari, tulo: .85 },
+  const kohtaukset = [...(etusivu?.kohtaukset || []), portaat[0] && { osa: portaat[0].parentNode, piirra: piirraPortaat, mittaa: () => { siirtymat = portaat.map(e => e.offsetLeft - portaat[0].offsetLeft); }, tulo: .75 },
     naytos && { osa: naytos.closest('.esittely'), piirra: piirraKortit, mittaa: mittaaKortit }, otos && { osa: otos.closest('.aika'), piirra: piirraOtos, mittaa: mittaaOtos }, kokoa && { osa: kokoa, piirra: piirraKokoa, mittaa: mittaaKokoa }].filter(Boolean);
   let kaynnissa = false, edellinen = 0;
   // Ensin luetaan, sitten kirjoitetaan: selain laskee asettelun kerran ruudussa.

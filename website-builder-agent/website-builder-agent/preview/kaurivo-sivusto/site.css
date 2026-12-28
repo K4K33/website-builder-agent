@@ -100,6 +100,9 @@ html:not(.liike) .nayttamo{-webkit-mask:linear-gradient(#000 50%,#0000);mask:lin
 .t3h{font:700 clamp(44px,12vw,56px)/1 var(--otsikko);text-wrap:balance}.t3h+p{margin-top:16px}
 .esim{display:grid;gap:36px}.esim figure{position:relative;display:flex;flex-direction:column;align-items:flex-start}.esim .go{margin-top:16px}.esim .go::after{content:"";position:absolute;inset:0}.esim p+p{margin-top:20px}
 .nakyma,.pari{width:100%;display:grid;gap:6px;position:relative;overflow:hidden;border-radius:16px}.esim img{width:100%;height:100%;object-fit:cover}.nakyma,.pari{aspect-ratio:16/9}.pari{grid-template-columns:1fr 1fr}.liike .pari img{position:absolute;inset:0}
+/* Ajastettu vaihto (alku.js): 1,5 s ennen, 2,5 s vaihto, valmis jää. Ilman liikettä ennen ja jälkeen ovat vierekkäin. */
+.liike .nakyma img{filter:brightness(.3)}.liike .pari .uusi{clip-path:polygon(0 0,-2% 0,-34% 100%,0 100%)}.liike .soi img{transition:2.5s cubic-bezier(.35,.15,.6,.9) 1.5s;transition-property:filter,transform,clip-path}.liike .nakyma.soi img{filter:none;transform:scale(1.12)}.liike .soi .uusi{clip-path:polygon(0 0,134% 0,102% 100%,0 100%)}
+:is(.nakyma,.pari) button{position:absolute;z-index:2;inset:0;border:0;padding:0;background:none;border-radius:16px;outline-offset:-5px;cursor:pointer}
 html:not(.js) [data-src]{display:none}img:not([src]){visibility:hidden}
 /* Hinta: yksi iso luku. Sen fontti haetaan vasta ensilatauksen jälkeen. */
 .js.koti:not(.ladattu) .hinta{font-family:Arial,sans-serif}.maksaa{display:grid;gap:40px}.maksaa :is(h2,p)>span{display:block}.maksaa h2 .hinta{font-size:clamp(96px,31vw,150px);margin:-.1em 0 -.1em -.05em}
