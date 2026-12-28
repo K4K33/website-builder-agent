@@ -15,6 +15,7 @@ NAV = [('palvelut.html', 'Palvelut'), ('prosessi.html', 'Työprosessi'), ('hinna
 SANA = open('parts/sanamerkki.svg').read()
 K = '<svg viewBox="28 22 428 300" aria-hidden="true" focusable="false"><path d="M106 27H211V107L106 216Z"/><path class="br" d="M30 314L324 24L454 25Z"/><path d="M208 222L293 170L452 319H296Z"/></svg>'
 ENNAKKO = '<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>'  # Chrome hakee sivun jo, kun sormi koskee linkkiä; muut selaimet ohittavat
+PAINALLUS = '<script>' + re.sub(r'\s*//.*|\n\s*', ' ', open('painallus.js', encoding='utf-8').read()).strip() + '</script>'  # sivulla itsellään, jotta painallus näkyy ensimmäisestä ruudusta; demot lataavat tiedoston
 SIVUT_CSS = '\n<link rel="stylesheet" href="sivut.css">'  # pienoissivujen tyylit, vain palvelut ja työprosessi
 MAININTA = 'Esimerkkiyritykset ovat kuvitteellisia ja kuvat havainnekuvia.'  # kerran, sivun viimeisenä tekstinä (omistaja 27.12.2026); ei merkintöjä kuvien viereen
 DEMO = 'demot/'
@@ -107,6 +108,7 @@ def page(fn, title, desc, main, cur=None, extra_head='', early_head='', scripts=
 <link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add('js')</script>{extra_head}
 {ENNAKKO}
+{PAINALLUS}
 </head>
 <body>
 <a class="skip" href="#sisalto">Siirry sisältöön</a>
@@ -160,7 +162,7 @@ page('index.html', 'Kaurivo – verkkosivut ravintoloille, kampaamoille ja remon
     <a class="go" href="{DEMO}kuura.html#varaus">Kokeile pöytävarausta</a>
   </figure>
   <figure>
-    <span class="pari">{kuva("kortti/sauma-ennen", 960, 540, "Kylpyhuone ennen remonttia: vanhat laatat ja kaluste.")}{kuva("kortti/sauma-jalkeen", 960, 540, "Sama kylpyhuone remontin jälkeen.", "uusi")}</span>
+    <span class="pari">{kuva("kortti/sauma-ennen", 960, 540, "Kylpyhuone ennen remonttia: vanhat laatat ja kaluste.")}<span class="pyyhe">{kuva("kortti/sauma-jalkeen", 960, 540, "Sama kylpyhuone remontin jälkeen.", "uusi")}</span></span>
     <a class="go" href="{DEMO}sauma.html#tarjous">Kokeile tarjouspyyntöä</a>
   </figure>
 </section>

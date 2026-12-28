@@ -105,7 +105,7 @@
     const vali = nyt - edellinen, osuus = 1 - Math.exp(-Math.min(64, vali) / 85); edellinen = nyt; let kesken = false; kohtaukset.forEach(lue);
     etusivu?.ennen(kaynnissa === 2 && vali);
     for (const s of kohtaukset) { const ero = s.kohde - s.p; if (!ero) continue; s.p = Math.abs(ero) < .0004 || !s.lahi ? s.kohde : s.p + ero * osuus; s.piirra(s.p); if (s.p !== s.kohde) kesken = true; }
-    etusivu?.vaihda(); kaynnissa = kesken && 2; juuri.classList.toggle('kulkee', kesken); if (kesken) requestAnimationFrame(askel);
+    if (etusivu?.vaihda()) kesken = true; kaynnissa = kesken && 2; juuri.classList.toggle('kulkee', kesken); if (kesken) requestAnimationFrame(askel);
   };
   const lava = $('.lava'), svh = document.body.appendChild(document.createElement('i')); svh.style.cssText = 'position:fixed;top:0;height:100svh;visibility:hidden';
   const mitat = () => [lava.clientWidth, lava.clientHeight, svh.offsetHeight || innerHeight], mittaa = () => { [W, H, S] = mitat(); kapea = W < 768; for (const s of kohtaukset) s.mittaa?.(W, H, S, kapea); kohtaukset.forEach(lue); for (const s of kohtaukset) s.piirra(s.p = s.kohde); };

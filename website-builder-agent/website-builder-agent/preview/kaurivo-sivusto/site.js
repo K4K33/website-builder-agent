@@ -32,7 +32,7 @@
 
   // Tekstit ja hinnat ilmestyvät kerran ja jäävät näkyviin myös ylös vieritettäessä.
   if (!d.classList.contains('static')) {
-    // Hinta nousee kymppi kerrallaan 2,5 s, kun se on ruudun keskivaiheilla (omistaja 28.12.2026). Kesken poistunut alkaa palatessa alusta, valmis jää. Valmis luku pitää leveyden, ja ruudunlukija saa aina oikean hinnan.
+    // Hinta nousee 2,5 s ruudun keskivaiheilla. Kesken poistunut alkaa alusta, valmis jää. Valmis luku pitää leveyden, ja ruudunlukija saa oikean hinnan.
     const hinnat = new Set($$('.hinta')), esilla = new Set(); let lepo;
     const nosta = async h => {
       hinnat.delete(h); const hinta = h.textContent; await Promise.race([document.fonts.load('700 40px Hinta', hinta), new Promise(r => setTimeout(r, 1200))]).catch(() => {});
@@ -46,7 +46,7 @@
       };
       requestAnimationFrame(ruutu);
     };
-    // Sivun alussa ja lopussa hinta ei aina pääse keskelle: silloin riittää, että vieritys on levännyt hetken.
+    // Sivun alussa ja lopussa hinta ei aina pääse keskelle: lepo riittää.
     const katso = levossa => hinnat.forEach(h => { const r = h.getBoundingClientRect(), k = (r.top + r.bottom) / 2 / innerHeight; if (esilla.has(h) && (k > .15 && k < .58 || levossa && k > 0 && k < 1)) nosta(h); });
     const seuraa = () => { clearTimeout(lepo); if (esilla.size) { katso(); lepo = setTimeout(katso, 600, true); } };
     const hio = new IntersectionObserver(es => { es.forEach(e => esilla[e.isIntersecting ? 'add' : 'delete'](e.target)); seuraa(); }); hinnat.forEach(h => hio.observe(h)); addEventListener('scroll', seuraa, { passive: true });

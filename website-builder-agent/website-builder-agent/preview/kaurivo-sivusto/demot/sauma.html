@@ -25,7 +25,7 @@
 :root{--role-base:#10283B;--role-ink:#EEF1F2;--role-accent:#E8641B;--tumma:#13202B;--reuna:clamp(20px,4vw,64px)}
 *{box-sizing:border-box;margin:0;padding:0}html{-webkit-text-size-adjust:100%;scroll-padding-top:20px}
 body{background:var(--role-base);color:var(--role-ink);font:400 18px/1.5 Barlow,sans-serif}@media(min-width:1024px){body{font-size:20px}}
-a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+a{color:inherit}a,button,summary,label{touch-action:manipulation}@media(hover:hover){a:active,summary:active{opacity:.5}}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 img{display:block;max-width:100%;height:auto}p{text-wrap:balance}
 h1,h2,h3,.nm{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:.95}
 .btn{display:inline-block;background:var(--role-accent);color:var(--tumma);font:600 20px/1 Barlow,sans-serif;text-align:center;text-decoration:none;padding:20px 28px;border:0;border-radius:4px;cursor:pointer}
@@ -94,10 +94,11 @@ footer{padding:0 var(--reuna) clamp(36px,4vw,56px);display:flex;flex-wrap:wrap;g
   .nimet{font-size:26px}
 }
 /* osoitin: jokainen painettava vastaa */
-.btn,.fm input,.fm select,.fm textarea{transition:background-color .16s,color .16s,border-color .16s,transform .16s cubic-bezier(.2,0,0,1)}.btn:active{transform:scale(.97)}
+.btn,.fm input,.fm select,.fm textarea{transition:background-color .16s,color .16s,border-color .16s,transform .16s cubic-bezier(.2,0,0,1)}@media(hover:hover){.btn:active{transform:scale(.97)}}
 @media(hover:hover) and (pointer:fine){.btn:hover{background:var(--role-ink)}a:not(.btn):hover{text-decoration-thickness:3px}.fm input:hover,.fm select:hover,.fm textarea:hover{border-color:#EEF1F2}}
 @media(prefers-reduced-motion:reduce){.liuku,.nimet b,.btn,.fm input,.fm select,.fm textarea{transition:none}}
 </style>
+<script src="../painallus.js" async></script>
 </head>
 <body>
 <a class="ohita" href="#sisalto">Siirry sisältöön</a>

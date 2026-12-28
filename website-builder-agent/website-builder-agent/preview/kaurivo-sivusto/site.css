@@ -7,7 +7,7 @@
 html{background:var(--yo);-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--rivi) + 32px)}
 body{margin:0;color:var(--luu);font:400 20px/1.5 var(--leipa);-webkit-font-smoothing:antialiased}
 p,dd,summary{text-wrap:balance}.faq p{text-wrap:pretty}
-a{color:inherit}a,button,summary{touch-action:manipulation}/* napautus ei odota kaksoisnapautusta */h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}ul,ol{list-style:none;padding:0}img{display:block;max-width:100%;height:auto}
+a{color:inherit}a,button,summary,label{touch-action:manipulation}@media(hover:hover){a:active,summary:active{opacity:.5}}/* kosketus: painallus.js */h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}ul,ol{list-style:none;padding:0}img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 .skip{position:absolute;left:-999px;top:8px;z-index:50;background:var(--luu);color:var(--yo);padding:10px 14px}.skip:focus{left:8px}
 
@@ -36,7 +36,7 @@ a{color:inherit}a,button,summary{touch-action:manipulation}/* napautus ei odota 
 /* Painike: sama kaikkialla */
 .btn{display:inline-block;border:0;border-radius:16px;padding:21px 36px 22px;background:linear-gradient(var(--yo) 50%,var(--luu) 50%) 0 100%/100% 202%;box-shadow:inset 0 0 0 2px var(--luu);color:var(--yo);font:700 21px/1 var(--leipa);text-decoration:none;text-align:center;cursor:pointer;transition:background-position .28s cubic-bezier(.2,0,0,1),color .16s,transform .16s cubic-bezier(.2,0,0,1)}
 /* Väri pyyhkii ylhäältä alas */
-.btn:active{transform:scale(.97)}@media(hover:hover) and (pointer:fine){.btn:hover{background-position:0 0;color:var(--luu)}}
+@media(hover:hover) and (pointer:fine){.btn:hover{background-position:0 0;color:var(--luu)}.btn:active{transform:scale(.97)}}
 
 /* Laitteet kohtauksissa */
 .laite{position:absolute;left:0;top:0;transform-style:preserve-3d;border-radius:calc(var(--w)*.09);background:#050506}
@@ -99,9 +99,9 @@ html:not(.liike) .nayttamo{-webkit-mask:linear-gradient(#000 50%,#0000);mask:lin
 /* Esimerkit: kaksi pientä kuvaa yhdessä näkymässä */
 .t3h{font:700 clamp(44px,12vw,56px)/1 var(--otsikko);text-wrap:balance}.t3h+p{margin-top:16px}
 .esim{display:grid;gap:36px}.esim figure{position:relative;display:flex;flex-direction:column;align-items:flex-start}.esim .go{margin-top:16px}.esim .go::after{content:"";position:absolute;inset:0}.esim p+p{margin-top:20px}
-.nakyma,.pari{width:100%;display:grid;gap:6px;position:relative;overflow:hidden;border-radius:16px}.esim img{width:100%;height:100%;object-fit:cover}.nakyma,.pari{aspect-ratio:16/9}.pari{grid-template-columns:1fr 1fr}.liike .pari img{position:absolute;inset:0}
-/* Ajastettu vaihto (alku.js): 1,5 s ennen, 2,5 s vaihto, valmis jää. Ilman liikettä ennen ja jälkeen ovat vierekkäin. */
-.liike .nakyma img{filter:brightness(.3)}.liike .pari .uusi{clip-path:polygon(0 0,-2% 0,-34% 100%,0 100%)}.liike .soi img{transition:2.5s cubic-bezier(.35,.15,.6,.9) 1.5s;transition-property:filter,transform,clip-path}.liike .nakyma.soi img{filter:none;transform:scale(1.12)}.liike .soi .uusi{clip-path:polygon(0 0,134% 0,102% 100%,0 100%)}
+.nakyma,.pari{width:100%;display:grid;gap:6px;position:relative;overflow:hidden;border-radius:16px}.esim img{width:100%;height:100%;object-fit:cover}.nakyma,.pari{aspect-ratio:16/9}.pari{grid-template-columns:1fr 1fr}.liike .pari img{position:absolute;inset:0}.liike :is(.nakyma,.pari){z-index:1}/* toistonappi linkin alueen päällä */
+/* Ajastettu vaihto (alku.js). Ilman liikettä kuvat ovat vierekkäin. */
+.liike .nakyma img{filter:brightness(.3)}/* siirroilla: clip-path piirtyisi Safarissa joka ruudussa uudelleen */.pyyhe{display:contents}.liike .pyyhe{display:block;position:absolute;inset:0 0 0 -150%;overflow:hidden;transform-origin:60% 0;transform:translateX(-40.8%) skewX(-29.64deg)}.liike .pyyhe img{left:60%;width:40%;transform-origin:0 0;transform:skewX(29.64deg) translateX(102%)}.liike .soi :is(img,.pyyhe){transition:2.5s cubic-bezier(.35,.15,.6,.9) 1.5s;transition-property:filter,transform}.liike .nakyma.soi img{filter:none;transform:scale(1.12)}.liike .soi .pyyhe{transform:translateX(13.6%) skewX(-29.64deg)}.liike .soi .pyyhe img{transform:skewX(29.64deg) translateX(-34%)}
 :is(.nakyma,.pari) button{position:absolute;z-index:2;inset:0;border:0;padding:0;background:none;border-radius:16px;outline-offset:-5px;cursor:pointer}
 html:not(.js) [data-src]{display:none}img:not([src]){visibility:hidden}
 /* Hinta: yksi iso luku. Sen fontti haetaan vasta ensilatauksen jälkeen. */
