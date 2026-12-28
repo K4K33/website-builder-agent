@@ -32,21 +32,27 @@
 
   // Tekstit ja hinnat ilmestyvät kerran ja jäävät näkyviin myös ylös vieritettäessä.
   if (!d.classList.contains('static')) {
-    // Hinta nousee kerran, kymppi kerrallaan. Valmis luku pitää leveyden, ja ruudunlukija saa aina oikean hinnan.
+    // Hinta nousee kymppi kerrallaan 2,5 s, kun se on ruudun keskivaiheilla (omistaja 28.12.2026). Kesken poistunut alkaa palatessa alusta, valmis jää. Valmis luku pitää leveyden, ja ruudunlukija saa aina oikean hinnan.
+    const hinnat = new Set($$('.hinta')), esilla = new Set(); let lepo;
     const nosta = async h => {
-      const hinta = h.textContent; await Promise.race([document.fonts.load('700 40px Hinta', hinta), new Promise(r => setTimeout(r, 1200))]).catch(() => {});
+      hinnat.delete(h); const hinta = h.textContent; await Promise.race([document.fonts.load('700 40px Hinta', hinta), new Promise(r => setTimeout(r, 1200))]).catch(() => {});
       h.innerHTML = `<span class="vain-lukija">${hinta}</span><span aria-hidden="true">${hinta.replace(/\d[\d ]*\d/g, n => `<span>${n.replace(/\d/g, '<b>$&</b>')}</span>`)}</span>`;
       const luvut = [...h.lastChild.children].map(e => [...e.children]).map(m => [m, +m.map(b => b.textContent).join('')]); let alku, askel = 0;
       const ruutu = t => {
-        askel = Math.min(89, askel + 2, Math.round((t - (alku ??= t)) / 16.7)); // hitaallakin laitteella luku nousee enintään 20 kerrallaan eikä hyppää
+        if (!esilla.has(h)) { h.textContent = hinta; h.classList.remove('esilla'); hinnat.add(h); return; }
+        const k = Math.min(1, Math.max(0, t - (alku ??= t) - 200) / 2500); askel = Math.min(89, askel + 2, Math.round(89 * k * (2 - k))); // ensin 0,2 s esiin; hitaallakin laitteella luku nousee enintään 20 kerrallaan eikä hyppää
         for (const [m, n] of luvut) { const nyt = String(Math.max(0, n - (89 - askel) * 10)).padStart(m.length); m.forEach((b, k) => { b.dataset.n = nyt[k]; }); }
         h.classList.add('esilla'); if (askel < 89) requestAnimationFrame(ruutu); else h.textContent = hinta;
       };
       requestAnimationFrame(ruutu);
     };
-    const sisaan = el => { if (el.classList.contains('in')) return; el.classList.add('in'); if (el.matches('.hinta')) nosta(el); };
+    // Sivun alussa ja lopussa hinta ei aina pääse keskelle: silloin riittää, että vieritys on levännyt hetken.
+    const katso = levossa => hinnat.forEach(h => { const r = h.getBoundingClientRect(), k = (r.top + r.bottom) / 2 / innerHeight; if (esilla.has(h) && (k > .15 && k < .58 || levossa && k > 0 && k < 1)) nosta(h); });
+    const seuraa = () => { clearTimeout(lepo); if (esilla.size) { katso(); lepo = setTimeout(katso, 600, true); } };
+    const hio = new IntersectionObserver(es => { es.forEach(e => esilla[e.isIntersecting ? 'add' : 'delete'](e.target)); seuraa(); }); hinnat.forEach(h => hio.observe(h)); addEventListener('scroll', seuraa, { passive: true });
+    const sisaan = el => el.classList.add('in');
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { sisaan(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-    const nakyvat = () => $$('.rise:not(.in),.asteikko:not(.in),.hinta:not(.in)').forEach(el => el.getBoundingClientRect().top < innerHeight ? sisaan(el) : io.observe(el));
+    const nakyvat = () => $$('.rise:not(.in),.asteikko:not(.in)').forEach(el => el.getBoundingClientRect().top < innerHeight ? sisaan(el) : io.observe(el));
     // Siirtymä lähtee vain jo piirretystä alkutilasta. Oikeat kirjaimet siirtävät rivejä: mitataan uudelleen.
     requestAnimationFrame(() => setTimeout(() => { nakyvat(); document.fonts.ready.then(nakyvat); }));
   }
