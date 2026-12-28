@@ -422,6 +422,41 @@ Napautus pian latauksen jälkeen, etusivu 390×660, prosessori 4x hidastettuna, 
 
 **Huomattavaa:** suurilla 2x-näytöillä näytön kuva suurenee hieman: iPad 8 %, 27 tuuman 5K-näyttö 40 %. Isompi kuva ylittäisi 500 kt:n rajan. Puhelimella "Suunnittelemme, kirjoitamme ja rakennamme sivusi." on nyt tablettikohtauksen jälkeen, leveällä näytöllä tabletin vieressä. Tekstit ovat samat.
 
+## Tekstit rivi kerrallaan, tarjous ilman päällekkäisyyksiä (28.12.2026, ei julkaistu)
+
+Omistajan kaksi kohtaa. "Muu ulkoasu, tekstit ja etusivun tablettianimaatio pysyvät ennallaan." Odottaa omistajan hyväksyntää ja kokeilua oikealla iPhonella.
+
+| Kohta | Nyt |
+|---|---|
+| Tekstit, kaikki sivut (ei demot) | Otsikko nousee rivi kerrallaan maskin takaa: 0,7 s, rivien väli 80 ms. Leipäteksti ja painikkeet seuraavat 80 ms:n välein. Nousu alkaa, kun tekstin yläreuna on noussut 80 %:n korkeudelle ruudusta, tai vierityksen pysähdyttyä 95 %:n. Se ajetaan kerran. Näytetty ja nopeasti ohitettu teksti on valmiina ylös vieritettäessä. |
+| Kiinnitetyt kohtaukset | Sama nousu ensimmäisellä kerralla: Palvelut, Mitä tarvitsemme, työn vaiheet ja etusivun "Suunnittelemme, kirjoitamme ja rakennamme sivusi." Toisella kerralla vaiheen teksti vaihtuu heti ilman liikettä. |
+| Ensinäkymä | Ei animaatiota: teksti on luettavissa ensimmäisestä ruudusta. |
+| Tarjous | Kuva asettuu rivinsä paikalle, teksti nousee sen viereen, ja vasta sitten seuraava kuva tulee rivin alle. "Kiinteä hinta, kirjallisena" on viimeinen. Vieritys antaa luvan seuraavaan riviin ja aika (1,2 s riviä kohti) vie sen loppuun. Koottu tarjous ei purkaudu ylös vieritettäessä, ja nopeasti ohitettu on valmis takaisin tultaessa. |
+
+Vähennetyllä liikkeellä ja ilman JavaScriptiä kaikki näkyy heti.
+
+**Muuttui samalla**
+- Etusivun kolmen lauseen porrastus ei enää liu'u vierityksen mukana. Se liukui myös takaisin ylös vieritettäessä.
+- Hinta: aloitettu nousu menee loppuun eikä ala alusta, kun hintaan palataan.
+- Mitä tarvitsemme: paikalleen lentänyt osa ja luettelon kohta jäävät. Tabletin kallistus seuraa yhä vieritystä.
+- Tarjouspaperi mahtuu vaiheen tekstin ja aikajanan väliin. Matalilla ruuduilla riveille on tilaa, eikä hinta leikkaudu, kun iPhonen osoitepalkki on näkyvissä.
+- Lomakkeen kenttiä, alatunnistetta ja Palvelut-korttien mukana kulkevia nimiä ei animoida erikseen.
+
+**Matkalla löytyi ja korjattiin**
+1. WebKit ei piirtänyt nousevan hinnan numeroita noin sekuntiin: näkyi pelkkä €. Vika oli myös edellisessä versiossa. Syy: `visibility:visible` piilotetun elementin sisällä. Nyt paikan varaava numero on läpinäkyvä.
+2. Kun fontti tulee vasta ensimmäisen piirron jälkeen, rivitys muuttuu ja alempi teksti voi siirtyä ensinäkymään. Tämän kierroksen oma koodi jätti sen piiloon. Nyt se näkyy yhden ruudun kuluttua (8–53 ms).
+
+**Testattu**
+- `tools/tekstitesti.js`, 12 tarkistusta sivua kohti: WebKit ja Chromium 390×660 ja 360×560, Chromium 1440×900 ja Firefox 390×660, joka ajossa 84 / 84. Mukana hidas ja nopea vieritys, ylös ja uudelleen alas, hyppy loppuun, myöhästyvät fontit, vähennetty liike ja ilman JavaScriptiä. Vanha koodi kaatuu fonttikohtaan.
+- `tools/tarjoustesti.js` mittaa tarjouksen jokaisen ruudun hitaassa, nopeassa ja edestakaisessa vierityksessä: WebKit 390×660 ja 360×560, Chromium 390×660, 360×560, 320×480, 844×390 ja 1440×900, Firefox 390×660 ja jäljitelty iPhonen osoitepalkki. Ei päällekkäisyyttä missään. Vanha animaatio kaatuu.
+- Kuvasarjat katsottiin itse: tarjous 50 ms:n välein 390×660 ja 360×560 sekä 75 ms:n välein 1440×900, ja WebKitin videot hitaasta ja nopeasta vierityksestä alas ja takaisin ylös.
+- Ulkoasu verrattiin edelliseen versioon kuva kuvalta 390×660 ja 1440×900: ilman JavaScriptiä ja vähennetyllä liikkeellä kaikki sivut ovat pikselilleen samat. Liikkeen kanssa erot ovat vain yllä luetelluissa kohdissa.
+- Hinnat 24 / 24 joka ajossa. Etusivun alku ja esimerkkikuvat ennallaan, 3D:n koeruutu 5 / 5, axe 0 virhettä. Portit: `layout_rules`, `nav_menu`, `decor_shadow` ja `demo_variety` 0; `details`, `composition`, `page_hierarchy`, `typography_hierarchy` ja `text_stage` antavat täsmälleen samat rivit kuin ennen.
+- Ensilataus / sen jälkeen enintään, kt: etusivu 96,4 / 493,8 (vähennetty liike 98,0), Palvelut 95,9 / 356,3, Työprosessi 99,8 / 193,5, Hinnat 89,9 / 66,3. Rajat 100 ja 500 ovat ennallaan. Työprosessin kohtaukset ovat nyt omassa tiedostossaan `prosessi.js`, ja silti raja on lähellä.
+- Painallus näkyy alle 100 ms:ssa (prosessori 4x hidastettuna): etusivu 3D 57 / 65, etusivu 55 / 97, Työprosessi 56 / 96 ms (mediaani / hitain).
+
+**Ei testattu:** oikea iPhone ja oikea Safari (vierityksen tuntuma, liikkuvat osoitepalkit, takaisin-paluu välimuistista), Render.
+
 ## Avoinna
 - **Yhteydenottolomake toimii.** Testiviesti lähetettiin sivun lomakkeella 25.12.2026, omistaja aktivoi FormSubmitin, ja viesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). Uutta testiä ei tehty. Aktivoinnin jälkeistä lähetystä ja sivun kiitosviestiä oikealla vastauksella ei ole nähty. Testi toistetaan omistajan luvalla julkaisun jälkeen.
 - Seloste 26.12.2026: säilytysajat ja käsittelyperusteet lisätty demotoiveille, asiakaspalautteelle ja palautekutsuille omistajan päätöksen mukaan. Poisto tehdään käsin; automaattista poistoa ei ole eikä luvata.
