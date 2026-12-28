@@ -6,7 +6,7 @@ const SIVUT = vain ? [vain] : ['index', 'palvelut', 'prosessi', 'hinnat', 'yhtey
 
 function mittari() { // ajetaan sivulla: jokainen ruutu ja jokainen nousu talteen
   const webgl = HTMLCanvasElement.prototype.getContext, animate = Element.prototype.animate; HTMLCanvasElement.prototype.getContext = function (t, ...x) { return /webgl/.test(t) ? null : webgl.call(this, t, ...x); };
-  const m = window.mittari = { nousut: [], piilossa: [], vaihe: 'ensin' }, alku = new Map(), luettu = new WeakSet(); let tekstit = [];
+  const m = window.mittari = { nousut: [], piilossa: [], vaihe: 'ensin' }, alku = new Map(), luettu = new WeakSet(), siirtyi = new WeakSet(); let tekstit = [];
   const kohtaus = e => e.closest('.liike :is(.vaihe,.selite,.kokoa .need-l>div,.lava>.t2,.t1)');
   const nakyvyys = e => { // 0–1, kesken oleva rivi 0,5
     let o = 1; for (let k = e; k; k = k.parentElement) { const s = getComputedStyle(k); if (s.visibility === 'hidden' || s.display === 'none') return 0; o *= s.opacity; }
@@ -24,7 +24,7 @@ function mittari() { // ajetaan sivulla: jokainen ruutu ja jokainen nousu taltee
   };
   const ruutu = () => {
     for (const e of tekstit) { const r = e.getBoundingClientRect(), k = kohtaus(e); if (r.bottom < 60 || r.top > innerHeight - 4 || !r.width || k && !k.matches('.nyt')) continue; // vaihe, jonka vuoro ei ole
-      const o = nakyvyys(e); if (o > .99) luettu.add(e); else if (luettu.has(e) || m.vaihe !== 'alas') m.piilossa.push(`${m.vaihe}: "${e.textContent.trim().slice(0, 24)}" ${o.toFixed(2)}`); }
+      const o = nakyvyys(e); if (o > .99) luettu.add(e); else if (!luettu.has(e) && !siirtyi.has(e)) siirtyi.add(e); /* yksi ruutu: fontin vaihto siirsi tekstin ruudulle */ else if (luettu.has(e) || m.vaihe !== 'alas') m.piilossa.push(`${m.vaihe}: "${e.textContent.trim().slice(0, 24)}" ${o.toFixed(2)}`); }
     for (const s of ['.vaihe', '.selite']) if ([...document.querySelectorAll('.liike ' + s)].filter(nakyvyys).length > 1) m.piilossa.push(`${m.vaihe}: kaksi ${s} yhtä aikaa`);
     requestAnimationFrame(ruutu);
   };
@@ -37,6 +37,7 @@ async function testaa(b, [w, h], sivu) {
   const avaa = async () => { const p = await c.newPage(); p.on('pageerror', e => ok('virhe', false, e.message)); await p.goto(osoite(sivu)); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(500); await p.evaluate(() => mittari.muista()); return p; }, lue = p => p.evaluate(() => mittari.lue());
   const vie = (p, vaihe, alas, ms) => p.evaluate(([v, alas, ms]) => { mittari.vaihe = v; const y = alas ? document.documentElement.scrollHeight - innerHeight : 0; return liuu(y, ms || Math.abs(y - scrollY) / 1.4); }, [vaihe, alas, ms]); // ilman aikaa rauhallinen 1,4 px/ms
   await c.route('**/kohtaus.js', async r => { await new Promise(r => setTimeout(r, 500)); r.continue(); }); let p = await avaa(), m = await lue(p); ok('ensinäkymä luettavissa, vaikka kohtaus.js viipyy', !m.piilossa.length && !m.nousut.length, m.piilossa[0]); await p.close(); await c.unroute('**/kohtaus.js');
+  await c.route('**/*.woff2', async r => { await new Promise(r => setTimeout(r, 1500)); r.continue(); }); p = await c.newPage(); await p.goto(osoite(sivu)); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(100); await p.evaluate(() => { mittari.piilossa.length = 0; }); await p.waitForTimeout(300); m = await lue(p); ok('ensinäkymä luettavissa 0,1 s fonttien tulosta', !m.piilossa.length && !m.nousut.length, m.piilossa[0]); await p.close(); await c.unroute('**/*.woff2');
   p = await avaa(); m = await lue(p); ok('ensinäkymä luettavissa ensimmäisestä ruudusta', !m.piilossa.length && !m.nousut.length, m.piilossa[0]);
   await vie(p, 'alas', 1); await p.waitForTimeout(1900); m = await lue(p); const n = m.nousut.length, otsikot = Object.values(Object.groupBy(m.nousut.filter(x => x.otsikko), x => x.otsikko)), pisin = f => Math.max(0, ...otsikot.flatMap(f));
   ok('rivien väli 80 ms', pisin(o => o.slice(1).map((x, i) => Math.abs(x.viive - o[i].viive - 80))) < 1, `${otsikot.length} otsikkoa, ${n} nousua`); ok('rivitys ja paikat pysyvät', pisin(o => o.at(-1).siirto ?? 0) < 1, `siirto enintään ${pisin(o => o.at(-1).siirto ?? 0).toFixed(2)} px`);

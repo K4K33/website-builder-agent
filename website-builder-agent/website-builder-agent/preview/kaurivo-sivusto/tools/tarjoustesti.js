@@ -11,6 +11,7 @@ function mittari() { // sivulla: tarjouksen kuvien ja tekstien näkyvät laatiko
   };
   addEventListener('load', () => {
     const li = $$('.tarjous li'), hinta = document.querySelector('.tarjous strong'), muut = $$('.tarjous .otsake>*,.vaihe:nth-child(3) :is(h2,p)');
+    if (!hinta) return; // Firefox ajaa tämän myös tyhjällä aloitussivulla
     const ruutu = () => { if (nakyy(document.querySelector('.tarjous'))) loki.push({ kuvat: li.map(e => laatikko(e.firstElementChild)), paikat: li.map(e => e.style.transform + e.firstElementChild.style.transform), tekstit: [...li.map(e => e.lastElementChild), hinta].map(e => laatikko(e, 1)), muut: muut.map(e => laatikko(e, 1)), paperi: document.querySelector('.tarjous').getBoundingClientRect().toJSON(), jana: document.querySelector('.rata').getBoundingClientRect().top, vaihe: window.vaihe }); requestAnimationFrame(ruutu); }; requestAnimationFrame(ruutu);
   });
   window.kohtaan = (q, ms) => new Promise(ok => { const e = document.querySelector('.aika'), a = scrollY, y = a + e.getBoundingClientRect().top + q * (e.offsetHeight - document.querySelector('.otos').clientHeight), t0 = performance.now(), f = t => { const x = Math.min(1, (t - t0) / ms); scrollTo(0, a + (y - a) * x); if (x < 1) requestAnimationFrame(f); else ok(); }; requestAnimationFrame(f); });

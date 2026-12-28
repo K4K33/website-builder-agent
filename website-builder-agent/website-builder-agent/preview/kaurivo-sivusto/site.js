@@ -65,11 +65,11 @@
         [...e.children].map(x => nouse(x.firstChild, 'calc(100% + .4em)', 1)).pop().onfinish = () => { e.textContent = teksti; e.classList.remove('riveina'); };
       }
     };
-    const seuraa = () => { if (Math.abs(scrollY - y0) > innerHeight * .9) heti = performance.now() + 800; y0 = scrollY; clearTimeout(lepo); katso(); lepo = setTimeout(katso, 600, true); }; // hyppy (ankkuri, palautettu kohta) näkyy heti kuten ensinäkymä
+    const seuraa = () => { const matka = Math.abs(scrollY - y0); if (matka) heti = matka > innerHeight * .9 ? performance.now() + 800 : heti === Infinity ? 0 : heti; y0 = scrollY; clearTimeout(lepo); katso(); lepo = setTimeout(katso, 600, true); }; // ensinäkymä näkyy heti ensimmäiseen vieritykseen asti, samoin hyppy (ankkuri, palautettu kohta)
     // Vasta ensimmäisen piirron jälkeen: ensinäkymä ei piiloudu, ja janan siirtymä lähtee piirretystä alkutilasta.
     requestAnimationFrame(() => setTimeout(() => {
       tekstit = $$('main :is(h2:not(.portaat),h3,dt,p,dd,details,figcaption,.portaat>span,figure>.go,.maksaa .palvelu)').filter(e => !e.matches('form *,.tarjous *,.kortti *,details *,.hinta') && !e.querySelector('.hinta')); y0 = scrollY;
-      katso(true); heti = 0; tekstit.forEach(e => e.classList.add('tulossa')); window.tekstit = katso; addEventListener('scroll', seuraa, { passive: true }); new ResizeObserver(seuraa).observe(document.body); // koko muuttuu, kun fontti vaihtuu tai vastaus avataan
+      katso(true); tekstit.forEach(e => e.classList.add('tulossa')); window.tekstit = katso; addEventListener('scroll', seuraa, { passive: true }); document.fonts.addEventListener('loadingdone', seuraa); new ResizeObserver(seuraa).observe(document.body); // rivitys muuttuu, kun fontti vaihtuu tai vastaus avataan
     }));
   }
 })();
