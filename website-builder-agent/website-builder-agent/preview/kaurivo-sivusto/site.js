@@ -37,11 +37,11 @@
     const palkki = document.querySelector('.bar'), nosta = async h => {
       hinnat.delete(h); const hinta = h.textContent; await Promise.race([document.fonts.load('700 40px Hinta', hinta), new Promise(r => setTimeout(r, 1200))]).catch(() => {});
       h.innerHTML = `<span class="vain-lukija">${hinta}</span><span aria-hidden="true">${hinta.replace(/\d[\d ]*\d/g, n => `<span>${n.replace(/\d/g, '<b>$&</b>')}</span>`)}</span>`;
-      const luvut = [...h.lastChild.children].map(e => [...e.children]).map(m => [m, +m.map(b => b.textContent).join('')]); let ed, yla, k = -.08, askel = 0; // k alkaa miinukselta: ensin 0,2 s esiin
+      const luvut = [...h.lastChild.children].map(e => [...e.children]).map(m => [m, +m.map(b => b.textContent).join('')]); let ed, yla, ohi, k = -.08, askel = 0; // k alkaa miinukselta: ensin 0,2 s esiin
       const ruutu = t => {
-        const r = h.getBoundingClientRect(), H = innerHeight, perilla = .1 + (palkki.offsetHeight + r.height / 2) / H, p = Math.max(perilla, (r.top + r.bottom) / 2 / H); k = Math.min(1, k + (t - (ed ?? t)) / 2500); ed = t; yla ??= Math.min(.38, p);
-        if (p < yla) { k = 1 - (1 - k) * (p - perilla) / (yla - perilla); yla = p; } // ohi vieritettäessä jäljellä oleva nousu etenee paikan mukaan: luku on perillä, kun yläpalkkiin on 10 % ruudusta
-        const x = Math.max(0, k); askel = Math.min(askel + (yla < .38 ? 89 : 2), Math.round(89 * x * (2 - x))); // muuten luku nousee hitaallakin laitteella enintään 20 kerrallaan
+        const r = h.getBoundingClientRect(), H = innerHeight, perilla = .1 + (palkki.offsetHeight + r.height / 2) / H, p = Math.max(perilla, (r.top + r.bottom) / 2 / H); k = Math.min(1, k + (t - (ed ?? t)) / 2500); ed = t; yla ??= Math.min(Math.max(.38, perilla + .03), p);
+        if (p < yla) { k = 1 - (1 - k) * (p - perilla) / (yla - perilla); yla = p; ohi = 1; } // ohi vieritettäessä jäljellä oleva nousu etenee paikan mukaan: luku on perillä, kun yläpalkkiin on 10 % ruudusta
+        const x = Math.max(0, k); askel = Math.min(askel + (ohi ? 89 : 2), Math.round(89 * x * (2 - x))); // muuten luku nousee hitaallakin laitteella enintään 20 kerrallaan
         for (const [m, n] of luvut) { const nyt = String(Math.max(0, n - (89 - askel) * 10)).padStart(m.length); m.forEach((b, k) => { b.dataset.n = nyt[k]; }); }
         h.classList.add('esilla'); if (askel < 89) requestAnimationFrame(ruutu); else h.textContent = hinta;
       };
