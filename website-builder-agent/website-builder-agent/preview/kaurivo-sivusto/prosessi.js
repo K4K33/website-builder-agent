@@ -5,8 +5,8 @@ window.prosessi = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
   // Aikajana: esineet ovat peräkkäin syvyydessä. Seuraava näkyy jo ohitetun takana: ruutu ei ole koskaan tyhjä.
   const otos = $('.otos'), o = { esineet: $$('.vaihe figure', otos).map(f => f.firstElementChild), vaiheet: $$('.vaihe', otos), rata: $('.rata i', otos), nimet: $$('.rata span', otos) }, seinat = $$('.seina'); let E;
   $('.esineet', otos).append(...o.esineet);
-  // Tasanteet vierityksessä: [alku, loppu, pyyhkäisyn kohta]. Tarjous on pyyhkäisyn kohdassa koottu kokonaan
-  const TASOT = [[0, .10, .05], [.20, .36, .21], [.45, .75, .67], [.84, 1, .85]], kohta = p => { for (let i = 0; i < 3; i++) if (p < TASOT[i + 1][0]) return i + va(p, TASOT[i][1], TASOT[i + 1][0]); return 3; }, sisalla = (p, i) => c1((p - TASOT[i][0]) / (TASOT[i][1] - TASOT[i][0]));
+  // Tasanteet vierityksessä: [alku, loppu, pyyhkäisyn kohta]. Tarjous kootaan pyyhkäisyn kohdassa ajalla
+  const TASOT = [[0, .10, .05], [.20, .36, .21], [.45, .75, .5], [.84, 1, .85]], kohta = p => { for (let i = 0; i < 3; i++) if (p < TASOT[i + 1][0]) return i + va(p, TASOT[i][1], TASOT[i + 1][0]); return 3; }, sisalla = (p, i) => c1((p - TASOT[i][0]) / (TASOT[i][1] - TASOT[i][0]));
   function mittaaOtos(...m) {
     [W, H, S, kapea] = m;
     const [vanha, demo, tarjous, ryhma] = o.esineet, tila = kapea ? H - 400 : Math.min(H * .66, H * .89 - YLA - 20), w = kapea ? W * .84 : Math.min(W * .46, tila * .94 / .62), tw = Math.min(kapea ? W * .7 : W * .34, tila / 1.393), ala = o.rata.parentNode.offsetTop - Math.min(44, S / 15), th = kapea ? ala - o.vaiheet[2].offsetTop - o.vaiheet[2].offsetHeight - Math.min(40, S / 16) : Math.min(tila * 1.03, ala - YLA), tb = kapea ? W - 48 : Math.min(W * .4, th * .95), Y = kapea ? H - 110 - tila / 2 : Math.max(H * .47, YLA + tila / 2); // paperi mahtuu vaihetekstin ja janan väliin
@@ -23,17 +23,17 @@ window.prosessi = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
     E.osat.forEach(li => { li.firstElementChild.style.width = iso + 'px'; li.style.fontSize = Math.min(kapea ? 20 : 25, rivi * .55, (lev2 - rivi * .62 - 20) / nimi) + 'px'; /* pisin nimi mahtuu kuvan viereen */ });
   }
   // Tarjous kootaan rivi kerrallaan: kuva asettuu paikalleen, teksti nousee sen viereen, ja vasta sitten seuraava kuva tulee rivin alle. Hinta on viimeinen.
-  // Vieritys antaa luvan seuraavaan riviin, aika vie sen loppuun, eikä koottu enää purkaudu.
-  let koottu = 0, raja = 0;
+  // Kun paperi on paikallaan, aika vie kokoamista eteenpäin ja vieritys jouduttaa sitä: myös ohi vierittävä ehtii nähdä hinnan ennen kuin paperi lähtee. Koottu ei purkaudu.
+  let koottu = 0;
   function piirraTarjous(t, vali) {
-    raja = Math.max(raja, t > .68 ? 3.6 : t > .38 ? 2 : t > .08 ? 1 : 0); koottu = Math.min(raja, koottu + vali / 1200 * Math.max(1, raja - koottu));
+    if (t) koottu = Math.min(3.6, Math.max(koottu + vali / (kapea ? 750 : 900), t * 4.8));
     const { rivi, lista, lev2, iso, otsake, reuna } = E.t, pieni = rivi * .62, nouse = (e, k, x, y) => { k = (1 - c1(k)) ** 4 * 100; e.style.visibility = k < 100 ? 'inherit' : 'hidden'; e.style.clipPath = k ? `inset(-9% -9% ${k}%)` : ''; e.style.transform = `translate(${x}px,${y}px) translateY(${k - 50}%)`; };
     E.osat.forEach((li, i) => {
       const a = koottu - i, tuli = i ? va(a, -.3, 0) : 1, u = va(a, 0, .5), w = mix(Math.min((lista - i * rivi - rivi * .12) / 1.42, iso), pieni, u), k = mix(.88, 1, tuli);
       li.style.visibility = tuli ? 'inherit' : 'hidden'; li.style.opacity = tuli; li.style.transform = `translate(${reuna + mix((lev2 - w) / 2, 0, u)}px,${otsake + i * rivi}px)`;
       li.firstElementChild.style.transform = `translate(${w * (1 - k) / 2}px,${w * .71 * (1 - k)}px) scale(${w * k / iso})`; nouse(li.lastElementChild, a * 2 - 1, pieni + 20, rivi * .44);
     });
-    nouse(E.hinta, (koottu - 3) / .6, 0, 0); return koottu < raja;
+    nouse(E.hinta, (koottu - 3) / .6, 0, 0); return t > 0 && koottu < 3.6;
   }
   function piirraOtos(p, vali = Infinity) {
     const x = kohta(p), nyt = Math.min(3, Math.round(x));
