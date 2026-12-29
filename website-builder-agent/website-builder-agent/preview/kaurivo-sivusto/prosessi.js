@@ -1,8 +1,8 @@
-// Työprosessin kohtaukset. kohtaus.js kutsuu tätä ja ajaa kohtaukset vierityksestä.
+// Työprosessin kohtaukset; kohtaus.js ajaa ne
 window.prosessi = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
   let W, H, S, kapea;
 
-  // Aikajana: esineet ovat peräkkäin syvyydessä. Seuraava näkyy jo ohitetun takana: ruutu ei ole koskaan tyhjä.
+  // Aikajana: esineet peräkkäin syvyydessä, seuraava näkyy jo ohitetun takana
   const otos = $('.otos'), o = { esineet: $$('.vaihe figure', otos).map(f => f.firstElementChild), vaiheet: $$('.vaihe', otos), rata: $('.rata i', otos), nimet: $$('.rata span', otos) }, seinat = $$('.seina'); let E;
   $('.esineet', otos).append(...o.esineet);
   // Tasanteet vierityksessä: [alku, loppu, pyyhkäisyn kohta]. Tarjous kootaan pyyhkäisyn kohdassa ajalla
@@ -15,15 +15,15 @@ window.prosessi = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
     koko(vanha, w, .62); koko(demo, tw); ryhma.style.width = rw + 'px'; ryhma.style.height = kokoR + 'px';
     const lev = $('.levea-l', ryhma), puh = $('.puhelin', ryhma), llw = kapea ? rw : rw * .92; koko(lev, llw, .62); lev.style.transform = `translate3d(0,${kapea ? 0 : (kokoR - llw * .62) / 2}px,0)`;
     koko(puh, lw * (kapea ? .8 : 1), 2.05); puh.style.setProperty('--w', lw * 1.1 + 'px'); puh.style.transform = `translate3d(${rw - lw * (kapea ? .8 : 1) - (kapea ? rw * .03 : 0)}px,${kapea ? kokoR * .2 : 0}px,60px)`;
-    // Tarjous: yksi asiakirja, jossa on otsake, rivi jokaiselle demon osalle ja hinta.
+    // Tarjous: otsake, rivi jokaiselle demon osalle ja hinta
     const reuna = kapea ? 20 : Math.min(30, tb * .08), otsake = Math.min(kapea ? 52 : 72, th * .2), lev2 = tb - 2 * reuna, lista = th - otsake - reuna * .7, rivi = Math.min(lista * .76 / 3, tb * .42), iso = Math.min(lista / 1.42, lev2); tarjous.style.width = tb + 'px'; tarjous.style.height = th + 'px'; tarjous.style.setProperty('--r', reuna + 'px'); tarjous.style.fontSize = Math.min(20, tb / 16, otsake / 2) + 'px'; tarjous.firstElementChild.style.height = otsake + 'px'; E.t = { rivi, lista, lev2, iso, otsake, reuna };
-    const leveys = (e, t = e) => { e.style.fontSize = '100px'; return t.offsetWidth / 100; }, nimi = Math.max(7.4, ...E.osat.map(li => leveys(li, li.lastElementChild))); // tekstin leveys kirjainkoosta mitattuna: leveämpikin varafontti mahtuu paperille
+    const leveys = (e, t = e) => { e.style.fontSize = '100px'; return t.offsetWidth / 100; }, nimi = Math.max(7.4, ...E.osat.map(li => leveys(li, li.lastElementChild))); // leveämpikin varafontti mahtuu paperille
     E.hinta.style.fontSize = Math.min(lev2 / Math.max(6.8, leveys(E.hinta)), 64, (th - otsake - rivi * 3) * .72) + 'px'; E.hinta.style.top = (otsake + rivi * 3 + th) / 2 + 'px';
     E.matka = [E.demo, E.puh].map(s => s.offsetHeight - s.parentNode.clientHeight);
     E.osat.forEach(li => { li.firstElementChild.style.width = iso + 'px'; li.style.fontSize = Math.min(kapea ? 20 : 25, rivi * .55, (lev2 - rivi * .62 - 20) / nimi) + 'px'; /* pisin nimi mahtuu kuvan viereen */ });
   }
-  // Tarjous kootaan rivi kerrallaan: kuva asettuu paikalleen, teksti nousee sen viereen, ja vasta sitten seuraava kuva tulee rivin alle. Hinta on viimeinen.
-  // Kun paperi on paikallaan, aika vie kokoamista eteenpäin ja vieritys jouduttaa sitä: myös ohi vierittävä ehtii nähdä hinnan ennen kuin paperi lähtee. Koottu ei purkaudu.
+  // Rivi kerrallaan: kuva paikalleen, teksti sen viereen, vasta sitten seuraava kuva. Hinta on viimeinen.
+  // Kun paperi on paikallaan, aika kokoaa ja vieritys jouduttaa: hinta ehtii näkyä myös ohi vieritettäessä. Koottu ei purkaudu.
   let koottu = 0;
   function piirraTarjous(t, vali) {
     if (t) koottu = Math.min(3.6, Math.max(koottu + vali / (kapea ? 750 : 900), t * 4.8));
@@ -60,7 +60,7 @@ window.prosessi = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
   }
   // Lähtöpaikat oikealta (tabletin leveyksinä): lento ei kulje tekstien yli
   const LENTO = [[1.3, .12, 22], [0, .14, 0, 1], [0, .03, 0, 1], [1.25, 0, 0]]; // tekstit eivät tule vinossa
-  // [tekstin alku, osan lento alkaa, osa perillä] vierityksessä. Kapealla yksi teksti kerrallaan: ensimmäinen ja viimeinen näkyvät jo kohtauksen tullessa ja lähtiessä, joten keskimmäiset saavat enemmän tilaa
+  // [teksti, lento alkaa, perillä] vierityksessä. Kapealla yksi teksti kerrallaan: päät näkyvät jo tullessa ja lähtiessä, joten keskimmäiset saavat enemmän tilaa
   const JARJESTYS = [[0, .05, .22], [.22, .25, .42], [.42, .45, .62], [.62, .65, .82]], KAPEA = [[0, 0, .13], [.12, .15, .35], [.42, .45, .64], [.72, .74, .88]];
   let pisin = 0; // paikalleen lentänyt pysyy paikallaan myös ylös vieritettäessä
   function piirraKokoa(p) {
