@@ -60,7 +60,7 @@ section{padding:clamp(56px,7vw,120px) 0}
 .mood{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);margin-top:clamp(28px,3vw,48px);align-items:start}
 .mood figure:nth-child(1){grid-column:1/6}.mood figure:nth-child(2){grid-column:6/10;margin-top:18%}.mood figure:nth-child(3){grid-column:10/13;margin-top:6%}.mood figure:nth-child(3) img{aspect-ratio:3/4;object-fit:cover;object-position:60% 50%;width:100%}
 .mood img{border-radius:16px}.mood figcaption{font-size:18px;padding-top:8px;color:var(--luumu)}
-@media(max-width:760px){.mood{grid-template-columns:1fr 1fr}.mood figure:nth-child(1){grid-column:1/3}.mood figure:nth-child(2){grid-column:1;margin-top:0}.mood figure:nth-child(3){grid-column:1/3;margin-top:0}}
+@media(max-width:760px){.mood{grid-template-columns:1fr 1fr}.mood figure{--d:0!important}.mood figure:nth-child(1){grid-column:1/3}.mood figure:nth-child(2){grid-column:1;margin-top:0}.mood figure:nth-child(3){grid-column:1/3;margin-top:0}}
 
 /* ajanvaraus: valinnat luumulla */
 #ajanvaraus .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,80px)}
@@ -114,9 +114,9 @@ p,figcaption,.sum{text-wrap:balance}.ohita{position:absolute;left:-999px;top:8px
 <div class="w">
 <h2 data-xp="rise" data-depicts="teksti: osion otsikko">Palvelut</h2>
 <div class="sv"><ul class="svc" data-source="research:E1" data-depicts="teksti: palvelut kestoineen">
-<li data-xp="rise" style="--d:0"><h3>Leikkaus</h3><span class="m">noin 45 min · 59 € esimerkkihinta</span><p data-source="research:E8b">Pesu, leikkaus ja muotoilu.</p><a href="#ajanvaraus" data-pick="leikkaus">Varaa tämä</a></li>
-<li data-xp="rise" style="--d:1"><h3>Värjäys</h3><span class="m">noin 2 h · 95 € esimerkkihinta</span><p data-source="research:E8b">Kestoväri tai raidat; sävy sovitaan ensin.</p><a href="#ajanvaraus" data-pick="varjays">Varaa tämä</a></li>
-<li data-xp="rise" style="--d:2"><h3>Hoitokäsittely</h3><span class="m">noin 30 min · 45 € esimerkkihinta</span><p data-source="research:E8b">Hiuspohjan ja hiusten hoito.</p><a href="#ajanvaraus" data-pick="hoito">Varaa tämä</a></li>
+<li data-xp="rise"><h3>Leikkaus</h3><span class="m">noin 45 min · 59 € esimerkkihinta</span><p data-source="research:E8b">Pesu, leikkaus ja muotoilu.</p><a href="#ajanvaraus" data-pick="leikkaus">Varaa tämä</a></li>
+<li data-xp="rise"><h3>Värjäys</h3><span class="m">noin 2 h · 95 € esimerkkihinta</span><p data-source="research:E8b">Kestoväri tai raidat; sävy sovitaan ensin.</p><a href="#ajanvaraus" data-pick="varjays">Varaa tämä</a></li>
+<li data-xp="rise"><h3>Hoitokäsittely</h3><span class="m">noin 30 min · 45 € esimerkkihinta</span><p data-source="research:E8b">Hiuspohjan ja hiusten hoito.</p><a href="#ajanvaraus" data-pick="hoito">Varaa tämä</a></li>
 </ul>
 <figure data-xp="rise" style="--d:1" data-depicts="kuva: asiakastuoli"><img src="../img/ai/siru-tuoli.webp" width="928" height="1152" loading="lazy" alt="Havainnekuva, kuvitteellinen yritys: salongin asiakastuoli" data-ai data-text-free data-relates="Sirun leikkauspiste"></figure></div>
 </div>
