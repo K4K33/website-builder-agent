@@ -5,8 +5,8 @@ window.prosessi = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
   // Aikajana: esineet ovat peräkkäin syvyydessä. Seuraava näkyy jo ohitetun takana: ruutu ei ole koskaan tyhjä.
   const otos = $('.otos'), o = { esineet: $$('.vaihe figure', otos).map(f => f.firstElementChild), vaiheet: $$('.vaihe', otos), rata: $('.rata i', otos), nimet: $$('.rata span', otos) }, seinat = $$('.seina'); let E;
   $('.esineet', otos).append(...o.esineet);
-  // Tasanteet: [alku, loppu] vierityksessä
-  const TASOT = [[0, .10], [.20, .36], [.45, .75], [.84, 1]], kohta = p => { for (let i = 0; i < 3; i++) if (p < TASOT[i + 1][0]) return i + va(p, TASOT[i][1], TASOT[i + 1][0]); return 3; }, sisalla = (p, i) => c1((p - TASOT[i][0]) / (TASOT[i][1] - TASOT[i][0]));
+  // Tasanteet vierityksessä: [alku, loppu, pyyhkäisyn kohta]. Tarjous on pyyhkäisyn kohdassa koottu kokonaan
+  const TASOT = [[0, .10, .05], [.20, .36, .21], [.45, .75, .67], [.84, 1, .85]], kohta = p => { for (let i = 0; i < 3; i++) if (p < TASOT[i + 1][0]) return i + va(p, TASOT[i][1], TASOT[i + 1][0]); return 3; }, sisalla = (p, i) => c1((p - TASOT[i][0]) / (TASOT[i][1] - TASOT[i][0]));
   function mittaaOtos(...m) {
     [W, H, S, kapea] = m;
     const [vanha, demo, tarjous, ryhma] = o.esineet, tila = kapea ? H - 400 : Math.min(H * .66, H * .89 - YLA - 20), w = kapea ? W * .84 : Math.min(W * .46, tila * .94 / .62), tw = Math.min(kapea ? W * .7 : W * .34, tila / 1.393), ala = o.rata.parentNode.offsetTop - Math.min(44, S / 15), th = kapea ? ala - o.vaiheet[2].offsetTop - o.vaiheet[2].offsetHeight - Math.min(40, S / 16) : Math.min(tila * 1.03, ala - YLA), tb = kapea ? W - 48 : Math.min(W * .4, th * .95), Y = kapea ? H - 110 - tila / 2 : Math.max(H * .47, YLA + tila / 2); // paperi mahtuu vaihetekstin ja janan väliin
@@ -49,6 +49,8 @@ window.prosessi = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
     vuoro(o.vaiheet, nyt); // yksi vaihe on aina luettavissa
     o.rata.style.transform = `scaleX(${x / 3})`; o.nimet.forEach((n, i) => n.classList.toggle('jo', i <= nyt)); return piirraTarjous(sisalla(p, 2), x > 2.5 ? Infinity : vali); // ohitettu on valmis, kun siihen palataan
   }
+
+  addEventListener('load', () => setTimeout(() => import('./pyyhkaisy.js').then(m => m.default(otos, TASOT, kohta)))); // sivupyyhkäisy: ei ensilataukseen
 
   // Mitä tarvitsemme: kuva, tekstit, yhteystiedot ja verkkotunnus lentävät yksitellen tyhjään tablettiin
   const kokoa = $('.kokoa'), palat = $$('.pala', kokoa), tarpeet = $$('.need-l>div', kokoa), alusta = $('.av-koo', kokoa), tabu = $('.laite', kokoa); let Q;
