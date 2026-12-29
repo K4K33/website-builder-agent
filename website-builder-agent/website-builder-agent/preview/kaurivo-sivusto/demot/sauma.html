@@ -86,8 +86,9 @@ h1,h2,h3,.nm{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-heig
 .fm textarea{min-height:120px}.fm .btn{justify-self:start}
 footer{padding:0 var(--reuna) clamp(36px,4vw,56px);display:flex;flex-wrap:wrap;gap:12px 40px;align-items:baseline}footer .nm{font-size:clamp(40px,5vw,72px)}footer nav{display:flex;gap:8px 28px;flex-wrap:wrap}footer nav a{padding:3px 0}footer p{flex-basis:100%}
 .dn{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:#13202B;font:600 18px/1.3 Barlow,sans-serif;padding:14px 20px;border-radius:8px;z-index:50;max-width:calc(100% - 32px)}.dn[hidden]{display:none}
-@media(min-width:600px){
-  .alla{grid-template-columns:minmax(0,1fr) auto;align-items:end;padding-bottom:28px;gap:10px 40px}.alla .btn{justify-self:end}h1{font-size:min(9vw,200px,30svh)}
+/* painike otsikon viereen vasta, kun väliin jää noin 40 px; matalalla ruudulla otsikko pienenee, jotta painike pysyy näkyvissä */
+@media(min-width:720px),(min-width:600px) and (orientation:landscape){
+  .alla{grid-template-columns:minmax(0,1fr) auto;align-items:end;padding-bottom:28px;gap:10px 40px}.alla .btn{justify-self:end}h1{font-size:min(9vw,12.9vw - 29.9px,200px,30svh)}
 }
 @media(min-width:801px){
   #tarjous{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px)}.fm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fm .wd{grid-column:1/-1}

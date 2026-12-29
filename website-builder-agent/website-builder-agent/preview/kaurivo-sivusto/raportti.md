@@ -373,7 +373,7 @@ Suurin syy oli Työprosessi: sen ensimmäinen teksti odotti skriptiä ja 0,42 se
 
 **Ei testattu:** oikea iPhone, oikea Safari liikkuvine osoitepalkkeineen, oikea näytönohjain eikä Render. iPhonella kannattaa katsoa avaus sekä valikon nopeus: Safari ei hae sivua ennakkoon sormen osuessa linkkiin, joten siellä hyöty tulee vain tekstistä ja fontista.
 
-**Jäi ennalleen:** tabletti on 390×660-puhelimella alussa pieni (noin 125 px leveä), koska teksti vie tilan. Kuvat, joita mikään sivu ei enää käytä, ovat yhä kansiossa: `tabletti-700/900`, `siru-1…4` ja `sauma-tabletti-700/1100`. Sauma-demon painike osuu otsikon viimeiseen kirjaimeen 600–628 px:n levyisellä näytöllä.
+**Jäi ennalleen:** tabletti on 390×660-puhelimella alussa pieni (noin 125 px leveä), koska teksti vie tilan. Kuvat, joita mikään sivu ei enää käytä, ovat yhä kansiossa: `tabletti-700/900`, `siru-1…4` ja `sauma-tabletti-700/1100`. Sauma-demon painike osui otsikon viimeiseen kirjaimeen 600–628 px:n levyisellä näytöllä (korjattu 29.12.2026).
 
 ## Tabletti suoristuu mustana, kuvat ja hinnat ajalla, napit heti (28.12.2026, ei julkaistu)
 
@@ -494,6 +494,8 @@ Vähennetyllä liikkeellä kaikki näkyy ilman animaatioita.
 **Ei testattu:** oikea iPhone ja Safari, oikea näyttönäppäimistö (jäljitelty), selaimen oma takaisin-ele oikealla laitteella ja Render. WebKitin ja Firefoxin pyyhkäisyt ovat jäljiteltyjä tapahtumia, Chromiumin oikeita kosketuksia. Windowsin kosketuskannettavissa Chromen oma takaisin-ele voi laueta samasta pyyhkäisystä.
 
 **Jätettiin ennalleen:** Palvelut-sivulla puhelimen pakettiotsikon yläreuna himmenee hieman yläpalkin häivytykseen, kuten edellisessä versiossa. Käytöstä jääneet kuvat ovat tallessa.
+
+**Sauman otsikko (29.12.2026, omistajan pyynnöstä "Korjaa Sauman otsikko"):** painike peitti otsikon viimeisen kirjaimen 600–628 px:n leveydellä. Nyt painike on pystyssä alle 720 px:n leveydellä otsikon alla. Vaakana ne ovat rinnakkain, otsikko pienenee tarvittaessa, ja väliä on aina vähintään 38 px. `tools/demotesti.js` tarkistaa kolmen demon aloituksen 32 koossa: vanha versio kaatuu, uusi menee läpi Chromiumilla ja WebKitillä. Yhdeksän muuta kokoa (320×568–1920×1080) ovat pikselilleen ennallaan. Porttien uusinta-ajossa Työprosessin `composition`-rivi hävisi, eli se oli ajoituksesta kiinni. Ei muutettu: Sirun aloituksessa näkyy pienellä puhelimella vaakatasossa (alle 700 px leveä) vain nimi, ja kuva ja painike tulevat vasta vierittämällä.
 
 ## Avoinna
 - **Yhteydenottolomake toimii.** Testiviesti lähetettiin sivun lomakkeella 25.12.2026, omistaja aktivoi FormSubmitin, ja viesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). Uutta testiä ei tehty. Aktivoinnin jälkeistä lähetystä ja sivun kiitosviestiä oikealla vastauksella ei ole nähty. Testi toistetaan omistajan luvalla julkaisun jälkeen.
