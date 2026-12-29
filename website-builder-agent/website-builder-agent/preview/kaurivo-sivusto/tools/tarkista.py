@@ -45,6 +45,8 @@ def kohde(f, viite):
 
 
 ohjaus = {r['Source']: r['Destination'] for r in csv.DictReader(open(ohjaukset, encoding='utf-8'))}
+HARJOITUS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../render-harjoitus.yaml')
+if dict(re.findall(r'source: (\S+)\n\s+destination: (\S+)', open(HARJOITUS, encoding='utf-8').read())) != ohjaus: virheet.append('render-harjoitus.yaml: ohjaukset eivät ole samat kuin taulukossa')
 for lahde, perilla in ohjaus.items():
     if lahde.endswith('*'): continue
     if not os.path.isfile(dist + perilla): virheet.append(f'ohjaus {lahde} vie tyhjään: {perilla}')
