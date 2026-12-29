@@ -47,7 +47,9 @@ def kohde(f, viite):
 ohjaus = {r['Source']: r['Destination'] for r in csv.DictReader(open(ohjaukset, encoding='utf-8'))}
 for f in ('render-harjoitus.yaml', 'render-vaihto.yaml'):
     if dict(re.findall(r'source: (\S+)\n\s+destination: (\S+)', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', f), encoding='utf-8').read())) != ohjaus: virheet.append(f + ': ohjaukset eivät ole samat kuin taulukossa')
+paluu = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'render-paluu.yaml'), encoding='utf-8').read()
 for lahde, perilla in ohjaus.items():
+    if os.path.isfile(f'{lahteet}{lahde}/index.html') and not lahde.endswith('/') and f'source: {lahde}\n        destination: {lahde}/index.html\n' not in paluu: virheet.append(f'render-paluu.yaml: {lahde} ei palaa vanhaan sivuun')
     if lahde.endswith('*'): continue
     if not os.path.isfile(dist + perilla): virheet.append(f'ohjaus {lahde} vie tyhjään: {perilla}')
     if kohde('index.html', lahde): virheet.append(f'ohjaus {lahde} ei toimi: osoitteessa on tiedosto')

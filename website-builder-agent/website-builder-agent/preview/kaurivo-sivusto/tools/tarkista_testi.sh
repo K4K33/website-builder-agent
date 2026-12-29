@@ -32,4 +32,6 @@ koe "vanha osoite varattu" "ohjaus /services/ ei toimi" "mkdir services; cp hinn
 sed '$d' "$S/ohjaukset.csv" > "$T/vajaa.csv"
 koe "asetustiedosto jäljessä" "render-harjoitus.yaml: ohjaukset eivät ole samat" true "$T/vajaa.csv"
 koe "vaihdon asetustiedosto jäljessä" "render-vaihto.yaml: ohjaukset eivät ole samat" true "$T/vajaa.csv"
+sed '$a /lab/service,/hinnat.html,Redirect' "$S/ohjaukset.csv" > "$T/lisa.csv"
+koe "paluutiedosto jäljessä" "render-paluu.yaml: /lab/service ei palaa" true "$T/lisa.csv"
 exit $virhe

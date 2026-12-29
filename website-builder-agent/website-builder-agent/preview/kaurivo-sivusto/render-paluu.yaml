@@ -1,5 +1,5 @@
-# Paluu vanhaan sivustoon asetustiedostolla: sama palvelu, vanhat asetukset. Nopein tapa on Renderin Rollback-painike (julkaisusuunnitelma.md, kohta 8).
-# Käyttö: vaihda saman Blueprintin tiedostoksi tämä. Muuttujat jäävät palveluun. Ohjauksia ei voi poistaa tiedostolla, vain muuttaa:
+# Vanha sivusto asetustiedostona: hallintaan otto ennen vaihtoa ja paluu vaihdon jälkeen (julkaisusuunnitelma.md, kohdat 6C ja 8).
+# Paluu: vaihda saman Blueprintin tiedostoksi tämä. Muuttujat jäävät palveluun. Ohjauksia ei voi poistaa tiedostolla, vain muuttaa:
 # nämä seitsemän avaavat taas vanhan sivun. Muissa vanhoissa osoitteissa on tiedosto, ja se menee ohjauksen edelle.
 services:
   - type: web

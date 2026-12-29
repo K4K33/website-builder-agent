@@ -508,7 +508,14 @@ Omistajan luvalla ("Tee harjoitus Renderiin") luotiin yksi erillinen sivusto: ht
 
 **Omistaja kokeili sivustoa omalla puhelimellaan 29.12.2026:** "Harjoitus toimii".
 
-**Ei testattu:** lomakkeen lähetys, oikea postiosoite, jakokuva, paluu vanhaan ja itse vaihto nykyisessä palvelussa.
+**Ei testattu:** lomakkeen lähetys, oikea postiosoite, jakokuva ja itse vaihto nykyisessä palvelussa.
+
+**Vaihto ja paluu harjoiteltu** toisella erillisellä sivustolla ("Harjoittele vaihto"), https://kaurivo-vaihto-harjoitus.onrender.com: vaihto uuteen 31–37 s ja paluu vanhaan 12 s hyväksynnästä. Sivusto ei ollut poissa yhdessäkään mitatussa vaihdossa. Vain vanhat osoitteet, kuten `/services`, olivat hetken 404 tai tyhjiä. Harjoitus paljasti kolme asiaa, jotka olisivat yllättäneet kaurivo.comissa, ja ohje on korjattu (`julkaisusuunnitelma.md`, kohdat 6B, 6C ja 8):
+1. Jos palvelu otetaan asetustiedoston hallintaan samalla kertaa kun sivusto vaihdetaan, palveluun jää väärä julkaisukansio. Ne tehdään erikseen.
+2. Render jättää vanhat tiedostot näkyviin suoriin osoitteisiinsa, myös vanhan hintasivun. Ne poistetaan tyhjentävällä julkaisulla.
+3. Paluun jälkeen osa ohjauksista vei yhä uusiin sivuihin. Paluutiedosto korjaa ne.
+
+Ei testattu: verkkotunnus, hallintaan otto ilman vaihtoa ja Rollback-painike.
 
 ## Avoinna
 - **Yhteydenottolomake toimii.** Testiviesti lähetettiin sivun lomakkeella 25.12.2026, omistaja aktivoi FormSubmitin, ja viesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). Uutta testiä ei tehty. Aktivoinnin jälkeistä lähetystä ja sivun kiitosviestiä oikealla vastauksella ei ole nähty. Testi toistetaan omistajan luvalla julkaisun jälkeen.
