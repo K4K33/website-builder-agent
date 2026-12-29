@@ -49,34 +49,25 @@ def kuva(n, w, h, alt='', c='', iso=''):
     return f'<img data-src="img/{n}.webp"' + (f' data-iso="img/{iso}.webp"' if iso else '') + f' {k}><noscript><img src="img/{n}.webp" {k}></noscript>'
 
 
-def kortti(yritys, nimi, kuvaus, luokka, sisalto):
-    """Yksi kortti = pienoiskokoinen sivu. Sisältö on esimerkkisivusta demot/, ei uusia tietoja."""
-    return f'<li class="kortti">{sk(luokka, sisalto, f"{yritys}, {nimi}: {kuvaus}")}<p class="nimi">{nimi}</p></li>'
+# Mockupit: tekstit ovat valmiita kuvia (tools/mockupit.html, tools/mockupit.js), joten ne eivät voi rivittyä tai vaihtaa fonttia eri laitteilla. Sisältö on esimerkkisivuista demot/, ei uusia tietoja.
+def kortti(nimi, kuvaus, tiedosto, foto, w, h):
+    """Yksi kortti = pienoiskokoinen sivu: valokuva (sama tiedosto kuin demossa) ja sen päällä tekstikuva."""
+    return f'<li class="kortti"><div class="sk {tiedosto}" data-demo-frame role="img" aria-label="Ravintola Kuura, {nimi}: {kuvaus}">{kuva("kortti/kuura-" + foto, w, h, c="k")}{kuva("mockup/kuura-" + tiedosto, 1050, 1491)}<i class="varjo"></i></div><p class="nimi">{nimi}</p></li>'
 
 
-sk = lambda luokka, sisalto, nimi='': f'<div class="sk {luokka}" ' + (f'data-demo-frame role="img" aria-label="{nimi}"' if nimi else 'data-demo-frame') + f'>{sisalto}<i class="varjo"></i></div>'
-pk = lambda n, w, h, c='': f'<span class="k {c}">{kuva("kortti/" + n, w, h)}</span>'
-
-# Remontti Sauman sivu osina, sama ilme, tekstit ja järjestys kuin demossa (demot/sauma.html): demosivu, puhelimen sivu ja tarjouksen rivit
-SAUMA_ALKU = '<span class="k ba">' + kuva('kortti/sauma-ennen', 960, 540, iso='ai/sauma-ennen') + kuva('kortti/sauma-jalkeen', 960, 540, c='uusi', iso='ai/sauma-jalkeen') + '</span><i class="kahva"></i><span class="ej"><b>Ennen</b><b>Jälkeen</b></span><b class="nm">Sauma</b><b class="o">Kylpyhuoneremontit</b><span class="n">Pyydä tarjous</span>'
-SAUMA = [
-    ('Ennen ja jälkeen', 'av av-etu', SAUMA_ALKU),
-    ('Työvaiheet', 'av av-tyo', '<b class="nm">Työvaiheet</b>' + pk('sauma-purku', 640, 426) + '<b class="o">Purku</b><span class="pv">2–3 päivää</span>'),
-    ('Tarjouspyyntö', 'av av-tar', '<b class="o">Pyydä tarjous</b><span class="kk"><span>Kylpyhuoneen koko (m²)<i></i></span><span>Toivottu aloitus<i></i></span><span>Nykytila<i class="iso-k"></i></span></span><span class="n">Lähetä tarjouspyyntö</span>'),
-]
-SAUMA_SIVU = '<div class="sivu">' + ''.join(sk(c, x) for _, c, x in SAUMA) + '</div>'
+# Remontti Sauman sivu (demot/sauma.html) yhtenä pitkänä kuvana: demosivu, puhelimen sivu ja tarjouksen rivit, joissa näkyy yksi kolmannes kerrallaan
+SAUMA_KUVA, SAUMA = kuva('mockup/sauma-sivu', 900, 3834), ['Ennen ja jälkeen', 'Työvaiheet', 'Tarjouspyyntö']
+SAUMA_SIVU = f'<div class="sivu">{SAUMA_KUVA}</div>'
 laite = lambda c, sis, nimi: f'<div class="laite {c}" data-paksu><div class="ruutu" data-demo-frame role="img" aria-label="{nimi}">{sis}</div></div>'
 
 
 def aikajana(otsikko):
     """Yhden otoksen aikajana (vain työprosessi). Esineet ovat vaiheiden kuvina; prosessi.js siirtää ne yhteen tilaan. Ilman liikettä ne näkyvät vaiheiden vieressä."""
-    vanha = '<div class="av-vanha"><b class="t">Remontti Sauma</b><span class="a">Kylpyhuoneremontit</span><span class="l"><u>Etusivu</u><u>Palvelut</u><u>Kuvia</u><u>Linkit</u><u>Vieraskirja</u><u>Yhteystiedot</u></span><span class="s"><b>Tervetuloa kotisivuillemme!</b><span>Purku, vedeneristys, laatoitus ja kalusteet.</span><span>Toiminta-alue: Kaupunki ja lähikunnat</span><em>Parhaiten toimii 1024 x 768 -resoluutiolla.</em></span></div>'
-    levea = f'<div class="av av-lev">{SAUMA_ALKU}</div>'
-    rivit = ''.join(f'<li>{sk(c, x, "Remontti Sauman esimerkkisivu: " + n)}<span>{n}</span></li>' for n, c, x in SAUMA)
-    esineet = [laite('levea-l vanha', vanha, 'Kuvitteellisen remonttiyrityksen vanha sivu: sininen yläpalkki, linkkilista ja pieni teksti'),
+    rivit = ''.join(f'<li><div class="sk" data-demo-frame role="img" aria-label="Remontti Sauman esimerkkisivu: {n}">{SAUMA_KUVA}</div><span>{n}</span></li>' for n in SAUMA)
+    esineet = [laite('levea-l vanha', kuva('mockup/sauma-vanha', 1350, 819), 'Kuvitteellisen remonttiyrityksen vanha sivu: sininen yläpalkki, linkkilista ja pieni teksti'),
                laite('tabu', SAUMA_SIVU, 'Samalle yritykselle tehty demo: kylpyhuone ennen ja jälkeen remontin, työvaiheet ja tarjouspyyntö'),
                f'<div class="tarjous"><p class="otsake"><b>Tarjous</b><span>Remontti Sauma</span></p><ul>{rivit}</ul><strong>Kiinteä hinta, kirjallisena</strong></div>',
-               '<div class="ryhma">' + laite('levea-l', levea, 'Valmis sivu tietokoneella') + laite('puhelin', SAUMA_SIVU, 'Sama sivu puhelimella') + '</div>']
+               '<div class="ryhma">' + laite('levea-l', kuva('mockup/sauma-levea', 1350, 819), 'Valmis sivu tietokoneella') + laite('puhelin', SAUMA_SIVU, 'Sama sivu puhelimella') + '</div>']
     return f'''<section class="aika" id="vaiheet" aria-label="{otsikko}">
   <div class="otos lava">
     <div class="esineet"></div>
@@ -187,16 +178,14 @@ page('index.html', 'Kaurivo – verkkosivut ravintoloille, kampaamoille ja remon
      extra_head='\n<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>' + open('parts/hero-head.html', encoding='utf-8').read(),
      scripts='<script src="site.js" defer onerror="document.documentElement.classList.remove(\'js\',\'liike\')"></script>\n<script src="alku.js" defer onerror="document.documentElement.classList.remove(\'liike\')"></script>\n<script src="kohtaus.js" defer onerror="document.documentElement.classList.remove(\'liike\')"></script>')
 
-KU = lambda nimi, kuvaus, luokka, sisalto: kortti('Ravintola Kuura', nimi, kuvaus, 'ku ' + luokka, sisalto)
-KU_YLA = '<span class="yla"><b>Kuura</b><span>Ruokalista</span><span>Varaa pöytä</span></span>'
 YRITYSSIVU = [
-    KU('Etusivu', 'nimi, iso kuva salista ja aukioloajat', 'ku-etu', pk('kuura-sali', 900, 502, 'iso') + '<b class="o">Kuura</b><span class="au">Lounas ti–pe 11–14<br>Ilta ti–to 16–22,<br>pe–la 16–23</span><span class="n">Varaa pöytä</span>'),
-    KU('Ruokalista ja hinnat', 'ruisleipä ja voi 6 €, päivän keitto 14 €, kauden pääruoka 29 € ja jälkiruoka 11 €, esimerkkihinnat', 'ku-ruo', KU_YLA + '<b class="o">Talven ruokalista</b>' + pk('kuura-paaruoka', 760, 951, 'an') + '<span class="rr">' + ''.join(f'<b>{a}</b><em>{h} €</em>' for a, h in [('Ruisleipä ja voi', 6), ('Päivän keitto', 14), ('Kauden pääruoka', 29), ('Jälkiruoka', 11)]) + '</span><span class="e">Esimerkkihinnat</span>'),
-    KU('Yhteystiedot ja aukioloajat', 'kuva sisäänkäynnistä, aukioloajat ja osoite', 'ku-yht', pk('kuura-sisaankaynti', 840, 560, 'iso') + '<b class="o">Aukiolo ja sijainti</b><span class="ajat"><span>Lounas ti–pe</span><b>11–14</b><span>Ilta ti–to</span><b>16–22</b><span>Ilta pe–la</span><b>16–23</b><span>Su–ma</span><b>suljettu</b></span><span class="os">Esimerkkikatu 1, 00100 Kaupunki</span>'),
+    kortti('Etusivu', 'nimi, iso kuva salista ja aukioloajat', 'etusivu', 'sali', 900, 502),
+    kortti('Ruokalista ja hinnat', 'ruisleipä ja voi 6 €, päivän keitto 14 €, kauden pääruoka 29 € ja jälkiruoka 11 €, esimerkkihinnat', 'ruokalista', 'paaruoka', 760, 951),
+    kortti('Yhteystiedot ja aukioloajat', 'kuva sisäänkäynnistä, aukioloajat ja osoite', 'yhteystiedot', 'sisaankaynti', 840, 560),
 ]
 LAAJEMPI = [
-    KU('Pöytävaraus', 'päivän, seurueen ja kellonajan valinta', 'ku-var', pk('kuura-kattaus', 760, 760, 'iso') + '<b class="o">Varaa pöytä</b><span class="v"><i>Ti</i><i>Ke</i><i>To</i><i class="on">Pe</i><i>La</i></span><span class="v"><i>1</i><i class="on">2</i><i>3</i><i>4</i><i>5</i><i>6</i></span><span class="v"><i>17.30</i><i class="on">18.30</i><i>19.30</i></span><span class="n">Varaa pöytä</span>'),
-    KU('Lounas', 'kuva keitosta ja leivästä, lounas ti–pe 11–14, päivän keitto 14 €, esimerkkihinta', 'ku-lou', pk('kuura-keitto', 760, 951, 'iso') + '<b class="o">Lounas</b><span class="tk ke">Lounas ti–pe 11–14</span><span class="rr"><b>Päivän keitto</b><em>14 €</em></span><span class="tk">Vaihtuva talvikeitto juureksista.</span><span class="e">Esimerkkihinta</span>'),
+    kortti('Pöytävaraus', 'päivän, seurueen ja kellonajan valinta', 'varaus', 'kattaus', 760, 760),
+    kortti('Lounas', 'kuva keitosta ja leivästä, lounas ti–pe 11–14, päivän keitto 14 €, esimerkkihinta', 'lounas', 'keitto', 760, 951),
 ]
 PAKETIT = [('yrityssivu', 'Yrityssivu', 'Etusivu, palvelut, yhteystiedot ja kuvasi.', YRITYSSIVU), ('laajempi', 'Laajempi sivusto', '4\u2060–\u20608\u00a0sivua ja esimerkiksi ajanvaraus tai tarjouspyyntö.', LAAJEMPI)]
 
@@ -252,8 +241,8 @@ page('prosessi.html', 'Työprosessi – Kaurivo', 'Demo ensin, päätös sitten.
       <div><dt>Yhteystiedot</dt><dd>Sähköposti, puhelin ja osoite.</dd></div>
       <div><dt>Verkkotunnus</dt><dd>Omissa nimissäsi. Kulut näet <a href="hinnat.html#ehdot">hintasivulta</a>.</dd></div>
     </dl>
-    <figure><div class="laite tabu" data-paksu><div class="ruutu" data-demo-frame role="img" aria-label="Tabletti, jonka näytölle kuva, tekstit, yhteystiedot ja verkkotunnus kokoontuvat valmiiksi sivuksi"><div class="av av-koo">
-      <span class="pala p1">{pk("sauma-laatat", 640, 640)}</span><span class="pala p2"><b>Laatoitus</b><span>4–6 päivää</span></span><span class="pala p3"><b>Pyydä tarjous</b><span>Kaupunki ja lähikunnat</span></span><span class="pala p4">yritys.fi</span>
+    <figure><div class="laite tabu" data-paksu><div class="ruutu" data-demo-frame role="img" aria-label="Tabletti, jonka näytölle kuva, tekstit, yhteystiedot ja verkkotunnus kokoontuvat valmiiksi sivuksi"><div class="av-koo">
+      <span class="pala p1">{kuva("kortti/sauma-laatat", 640, 640)}</span><span class="pala p2">{kuva("mockup/sauma-otsikko", 918, 270)}</span><span class="pala p3">{kuva("mockup/sauma-painike", 918, 135)}</span><span class="pala p4">{kuva("mockup/sauma-osoite", 918, 105)}</span>
     </div></div></div></figure>
   </div>
 </section>

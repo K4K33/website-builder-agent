@@ -11,8 +11,8 @@
       if (e.tagName !== 'IMG') { e.src = e.dataset.src; return; }
       const i = new Image(); i.src = innerWidth > 899 && devicePixelRatio > 1.4 && !e.matches('.liike .poyta *') && e.dataset.iso || e.dataset.src; /* liikkeessä 3D korvaa pöydän kuvat */ i.decode().then(() => { e.src = i.src; e.removeAttribute('data-src'); }, () => {});
     };
-    // Korttien kuvat ja fontit haetaan vasta, kun ne lähestyvät ruutua
-    const es = document.querySelector('.esittely'), kortit = () => { const k = $$('.esittely [data-src]').filter(nakyva); es.classList.add('haettu'); k.forEach(hae); };
+    // Korttien kuvat haetaan vasta, kun ne lähestyvät ruutua
+    const es = document.querySelector('.esittely'), kortit = () => { const k = $$('.esittely [data-src]').filter(nakyva); k.forEach(hae); };
     const heti = $$('[data-src]').filter(e => !es?.contains(e) && nakyva(e)); d.classList.add('ladattu'); heti.forEach(hae); // luokka vasta luvun jälkeen: muuten selain laskisi koko sivun asettelun kahdesti
     if (es && 'IntersectionObserver' in window) { const io = new IntersectionObserver(x => { if (x.some(e => e.isIntersecting)) { io.disconnect(); kortit(); } }, { rootMargin: '60% 0px' }); io.observe(es); } else if (es) kortit();
   };

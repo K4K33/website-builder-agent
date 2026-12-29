@@ -3,7 +3,7 @@
   const juuri = document.documentElement; if (!juuri.classList.contains('liike')) return;
   const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
   const c1 = x => Math.min(1, Math.max(0, x)), va = (p, a, b) => { const t = c1((p - a) / (b - a)); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
-  const YLA = 92; let W, H, S, kapea; // YLA: valikon alareuna. W ja H: kiinnitetty näkymä, S: korkeus iPhonen osoitepalkin ollessa esillä
+  const YLA = 92, leveana = matchMedia('(min-width:768px),(min-width:500px) and (max-height:500px)'); let W, H, S, kapea; // YLA: valikon alareuna. W ja H: kiinnitetty näkymä, S: korkeus iPhonen osoitepalkin ollessa esillä. leveana: sama raja kuin site.css:ssä, myös puhelin vaakatasossa
   const koko = (e, w, suhde = 1.393) => { e.style.setProperty('--w', w + 'px'); e.style.width = w + 'px'; e.style.height = w * suhde + 'px'; };
   // Laitteen paksuus: päällekkäiset levyt
   $$('.laite[data-paksu]').forEach(l => l.insertAdjacentHTML('afterbegin', [0, 1, 2, 3, 4, 5, 6].map(i => `<b style="transform:translateZ(${-i * 1.7 - .6}px)"></b>`).join('')));
@@ -46,7 +46,7 @@
     if (oma?.vaihda?.()) kesken = true; kaynnissa = kesken && 2; juuri.classList.toggle('kulkee', kesken); if (kesken) requestAnimationFrame(askel);
   };
   const lava = $('.lava'), svh = document.body.appendChild(document.createElement('i')); svh.style.cssText = 'position:fixed;top:0;height:100svh;visibility:hidden';
-  const mitat = () => [lava.clientWidth, lava.clientHeight, svh.offsetHeight || innerHeight], mittaa = () => { [W, H, S] = mitat(); kapea = W < 768; for (const s of kohtaukset) s.mittaa?.(W, H, S, kapea); kohtaukset.forEach(lue); for (const s of kohtaukset) s.piirra(s.p = s.kohde); };
+  const mitat = () => [lava.clientWidth, lava.clientHeight, svh.offsetHeight || innerHeight], mittaa = () => { [W, H, S] = mitat(); kapea = !leveana.matches; for (const s of kohtaukset) s.mittaa?.(W, H, S, kapea); kohtaukset.forEach(lue); for (const s of kohtaukset) s.piirra(s.p = s.kohde); };
   // iPhonen osoitepalkki muuttaa ikkunaa vierityksessä: mitataan vain, jos kohtausten koko muuttui
   mittaa(); addEventListener('resize', () => { if (mitat().join() !== [W, H, S].join()) mittaa(); }); document.fonts.ready.then(mittaa);
   addEventListener('scroll', () => { if (kaynnissa) return; kaynnissa = true; edellinen = performance.now() - 16; requestAnimationFrame(askel); }, { passive: true });
