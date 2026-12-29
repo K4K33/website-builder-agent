@@ -382,8 +382,8 @@ Omistajan neljä kohtaa. "Muu ulkoasu ja tekstit pysyvät." Omistaja hyväksyi n
 | Kohta | Nyt |
 |---|---|
 | Etusivun alku | **a)** Tabletti makaa pöydällä näyttö mustana, ja teksti väistyy (0–0,35 ruutua vieritystä). **b)** Tabletti nousee mustana, kääntyy täysin suoraksi (0°) ja tulee lähelle (0,35–1,5). Puhelimella se täyttää 88 % ruudun leveydestä. **c)** Näyttö syttyy vasta suorana ja paikallaan (1,6–2,1). **d)** Näytön sivu vierii alusta ajanvaraukseen asti (2,2–4,4; 80 % sivusta), ja tabletti pysyy paikallaan, suorana ja yhtä isona. Järjestys on sama 3D:ssä, litteässä kuvassa ja takaisin ylös vieritettäessä. Näytön kuva on 1 080 px leveä ja riittää 3x-näytöllä 446 px:n levyisiin puhelimiin asti (390 px tarvitsee 943 px, 440 px 1 063 px). Vähennetyllä liikkeellä ja ilman JavaScriptiä näyttö on heti päällä. |
-| Esimerkkikuvat | "Ennen" näkyy 1,5 s, vaihto kestää 2,5 s ja valmis jää näkyviin. Kuuran salissa valot syttyvät samalla ajastuksella. Vaihto alkaa, kun kuva on kunnolla näkyvissä (80 % kuvasta tai 60 % ruudun korkeudesta), eikä vieritys vaikuta siihen. Napautus tai Enter toistaa; demo avautuu kuvan alla olevasta linkistä. |
-| Hinnat | Nousu alkaa, kun hinta on ruudun keskivaiheilla (55–57 % korkeudesta), ja kestää 2,5 s. Nopean pyyhkäisyn pysähdyttyä luku nousee vielä noin 2 s. Luku ei hypi, pienene eikä muuta leveyttä, ja ruudunlukija saa aina oikean hinnan. |
+| Esimerkkikuvat | "Ennen" näkyy 1,5 s, vaihto kestää 2,5 s ja valmis jää näkyviin. Kuuran salissa valot syttyvät samalla ajastuksella. Vaihto alkaa, kun kuva on kunnolla näkyvissä (80 % kuvasta tai 60 % ruudun korkeudesta; tietokoneella 29.12. alkaen jo kolmanneksesta ja 0,7 s pidolla), eikä vieritys vaikuta siihen. Napautus tai Enter toistaa; demo avautuu kuvan alla olevasta linkistä. |
+| Hinnat | Nousu alkaa, kun hinta on ruudun keskivaiheilla (55–57 % korkeudesta; tietokoneella 29.12. alkaen heti, kun koko luku näkyy), ja kestää 2,5 s. Nopean pyyhkäisyn pysähdyttyä luku nousee vielä noin 2 s. Luku ei hypi, pienene eikä muuta leveyttä, ja ruudunlukija saa aina oikean hinnan. |
 | Napit ja linkit | Painallus näkyy heti sormen osuessa ja on täysi 60 ms:ssa, joka sivulla ja demossa (`painallus.js`; pelkkä `:active` tulee kosketuksella liian myöhään). Vierityksen aloitus peruu sen, joten nappi ei välähdä. `touch-action: manipulation` on kaikilla napeilla ja linkeillä. |
 
 **Mikä viivytti napautusta**
@@ -431,7 +431,7 @@ Omistajan kaksi kohtaa. "Muu ulkoasu, tekstit ja etusivun tablettianimaatio pysy
 | Tekstit, kaikki sivut (ei demot) | Otsikko nousee rivi kerrallaan maskin takaa: 0,7 s, rivien väli 80 ms. Leipäteksti ja painikkeet seuraavat 80 ms:n välein. Nousu alkaa, kun tekstin yläreuna on noussut 80 %:n korkeudelle ruudusta, tai vierityksen pysähdyttyä 95 %:n. Se ajetaan kerran. Näytetty ja nopeasti ohitettu teksti on valmiina ylös vieritettäessä. |
 | Kiinnitetyt kohtaukset | Sama nousu ensimmäisellä kerralla: Palvelut, Mitä tarvitsemme, työn vaiheet ja etusivun "Suunnittelemme, kirjoitamme ja rakennamme sivusi." Toisella kerralla vaiheen teksti vaihtuu heti ilman liikettä. |
 | Ensinäkymä | Ei animaatiota: teksti on luettavissa ensimmäisestä ruudusta. |
-| Tarjous | Kuva asettuu rivinsä paikalle, teksti nousee sen viereen, ja vasta sitten seuraava kuva tulee rivin alle. "Kiinteä hinta, kirjallisena" on viimeinen. Vieritys antaa luvan seuraavaan riviin ja aika (1,2 s riviä kohti) vie sen loppuun. Koottu tarjous ei purkaudu ylös vieritettäessä, ja nopeasti ohitettu on valmis takaisin tultaessa. |
+| Tarjous | Kuva asettuu rivinsä paikalle, teksti nousee sen viereen, ja vasta sitten seuraava kuva tulee rivin alle. "Kiinteä hinta, kirjallisena" on viimeinen. Kokoaminen alkaa, kun paperi on paikallaan, ja etenee ajalla (29.12. alkaen 0,75 s riviä kohti puhelimella ja 0,9 s tietokoneella); nopea vieritys vie sen perille. Koottu tarjous ei purkaudu ylös vieritettäessä, ja nopeasti ohitettu on valmis takaisin tultaessa. |
 
 Vähennetyllä liikkeellä ja ilman JavaScriptiä kaikki näkyy heti.
 
@@ -516,6 +516,49 @@ Omistajan luvalla ("Tee harjoitus Renderiin") luotiin yksi erillinen sivusto: ht
 3. Paluun jälkeen osa ohjauksista vei yhä uusiin sivuihin. Paluutiedosto korjaa ne.
 
 Ei testattu: verkkotunnus, hallintaan otto ilman vaihtoa ja Rollback-painike.
+
+## Animaatioiden ajoitus joka sivulla (29.12.2026, ei julkaistu)
+Omistajan kaksi kohtaa: kylpyhuoneen vaihto alkoi tietokoneella liian myöhään, ja kaikki animaatiot piti tarkistaa joka sivulta erikseen tietokoneella ja puhelimella. Vain ajoitukset muuttuivat. Ulkoasu on sama, ja näkyvät tekstit verrattiin koneellisesti edelliseen versioon: kaikki sivut samat.
+
+| Animaatio | Tietokone | Puhelin | Mitä korjattiin | Mitä ei voitu testata |
+|---|---|---|---|---|
+| Etusivun kylpyhuone | Alkaa, kun kolmannes kuvasta näkyy, 0,7 s pidon jälkeen. Mitattu 0,8 s (ennen 1,6–2,0 s). | Ennallaan: 80 % kuvasta, 1,5 s. | Alku ja pito tietokoneella omistajan pyynnöstä. | Oikea hiiren rulla ja ohjauslevy. |
+| Etusivun Kuura | Sama kuin kylpyhuone. | Ennallaan. | Sali oli tietokoneella pimeä vielä, kun kuva lähti ruudulta. | Sama. |
+| Etusivun tabletti | Seuraa vieritystä: musta → pystyyn → syttyy → demo vierii. | Sama. | Ei korjattavaa. | 3D oikealla näytönohjaimella. |
+| Etusivun lopun tabletti | Syttyy, kun se on noussut ruudulle. Sitten tulevat alan painikkeet. | Sama. | Ei korjattavaa. | – |
+| Palvelut, sivukortit | Kortit seuraavat vieritystä ja pysähtyvät keskelle yksi kerrallaan. Paketin nimi vaihtuu neljännen kortin kanssa. | Sama. | Ei korjattavaa. | Oikea sormivieritys. |
+| Hinnat | Nousu alkaa, kun koko luku näkyy, 2,5 s. | Alkaa ruudun keskivaiheilla, 2,5 s. | Tasaisesti vierittävä ei nähnyt oikeaa hintaa lainkaan. Nyt loppunousu seuraa paikkaa, ja luku on perillä ennen yläpalkkia. Ohi heitetty luku on valmis, kun siihen palataan (ennen näkyi hetken esimerkiksi 100 €). Pysähtyvälle mikään ei muutu. | Oikea sormivieritys. |
+| Hinnat, jana | Piirtyy ensinäkymässä heti sivun auetessa, 1,45 s. | Sama. | Ei korjattavaa. | – |
+| Työprosessi, vaiheet | Seuraa vieritystä, yksi teksti kerrallaan. | Sama, lisäksi sivupyyhkäisy. | Vain tarjous, seuraava rivi. | Oikea sormipyyhkäisy. |
+| Työprosessi, tarjous | Kokoaminen alkaa, kun paperi on paikallaan: 0,9 s riviä kohti. | 0,75 s riviä kohti. | "Kiinteä hinta, kirjallisena" ei ehtinyt näkyä ennen kuin paperi lähti. Nopea vieritys vie kokoamisen perille, ja sivupyyhkäisy pysähtyy tarjouksen alkuun. | Oikea sormivieritys. |
+| Mitä tarvitsemme | Ennallaan. | Neljälle tekstille tasaisempi osuus vierityksestä. | "Tekstit" ja "Yhteystiedot" ehti lukea vain 0,6–1,1 s. Nyt vähintään 1,1 s. | Oikea sormivieritys. |
+| Kuura ja Siru, osiot, kuvat ja listat | Alkavat ruudulle tullessaan ja ovat valmiina ruudun keskivaiheilla (38–64 % ylhäältä). | Samoin (33–60 %). | Listojen alimmat rivit odottivat vuoroaan ja olivat valmiita vasta ruudun yläosassa. | – |
+| Sauman ennen ja jälkeen | Ei ajastusta: liikkuu vedosta, napautuksesta ja nuolista. | Sama. | Ei korjattavaa. | Oikea sormi. |
+| Sauman työvaiheet | Nimet vaihtuvat yksi kerrallaan. | Samoin, ja kohtaus on puoli ruutua pidempi. | Nopeassa vierityksessä nimet osuivat päällekkäin 20–50 px. "Purku" näkyi puhelimella lukien vierittävälle vain 0,4–0,5 s, nyt 2,2 s ja muutkin nimet vähintään 1,7 s. | – |
+| Tekstien paljastukset ja vaihdot | Rivi kerrallaan, 0,7 s. Alkaa, kun teksti on noussut alareunasta viidenneksen ruutua. | Sama. | Ei korjattavaa. | – |
+| Oma nimi tabletilla | Päivittyy kirjoittaessa. | Sama. | Ei korjattavaa. | Oikea näyttönäppäimistö. |
+| Sivunvaihdot | 0,5 s pyyhkäisy, palkki paikallaan. | Heti, ilman pyyhkäisyä. | Ei korjattavaa. | Oikea puhelinverkko. |
+
+**Samalla korjattiin:** iPhoneilla, joiden iOS on alle 15.4, etusivun kuvanvaihto olisi pysähtynyt virheeseen, ja uusi tarjouskoodi olisi tehnyt saman. Molemmat käyttävät nyt vanhempaa kirjoitustapaa. Jäljiteltynä kahdeksalla sivulla ei tule virheitä. Työprosessin ensilataus nousi korjausten myötä 100,1 kt:uun ja palautettiin 99,6:een kommentteja tiivistämällä (koodi jäsennettynä sama).
+
+**Testattu:**
+- Jokainen sivu ja demo (10) neljässä koossa 1440×900, 1366×768, 390×660 ja 360×560: Chromium hitaasti, lukien ja nopeasti (120 ajoa), WebKit hitaasti ja nopeasti (80 ajoa), alas ja takaisin ylös. Ei virheitä, vääriä rivityksiä eikä kesken jääneitä animaatioita. Jokaisesta tekstistä mitattiin alku, valmistuminen, lukuaika ja päällekkäisyys.
+- Toimintotestit lopullisella koodilla: Chromium 895 ja WebKit 883 tarkistusta (35 + 35 ajoa), kaikki läpi. Uudet testit kaatuvat vanhalla koodilla.
+- Demojen kaikki 24 paljastusta, myös 10 kuvaa, hintajana ja Sauman ennen/jälkeen-kuva mitattiin erikseen molemmilla selaimilla.
+- Hinta päätyy oikeaan lukuun viimeistään 2,5 sekunnissa, pysähtyipä vieritys mihin kohtaan tahansa: 80 / 80 pysähdystä.
+- Sulavuus: Chromiumissa ruudut tulevat 17 ms:n välein, paitsi tietokoneen Työprosessissa osa vie 33 ms. WebKitissä puhelinkoossa mediaani on 16–19 ms ja tietokonekoossa enintään 36 ms. Edellinen versio on Työprosessissa samalla tasolla (WebKit 30 ms, nyt 29 ms), eli syy on tämän ympäristön ohjelmistopiirto.
+- Vähennetty liike ja ilman JavaScriptiä: 10 sivua, kaksi kokoa, 40 / 40 pikselilleen ennallaan.
+- Etusivun esimerkkilinkit osuvat demoissa samaan kohtaan kuin ennen, vaikka Sauman kohtaus piteni.
+- Koonti testiosoitteella ja sen 24 virhetestiä. Portit: `layout_rules`, `nav_menu`, `decor_shadow` ja `demo_variety` 0; `composition`, `details`, `page_hierarchy`, `text_stage` ja `typography_hierarchy` yhtä monta riviä kuin ennen kierrosta samalla ajotavalla.
+- Ensilataus / sen jälkeen enintään, kt: etusivu 97,8 / 490,9 (vähennetty liike 99,4), Palvelut 95,6 / 468,8, Työprosessi 99,6 / 225,1, Hinnat 90,9 / 66,3. Rajat 100 / 500 ovat ennallaan.
+
+**Ei testattu:** oikea iPhone ja Safari, oikea hiiren rulla, ohjauslevy ja sormivieritys (vieritys jäljiteltiin tasaisena, pysähdellen ja heittona), 3D:n nopeus oikealla näytönohjaimella, oikea vanha iOS ja Render tällä versiolla.
+
+**Tiedossa, ei muutettu:**
+- Puhelimen kylpyhuone- ja Kuura-kuva odottaa yhä 80 %:iin ja 1,5 s: tasaisesti vierittävä ei näe koko vaihtoa. Puhelin pidettiin ennallaan omistajan pyynnöstä.
+- Puhelin vaakatasossa (660×390): jos vieritys pysähtyy täsmälleen ruudun keskelle, ensimmäinen hinta nousee 1,9 sekunnissa.
+- Vierityksen mukana kulkevat kohtaukset (etusivun tabletti, Palvelut-kortit, Työprosessin vaiheet, Sauman työvaiheet) palaavat ylös vierittäessä edelliseen vaiheeseen. Paljastetut tekstit, hinnat, koottu tarjous ja paikalleen lentäneet osat pysyvät.
+- Sauman ennen/jälkeen-kuvassa hyvin nopea veto (alle 0,4 s) ehtii viedä rajan häipyvän nimen kohdalle 1–7 ruudun ajaksi. Hitaammin ja napauttamalla ei.
 
 ## Avoinna
 - **Yhteydenottolomake toimii.** Testiviesti lähetettiin sivun lomakkeella 25.12.2026, omistaja aktivoi FormSubmitin, ja viesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). Uutta testiä ei tehty. Aktivoinnin jälkeistä lähetystä ja sivun kiitosviestiä oikealla vastauksella ei ole nähty. Testi toistetaan omistajan luvalla julkaisun jälkeen.
