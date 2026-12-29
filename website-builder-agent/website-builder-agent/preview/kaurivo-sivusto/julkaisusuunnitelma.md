@@ -110,7 +110,8 @@ Sivusto `kaurivo-sivusto-harjoitus-2vib` (`srv-dcppgecipgvc73bisvkg`), https://k
 - Kymmenen sivua ilman virheitä, ulkoisia hakuja tai vaakavieritystä: Chromium ja WebKit 390×660 ja 1440×900. Firefox samoin, paitsi 3D: täällä ei ole näytönohjainta, joten se näyttää litteän varakuvan. Toimintotestit menivät läpi harjoitussivustoa vasten. Napautuksen vasteesta on havainto `raportti.md`:ssä.
 - Latausrajat pitävät HTTP/2:lla: etusivu 97,7 ja 495 kt (vähennetty liike 99,3 kt), Palvelut 95,6 ja 467, Työprosessi 99,5 ja 225, Hinnat 90,6 ja 67. HTTP/1.1:llä otsakkeita ei pakata, ja etusivu on 101,5 kt ja Työprosessi 103,8 kt. Mittaa siksi täydellä Chromiumilla (`channel: 'chromium'`).
 - Sivunvaihto hitaassa mobiiliverkossa (150 ms, 1,6 Mbit/s, prosessori 4x hidastettuna) 0,41–0,48 s.
-- Ei testattu: oikea puhelin, lomakkeen lähetys ja jakokuva (sen osoite on kaurivo.comissa, joten se näkyy vasta vaihdon jälkeen).
+- Omistaja kokeili sivustoa omalla puhelimellaan 29.12.2026: "Harjoitus toimii".
+- Ei testattu: lomakkeen lähetys ja jakokuva (sen osoite on kaurivo.comissa, joten se näkyy vasta vaihdon jälkeen).
 
 Sivusto pysyy versiossa 246b660d, kunnes se julkaistaan uudelleen. Sulje se vasta omistajan luvalla.
 

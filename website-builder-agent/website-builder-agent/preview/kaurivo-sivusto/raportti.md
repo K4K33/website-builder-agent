@@ -506,10 +506,12 @@ Omistajan luvalla ("Tee harjoitus Renderiin") luotiin yksi erillinen sivusto: ht
 
 **Havainto, ei korjattu:** `painallustesti.js` ylittää 100 ms:n rajan osassa etusivun ajoista. Hitain on yleensä ensimmäinen napautus ("Palvelut") heti koko sivun nopean vierityksen perään, kun prosessori on hidastettu 4x: hitain kohde 99–152 ms harjoitussivustolla ja 96–140 ms paikallisesti, mediaani 53–60 ms. Syy ei ole Render eikä 29.12. versio, sillä 28.12. versio antoi samassa kokeessa 97–224 ms. Kun ennen napautusta odotetaan 1,5 s, hitain kohde on 69–72 ms molemmissa.
 
-**Ei testattu:** oikea puhelin harjoitussivustolla, lomakkeen lähetys, oikea postiosoite, jakokuva, paluu vanhaan ja itse vaihto nykyisessä palvelussa.
+**Omistaja kokeili sivustoa omalla puhelimellaan 29.12.2026:** "Harjoitus toimii".
+
+**Ei testattu:** lomakkeen lähetys, oikea postiosoite, jakokuva, paluu vanhaan ja itse vaihto nykyisessä palvelussa.
 
 ## Avoinna
 - **Yhteydenottolomake toimii.** Testiviesti lähetettiin sivun lomakkeella 25.12.2026, omistaja aktivoi FormSubmitin, ja viesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). Uutta testiä ei tehty. Aktivoinnin jälkeistä lähetystä ja sivun kiitosviestiä oikealla vastauksella ei ole nähty. Testi toistetaan omistajan luvalla julkaisun jälkeen.
 - Seloste 26.12.2026: säilytysajat ja käsittelyperusteet lisätty demotoiveille, asiakaspalautteelle ja palautekutsuille omistajan päätöksen mukaan. Poisto tehdään käsin; automaattista poistoa ei ole eikä luvata.
-- Oikeaa puhelinta ja oikeaa Safaria ei testattu. WebKit ja Firefox testattiin Playwrightilla 29.12.2026.
+- Oikealla puhelimella sivustoa on kokeillut vain omistaja, viimeksi harjoitussivustoa 29.12.2026. Omat testit on ajettu Playwrightin Chromiumilla, WebKitillä ja Firefoxilla.
 - Tietosuojaseloste: osoite puuttuu. Lause selaimen muistista korjattiin vastaamaan uutta sivustoa (omistaja hyväksyi 23.12.2026).
