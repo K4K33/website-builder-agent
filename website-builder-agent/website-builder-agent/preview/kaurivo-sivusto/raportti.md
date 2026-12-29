@@ -307,7 +307,7 @@ Nuo 86 riviä ovat vanhoja ja koskevat muuta kuin kaistaleita: porrastetut kuvat
 
 ## Puhelimen viat (27.12.2026, ei julkaistu)
 
-Omistaja: "Korjaa puhelimen viat. Ulkoasu ja tekstit pysyvät samoina." Odottaa omistajan hyväksyntää ja kokeilua oikealla iPhonella.
+Omistaja: "Korjaa puhelimen viat. Ulkoasu ja tekstit pysyvät samoina." Omistaja hyväksyi nämä osana koko versiota 29.12.2026.
 
 | Vika | Korjaus |
 |---|---|
@@ -341,7 +341,7 @@ Koossa 360×560 tulos on samansuuntainen. Siirtymän aikana HTML haetaan palveli
 
 ## Uusi alku, nousevat hinnat, nopeampi valikko, Sauma ja yksi maininta (27.12.2026, ei julkaistu)
 
-Omistajan viisi kohtaa. "Muu ulkoasu pysyy." Odottaa omistajan hyväksyntää ja kokeilua oikealla iPhonella.
+Omistajan viisi kohtaa. "Muu ulkoasu pysyy." Omistaja hyväksyi nämä osana koko versiota 29.12.2026.
 
 | Kohta | Nyt |
 |---|---|
@@ -377,7 +377,7 @@ Suurin syy oli Työprosessi: sen ensimmäinen teksti odotti skriptiä ja 0,42 se
 
 ## Tabletti suoristuu mustana, kuvat ja hinnat ajalla, napit heti (28.12.2026, ei julkaistu)
 
-Omistajan neljä kohtaa. "Muu ulkoasu ja tekstit pysyvät." Odottaa omistajan hyväksyntää ja kokeilua oikealla iPhonella. Korvaa 27.12. alun, jossa näyttö syttyi jo pöydällä, vieritykseen sidotut esimerkkikuvat ja hintojen 1,5 sekunnin nousun.
+Omistajan neljä kohtaa. "Muu ulkoasu ja tekstit pysyvät." Omistaja hyväksyi nämä osana koko versiota 29.12.2026. Korvaa 27.12. alun, jossa näyttö syttyi jo pöydällä, vieritykseen sidotut esimerkkikuvat ja hintojen 1,5 sekunnin nousun.
 
 | Kohta | Nyt |
 |---|---|
@@ -424,7 +424,7 @@ Napautus pian latauksen jälkeen, etusivu 390×660, prosessori 4x hidastettuna, 
 
 ## Tekstit rivi kerrallaan, tarjous ilman päällekkäisyyksiä (28.12.2026, ei julkaistu)
 
-Omistajan kaksi kohtaa. "Muu ulkoasu, tekstit ja etusivun tablettianimaatio pysyvät ennallaan." Odottaa omistajan hyväksyntää ja kokeilua oikealla iPhonella.
+Omistajan kaksi kohtaa. "Muu ulkoasu, tekstit ja etusivun tablettianimaatio pysyvät ennallaan." Omistaja hyväksyi nämä osana koko versiota 29.12.2026.
 
 | Kohta | Nyt |
 |---|---|
@@ -459,7 +459,7 @@ Vähennetyllä liikkeellä ja ilman JavaScriptiä kaikki näkyy heti.
 
 ## Mockupit kuvina, tekstinvaihdot, oma nimi tabletille, sivupyyhkäisy (29.12.2026, ei julkaistu)
 
-Omistajan neljä kohtaa. "Muu ulkoasu, tekstit ja etusivun alun tablettianimaatio pysyvät." Odottaa omistajan hyväksyntää ja kokeilua oikealla iPhonella.
+Omistajan neljä kohtaa. "Muu ulkoasu, tekstit ja etusivun alun tablettianimaatio pysyvät." **Omistaja hyväksyi koko version** ("Uusi versio kelpaa", 29.12.2026, versio 6ebae2fd). Kysymys kuului: "Kelpaako koko uusi versio, kun olet kokeillut sitä iPhonella?" Hyväksyntä koskee ilmettä, ei julkaisua.
 
 | Kohta | Nyt |
 |---|---|
