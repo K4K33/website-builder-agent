@@ -1,5 +1,5 @@
 // Etusivun esimerkkikuvat ajan mukaan (omistaja 28.12.2026): "ennen" noin 1,5 s, vaihto noin 2,5 s, valmis jää, napautus toistaa, linkki vie yhä demoon.
-// Kylpyhuone tietokoneella (omistaja 29.12.2026): alkaa, kun kolmannes näkyy, ja "ennen" noin 0,7 s. Puhelimella 80 % ja 1,5 s.
+// Tietokoneella (kylpyhuone: omistaja 29.12.2026, Kuura samoin): alkaa, kun kolmannes näkyy, ja "ennen" noin 0,7 s. Puhelimella 80 % ja 1,5 s.
 // python3 -m http.server 8771 -d .. & node tools/esimtesti.js
 const { chromium } = require('playwright');
 const KOOT = [[390, 660], [360, 560], [1440, 900], [1366, 768]];
@@ -10,7 +10,7 @@ async function testaa(b, [w, h]) {
   const osuus = s => p.evaluate(s => { const i = document.querySelector(s + ' img:last-of-type'), c = getComputedStyle(i); return s === '.pari' ? +Math.max(0, (new DOMMatrix(getComputedStyle(document.querySelector('.pyyhe')).transform).e / document.querySelector(s).offsetWidth + 1.02) / 1.36).toFixed(3) : c.filter === 'none' ? 1 : (+c.filter.match(/[\d.]+/)[0] - .3) / .7; }, s);
   const vie = (s, kohta) => p.evaluate(([s, kohta]) => { const r = document.querySelector(s).getBoundingClientRect(); scrollTo(0, scrollY + r.top - (innerHeight - r.height) * kohta); }, [s, kohta]), odota = ms => p.waitForTimeout(ms), napauta = s => puhelin ? p.tap(s) : p.click(s), yla = () => p.evaluate(() => scrollTo(0, 0));
   for (const s of ['.pari', '.nakyma']) {
-    const [raja, viive] = !puhelin && s === '.pari' ? [1 / 3, 700] : [.8, 1500];
+    const [raja, viive] = puhelin ? [.8, 1500] : [1 / 3, 700];
     await p.goto('http://localhost:8771/kaurivo-sivusto/index.html'); await p.waitForFunction(() => document.documentElement.classList.contains('ladattu') && !document.querySelector('.esim [data-src]')); // leveällä kuvat näkyvät yhtä aikaa
     const alku = await osuus(s); await vie(s, .5); await odota(viive - 300); const pito = await osuus(s); await p.evaluate(() => scrollBy(0, 30)); await odota(1450); const puoli = await osuus(s); await odota(1700); const valmis = await osuus(s);
     ok(`${s} ennen näkyy ensin ${viive / 1000} s`, alku === 0 && pito === 0, `${alku}, ${pito}`); ok(`${s} vaihtuu ajalla, ei vierityksellä`, puoli > .2 && puoli < .85 && valmis === 1, `${puoli.toFixed(2)}, ${valmis}`);
