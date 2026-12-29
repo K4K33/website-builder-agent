@@ -2,7 +2,7 @@
 // Demon sisältö on sen omaa; paluulinkki Kaurivoon poistetaan ja päivämäärät jätetään pois, jotta kuva ei vanhene.
 const { chromium } = require('playwright'), { execFileSync } = require('child_process'), fs = require('fs'), path = require('path');
 // p = asento (hero-liikkeen kohta); alhaalla = kaappaus vierityksen loppupäässä, koska loppuasennossa näyttö on vieritetty loppuun
-const KUVAT = [{ nimi: 'kuura', osio: '#varaus', p: .36 }, { nimi: 'sauma', osio: null, p: 1, alhaalla: true }, { nimi: 'poyta' }];
+const KUVAT = [{ nimi: 'kuura', osio: '#varaus', p: .36 }, { nimi: 'sauma', osio: null, p: 1, alhaalla: true }, { nimi: 'poyta' }, { nimi: 'loppu' }];
 (async () => {
   const tmp = process.argv[2], juuri = path.join(__dirname, '..'), b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   if (!process.argv[3] || process.argv[3] === 'siru') { // näyttösivu: Siru-demo alusta ajanvaraukseen (siru-sivu, hero.html) ja sen alku pysäytyskuvien näytölle (siru-0). Kello on kiinteä, ja aukiolo on sama kuin ilman JavaScriptiä.
@@ -13,6 +13,12 @@ const KUVAT = [{ nimi: 'kuura', osio: '#varaus', p: .36 }, { nimi: 'sauma', osio
     execFileSync('python3', ['-c', `from PIL import Image; Image.open('${tmp}/siru.png').convert('RGB').crop((0,0,${lev},${kork})).save('${juuri}/img/${nimi}.webp',quality=${laatu},method=6)`]); console.log(nimi, fs.statSync(`${juuri}/img/${nimi}.webp`).size); }
   }
   await Promise.all(KUVAT.filter(k => !process.argv[3] || k.nimi === process.argv[3]).map(async k => {
+    if (k.nimi === 'loppu') { // etusivun loppu ilman 3D:tä: viimeinen asento näyttö pimeänä. Tulostaa näytön sivun muunnoksen tiedostoon site.css (.naytto): --k on tabletin leveys jaettuna 650:llä.
+      const n = await b.newPage({ viewport: { width: 1100, height: 1240 } }); await n.goto('http://localhost:8771/kaurivo-sivusto/tools/koe.html?tyhja'); await n.waitForFunction(() => document.title === 'ok', null, { timeout: 60000 });
+      const m = (await n.evaluate(() => { const T = { x: 225, y: 207, w: 650, h: 826, l: 546, k: 781.17 }; window.n.syty(1, T); return T.m; })).match(/-?[\d.]+(e-?\d+)?(?=[,)])/g).map(Number), f = (x, d) => +x.toFixed(d);
+      console.log(`matrix3d(${m.map((x, i) => i === 3 || i === 7 ? `calc(${f(x, 8)}/var(--k))` : i === 12 || i === 13 ? `calc(${f(x, 3)}*var(--k))` : f(x, 6))})`); await n.screenshot({ path: `${tmp}/loppu.png` }); await n.close();
+      execFileSync('python3', ['-c', `from PIL import Image; Image.open('${tmp}/loppu.png').convert('RGB').save('${juuri}/img/loppu-tabletti.webp',quality=60,method=6)`]); console.log('loppu-tabletti', fs.statSync(`${juuri}/img/loppu-tabletti.webp`).size); return;
+    }
     if (k.nimi === 'poyta') { // etusivun alku: 3D:n ensimmäinen ruutu näyttö pimeänä ja päällä, sama pöytä tyhjänä ja makaava tabletti yksinään. Asento on sama kuin tiedostossa alku.js (ALKU), ja osuudet kuvan leveydestä kuuluvat sen funktioon mittaaAlku.
       const W = 1800, H = 1700, ALKU = { d: 12.952, kallistus: Math.PI / 2 - .88, kierto: .46 }, paikka = { u: .0509787, x: .6230479, y: .2774451 };
       const kuva = async (nimi, leveys, korkeus, asento, tila, tee) => {

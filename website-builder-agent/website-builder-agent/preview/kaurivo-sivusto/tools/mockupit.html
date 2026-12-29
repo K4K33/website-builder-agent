@@ -6,6 +6,8 @@
 @font-face{font-family:Barlow;src:url(../fonts/barlow-condensed-latin-700-normal.woff2);font-weight:700}
 @font-face{font-family:SaumaT;src:url(../fonts/barlow-latin-400-normal.woff2);font-weight:400}
 @font-face{font-family:SaumaT;src:url(../fonts/barlow-latin-600-normal.woff2);font-weight:600 700}
+@font-face{font-family:"Public Sans";src:url(../fonts/public-sans-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:Karla;src:url(../fonts/karla-latin-wght-normal.woff2);font-weight:200 800}
 *{box-sizing:border-box}body{margin:0;display:grid;justify-items:start;gap:20px;color:#e9ebed;font:400 16px/1.35 Satoshi;-webkit-font-smoothing:antialiased}img{display:block}
 .sk,.lev,.koo{container-type:inline-size;position:relative;overflow:hidden}.sk{aspect-ratio:1/1.42}.sk>*{position:absolute;left:6cqw;right:6cqw;font-size:4.9cqw}.k{display:block;overflow:hidden}.k img{width:100%;height:100%;object-fit:cover}
 .sk .o{font-size:13cqw;font-weight:700;line-height:.95}.sk .n{right:auto;font-weight:600;font-size:4.8cqw}
@@ -33,6 +35,8 @@
 .av-vanha{background:#fff;color:#111;font:400 2.5cqw/1.4 Arial,'Liberation Sans'}.av-vanha .t{inset:0 0 auto;height:14cqw;padding:2.6cqw 3cqw;background:#3a5a86;border-bottom:.7cqw solid #f2a33a;color:#ffe27a;font:700 5cqw/1 Arial,'Liberation Sans'}.av-vanha .a{left:3cqw;top:9.2cqw;color:#fff}.av-vanha .l{left:0;top:14cqw;bottom:0;width:23cqw;padding:2.4cqw 3cqw;background:#ececec;display:grid;align-content:start;gap:1.9cqw;color:#1414b8}.av-vanha .s{left:27cqw;right:4cqw;top:18cqw;display:grid;gap:3cqw;font-family:'Times New Roman','Liberation Serif';font-size:2.9cqw}.av-vanha .s b{font-size:4.2cqw;color:#b01212}
 /* Mitä tarvitsemme: palat läpinäkyvinä, joten sivun taustalla niiden alla on oma väri */
 body>.koo{width:340px;font:400 4.4cqw/1.35 SaumaT;color:#eef1f2}.koo>span{display:block;width:90cqw;font-size:4.4cqw}.koo .p2{height:90px;font-size:6.8cqw;font-weight:600}.p2 b{display:block;font-size:18cqw}.koo .p3{height:45px;display:flex;align-items:center;gap:5cqw}.p3 b{padding:3.6cqw 5cqw;border-radius:1cqw;background:#e8641b;color:#13202b}.p4{height:35px;padding:2.2cqw 5cqw;border-radius:99px;background:#eef1f2;color:#13202b;font-weight:600}
+/* Etusivun loppu: painikkeiden ja kuvaparin tekstit, kuva on painikkeen kokoinen (loppu.css) */
+.koo .lp{display:grid;place-items:center;width:46cqw;height:14cqw;font:600 6.4cqw/1 "Public Sans";color:#fff}.koo .lp-k{width:40cqw;font:700 6.4cqw/1 Karla;color:#231a26}.koo .lp-r{width:90cqw;font:600 6.2cqw/1 SaumaT;color:#13202b}.koo .lp-e{display:flex;justify-content:space-between;align-items:center;width:90cqw;height:9cqw;font:600 5.8cqw/1 SaumaT;color:#eef1f2}
 </style>
 <div class="sk ku ku-etu" data-tarkka data-kuva="kuura-etusivu"><b class="o">Kuura</b><span class="au">Lounas ti–pe 11–14<br>Ilta ti–to 16–22,<br>pe–la 16–23</span><span class="n">Varaa pöytä</span></div>
 <div class="sk ku ku-ruo" data-tarkka data-kuva="kuura-ruokalista"><span class="yla"><b>Kuura</b><span>Ruokalista</span><span>Varaa pöytä</span></span><b class="o">Talven<br>ruokalista</b><span class="rr"><b>Ruisleipä ja voi</b><em>6 €</em><b>Päivän keitto</b><em>14 €</em><b>Kauden pääruoka</b><em>29 €</em><b>Jälkiruoka</b><em>11 €</em></span><span class="e">Esimerkkihinnat</span></div>
@@ -49,3 +53,7 @@ body>.koo{width:340px;font:400 4.4cqw/1.35 SaumaT;color:#eef1f2}.koo>span{displa
 <div class="koo"><span class="p2" data-kuva="sauma-otsikko" data-tarkka><b>Laatoitus</b><span>4–6 päivää</span></span></div>
 <div class="koo"><span class="p3" data-kuva="sauma-painike" data-tarkka><b>Pyydä tarjous</b><span>Kaupunki ja lähikunnat</span></span></div>
 <div class="koo"><span class="p4" data-kuva="sauma-osoite" data-tarkka>yritys.fi</span></div>
+<div class="koo"><span class="lp" data-kuva="loppu-ravintola" data-tarkka>Varaa pöytä</span></div>
+<div class="koo"><span class="lp lp-k" data-kuva="loppu-kampaamo" data-tarkka>Varaa aika</span></div>
+<div class="koo"><span class="lp lp-r" data-kuva="loppu-remontti" data-tarkka>Pyydä tarjous</span></div>
+<div class="koo"><span class="lp lp-e" data-kuva="loppu-ennen-jalkeen" data-tarkka><span>Ennen</span><span>Jälkeen</span></span></div>

@@ -1,6 +1,6 @@
 // Tabletti-näyttämö: oikea 3D-kappale (Three.js r160). Vie yhden asian: luo(canvas) → { piirra(p, kehys), koko(w, h, dpr) }.
 // nosta(asento) on etusivun alku: tabletti nousee pöydältä kohti kameraa musta näyttö edellä, kunnes se on täysin suorassa. Näytön sivu on HTML:ää sen päällä.
-// syty(p, maali) on etusivun loppu: sama tabletti tyhjänä ja pimeänä, kamera suoristuu ja näyttö syttyy. Näytön kuva annetaan kerran: nayta(canvas).
+// syty(p, maali) on etusivun loppu: sama tabletti pöydällä, kamera suoristuu ja näytön valo leviää pöydälle. Näytön sivu on HTML:ää: maali.m on muunnos, joka vie sen (maali.l × maali.k pikseliä) näytön pinnalle.
 // piirra(p, kehys) nostaa tabletin pystyyn; sitä käyttää enää tools/tabletit.js. kehys on alue, jonka sisään tabletti mahtuu.
 import * as THREE from 'three';
 import { Reflector } from './vendor/Reflector.js';
@@ -118,7 +118,7 @@ export async function luo(canvas, { base = '', pakota = false, osat = 5, rako = 
     const b = await createImageBitmap(await (await fetch(`${base}img/siru-${i}.webp`)).blob());
     const t = new THREE.Texture(b); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy()); t.needsUpdate = true; return t;
   };
-  const kuvat = await Promise.all([0, 1, 2, 3, 4].map(i => i < osat ? lataa(i) : null)); // sivustolla näytön sivu on HTML:ää, joten se ei tarvitse yhtään (osat: 0)
+  const vaalea = Object.assign(new THREE.DataTexture(new Uint8Array([233, 235, 237, 255]), 1, 1), { colorSpace: THREE.SRGBColorSpace, needsUpdate: true }), kuvat = await Promise.all([0, 1, 2, 3, 4].map(i => i < osat ? lataa(i) : vaalea)); // sivustolla näytön sivu on HTML:ää (osat: 0): 3D tarvitsee vain sen valon värin
 
   const tab = new THREE.Group(); scene.add(tab);
   const metalli = new THREE.MeshStandardMaterial({ color: 0x9aa0a8, metalness: 1, roughness: .26, envMapIntensity: 1.3 });
@@ -176,17 +176,17 @@ export async function luo(canvas, { base = '', pakota = false, osat = 5, rako = 
     nm.uniforms.vieri.value = 0; nm.uniforms.valo.value = valo; pu.keila.value.set(mix(-.6, -1.9, valo), mix(.2, 1.1, valo), mix(18, 9, valo), mix(1.82, 1.02, valo)); metalli.envMapIntensity = 1.3; scene.environmentRotation?.set(0, 0, 0); lasi.material.envMap = nousunValo;
     poydalle(-KULMA - kallistus, kierto, 0, 0); pu.hehku.value = valo; pu.piiri.value = 1e3; pu.nakyy.value = 1 - haive; renderer.render(scene, cam);
   }
-  // Syttyminen: tyhjä tabletti odottaa pöydällä vinossa. Kamera suoristuu, ja näytön valo leviää pöydälle.
+  // Syttyminen: tabletti odottaa pöydällä vinossa. Kamera suoristuu, ja näytön valo leviää pöydälle.
+  const ruudulle = new THREE.Matrix4(), pinnalle = new THREE.Matrix4();
   function syty(p, maali) {
-    const kaari = vali(p, .05, .85), valo = vali(p, .34, .62);
+    const kaari = vali(p, .05, .85), valo = vali(p, .5, .82);
     tab.position.set(0, T / 2, 0); tab.rotation.set(-Math.PI / 2, mix(-.62, -.10, kaari), 0, 'YXZ'); tab.updateMatrixWorld();
     const korotus = mix(.72, 1.28, kaari); cam.position.set(0, Math.sin(korotus) * 11, Math.cos(korotus) * 11); cam.lookAt(0, 0, 0); cam.updateMatrixWorld();
-    sovita(mahdu(maali), ...keskella(maali)); nm.uniforms.vieri.value = 0; nm.uniforms.valo.value = valo;
+    sovita(mahdu(maali), ...keskella(maali)); nm.uniforms.valo.value = 0;
     pu.keila.value.set(mix(-2.4, 1.6, kaari), mix(1.6, -1, kaari), 7, 1.02); metalli.envMapIntensity = 1.6; scene.environmentRotation?.set(0, -.7 * kaari, 0); lasi.material.envMap = lasinValo;
     poydalle(-Math.PI / 2, tab.rotation.y, 0, 0); pu.hehku.value = valo * .8; pu.piiri.value = 13; pu.nakyy.value = 1; renderer.render(scene, cam);
-  }
-  function nayta(kuva) { // lopun näyttökuva
-    const t = new THREE.CanvasTexture(kuva); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy()); renderer.initTexture(t); kuvat.forEach((_, i) => { nm.uniforms['s' + i].value = pu['s' + i].value = t; });
+    const e = ruudulle.makeScale(vw / 2, -vh / 2, 1).setPosition(vw / 2, vh / 2, 0).multiply(cam.projectionMatrix).multiply(cam.matrixWorldInverse).multiply(naytto.matrixWorld).multiply(pinnalle.makeScale(SW / maali.l, -SH / maali.k, 1).setPosition(-SW / 2, SH / 2, 0)).elements;
+    maali.m = `matrix3d(${e.map((x, i) => i % 4 === 2 || i >> 2 === 2 ? +(i === 10) : x / e[15])})`; // syvyyttä ei tarvita
   }
   // Hidas näytönohjain: seuraava ruutu piirretään vasta, kun edellinen on valmis, sillä jono viivyttäisi myös kosketusta. false = ruutu jäi väliin. Kohtauksen tai koon vaihto piirretään aina.
   const gl = renderer.getContext(); let aita = null, alkoi, hitaita = 0, viime;
@@ -196,9 +196,9 @@ export async function luo(canvas, { base = '', pakota = false, osat = 5, rako = 
     viime = f; f(...a); if (!aita && gl.fenceSync) { aita = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); alkoi = nyt; gl.flush(); } return true;
   };
   return {
-    piirra, nosta: vuorollaan(nosta), syty: vuorollaan(syty), nayta, renderer, rako,
+    piirra, nosta: vuorollaan(nosta), syty: vuorollaan(syty), renderer, rako,
     koko(w, h, dpr) { viime = null; if (w === vw && h === vh && dpr === renderer.getPixelRatio()) return false; vw = w; vh = h; renderer.setDrawingBufferSize(w, h, dpr); const k = Math.min(1, 900 / Math.max(w, h)); poyta.getRenderTarget().setSize(Math.round(w * k), Math.round(h * k)); return true; }, // uusi koko tyhjentää piirtoalan
-    async valmistele() { await rako(); kuvat.forEach(t => t && renderer.initTexture(t)); await rako(); await renderer.compileAsync(scene, cam); for (const o of renderer.info.programs) { await rako(); o.getUniforms(); } } // ohjelma kerrallaan: ilman rinnakkaista kääntämistä ensimmäinen piirto odottaisi kaikkia
+    async valmistele() { await rako(); kuvat.forEach(t => renderer.initTexture(t)); await rako(); await renderer.compileAsync(scene, cam); for (const o of renderer.info.programs) { await rako(); o.getUniforms(); } } // ohjelma kerrallaan: ilman rinnakkaista kääntämistä ensimmäinen piirto odottaisi kaikkia
   };
 }
 // Etusivu (alku.js): valmis näyttämö ja sen tarkkuus. Koeruutu kertoo hitaan laitteen tarkkuuden; liian hidas heittää virheen ja jää kuvaan.
@@ -206,7 +206,6 @@ export async function kaynnista(canvas, { pakota, rako, koko, asento }) {
   const n = await luo(canvas, { pakota, osat: 0, rako }), gl = n.renderer.getContext(); rako = n.rako; await n.valmistele(); let t = Math.min(devicePixelRatio || 1, 2);
   const ruutu = async () => { await rako(); const a = performance.now(); n.nosta(asento()); await grafiikka(gl); return performance.now() - a; };
   if (!pakota && gl.fenceSync) { let ms = 1e9; n.koko(...koko(), 1); for (let i = 0; i < 3 && ms > 15; i++) ms = Math.min(ms, await ruutu()); t = Math.min(t, Math.sqrt(60 / ms)); if (t < 1) throw Error('hidas laite'); }
-  await rako(); const c = document.createElement('canvas'), x = c.getContext('2d', { alpha: false }), l = Math.min(1024, Math.round(koko()[0] * t)); c.width = l; c.height = l * 2; x.scale(l / 1024, l / 1024); x.fillStyle = '#e9ebed'; x.fillRect(0, 0, 1024, 2048); x.fillStyle = '#0b0c0e'; x.font = '700 372px NewTitle, "Arial Narrow", sans-serif'; x.fillText('Sinun', 72, 620); x.fillText('yrityksesi', 72, 968); await rako(); n.nayta(c); // lopun näyttö, enintään ruudun levyinen
   await rako(); n.koko(...koko(), t); await ruutu(); await rako(); return [n, t]; // ensimmäinen täysitarkka ruutu on valmis ennen kuin se vaihdetaan näkyviin
 }
 // Sivun vieritys näytöllä: pehmeä alku ja loppu, tasainen keskiosa

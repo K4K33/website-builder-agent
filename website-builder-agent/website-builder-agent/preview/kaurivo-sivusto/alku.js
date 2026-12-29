@@ -1,6 +1,8 @@
 // Etusivun tabletit ja esimerkkikuvat. kohtaus.js kutsuu tätä ja ajaa kohtaukset vierityksestä.
+const litteaLoppu = () => { const t = document.querySelector('.tyhja'), n = document.querySelector('.naytto'); if (!t.firstChild.matches('img')) t.prepend(Object.assign(new Image(1100, 1240), { src: 'img/loppu-tabletti.webp', alt: '' })); if (n.parentNode !== t) t.append(n); }; // tabletin kuva haetaan vain, kun 3D ei ole käytössä tai vielä valmis
+addEventListener('load', () => setTimeout(() => { import('./loppu.js'); if (!document.documentElement.classList.contains('liike')) litteaLoppu(); })); // load-tapahtuman jälkeen: ei ensilataukseen
 window.etusivu = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
-  const juuri = document.documentElement, hero = $('.hero'), nayttamo = $('.nayttamo', hero), pinta = $('.pinta', hero), poyta = $('.poyta', hero), tab = $('.laite', nayttamo), ruutu = tab.lastElementChild, sivu = ruutu.firstElementChild, t1 = $('.t1', hero), t2 = $('.t2', hero), loppu = $('.loppu'), tyhja = $('.tyhja', loppu);
+  const juuri = document.documentElement, hero = $('.hero'), nayttamo = $('.nayttamo', hero), pinta = $('.pinta', hero), poyta = $('.poyta', hero), tab = $('.laite', nayttamo), ruutu = tab.lastElementChild, sivu = ruutu.firstElementChild, t1 = $('.t1', hero), t2 = $('.t2', hero), paikka3d = $('.paikka'), kehys = $('.kehys'), alue = $('.alue'), tyhja = $('.tyhja'), naytto = $('.naytto');
   let W, H, S, kapea, L, M, T, matka, piirretty, kolme = null, canvas = null, kesto = 0, lopussa = false, tarkkuus = 1, hitaat = [], vaihto = null, vanha = false; const rinnalla = [t1, t2];
 
   // Vaiheet ruutuina, eivät koskaan päällekkäin: a) makaa mustana, b) nousee suoraksi ja lähelle yhä mustana, c) syttyy, d) sivu vierii ja tabletti pysyy paikallaan.
@@ -24,30 +26,31 @@ window.etusivu = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
     piirretty = b; tab.style.transform = b === 1 ? 'none' : `translate(${x - M.x}px,${y - M.y}px) scale(${u / M.u}) perspective(${d * M.u}px) rotateX(${kallistus}rad) rotateZ(${-kierto}rad)`; tab.firstElementChild.style.opacity = vino;
     const [k0, y0] = alla(0, L.u, ALKU.d), [k, yk] = alla(nousu, u, d); poyta.style.transform = `translate(${x - L.x}px,${y - L.y + yk - y0}px) scale(${k / k0})`; poyta.children[1].style.opacity = c1(b / .05); /* pöytä ilman tablettia, ennen kuin tabletti liikkuu */ pinta.style.opacity = 1 - haive;
   }
-  // Loppu: tyhjä tabletti pöydällä syttyy. Ilman 3D:tä sama tapahtuu valmiissa kuvassa.
-  function mittaaLoppu() {
-    const lt = $('.lt', loppu), yla = lt.offsetTop + lt.offsetHeight + 22, tila = S - yla - 24, w = kapea ? Math.min(W * .8, tila / 1.393) : Math.min(W * .42, Math.min(H * .74, H - YLA - 24) / 1.393), h = w * 1.393;
-    T = { x: W * (kapea ? .5 : .72) - w / 2, y: Math.max(YLA, (kapea ? yla + tila / 2 : H * .53) - h / 2), w, h }; tyhja.style.cssText = `left:${T.x + w / 2}px;top:${T.y + h / 2}px;width:${Math.min(h * 1.3, W * 1.25)}px`;
+  // Loppu: tabletti pöydällä syttyy, kun se nousee ruutuun. Sen paikka tulee tyyleistä ja näytön sivu tiedostosta loppu.js. Ilman 3D:tä sama tapahtuu valmiissa kuvassa.
+  function mittaaLoppu() { T = { x: alue.offsetLeft, y: alue.offsetTop, w: alue.offsetWidth, h: alue.offsetHeight, l: naytto.offsetWidth, k: naytto.offsetHeight }; }
+  function piirraLoppu(p) {
+    if (kolme) { if (lopussa) kolmena(() => { const ok = kolme.syty(p, T); if (ok) naytto.style.transform = T.m; return ok; }); } else { if (lopetus.lahi) litteaLoppu(); tyhja.style.transform = `scale(${mix(.86, 1, va(p, 0, .85))})`; } // loppuun palattiin tai hypättiin ennen 3D:tä
+    naytto.style.opacity = va(p, .5, .82);
   }
-  function piirraLoppu(p) { if (kolme) { if (lopussa) kolmena(() => kolme.syty(p, T)); } else { tyhja.style.setProperty('--syty', va(p, .34, .62)); tyhja.firstElementChild.style.transform = `scale(${mix(.86, 1, va(p, 0, .85))})`; } }
+  const loppu = { getBoundingClientRect() { const { top, height } = paikka3d.getBoundingClientRect(), y = top + (height - H) / 2; return { top: y, bottom: y + H, height: H }; } }; // kankaan kokoinen alue tabletin ympärillä, myös silloin, kun loppu.js siirtää tabletin näppäimistön tieltä
 
   // 3D piirretään vain, kun tabletti on ruudulla ja edellinen ruutu valmis. Muuten piirto jää odottamaan.
-  const alku = { osa: hero.firstElementChild, piirra: piirraAlku, mittaa: mittaaAlku }, lopetus = { osa: loppu, piirra: piirraLoppu, mittaa: mittaaLoppu, ennen: .6 };
+  const alku = { osa: hero.firstElementChild, piirra: piirraAlku, mittaa: mittaaAlku }, lopetus = { osa: loppu, piirra: piirraLoppu, mittaa: mittaaLoppu, ennen: 1 };
   const paikka = l => l ? lopetus : alku, kolmena = f => { vanha = !paikka(lopussa).lahi || !f(); if (!vanha && kesto) { const k = kesto; kesto = 0; tahti(k); } }, piirraTabletti = () => { const s = paikka(lopussa); piirretty = null; s.piirra(s.p); };
   const tarkenna = t => { tarkkuus = t; kolme.koko(W, H, t); piirraTabletti(); }; // koon vaihto tyhjentää piirtoalan
-  const siirra = loppuun => { lopussa = loppuun; if (loppuun) $('.lava', loppu).prepend(canvas); else tab.before(canvas); piirraTabletti(); }; // yksi canvas, kaksi paikkaa
+  const siirra = loppuun => { lopussa = loppuun; if (loppuun) kehys.prepend(canvas); else tab.before(canvas); piirraTabletti(); }; // yksi canvas, kaksi paikkaa
   // Raskas valmistelu paloina ja vain, kun kävijä ei vieritä tai kosketa: napautus ei jää odottamaan.
   let viime = -1e9; const koski = () => { viime = performance.now(); }, rako = async () => { do await new Promise(r => requestAnimationFrame(() => setTimeout(r, 8))); while (performance.now() - viime < 200); }, pakota = /[?&]3d/.test(location.search);
   async function lataa3d() {
     try {
       const { kaynnista } = await import('./nayttamo.js'); await rako(); canvas = $('canvas', nayttamo);
       const [n, t] = await kaynnista(canvas, { pakota, rako, koko: () => [W, H], asento: () => ({ ...L, ...ALKU }) });
-      canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); litteaksi(); }); vaihto = () => { kolme = n; tarkkuus = t; if (kolme.koko(W, H, t)) piirraTabletti(); else { piirretty = 0; alku.piirra(alku.p); } /* makaava tabletti on jo piirretty */ juuri.classList.add('kolme'); juuri.dataset.hero = '3d'; }; vaihda();
+      canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); litteaksi(); }); vaihto = () => { kolme = n; tarkkuus = t; kehys.append(naytto); if (kolme.koko(W, H, t)) piirraTabletti(); else { piirretty = 0; alku.piirra(alku.p); } /* makaava tabletti on jo piirretty */ juuri.classList.add('kolme'); juuri.dataset.hero = '3d'; }; vaihda();
     } catch { litteaksi(); }
   }
   // 3D ja kuva vaihtuvat vain, kun tabletti ei näy tai se makaa vielä pöydällä.
   const vaihda = () => { if (vaihto && !lopetus.lahi && !(alku.p * matka > A && alku.lahi)) { const f = vaihto; vaihto = null; f(); } if (kolme && vanha && paikka(lopussa).lahi) { piirraTabletti(); return vanha; } };
-  function litteaksi() { kolme = vaihto = null; juuri.classList.remove('kolme'); juuri.dataset.hero = 'kuva'; piirretty = null; $$('.poyta [data-iso]').forEach(e => { const i = new Image(); i.src = e.dataset.iso; i.decode().then(() => { e.src = i.src; }, () => {}); }); alku.piirra(alku.p); lopetus.piirra(lopetus.p); }
+  function litteaksi() { kolme = vaihto = null; juuri.classList.remove('kolme'); juuri.dataset.hero = 'kuva'; piirretty = null; litteaLoppu(); naytto.style.transform = ''; $$('.poyta [data-iso]').forEach(e => { const i = new Image(); i.src = e.dataset.iso; i.decode().then(() => { e.src = i.src; }, () => {}); }); alku.piirra(alku.p); lopetus.piirra(lopetus.p); }
   function tahti(ms) { // 3D-ruutujen väli. Hidas laite: ensin tarkkuus alas, sitten litteä kuva heti, kun vaihto ei näy
     hitaat.push(ms); if (hitaat.length < 14) return; const ka = hitaat.reduce((a, b) => a + b) / hitaat.length; hitaat = [];
     if (ka > 36 && tarkkuus > 1) tarkenna(Math.max(1, tarkkuus * .7)); else if (ka > 90 && !pakota) { vaihto = litteaksi; if (tarkkuus > .5) tarkenna(tarkkuus * .7); }

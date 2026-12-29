@@ -100,12 +100,14 @@ html:not(.liike) .nayttamo{-webkit-mask:linear-gradient(#000 50%,#0000);mask:lin
 html:not(.js) [data-src]{display:none}img:not([src]){visibility:hidden}
 /* Hinta: yksi iso luku. Sen fontti haetaan vasta ensilatauksen jälkeen. */
 .js.koti:not(.ladattu) .hinta{font-family:Arial,sans-serif}.maksaa{display:grid;gap:40px}.maksaa :is(h2,p)>span{display:block}.maksaa h2 .hinta{font-size:clamp(96px,31vw,150px);margin:-.1em 0 -.1em -.05em}
-/* Etusivun loppu: tyhjä tabletti pöydällä syttyy */
-html:not(.liike) .loppu .lt{padding-top:44px}
-.loppu .lava{min-height:100svh;overflow:hidden}.lt{position:relative;z-index:2;padding:88px var(--reuna) 0}.lt .btn{margin-top:28px}
-.tyhja{--syty:1;position:absolute;left:50%;top:66%;width:min(125vw,72vh);transform:translate(-50%,-50%)}.tyhja img{width:100%;-webkit-mask:radial-gradient(closest-side,#000 62%,#0000);mask:radial-gradient(closest-side,#000 62%,#0000)}.kolme .tyhja{visibility:hidden}
-.tyhja>div{position:relative;container-type:inline-size}.naytto{--k:tan(atan2(1cqw,1px));position:absolute;left:0;top:0;width:55cqw;height:78.6cqw;transform-origin:0 0;transform:matrix3d(0.75327,-0.24963,0,calc(0.00085/var(--k)),0.25320,0.47470,0,calc(-0.00192/var(--k)),0,0,1,0,calc(14.99938*var(--k)),calc(24.07708*var(--k)),0,1);border-radius:3.4cqw;background:var(--luu);color:var(--yo);opacity:var(--syty)}.naytto b{position:absolute;left:4cqw;top:20cqw;font:700 20cqw/.93 var(--otsikko)}@supports not (width:calc(1px*tan(atan2(1cqw,1px)))){.naytto{display:none}} /* kulmat mitattu kuvasta */
-.liike .loppu{height:230vh;height:230lvh}.loppu canvas{-webkit-mask:linear-gradient(#0000,#000 9%,#000 95%,#0000);mask:linear-gradient(#0000,#000 9%,#000 95%,#0000)}
+/* Etusivun loppu: tabletti pöydällä syttyy, ja kävijän yrityksen nimi ilmestyy sen näytölle (loppu.js, loppu.css). --tab: tabletin leveys, .alue: sen paikka, .kehys: 3D-kankaan kokoinen. Ilman JavaScriptiä vain otsikko ja painike. */
+.loppu{position:relative;overflow:hidden;overflow:clip visible;padding:72px var(--reuna) 24px}.loppu>*{position:relative;z-index:1}.loppu .cta{margin-top:28px}.oma{margin-top:14px}html:not(.js) .loppu :is(.oma,.paikka,.alat){display:none}
+.paikka{--tab:min(80vw,(100svh - 254px)/1.27,560px);z-index:0;pointer-events:none;height:calc(var(--tab)*1.27);margin:14px calc(var(--reuna)*-1)}.kehys{position:absolute;left:0;top:calc(50% - 50vh);top:calc(50% - 50lvh);width:100%;height:100vh;height:100lvh}
+.alue{position:absolute;left:calc(50% - var(--tab)/2);top:calc(50% - var(--tab)*.635);width:var(--tab);height:calc(var(--tab)*1.27)}
+/* Pysäytetty tabletti samassa asennossa (tools/tabletit.js loppu) */
+.tyhja{position:absolute;left:-34.615%;top:-25.076%;width:169.231%}.tyhja>img{width:100%;-webkit-mask:radial-gradient(closest-side,#000 70%,#0000);mask:radial-gradient(closest-side,#000 70%,#0000)}.kolme .tyhja{visibility:hidden}
+.naytto{--k:tan(atan2(var(--tab),650px));position:absolute;left:0;top:0;width:calc(var(--tab)*.84);height:calc(var(--tab)*1.2018);overflow:hidden;container-type:inline-size;border-radius:calc(var(--tab)*.046);background:#e1e5e9;color:var(--yo);transform-origin:0 0;transform:matrix3d(0.895233,0.0792,0,calc(-0.00001252/var(--k)),-0.161222,0.789324,0,calc(-0.00012478/var(--k)),0,0,1,0,calc(355.553*var(--k)),calc(233.643*var(--k)),0,1)}@supports not (width:calc(1px*tan(atan2(1cqw,1px)))){.tyhja .naytto{display:none}} /* kulmat mitattu kuvasta */
+.loppu canvas{-webkit-mask:linear-gradient(#0000,#000 9%,#000 95%,#0000);mask:linear-gradient(#0000,#000 9%,#000 95%,#0000)}
 
 /* Alasivujen alut */
 .phero{padding:clamp(40px,7vh,88px) var(--reuna) clamp(64px,6vw,96px)}
@@ -178,7 +180,6 @@ html:not(.liike) .loppu .lt{padding-top:44px}
   .puuttuu h1{font-size:min(17.6vw,31svh)}.puuttuu h1 span{display:inline}.f2{grid-template-columns:1fr 1fr}.need-l{grid-template-columns:1fr 1fr;gap:56px clamp(40px,6vw,96px)}
   .portaat>span+span{margin-left:min(20%,50% - 3.4em)}.portaat>span+span+span{margin-left:min(40%,100% - 6.8em)}
   .esim{grid-template-columns:1fr 1fr;column-gap:24px}.esim>div{grid-column:1/3}
-  .loppu .lava{display:flex;align-items:center}.lt{padding:0 var(--reuna);width:50%}html:not(.liike) .tyhja{left:71%;top:52%;width:min(58vw,90vh)}
   /* asteikko 990–3 500 €: 1 900 € on 36 %:n kohdalla */
   .asteikko{grid-template-columns:36.3fr 63.7fr;gap:0;padding:44px 0 0}.asteikko>div+div{padding-left:0}
   .asteikko .lead{padding-right:40px}
@@ -198,5 +199,11 @@ html:not(.liike) .loppu .lt{padding-top:44px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* Puhelin vaakatasossa: leveä asettelu, mutta palkin painike ei mahdu linkkien viereen */
 @media(max-width:767px) and (min-width:500px) and (max-height:500px){.bar .btn{display:none}.nav{font-size:17px;gap:2.2vw}.t1h{font-size:64px}.t2h{font-size:56px}.lava .t2{padding-top:92px}}
-@media(min-width:500px) and (max-height:500px){.loppu .t2h{font-size:14vh}.loppu .lt{padding-top:72px}}
+/* Loppu leveällä: kenttä ja valinnat vasemmalla, tabletti oikealla ja paikallaan, jos osa on ruutua korkeampi */
+@media(min-width:900px),(min-width:500px) and (max-height:500px){
+  .js .loppu{display:grid;grid-template:1fr repeat(4,auto) 1fr/minmax(0,min(46vw,760px));min-height:100vh;min-height:100lvh;padding-top:var(--bar)}
+  .loppu h2{grid-area:2/1}.oma{grid-area:3/1;margin-top:28px}.alat{grid-area:4/1;margin-top:20px}.loppu .cta{grid-area:5/1;margin-top:20px}
+  .paikka{--tab:min(42vw,min(74vh,100vh - 116px)/1.27);--tab:min(42vw,min(74lvh,100lvh - 116px)/1.27);grid-area:1/1/-1/1;position:sticky;top:0;width:100vw;height:100vh;height:100lvh;margin:calc(var(--bar)*-1) calc(var(--reuna)*-1) -24px}.kehys{top:0}.alue{left:calc(76% - var(--tab)/2);top:calc(53% - var(--tab)*.635)}
+}
+@media(min-width:500px) and (max-height:500px){.loppu .t2h{font-size:14vh}.loppu :is(.oma,.alat,.cta){margin-top:12px}.loppu .cta .btn{padding-block:15px 16px}}
 @media(min-width:500px) and (max-height:430px){.t1 p{margin-top:10px;line-height:1.3}.t1 .btn{margin-top:16px;padding-block:15px 16px}}
