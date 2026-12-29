@@ -59,9 +59,9 @@ window.etusivu = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
   [['.nakyma', 'Toista salin valojen syttyminen'], ['.pari', 'Toista kylpyhuone ennen ja jälkeen remontin']].forEach(([valitsin, nimi]) => {
     const e = $(valitsin), kuvat = $$('img', e), nappi = document.createElement('button'); let nakyy = false, valmis = false; nappi.type = 'button'; nappi.setAttribute('aria-label', nimi); e.append(nappi);
     const soita = () => { if (nakyy && !valmis && kuvat.every(i => !i.dataset.src && i.complete)) e.classList.add('soi'); };
-    kuvat.at(-1).addEventListener('transitionend', () => { valmis = true; }); kuvat.forEach(i => i.addEventListener('load', () => setTimeout(soita))); // site.js poistaa data-src:n heti kuvan vaihdon jälkeen
+    kuvat[kuvat.length - 1].addEventListener('transitionend', () => { valmis = true; }); kuvat.forEach(i => i.addEventListener('load', () => setTimeout(soita))); // site.js poistaa data-src:n heti kuvan vaihdon jälkeen
     nappi.addEventListener('click', () => { valmis = false; nakyy = true; e.classList.remove('soi'); e.offsetWidth; soita(); });
-    new IntersectionObserver(x => { const { intersectionRect: r, boundingClientRect: k, isIntersecting } = x.at(-1); nakyy = r.height >= (innerWidth > 899 ? k.height / 3 : Math.min(k.height * .8, innerHeight * .6)); soita(); if (!isIntersecting && !valmis) e.classList.remove('soi'); }, { threshold: [0, .2, .34, .4, .6, .8, 1] }).observe(e);
+    new IntersectionObserver(x => { const { intersectionRect: r, boundingClientRect: k, isIntersecting } = x[x.length - 1]; nakyy = r.height >= (innerWidth > 899 ? k.height / 3 : Math.min(k.height * .8, innerHeight * .6)); soita(); if (!isIntersecting && !valmis) e.classList.remove('soi'); }, { threshold: [0, .2, .34, .4, .6, .8, 1] }).observe(e);
   });
   addEventListener('touchstart', koski, { passive: true }); addEventListener('scroll', koski, { passive: true }); const heti = () => setTimeout(lataa3d, 60); if (document.readyState === 'complete') heti(); else addEventListener('load', heti);
   return {

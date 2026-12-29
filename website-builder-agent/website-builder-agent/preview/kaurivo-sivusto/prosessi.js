@@ -70,7 +70,7 @@ window.prosessi = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
       const u = va(pisin, vaiheet[i][1], vaiheet[i][2]), [a, b, c, paikalla] = LENTO[i];
       e.style.opacity = c1(u * 5); e.style.visibility = u < .005 ? 'hidden' : 'visible'; e.style.transform = `translate3d(${(1 - u) * a * Q.w}px,${(1 - u) * b * Q.w - (paikalla ? 0 : Math.sin(Math.PI * u) * Q.w * .05)}px,${paikalla ? 0 : Math.sin(Math.PI * u) * 120}px) rotate(${(1 - u) * c}deg) scale(${paikalla ? 1 : mix(1.3, 1, u)})`;
     });
-    alusta.style.setProperty('--pohja', va(pisin, .1, .5)); const nyt = vaiheet.findLastIndex(v => p >= v[0]);
+    alusta.style.setProperty('--pohja', va(pisin, .1, .5)); const nyt = vaiheet.filter(v => p >= v[0]).length - 1;
     vuoro(tarpeet, nyt); tarpeet.forEach((e, i) => e.classList.toggle('muu', i !== nyt && pisin < .9)); // kapealla nimet vaihtuvat, leveällä muut himmenevät, kunnes sivu on valmis
   }
 
