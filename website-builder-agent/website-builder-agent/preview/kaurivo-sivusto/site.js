@@ -40,7 +40,7 @@
       const luvut = [...h.lastChild.children].map(e => [...e.children]).map(m => [m, +m.map(b => b.textContent).join('')]); let ed, yla, ohi, k = -.08, askel = 0; // ensin 0,2 s esiin
       const ruutu = t => {
         const r = h.getBoundingClientRect(), H = innerHeight, perilla = .1 + (palkki.offsetHeight + r.height / 2) / H, p = Math.max(perilla, (r.top + r.bottom) / 2 / H); k = Math.min(1, k + (t - (ed ?? t)) / 2500); ed = t; yla ??= Math.min(Math.max(.38, perilla + .03), p);
-        if (p < yla) { k = 1 - (1 - k) * (p - perilla) / (yla - perilla); yla = p; ohi = 1; } // ohi vieritettäessä loppunousu seuraa paikkaa: perillä, kun yläpalkkiin on 10 % ruudusta
+        if (r.bottom < 0) k = ohi = 1; else if (p < yla) { k = 1 - (1 - k) * (p - perilla) / (yla - perilla); yla = p; ohi = 1; } // ohi vieritettäessä loppunousu seuraa paikkaa: perillä, kun yläpalkkiin on 10 % ruudusta
         const x = Math.max(0, k); askel = Math.min(askel + (ohi ? 89 : 2), Math.round(89 * x * (2 - x))); // muuten enintään 20 € kerrallaan
         for (const [m, n] of luvut) { const nyt = String(Math.max(0, n - (89 - askel) * 10)).padStart(m.length); m.forEach((b, k) => { b.dataset.n = nyt[k]; }); }
         h.classList.add('esilla'); if (askel < 89) requestAnimationFrame(ruutu); else h.textContent = hinta;
