@@ -283,7 +283,7 @@ Aiemmin vahvistettu: hinnat 990 € ja 1 900–3 500 €, juoksevat kulut ja aja
 
 ## Kuura ja Siru ilman kaistaleita (26.12.2026, ei julkaistu)
 
-Omistaja: "Poista kaistaleet". Kuvat, tekstit ja kummankin oma ilme säilyivät. Odottaa omistajan hyväksyntää.
+Omistaja: "Poista kaistaleet". Kuvat, tekstit ja kummankin oma ilme säilyivät. **Omistaja hyväksyi demot** ("Demot kelpaavat", 29.12.2026, versio 564b2c1e). Hyväksyntä koskee ilmettä, ei julkaisua.
 
 | Sivu | Muutettu |
 |---|---|
