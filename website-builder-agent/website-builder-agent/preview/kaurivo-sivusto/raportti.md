@@ -497,6 +497,17 @@ Vähennetyllä liikkeellä kaikki näkyy ilman animaatioita.
 
 **Sauman otsikko (29.12.2026, omistajan pyynnöstä "Korjaa Sauman otsikko"):** painike peitti otsikon viimeisen kirjaimen 600–628 px:n leveydellä. Nyt painike on pystyssä alle 720 px:n leveydellä otsikon alla. Vaakana ne ovat rinnakkain, otsikko pienenee tarvittaessa, ja väliä on aina vähintään 38 px. `tools/demotesti.js` tarkistaa kolmen demon aloituksen 32 koossa: vanha versio kaatuu, uusi menee läpi Chromiumilla ja WebKitillä. Yhdeksän muuta kokoa (320×568–1920×1080) ovat pikselilleen ennallaan. Porttien uusinta-ajossa Työprosessin `composition`-rivi hävisi, eli se oli ajoituksesta kiinni. Ei muutettu: Sirun aloituksessa näkyy pienellä puhelimella vaakatasossa (alle 700 px leveä) vain nimi, ja kuva ja painike tulevat vasta vierittämällä.
 
+## Julkaisuharjoitus Renderissä (29.12.2026, kaurivo.com ennallaan)
+Omistajan luvalla ("Tee harjoitus Renderiin") luotiin yksi erillinen sivusto: https://kaurivo-sivusto-harjoitus-2vib.onrender.com. Se on hakukoneilta piilossa, ja selosteessa on testiosoite. Tulokset, latausluvut ja vaihdon ohje: `julkaisusuunnitelma.md`, kohta 6.
+
+**Tulos:** ohjaukset, 404-sivu, säilyvät vanhat osoitteet, pakkaus ja latausrajat toimivat Renderissä. Sivuston koodiin ei tarvittu muutoksia. Uutta ovat asetustiedosto `render-harjoitus.yaml` ja tarkistuslista `tools/julkaisutesti.py`.
+
+**Toimintotestit harjoitussivustoa vasten, lomakkeita ei lähetetty:** Chromium 301 tarkistusta (alku 3D ja litteä, tekstinvaihdot, sivupyyhkäisy, mockupit, tarjous, hinnat, esimerkkikuvat, oma nimi, demot) ja WebKit 62 (oma nimi, tekstinvaihdot), kaikki läpi.
+
+**Havainto, ei korjattu:** `painallustesti.js` ylittää 100 ms:n rajan osassa etusivun ajoista. Hitain on yleensä ensimmäinen napautus ("Palvelut") heti koko sivun nopean vierityksen perään, kun prosessori on hidastettu 4x: hitain kohde 99–152 ms harjoitussivustolla ja 96–140 ms paikallisesti, mediaani 53–60 ms. Syy ei ole Render eikä 29.12. versio, sillä 28.12. versio antoi samassa kokeessa 97–224 ms. Kun ennen napautusta odotetaan 1,5 s, hitain kohde on 69–72 ms molemmissa.
+
+**Ei testattu:** oikea puhelin harjoitussivustolla, lomakkeen lähetys, oikea postiosoite, jakokuva, paluu vanhaan ja itse vaihto nykyisessä palvelussa.
+
 ## Avoinna
 - **Yhteydenottolomake toimii.** Testiviesti lähetettiin sivun lomakkeella 25.12.2026, omistaja aktivoi FormSubmitin, ja viesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). Uutta testiä ei tehty. Aktivoinnin jälkeistä lähetystä ja sivun kiitosviestiä oikealla vastauksella ei ole nähty. Testi toistetaan omistajan luvalla julkaisun jälkeen.
 - Seloste 26.12.2026: säilytysajat ja käsittelyperusteet lisätty demotoiveille, asiakaspalautteelle ja palautekutsuille omistajan päätöksen mukaan. Poisto tehdään käsin; automaattista poistoa ei ole eikä luvata.
