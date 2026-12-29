@@ -1,5 +1,6 @@
 # Paluu vanhaan sivustoon asetustiedostolla: sama palvelu, vanhat asetukset. Nopein tapa on Renderin Rollback-painike (julkaisusuunnitelma.md, kohta 8).
-# Käyttö: vaihda saman Blueprintin tiedostoksi tämä. Ohjaukset ja muuttujat jäävät palveluun, mutta vanhat tiedostot menevät ohjausten edelle.
+# Käyttö: vaihda saman Blueprintin tiedostoksi tämä. Muuttujat jäävät palveluun. Tyhjä routes poistaa uuden sivuston ohjaukset:
+# muuten /services ilman loppuviivaa veisi yhä uuteen sivuun.
 services:
   - type: web
     runtime: static
@@ -8,3 +9,4 @@ services:
     autoDeployTrigger: "off"
     buildCommand: echo Kaurivo
     staticPublishPath: website-builder-agent/website-builder-agent/docs/kaurivo
+    routes: []

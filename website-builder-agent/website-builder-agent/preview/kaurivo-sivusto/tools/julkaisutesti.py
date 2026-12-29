@@ -1,7 +1,8 @@
 """Julkaistun sivuston tarkistuslista: vertaa osoitetta paikalliseen dist/-kansioon ja ohjaustaulukkoon. Vain hakuja, lomakkeita ei lähetetä.
 Rakenna ensin sama versio: RENDER=true KAURIVO_OSOITE=... bash julkaise.sh
 python3 tools/julkaisutesti.py https://kaurivo.com             oikea sivusto: noindex ei saa olla päällä
-python3 tools/julkaisutesti.py https://….onrender.com harjoitus   harjoitus: noindex pitää olla kaikkialla"""
+python3 tools/julkaisutesti.py https://….onrender.com harjoitus   harjoitus: noindex pitää olla kaikkialla
+Renderin verkko pakkaa osan kuvista uudelleen (otsake cf-polished): niiden sisältöä ei verrata."""
 import csv, os, re, sys
 from concurrent.futures import ThreadPoolExecutor
 from urllib import error, parse, request
@@ -42,10 +43,10 @@ SIVUT = [f for f in tiedostot if '/' not in f and f.endswith('.html') and f not 
 
 def sama(t):
     polku, f = t; koodi, h, d = hae(polku); paate = f.rsplit('.', 1)[-1]
-    if koodi != 200: return f'{polku}: {koodi}'
+    if koodi != 200: return f'{polku}: {koodi}' + (' (ei vielä levinnyt Renderin verkkoon: aja uudelleen 5 minuutin päästä)' if h.get('X-Render-Routing') == 'static-no-asset' else '')
     if h.get('X-Robots-Tag') != NOINDEX: return f'{polku}: X-Robots-Tag on {h.get("X-Robots-Tag")}'
     if TYYPIT.get(paate, '') not in h.get('Content-Type', ''): return f'{polku}: tyyppi {h.get("Content-Type")}'
-    if d != lue(f): return f'{polku}: sisältö eroaa' if f != 'tietosuoja.html' or b'Luonnos' in d else print('KATSO ITSE', polku, 'eroaa: postiosoite?')
+    if d != lue(f) and not h.get('cf-polished'): return f'{polku}: sisältö eroaa' if f != 'tietosuoja.html' or b'Luonnos' in d else print('KATSO ITSE', polku, 'eroaa: postiosoite?')
 
 
 def ohjaus(t):
@@ -56,6 +57,7 @@ def ohjaus(t):
 
 def puuttuu(polku):
     koodi, _, d = hae(polku)
+    if koodi == 200: return f'{polku}: 200 (edellisen version jäänne: Render → Manual Deploy → Clear build cache & deploy)'
     return f'{polku}: {koodi}{"" if d == lue("404.html") else ", ei oma 404-sivu"}' if koodi != 404 or d != lue('404.html') else None
 
 
