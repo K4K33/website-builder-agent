@@ -94,7 +94,7 @@ GitHub Pages jättää vanhan sivuston näkyviin omaan osoitteeseensa. Sen canon
    - säilytettävä kansio tai jonkin vanhan demon `index.html` puuttuu
    - säilytettävä tiedosto eroaa `docs/kaurivo/`-kansiosta. Ainoa sallittu ero on demotoivelomakkeen vastaanottaja.
 
-Julkaistavaan kansioon tulevat uudesta sivustosta: `index`, `palvelut`, `prosessi`, `hinnat`, `yhteys`, `tietosuoja` ja `404` (`.html`), `site.css`, `sivut.css`, `site.js`, `painallus.js`, `alku.js`, `prosessi.js`, `kohtaus.js`, `nayttamo.js`, `sitemap.xml`, `robots.txt` sekä kansiot `img`, `fonts`, `vendor`, `engine` ja `demot`. Pois jäävät `tools/`, `parts/`, `gen.py`, `.md`-tiedostot ja käytöstä jäänyt `hero.js`. Yhteensä 388 tiedostoa, 8 Mt.
+Julkaistavaan kansioon tulevat uudesta sivustosta: `index`, `palvelut`, `prosessi`, `hinnat`, `yhteys`, `tietosuoja` ja `404` (`.html`), `site.css`, `sivut.css`, `loppu.css`, `site.js`, `painallus.js`, `alku.js`, `prosessi.js`, `pyyhkaisy.js`, `loppu.js`, `kohtaus.js`, `nayttamo.js`, `sitemap.xml`, `robots.txt` sekä kansiot `img`, `fonts`, `vendor`, `engine` ja `demot`. Pois jäävät `tools/`, `parts/`, `gen.py`, `.md`-tiedostot ja käytöstä jäänyt `hero.js`. Yhteensä 407 tiedostoa, noin 7 Mt.
 
 Kokeilu paikallisesti (**vain testiosoitteella**): `RENDER=true KAURIVO_OSOITE=Testiosoite bash julkaise.sh`. Sen jälkeen `bash tools/tarkista_testi.sh` todistaa, että tarkistus pysäyttää viat.
 

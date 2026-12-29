@@ -457,8 +457,46 @@ Vähennetyllä liikkeellä ja ilman JavaScriptiä kaikki näkyy heti.
 
 **Ei testattu:** oikea iPhone ja oikea Safari (vierityksen tuntuma, liikkuvat osoitepalkit, takaisin-paluu välimuistista), Render.
 
+## Mockupit kuvina, tekstinvaihdot, oma nimi tabletille, sivupyyhkäisy (29.12.2026, ei julkaistu)
+
+Omistajan neljä kohtaa. "Muu ulkoasu, tekstit ja etusivun alun tablettianimaatio pysyvät." Odottaa omistajan hyväksyntää ja kokeilua oikealla iPhonella.
+
+| Kohta | Nyt |
+|---|---|
+| Mockupit | Kehysten tekstit ovat valmiita kuvia (`img/mockup`, kolminkertainen tarkkuus), joten ne eivät voi rivittyä eivätkä siirtyä. Vian syy: demon fontti puuttui tai myöhästyi, ja leveämpi varafontti rivitti otsikon "Pyydä tarjous" lomakkeen päälle. Tarjouspaperin omat tekstit mitoitetaan mitatusta leveydestä. |
+| Tekstinvaihdot | Vanha otsikko liukuu ylös maskin taakse, sitten uusi nousee alhaalta rivi kerrallaan ja leipäteksti seuraa. Yhteensä noin 0,6 s. Kahta tekstiä ei näy yhdessäkään ruudussa. Nähty teksti on ylös vieritettäessä heti valmis. |
+| Etusivun loppu | "Kirjoita yrityksesi nimi.", yksi kenttä ja valinnat Ravintola, Kampaamo ja Remontti. Nimi näkyy tabletilla kirjain kerrallaan, ja valinta rakentaa harmaasta pohjasta alan sivun nykyisillä demokuvilla. "Pyydä demo" vie nimen ja alan lomakkeeseen välilehden muistissa (`sessionStorage`). Kun puhelimen näppäimistö on auki, tabletti on kentän ja näppäimistön välissä. Ilman JavaScriptiä näkyy vain otsikko ja painike. |
+| Sivupyyhkäisy | Työprosessissa vasemmalle seuraava vaihe, oikealle edellinen. Pyyhkäisy vierittää sivun vaiheen kohdalle noin 0,55 sekunnissa, joten vieritysasema ja alaviiva ovat samat molemmilla tavoilla. Mitään selaimen elettä ei estetä. Vino pystyvieritys, alle 48 px:n liike, 30 px:n sisältä reunasta alkava kosketus, kaksi sormea ja lähennetty sivu eivät laukaise sitä. |
+
+Vähennetyllä liikkeellä kaikki näkyy ilman animaatioita.
+
+**Muuttui samalla**
+- Sama tekstinvaihto myös Palvelujen kahdessa paketissa ja puhelimen "Mitä tarvitsemme" -kohdassa, koska koodi on sama.
+- Etusivun lopusta jäivät pois "Pyydä oma demo." ja "Kolme tärkeintä palveluasi riittää alkuun."
+- Puhelimella valikko ja otsikko ovat piilossa nimen kirjoittamisen ajan.
+- Yhteyslomakkeessa on kenttä "Ala". Se näkyy vain, jos ala on valittu etusivulla, ja kävijä voi muuttaa sitä.
+- Tietosuojaselosteeseen lisättiin ala ja lause siitä, että selain muistaa nimen ja alan enintään välilehden sulkemiseen asti.
+
+**Matkalla löytyi ja korjattiin**
+1. Puhelimella vaakatasossa laitteet olivat tekstin päällä tai lähes ruudun ulkopuolella. Nyt vaaka-asento käyttää leveän näytön asettelua.
+2. Jos kävijä tuli suoraan etusivun loppuun ennen 3D:n valmistumista, tabletin runko puuttui.
+
+**Testattu**
+- WebKit ja Chromium 390×660, 360×560, 820×1180 ja vaakana 660×390, Firefox 390×660. Ei yhtään hylättyä: `vuorotesti` (tekstinvaihdon jokainen ruutu), `nimitesti` (nimi, pitkä nimi, näppäimistö, siirto lomakkeeseen, ei mitään osoiteriville, ilman JavaScriptiä) ja `pyyhkaisytesti`. `mockuptesti` ajettiin myös niin, että fonttien haku estetään. Vanhat testit (`tekstitesti`, `tarjoustesti`, `hintatesti`, `alkutesti`, `esimtesti`) menevät läpi.
+- `alkutesti`: sääntö "tabletti vähintään 70 % leveydestä" koskee nyt vain puhelinta pystyssä. Vaakana tabletti on tekstin vieressä.
+- Mockupien terävyys katsottiin aidolla 3x-tarkkuudella (Chromium) ja WebKitillä. Playwrightin emuloitu 3x näyttää ne Chromiumissa epätarkkoina; se on emuloinnin virhe, sama kuin vanhassa versiossa.
+- Kuvasarjat kohdista 1–3 ja pyyhkäisyn ruudut katsottiin itse.
+- Ensilataus / sen jälkeen enintään, kt: etusivu 97,8 / 490,9 (vähennetty liike 99,4 / 212,1), Palvelut 95,6 / 468,8, Työprosessi 99,6 / 225,1, Hinnat 90,9 / 66,3. Rajat 100 ja 500 ovat ennallaan. Alan valinta hakee lisäksi: Ravintola noin 125, Remontti 108, Kampaamo 37 kt.
+- Portit: `layout_rules`, `nav_menu`, `decor_shadow` ja `demo_variety` 0. `text_stage` 50 → 42, `typography_hierarchy` 35 → 30, `details` 10 ja `page_hierarchy` 104 ennallaan. `composition` 65 → 67: kumpikaan uusi rivi ei näy sivulla. Etusivun lopussa portti mittaa tabletin kuvan läpinäkyvän reunan (näkyvä väli 165–262 px) ja Työprosessissa välin ennen kuvien latautumista (näkyvä väli 126 px, ennen 127).
+- Painallus näkyy: täydessä ajossa kolme yksittäistä arvoa ylitti 100 ms (100, 110 ja 141). Uusinnoissa ne olivat 71–101 ms, ja rinnakkain mitattuna vanha ja uusi versio ovat yhtä nopeita (56–72 ja 55–71 ms).
+- axe 0 virhettä, 3D:n koeruutu 5 / 5, asettelun siirtymä enintään 0,0034. Puhdas koonti testiosoitteella ja sen 21 virhetestiä menevät läpi.
+
+**Ei testattu:** oikea iPhone ja Safari, oikea näyttönäppäimistö (jäljitelty), selaimen oma takaisin-ele oikealla laitteella ja Render. WebKitin ja Firefoxin pyyhkäisyt ovat jäljiteltyjä tapahtumia, Chromiumin oikeita kosketuksia. Windowsin kosketuskannettavissa Chromen oma takaisin-ele voi laueta samasta pyyhkäisystä.
+
+**Jätettiin ennalleen:** Palvelut-sivulla puhelimen pakettiotsikon yläreuna himmenee hieman yläpalkin häivytykseen, kuten edellisessä versiossa. Käytöstä jääneet kuvat ovat tallessa.
+
 ## Avoinna
 - **Yhteydenottolomake toimii.** Testiviesti lähetettiin sivun lomakkeella 25.12.2026, omistaja aktivoi FormSubmitin, ja viesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). Uutta testiä ei tehty. Aktivoinnin jälkeistä lähetystä ja sivun kiitosviestiä oikealla vastauksella ei ole nähty. Testi toistetaan omistajan luvalla julkaisun jälkeen.
 - Seloste 26.12.2026: säilytysajat ja käsittelyperusteet lisätty demotoiveille, asiakaspalautteelle ja palautekutsuille omistajan päätöksen mukaan. Poisto tehdään käsin; automaattista poistoa ei ole eikä luvata.
-- Oikeaa puhelinta ja oikeaa Safaria ei testattu. WebKit ja Firefox testattiin Playwrightilla 28.12.2026.
+- Oikeaa puhelinta ja oikeaa Safaria ei testattu. WebKit ja Firefox testattiin Playwrightilla 29.12.2026.
 - Tietosuojaseloste: osoite puuttuu. Lause selaimen muistista korjattiin vastaamaan uutta sivustoa (omistaja hyväksyi 23.12.2026).
