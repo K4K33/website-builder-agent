@@ -60,16 +60,17 @@ h1,h2,h3,.nm{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-heig
 #tyo h3{font-size:min(18.4vw,120px);line-height:1;margin-top:18px}
 #tyo .t p{font-weight:600;font-size:clamp(26px,2.7vw,44px);line-height:1.3}
 @media(min-aspect-ratio:1/1){#tyo li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0 40px;align-items:center}#tyo li .t{order:-1}#tyo h3{font-size:min(7.8vw,25svh);margin-top:0}}
-.xp-js #tyo{height:290vh;height:290lvh;padding:0}
+.xp-js #tyo{height:340vh;height:340lvh;padding:0}
 .xp-js .lava{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr);padding:20px var(--reuna)}
 .xp-js #tyo :is(ol,li,figure){display:contents}
 .xp-js #tyo h2{grid-area:1/1;padding-bottom:16px}
 .xp-js #tyo img{grid-area:2/1;height:100%;aspect-ratio:auto;border-radius:0;--a:-16%;--s:0%;--x:calc(var(--a) + var(--w,1)*(100% - var(--a)));clip-path:polygon(var(--s) 0,calc(var(--x) + 16%) 0,var(--x) 100%,0 100%)}
 .xp-js #tyo li+li img{--w:0}
 .xp-js #tyo .t{grid-area:3/1;overflow:hidden;margin-top:14px}
-.xp-js #tyo .t div{transform:translateY(105%);transition:transform .55s cubic-bezier(.22,1,.36,1)}.xp-js #tyo .t.ohi div{transform:translateY(-105%)}.xp-js #tyo .t.nyt div{transform:none}
+.xp-js #tyo .t div{transform:translateY(105%)}.xp-js #tyo .t.vaihtuu div{transition:transform .55s cubic-bezier(.22,1,.36,1)}.xp-js #tyo .t.ohi div{transform:translateY(-105%)}.xp-js #tyo .t.nyt div{transform:none}
 .xp-js #tyo h3{margin:0}
 @media(min-aspect-ratio:1/1){
+  .xp-js #tyo{height:290vh;height:290lvh}
   .xp-js .lava{grid-template:minmax(0,1fr) auto auto minmax(0,1fr)/2fr 3fr;padding:0 0 0 var(--reuna)}
   .xp-js #tyo h2{grid-area:1/1;align-self:end;padding:0 0 10px}
   .xp-js #tyo .t{grid-area:2/1;margin:0 -12vw 0 0}
@@ -170,13 +171,15 @@ addEventListener('resize',function(){aseta(p)});
 
 // Työvaiheet: vieritys pyyhkii seuraavan kuvan esiin, ja nimi vaihtuu puolivälissä. Pehmeä seuraaminen molempiin suuntiin.
 if(!document.documentElement.classList.contains('xp-js'))return;
-var o=document.getElementById('tyo'),lava=o.querySelector('.lava'),kuvat=o.querySelectorAll('img'),nimet=o.querySelectorAll('.t'),nyt=null,ennen=0,kay=false;
-function kohta(){var r=o.getBoundingClientRect();return Math.max(0,Math.min(1,-r.top/(r.height-lava.offsetHeight)))*(kuvat.length-1)}
+var o=document.getElementById('tyo'),lava=o.querySelector('.lava'),kuvat=o.querySelectorAll('img'),nimet=o.querySelectorAll('.t'),nyt=null,ennen=0,kay=false,esilla=-1,vapaa=0;
+// Pystyssä kohtaus on pidempi, ja ensimmäinen nimi saa lisäaikaa: se tulee näkyviin vasta kohtauksen alkaessa.
+function kohta(){var r=o.getBoundingClientRect(),x=Math.max(0,Math.min(1,-r.top/(r.height-lava.offsetHeight)));if(innerWidth<innerHeight)x=Math.max(0,x-.1)/.9;return x*(kuvat.length-1)}
 function piirra(a){
  var k=kohta(),v=0;if(nyt===null)nyt=k;nyt+=(k-nyt)*(1-Math.exp(-Math.min(50,a-ennen)/110));ennen=a;if(Math.abs(k-nyt)<.001)nyt=k;
  for(var i=1;i<kuvat.length;i++){var x=Math.max(0,Math.min(1,(nyt-i+.85)/.7));x=x*x*(3-2*x);kuvat[i].style.setProperty('--w',x);if(x>=.5)v=i}
- for(i=0;i<nimet.length;i++)nimet[i].className='t'+(i===v?' nyt':i<v?' ohi':'');
- kay=nyt!==k;if(kay)requestAnimationFrame(piirra)}
+ if(v!==esilla&&a>=vapaa){ // yksi vaihto kerrallaan: nimet eivät osu päällekkäin, eikä ohitettu vaihe käy ruudulla
+  for(i=0;i<nimet.length;i++)nimet[i].className='t'+(i===v?' nyt':i<v?' ohi':'')+(i===v||i===esilla?' vaihtuu':'');esilla=v;vapaa=a+550}
+ kay=nyt!==k||v!==esilla;if(kay)requestAnimationFrame(piirra)}
 function heraa(){if(!kay){kay=true;ennen=performance.now();requestAnimationFrame(piirra)}}
 addEventListener('scroll',heraa,{passive:true});addEventListener('resize',heraa);piirra(0);
 })();
