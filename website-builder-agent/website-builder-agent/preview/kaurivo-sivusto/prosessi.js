@@ -60,15 +60,17 @@ window.prosessi = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
   }
   // Lähtöpaikat oikealta (tabletin leveyksinä): lento ei kulje tekstien yli
   const LENTO = [[1.3, .12, 22], [0, .14, 0, 1], [0, .03, 0, 1], [1.25, 0, 0]]; // tekstit eivät tule vinossa
+  // [tekstin alku, osan lento alkaa, osa perillä] vierityksessä. Kapealla yksi teksti kerrallaan: ensimmäinen ja viimeinen näkyvät jo kohtauksen tullessa ja lähtiessä, joten keskimmäiset saavat enemmän tilaa
+  const JARJESTYS = [[0, .05, .22], [.22, .25, .42], [.42, .45, .62], [.62, .65, .82]], KAPEA = [[0, 0, .13], [.12, .15, .35], [.42, .45, .64], [.72, .74, .88]];
   let pisin = 0; // paikalleen lentänyt pysyy paikallaan myös ylös vieritettäessä
   function piirraKokoa(p) {
-    pisin = Math.max(pisin, p);
+    pisin = Math.max(pisin, p); const vaiheet = kapea ? KAPEA : JARJESTYS;
     const suora = va(p, .02, .82); tabu.style.transform = `translate3d(${Q.x}px,${Q.y}px,0) rotateX(${mix(16, 2, suora)}deg) rotateY(${mix(-24, -7, suora)}deg)`;
     palat.forEach((e, i) => {
-      const u = va(pisin, .05 + i * .2, .22 + i * .2), [a, b, c, paikalla] = LENTO[i];
+      const u = va(pisin, vaiheet[i][1], vaiheet[i][2]), [a, b, c, paikalla] = LENTO[i];
       e.style.opacity = c1(u * 5); e.style.visibility = u < .005 ? 'hidden' : 'visible'; e.style.transform = `translate3d(${(1 - u) * a * Q.w}px,${(1 - u) * b * Q.w - (paikalla ? 0 : Math.sin(Math.PI * u) * Q.w * .05)}px,${paikalla ? 0 : Math.sin(Math.PI * u) * 120}px) rotate(${(1 - u) * c}deg) scale(${paikalla ? 1 : mix(1.3, 1, u)})`;
     });
-    alusta.style.setProperty('--pohja', va(pisin, .1, .5)); const nyt = Math.min(3, Math.max(0, Math.floor((p - .02) / .2)));
+    alusta.style.setProperty('--pohja', va(pisin, .1, .5)); const nyt = vaiheet.findLastIndex(v => p >= v[0]);
     vuoro(tarpeet, nyt); tarpeet.forEach((e, i) => e.classList.toggle('muu', i !== nyt && pisin < .9)); // kapealla nimet vaihtuvat, leveällä muut himmenevät, kunnes sivu on valmis
   }
 
