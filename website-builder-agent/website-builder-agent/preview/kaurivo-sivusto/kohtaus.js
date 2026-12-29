@@ -8,8 +8,14 @@
   // Laitteen paksuus: päällekkäiset levyt
   $$('.laite[data-paksu]').forEach(l => l.insertAdjacentHTML('afterbegin', [0, 1, 2, 3, 4, 5, 6].map(i => `<b style="transform:translateZ(${-i * 1.7 - .6}px)"></b>`).join('')));
 
-  // Samassa paikassa vuorottelevat tekstit: .nyt näkyy, .tullut on jo näytetty tai ohitettu. site.js animoi vain ensimmäisen kerran.
-  const vuoro = (tekstit, nyt) => { if (tekstit.nyt === nyt) return; tekstit.nyt = nyt; tekstit.forEach((e, i) => { e.classList.toggle('nyt', i === nyt); if (i <= nyt) e.classList.add('tullut'); }); window.tekstit?.(); };
+  // Samassa paikassa vuorottelevat tekstit: .nyt näkyy, .tullut on jo näytetty tai ohitettu. Ensimmäisellä kerralla vanha poistuu (site.js), ja vasta sitten uusi nousee. Takaisin ja uudelleen vaihto on heti valmis.
+  const vuoro = (t, nyt, heti) => {
+    if (t.nyt === nyt && !(heti && t.poistuu)) return; t.nyt = nyt; const eteen = !heti && nyt > t.esilla;
+    const vaihda = poistui => { t.poistuu = null; t.esilla = t.nyt; t.forEach((e, i) => { e.classList.toggle('nyt', i === t.nyt); if (i <= t.nyt) e.classList.add('tullut'); }); window.tekstit?.(false, poistui); };
+    if (t.poistuu) { if (!eteen) { t.poistuu(); vaihda(); } return; } // eteenpäin: poistuminen menee loppuun, ja tilalle nousee viimeisin
+    if (eteen && !t[nyt].matches('.tullut') && getComputedStyle(t[t.esilla]).position === 'absolute') t.poistuu = window.tekstit?.poistu(t[t.esilla], vaihda);
+    if (!t.poistuu) vaihda();
+  };
 
   // Tasanne: kohde pysyy hetken paikallaan ennen seuraavaan siirtymistä
   const tasanne = (x, a, max) => { const k = Math.min(max - 1, Math.floor(x)); return k + va(x - k, a, 1 - a); };

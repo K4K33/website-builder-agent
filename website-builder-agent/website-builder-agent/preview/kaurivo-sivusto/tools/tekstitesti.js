@@ -23,7 +23,7 @@ function mittari() { // ajetaan sivulla: jokainen ruutu ja jokainen nousu taltee
     m.nousut.push(n); if (rivi && !rivi.nextSibling) n.siirto = vertaa(e); return a;
   };
   const ruutu = () => {
-    for (const e of tekstit) { const r = e.getBoundingClientRect(), k = kohtaus(e); if (r.bottom < 60 || r.top > innerHeight - 4 || !r.width || k && !k.matches('.nyt')) continue; // vaihe, jonka vuoro ei ole
+    for (const e of tekstit) { const r = e.getBoundingClientRect(), k = kohtaus(e); if (r.bottom < 60 || r.top > innerHeight - 4 || !r.width || k && !k.matches('.nyt') || m.vaihe === 'alas' && e.getAnimations({ subtree: true }).some(a => a.effect.getTiming().fill === 'forwards')) continue; // vaihe, jonka vuoro ei ole tai joka poistuu eteenpäin vieritettäessä (vuorotesti.js)
       const o = nakyvyys(e); if (o > .99) luettu.add(e); else if (!luettu.has(e) && !siirtyi.has(e)) siirtyi.add(e); /* yksi ruutu: fontin vaihto siirsi tekstin ruudulle */ else if (luettu.has(e) || m.vaihe !== 'alas') m.piilossa.push(`${m.vaihe}: "${e.textContent.trim().slice(0, 24)}" ${o.toFixed(2)}`); }
     for (const s of ['.vaihe', '.selite']) if ([...document.querySelectorAll('.liike ' + s)].filter(nakyvyys).length > 1) m.piilossa.push(`${m.vaihe}: kaksi ${s} yhtä aikaa`);
     requestAnimationFrame(ruutu);
