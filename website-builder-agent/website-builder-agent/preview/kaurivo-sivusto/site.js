@@ -32,14 +32,16 @@
 
   // Tekstit ja hinnat ilmestyvät kerran, kun ne ovat selvästi ruudulla. Aloitettu menee loppuun, ohitettu on valmis, eikä valmis palaa enää näihin joukkoihin.
   if (!d.classList.contains('static')) {
-    // Hinta nousee 2,5 s ruudun keskivaiheilla. Valmis luku pitää leveyden, ja ruudunlukija saa oikean hinnan.
+    // Hinta nousee 2,5 s: puhelimella ruudun keskivaiheilla, leveällä heti kun koko luku näkyy. Yläreunaa lähestyvä luku nousee perille ennen kuin se poistuu. Valmis luku pitää leveyden, ja ruudunlukija saa oikean hinnan.
     const hinnat = new Set($$('.hinta')), asteikko = document.querySelector('.asteikko');
-    const nosta = async h => {
+    const palkki = document.querySelector('.bar'), nosta = async h => {
       hinnat.delete(h); const hinta = h.textContent; await Promise.race([document.fonts.load('700 40px Hinta', hinta), new Promise(r => setTimeout(r, 1200))]).catch(() => {});
       h.innerHTML = `<span class="vain-lukija">${hinta}</span><span aria-hidden="true">${hinta.replace(/\d[\d ]*\d/g, n => `<span>${n.replace(/\d/g, '<b>$&</b>')}</span>`)}</span>`;
-      const luvut = [...h.lastChild.children].map(e => [...e.children]).map(m => [m, +m.map(b => b.textContent).join('')]); let alku, askel = 0;
+      const luvut = [...h.lastChild.children].map(e => [...e.children]).map(m => [m, +m.map(b => b.textContent).join('')]); let ed, yla, k = -.08, askel = 0; // k alkaa miinukselta: ensin 0,2 s esiin
       const ruutu = t => {
-        const k = Math.min(1, Math.max(0, t - (alku ??= t) - 200) / 2500); askel = Math.min(89, askel + 2, Math.round(89 * k * (2 - k))); // ensin 0,2 s esiin; hitaallakin laitteella luku nousee enintään 20 kerrallaan eikä hyppää
+        const r = h.getBoundingClientRect(), H = innerHeight, perilla = .1 + (palkki.offsetHeight + r.height / 2) / H, p = Math.max(perilla, (r.top + r.bottom) / 2 / H); k = Math.min(1, k + (t - (ed ?? t)) / 2500); ed = t; yla ??= Math.min(.38, p);
+        if (p < yla) { k = 1 - (1 - k) * (p - perilla) / (yla - perilla); yla = p; } // ohi vieritettäessä jäljellä oleva nousu etenee paikan mukaan: luku on perillä, kun yläpalkkiin on 10 % ruudusta
+        const x = Math.max(0, k); askel = Math.min(askel + (yla < .38 ? 89 : 2), Math.round(89 * x * (2 - x))); // muuten luku nousee hitaallakin laitteella enintään 20 kerrallaan
         for (const [m, n] of luvut) { const nyt = String(Math.max(0, n - (89 - askel) * 10)).padStart(m.length); m.forEach((b, k) => { b.dataset.n = nyt[k]; }); }
         h.classList.add('esilla'); if (askel < 89) requestAnimationFrame(ruutu); else h.textContent = hinta;
       };
@@ -66,7 +68,7 @@
         if (r.top >= H * (hyppy ? 1 : levossa ? .95 : .8) || k && !k.matches('.nyt,.tullut')) return true;
         uudet.push([e, !hyppy && r.bottom > 0 && (!k || k.matches('.nyt')) && (e.matches('h2,h3,dt,span') ? rivit(e) : 1)]);
       });
-      hinnat.forEach(h => { const r = h.getBoundingClientRect(), k = (r.top + r.bottom) / 2 / H; if (r.bottom < 0) { hinnat.delete(h); h.classList.add('esilla'); } else if (k > .15 && k < .58 || levossa && k > 0 && k < 1) nosta(h); }); // sivun alussa ja lopussa hinta ei aina pääse keskelle: lepo riittää
+      hinnat.forEach(h => { const r = h.getBoundingClientRect(), k = (r.top + r.bottom) / 2 / H; if (r.bottom < 0) { hinnat.delete(h); h.classList.add('esilla'); } else if (k > .15 && (innerWidth > 899 ? r.bottom < H * .92 : k < .58) || levossa && k > 0 && k < 1) nosta(h); }); // sivun alussa ja lopussa hinta ei aina pääse keskelle: lepo riittää
       if (asteikko?.getBoundingClientRect().top < H) asteikko.classList.add('in');
       vapaa = vaihto ? nyt : Math.min(Math.max(vapaa, nyt), nyt + 400);
       for (const [e, r] of uudet) {
