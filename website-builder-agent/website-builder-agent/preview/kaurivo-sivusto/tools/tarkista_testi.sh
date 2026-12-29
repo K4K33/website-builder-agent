@@ -31,4 +31,5 @@ koe "vanhan demon tyyli poikki" "linkki poikki: /website-builder-agent/kaurivo/d
 koe "vanha osoite varattu" "ohjaus /services/ ei toimi" "mkdir services; cp hinnat.html services/index.html"
 sed '$d' "$S/ohjaukset.csv" > "$T/vajaa.csv"
 koe "asetustiedosto jäljessä" "render-harjoitus.yaml: ohjaukset eivät ole samat" true "$T/vajaa.csv"
+koe "vaihdon asetustiedosto jäljessä" "render-vaihto.yaml: ohjaukset eivät ole samat" true "$T/vajaa.csv"
 exit $virhe
