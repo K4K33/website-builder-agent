@@ -83,7 +83,7 @@ Omistajan pyynnöstä sen jälkeen ("Korjaa molemmat"):
 - *Muuta:* sähköpostiosoite näkyy kolme kertaa (Yhteys kerran, tietosuojaseloste kahdesti), ja "FormSubmit-lomakepalvelun" jakautuu yhdysmerkin kohdalta. Kumpaakaan ei muutettu.
 - Porttien kontrasti-, ylivuoto- ja konsolirivit menivät läpi. page_rules keskeytyi omaan aikarajaan; puuttuneet neljä sivua leveydellä 1920 ajettiin erikseen.
 
-**Tila: HOLD.** Riippumaton arvio tehtiin tälle versiolle, ks. alla. `demo_origin_gate` ja `release_safety` vaativat konseptikuvat, riippumattoman arvion ja julkisen osoitteen, eikä niitä ajettu.
+**Tila 24.12.2026: HOLD** (julkaistu 30.12.2026 omistajan päätöksellä, ks. "Julkaisu kaurivo.comiin"). Riippumaton arvio tehtiin tälle versiolle, ks. alla. `demo_origin_gate` ja `release_safety` vaativat konseptikuvat, riippumattoman arvion ja julkisen osoitteen, eikä niitä ajettu.
 
 **Huomio demosta:** Sirun ajanvaraus tarjoaa kuluvalle päivälle myös jo menneitä kellonaikoja.
 
@@ -561,7 +561,7 @@ Omistajan kaksi kohtaa: kylpyhuoneen vaihto alkoi tietokoneella liian myöhään
 - Sauman ennen/jälkeen-kuvassa hyvin nopea veto (alle 0,4 s) ehtii viedä rajan häipyvän nimen kohdalle 1–7 ruudun ajaksi. Hitaammin ja napauttamalla ei.
 
 ## Julkaisun valmistelu Renderissä (30.12.2026, ei julkaistu)
-Omistajan luvalla ("Valmistele julkaisu") nykyinen palvelu `kaurivo-site` otettiin asetustiedoston hallintaan. kaurivo.com näyttää yhä vanhan sivuston. Tiedot ja seuraavat vaiheet: `julkaisusuunnitelma.md`, kohta 6C.
+Omistajan luvalla ("Valmistele julkaisu") nykyinen palvelu `kaurivo-site` otettiin asetustiedoston hallintaan. kaurivo.com näytti tässä vaiheessa yhä vanhan sivuston. Tiedot: `julkaisusuunnitelma.md`, kohta 6C.
 
 **Muuttui:** automaattijulkaisu on pois päältä, ja seitsemän vanhaa osoitetta (kuten `/services`) on kirjattu ohjauksiksi samoihin vanhoihin sivuihin. Uutta julkaisua ei syntynyt.
 
@@ -569,10 +569,28 @@ Omistajan luvalla ("Valmistele julkaisu") nykyinen palvelu `kaurivo-site` otetti
 
 **Vaihto tarkistettu hyväksymättä sitä:** Render muuttaisi vain haaran, rakennuskomennon, kansion, ohjaukset ja Python-version, ei verkkotunnusta. Julkaisun asetustiedosto on nyt `render-julkaisu.yaml`. Rakennus ja 24 virhetestiä menivät läpi.
 
-**Ei testattu:** kirjautuminen hallintaan, lomakkeen lähetys ja itse vaihto. **Puuttuu:** postiosoitteen muuttuja oikealla nimellä (nyt `KAURIVO_OSOIT`, pitää olla `KAURIVO_OSOITE`) ja julkaisulupa.
+**Ei testattu:** kirjautuminen hallintaan ja lomakkeen lähetys.
+
+## Julkaisu kaurivo.comiin (30.12.2026)
+Omistajan luvalla ("Nimi korjattu, julkaise" ja "Käytä nykyistä nimeä") uusi sivusto vaihdettiin kaurivo.comiin klo 16.17 Suomen aikaa. Versio on `bc8f9af2`. Sivut ovat samat kuin omistajan hyväksymässä versiossa `6daa0b68`.
+
+**Omistajan nimetty poikkeus:** asiakasdemojen portteja `demo_origin_gate` ja `release_safety` ei ajettu. Omistajalle kerrottiin ennen lupaa, että ne vaativat riippumattoman arvion vähintään 9,5/10 ja että viimeisin arvio, 6,9, koskee vanhempaa versiota.
+
+**Osoitemuuttuja:** Renderissä nimi on `KAURIVO_OSOIT`, joten rakennuskomento lukee kummankin nimen. Ilman osoitetta rakennus pysähtyy.
+
+**Vaihto:** 29 sekuntia, jonka ajan vanha sivusto näkyi. Seitsemän vanhaa osoitetta ilman loppuviivaa, kuten `/services`, ohjautui 26 sekunnin ajan sivulle, jota ei vielä ollut. Seurannassa oli 12 osoitetta ja 5 052 hakua, ei yhtään yhteysvirhettä.
+
+**Testattu kaurivo.comissa:**
+- `tools/julkaisutesti.py`: 591 osoitetta samaa sisältöä kuin rakennus, 33 ohjausta, tekstitiedostot pakattuina, http ja `www` ohjaavat oikein. Ainoat kolme vikaa ovat vanhan sivuston jäänteitä (`/README.md`, `/qa_offline.py`, `/backend/schema.sql`), jotka poistetaan 31.12.2026.
+- Vanhat 531 osoitetta: 508 ennallaan, 11 ohjausta uusiin sivuihin, 12 muuttui suunnitellusti (etusivu, `/hinnat/`, `robots.txt`, `sitemap.xml` ja neljä haarassa päivitettyä vanhaa tiedostoa).
+- Chromium ja WebKit, 390×660 ja 1440×900: kummassakin 39 kohtaa läpi (sivut, demot, valikko, pääpainike, viisi vanhaa osoitetta, selosteen osoitteen muoto ja lomakkeen vastaanottaja). WebKit luki sivun paikallisen välityksen kautta, koska siinä ei ole täällä https-tukea. Yrityksen nimi ja ala siirtyvät etusivulta lomakkeeseen.
+- Hinnat päätyvät lukuihin 990 € ja 1 900–3 500 €. Sivukartta, canonical-osoitteet ja jakokuva aukeavat, eikä `noindex` ole päällä.
+- Latausrajat HTTP/2:lla (ensilataus / sen jälkeen, kt): etusivu 97,6 / 495,3 (vähennetty liike 99,2), Palvelut 95,4 / 466,8, Työprosessi 99,4 / 224,8, Hinnat 90,6 / 66,5.
+
+**Ei testattu:** oikea iPhone, lomakkeen lähetys kaurivo.comista (FormSubmit voi pyytää vahvistuksen uudelleen) ja kirjautuminen hallintaan.
 
 ## Avoinna
 - **Yhteydenottolomake toimii.** Testiviesti lähetettiin sivun lomakkeella 25.12.2026, omistaja aktivoi FormSubmitin, ja viesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). Uutta testiä ei tehty. Aktivoinnin jälkeistä lähetystä ja sivun kiitosviestiä oikealla vastauksella ei ole nähty. Testi toistetaan omistajan luvalla julkaisun jälkeen.
 - Seloste 26.12.2026: säilytysajat ja käsittelyperusteet lisätty demotoiveille, asiakaspalautteelle ja palautekutsuille omistajan päätöksen mukaan. Poisto tehdään käsin; automaattista poistoa ei ole eikä luvata.
 - Oikealla puhelimella sivustoa on kokeillut vain omistaja, viimeksi harjoitussivustoa 29.12.2026. Omat testit on ajettu Playwrightin Chromiumilla, WebKitillä ja Firefoxilla.
-- Tietosuojaseloste: osoite puuttuu. Lause selaimen muistista korjattiin vastaamaan uutta sivustoa (omistaja hyväksyi 23.12.2026).
+- Tietosuojaseloste: osoite näkyy kaurivo.comissa 30.12.2026 alkaen. Se tulee Renderin asetuksista, ei reposta. Lause selaimen muistista korjattiin vastaamaan uutta sivustoa (omistaja hyväksyi 23.12.2026).
