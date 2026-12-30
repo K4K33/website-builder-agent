@@ -1,6 +1,6 @@
 # Vaihto uuteen sivustoon: muuttaa olemassa olevan palvelun asetukset kerralla. Ota palvelu ensin Blueprintin hallintaan tiedostolla
 # render-paluu.yaml ("adopt", synkronointi pois) ja vaihda vasta sitten tiedostoksi tämä (julkaisusuunnitelma.md, kohta 6C).
-# Harjoiteltu 29.12.2026 sivustolla kaurivo-vaihto-harjoitus. Sen Blueprint lukee yhä tätä tiedostoa: älä synkronoi sitä.
+# Harjoiteltu 29.12.2026 nimellä render-vaihto.yaml. Nimi vaihdettiin, jotta harjoituksen Blueprint ei voi koskea tähän palveluun.
 # KAURIVO_OSOITE lisätään palveluun etukäteen käsin (Save only), ei koskaan tähän: repo on julkinen.
 services:
   - type: web
