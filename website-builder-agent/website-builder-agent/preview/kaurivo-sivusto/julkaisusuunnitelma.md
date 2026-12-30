@@ -177,6 +177,6 @@ Render säilyttää Hobby-tasolla vain viisi edellistä rakennusta, joten Rollba
 7. **Avoin:** `/feedback/`-lomake ei toimi kaurivo.comissa, ei myöskään nyt: palvelinfunktio `kaurivo-feedback-submit` hyväksyy pyynnöt vain osoitteesta `https://k4k33.github.io` (todettu 25.12.2026, vastaus 403). Kutsulinkit vievät Pages-osoitteeseen, jossa lomake toimii ja linkittää vanhaan selosteeseen.
 8. **Avoin:** sähköposteissa käytettävä demotoivelinkki vie Pages-kopioon, joka lähettää yhä Gmailiin. Kaurivo.comin kopio lähettää osoitteeseen hello@kaurivo.com mutta vie lähetyksen jälkeen Pagesin kiitossivulle (`_next`).
 9. **Avoin:** julkaisulupa. Myös kahden harjoitussivuston sulkeminen tarvitsee luvan.
-10. Päätetty 29.12.2026: omistaja hyväksyi koko uuden version ("Uusi versio kelpaa"). Hyväksyntä ei ole julkaisulupa.
+10. Päätetty 29.12.2026: omistaja hyväksyi koko uuden version ("Uusi versio kelpaa"). Sen jälkeen muuttuneet animaatioiden ajoitukset hän hyväksyi 30.12.2026 ("Ajoitukset kelpaavat"). Hyväksyntä ei ole julkaisulupa.
 
 Lähteet: Renderin dokumentaatio (redirects-rewrites, rollbacks, static-sites, python-version), luettu 23.12. ja 25.12.2026, sekä blueprint-spec, infrastructure-as-code ja configure-environment-variables, luettu 29.12.2026.

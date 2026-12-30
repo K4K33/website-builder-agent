@@ -518,7 +518,7 @@ Omistajan luvalla ("Tee harjoitus Renderiin") luotiin yksi erillinen sivusto: ht
 Ei testattu: verkkotunnus, hallintaan otto ilman vaihtoa ja Rollback-painike.
 
 ## Animaatioiden ajoitus joka sivulla (29.12.2026, ei julkaistu)
-Omistajan kaksi kohtaa: kylpyhuoneen vaihto alkoi tietokoneella liian myöhään, ja kaikki animaatiot piti tarkistaa joka sivulta erikseen tietokoneella ja puhelimella. Vain ajoitukset muuttuivat. Ulkoasu on sama, ja näkyvät tekstit verrattiin koneellisesti edelliseen versioon: kaikki sivut samat.
+Omistajan kaksi kohtaa: kylpyhuoneen vaihto alkoi tietokoneella liian myöhään, ja kaikki animaatiot piti tarkistaa joka sivulta erikseen tietokoneella ja puhelimella. Vain ajoitukset muuttuivat. Ulkoasu on sama, ja näkyvät tekstit verrattiin koneellisesti edelliseen versioon: kaikki sivut samat. **Omistaja hyväksyi ajoitukset** ("Ajoitukset kelpaavat", 30.12.2026, versio 6daa0b68). Hyväksyntä ei ole julkaisulupa.
 
 | Animaatio | Tietokone | Puhelin | Mitä korjattiin | Mitä ei voitu testata |
 |---|---|---|---|---|
