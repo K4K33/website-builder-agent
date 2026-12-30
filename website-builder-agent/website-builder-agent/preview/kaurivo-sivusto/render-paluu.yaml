@@ -4,7 +4,8 @@
 services:
   - type: web
     runtime: static
-    name: kaurivo-vaihto-harjoitus # HARJOITUS: kaurivo-site ja uusi rivi "domains: [kaurivo.com]"
+    name: kaurivo-site
+    domains: [kaurivo.com] # www-osoitteen ohjauksen Render lisää itse
     branch: main
     autoDeployTrigger: "off"
     buildCommand: echo Kaurivo
