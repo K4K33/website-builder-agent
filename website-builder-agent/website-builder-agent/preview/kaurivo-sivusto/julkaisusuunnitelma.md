@@ -147,7 +147,7 @@ Vanhan sivuston viimeinen julkaisu on `dep-dc2tpnmi0phs73bs8nm0`.
 
 Haaraa ei tarvitse yhdistää `main`iin. Jos se yhdistetään, GitHub Pages julkaisee samalla `docs/kaurivo/`-kansion alv-korjaukset (13 tiedostoa), ja siihen tarvitaan oma lupasi.
 
-**Lomakkeen vahvistus on tehty.** Omistaja aktivoi FormSubmitin, ja testiviesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). FormSubmit voi pyytää vahvistuksen uudelleen kaurivo.comissa, joten yksi testi pitää tehdä omistajan luvalla. **Testi on tekemättä.** Demotoivelomaketta uudella vastaanottajalla ei ole testattu.
+**Lomakkeen vahvistus on tehty.** Omistaja aktivoi FormSubmitin, ja testiviesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). FormSubmit voi pyytää vahvistuksen uudelleen kaurivo.comissa, joten yksi testi piti tehdä omistajan luvalla. **Testi 30.12.2026 klo 16.28: FormSubmit ei vastannut** (`raportti.md`). Demotoivelomaketta uudella vastaanottajalla ei ole testattu.
 
 ## 7. Tarkistuslista vaihdon jälkeen
 Rakenna sama versio paikallisesti ja aja `python3 tools/julkaisutesti.py https://kaurivo.com` heti vaihdon jälkeen ja uudelleen, kun jäänteet on poistettu (6C). Se tarkistaa sivut, ohjaukset, säilyvät osoitteet, 404:t ja pakkauksen sekä sen, ettei `noindex` ole päällä. Käsin jäävät osoite selosteessa, kirjautuminen, jakokuva ja lomake.

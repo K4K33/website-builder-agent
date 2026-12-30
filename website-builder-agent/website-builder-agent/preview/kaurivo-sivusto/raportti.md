@@ -587,10 +587,14 @@ Omistajan luvalla ("Nimi korjattu, julkaise" ja "Käytä nykyistä nimeä") uusi
 - Hinnat päätyvät lukuihin 990 € ja 1 900–3 500 €. Sivukartta, canonical-osoitteet ja jakokuva aukeavat, eikä `noindex` ole päällä.
 - Latausrajat HTTP/2:lla (ensilataus / sen jälkeen, kt): etusivu 97,6 / 495,3 (vähennetty liike 99,2), Palvelut 95,4 / 466,8, Työprosessi 99,4 / 224,8, Hinnat 90,6 / 66,5.
 
-**Ei testattu:** oikea iPhone, lomakkeen lähetys kaurivo.comista (FormSubmit voi pyytää vahvistuksen uudelleen) ja kirjautuminen hallintaan.
+**Lomakkeen testi klo 16.28: ei vahvistusta.** Omistajan luvalla ("Lähetä testiviesti") lähetettiin yksi testiviesti kaurivo.comin lomakkeella. FormSubmit ei vastannut 20 sekunnissa, joten sivu kertoi, ettei vahvistusta saatu, säilytti tekstit ja tarjosi sähköpostilinkkiä. Ei tiedetä, tuliko viesti perille.
+- Syy on FormSubmitissa. Tarkistuspyyntö virheelliseen osoitteeseen (viestiä ei lähde) jäi klo 16.31–16.35 neljä kertaa vaille vastausta 25–45 sekunnin odotuksen jälkeen. 25.12. sama tarkistus kesti 0,5 sekuntia, ja muut palvelut vastasivat nyt 0,2–0,4 sekunnissa. FormSubmit jumittui samalla tavalla 24.12.
+- Varareitti toimii julkaistulla sivulla (390×844 ja 1440×900, lähetys katkaistu): sähköpostilinkissä on kaikki kentät, tekstit säilyvät ja painiketta voi painaa uudelleen.
+
+**Ei testattu:** oikea iPhone ja kirjautuminen hallintaan.
 
 ## Avoinna
-- **Yhteydenottolomake toimii.** Testiviesti lähetettiin sivun lomakkeella 25.12.2026, omistaja aktivoi FormSubmitin, ja viesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). Uutta testiä ei tehty. Aktivoinnin jälkeistä lähetystä ja sivun kiitosviestiä oikealla vastauksella ei ole nähty. Testi toistetaan omistajan luvalla julkaisun jälkeen.
+- **Yhteydenottolomake on FormSubmitin varassa, ja se on jumittunut kahdesti (24.12. ja 30.12.2026).** Testiviesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus), mutta julkaisun jälkeinen testi ei saanut vastausta. Sivun kiitosviestiä oikealla vastauksella ei ole nähty. Suositus: pyyntö tallennetaan ensin omaan Supabaseen, mallina Kotifixi-demon `kaurivo-kotifixi-demo-contact`. Odottaa omistajan päätöstä.
 - Seloste 26.12.2026: säilytysajat ja käsittelyperusteet lisätty demotoiveille, asiakaspalautteelle ja palautekutsuille omistajan päätöksen mukaan. Poisto tehdään käsin; automaattista poistoa ei ole eikä luvata.
 - Oikealla puhelimella sivustoa on kokeillut vain omistaja, viimeksi harjoitussivustoa 29.12.2026. Omat testit on ajettu Playwrightin Chromiumilla, WebKitillä ja Firefoxilla.
 - Tietosuojaseloste: osoite näkyy kaurivo.comissa 30.12.2026 alkaen. Se tulee Renderin asetuksista, ei reposta. Lause selaimen muistista korjattiin vastaamaan uutta sivustoa (omistaja hyväksyi 23.12.2026).
