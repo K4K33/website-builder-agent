@@ -41,22 +41,21 @@
     <p class="lead">Kolme tärkeintä palveluasi riittää alkuun.</p>
     <p class="mail">Tai suoraan sähköpostilla: <a href="mailto:hello@kaurivo.com">hello@kaurivo.com</a></p>
   </div>
-  <form class="ask" action="https://formsubmit.co/hello@kaurivo.com" method="post" aria-labelledby="h-alku">
-    <input type="hidden" name="_subject" value="Demopyyntö Kaurivon sivuilta"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_url" value="https://kaurivo.com/yhteys.html">
+  <form class="ask" action="https://xhsfbcwpwbgdbatrcyuk.supabase.co/functions/v1/kaurivo-demo-request" method="post" aria-labelledby="h-alku">
     <div hidden><label>Jätä tyhjäksi <input name="_honey" tabindex="-1" autocomplete="off"></label></div>
     <div class="f2">
-      <div class="f"><label for="nimi">Nimi</label><input id="nimi" name="nimi" autocomplete="name" required></div>
-      <div class="f"><label for="sposti">Sähköposti</label><input id="sposti" name="email" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="nimi">Nimi</label><input id="nimi" name="nimi" maxlength="100" autocomplete="name" required></div>
+      <div class="f"><label for="sposti">Sähköposti</label><input id="sposti" name="email" type="email" maxlength="254" autocomplete="email" required></div>
     </div>
     <div class="f2">
-      <div class="f"><label for="yritys">Yritys</label><input id="yritys" name="yritys" autocomplete="organization" required></div>
-      <div class="f" hidden><label for="ala">Ala</label><input id="ala" name="ala" disabled></div>
-      <div class="f"><label for="sivu">Nykyinen verkkosivu, jos on</label><input id="sivu" name="nykyinen_sivu" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="yritys.fi"></div>
+      <div class="f"><label for="yritys">Yritys</label><input id="yritys" name="yritys" maxlength="150" autocomplete="organization" required></div>
+      <div class="f" hidden><label for="ala">Ala</label><input id="ala" name="ala" maxlength="100" disabled></div>
+      <div class="f"><label for="sivu">Nykyinen verkkosivu, jos on</label><input id="sivu" name="nykyinen_sivu" type="text" maxlength="300" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="yritys.fi"></div>
     </div>
-    <div class="f"><label for="palvelut">Kolme tärkeintä palveluasi</label><textarea id="palvelut" name="palvelut" required></textarea></div>
+    <div class="f"><label for="palvelut">Kolme tärkeintä palveluasi</label><textarea id="palvelut" name="palvelut" maxlength="5000" required></textarea></div>
     <label class="chk"><input type="checkbox" id="lupa" required> <span>Ymmärrän, että tietoja käytetään vain pyyntööni vastaamiseen. <a href="tietosuoja.html">Tietosuojaseloste</a></span></label>
     <button class="btn" type="submit" aria-describedby="lahetys-ohje">Lähetä pyyntö</button>
-    <p id="lahetys-ohje">Pyyntö lähtee meille FormSubmit-lomakepalvelun kautta.</p>
+    <p id="lahetys-ohje">Pyyntö tallentuu omaan tietokantaamme.</p>
     <p class="tila" id="tila" role="status" tabindex="-1" hidden></p>
   </form>
 </section>
@@ -70,16 +69,16 @@
 </section>
 <section class="sec faq-sec" id="ukk" data-section="S11" data-need="Lomakkeen vieressä kävijä kysyy, mitä kirjoittaa ja miten tietoja käsitellään, ennen kuin lähettää." aria-labelledby="h-ukk">
   <h2 class="t2h" id="h-ukk">Usein kysyttyä.</h2>
-  <div class="faq"><details><summary>Mitä lomakkeeseen kannattaa kirjoittaa?</summary><p>Lyhyt kuvaus yrityksestäsi, nykyisestä sivustasi ja tavoitteistasi riittää.</p></details><details><summary>Miten lähetettyjä tietoja käsitellään?</summary><p>Vain pyyntöösi vastaamiseen. Lomakkeen viesti tulee meille FormSubmit-palvelun kautta. Voit myös kirjoittaa suoraan sähköpostilla.</p></details><details><summary>Voinko kysyä ensin hinnasta?</summary><p>Voit. Kerro, millaista sivua mietit, niin vastaamme jo ennen demoa.</p></details></div>
+  <div class="faq"><details><summary>Mitä lomakkeeseen kannattaa kirjoittaa?</summary><p>Lyhyt kuvaus yrityksestäsi, nykyisestä sivustasi ja tavoitteistasi riittää.</p></details><details><summary>Miten lähetettyjä tietoja käsitellään?</summary><p>Vain pyyntöösi vastaamiseen. Lomake tallentaa pyyntösi omaan tietokantaamme ja lähettää sen meille sähköpostina. Voit myös kirjoittaa suoraan sähköpostilla.</p></details><details><summary>Voinko kysyä ensin hinnasta?</summary><p>Voit. Kerro, millaista sivua mietit, niin vastaamme jo ennen demoa.</p></details></div>
 </section>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Mitä lomakkeeseen kannattaa kirjoittaa?", "acceptedAnswer": {"@type": "Answer", "text": "Lyhyt kuvaus yrityksestäsi, nykyisestä sivustasi ja tavoitteistasi riittää."}}, {"@type": "Question", "name": "Miten lähetettyjä tietoja käsitellään?", "acceptedAnswer": {"@type": "Answer", "text": "Vain pyyntöösi vastaamiseen. Lomakkeen viesti tulee meille FormSubmit-palvelun kautta. Voit myös kirjoittaa suoraan sähköpostilla."}}, {"@type": "Question", "name": "Voinko kysyä ensin hinnasta?", "acceptedAnswer": {"@type": "Answer", "text": "Voit. Kerro, millaista sivua mietit, niin vastaamme jo ennen demoa."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Mitä lomakkeeseen kannattaa kirjoittaa?", "acceptedAnswer": {"@type": "Answer", "text": "Lyhyt kuvaus yrityksestäsi, nykyisestä sivustasi ja tavoitteistasi riittää."}}, {"@type": "Question", "name": "Miten lähetettyjä tietoja käsitellään?", "acceptedAnswer": {"@type": "Answer", "text": "Vain pyyntöösi vastaamiseen. Lomake tallentaa pyyntösi omaan tietokantaamme ja lähettää sen meille sähköpostina. Voit myös kirjoittaa suoraan sähköpostilla."}}, {"@type": "Question", "name": "Voinko kysyä ensin hinnasta?", "acceptedAnswer": {"@type": "Answer", "text": "Voit. Kerro, millaista sivua mietit, niin vastaamme jo ennen demoa."}}]}</script>
 </main>
 <footer class="foot">
   <nav aria-label="Alatunniste" id="alavalikko"><a href="index.html">Etusivu</a><a href="palvelut.html">Palvelut</a><a href="prosessi.html">Työprosessi</a><a href="hinnat.html">Hinnat</a><a href="yhteys.html">Yhteys</a><a href="tietosuoja.html">Tietosuoja</a></nav>
   <p>Kaurivo on suomalainen itsenäinen verkkosivustudio.</p>
 </footer>
 <script src="site.js" defer onerror="document.documentElement.classList.remove('js','liike')"></script>
-<script>(function () { // Demopyyntö: lähetys FormSubmitilla ilman sivunvaihtoa. "Lähti" sanotaan vain, kun palvelu vahvistaa sen. Ilman JavaScriptiä lomake lähtee tavallisena lähetyksenä.
+<script>(function () { // Demopyyntö: lähetys omaan vastaanottoon (vastaanotto/index.ts) ilman sivunvaihtoa. "Lähti" sanotaan vain, kun vastaanotto vahvistaa sen. Ilman JavaScriptiä lomake lähtee tavallisena lähetyksenä.
   const f = document.querySelector('form.ask'), nappi = f.querySelector('.btn'), tila = document.getElementById('tila'), nimi = nappi.textContent;
   try { // etusivun lopussa kirjoitettu nimi ja valittu ala (loppu.js): kävijä näkee ne ja voi muuttaa
     const { nimi, ala } = JSON.parse(sessionStorage.demo), a = f.elements.ala; f.elements.yritys.value ||= nimi || '';
@@ -90,8 +89,8 @@
     const v = Object.fromEntries(new FormData(f)), kerro = h => { tila.innerHTML = h; tila.hidden = false; tila.focus(); tila.scrollIntoView({ block: 'nearest' }); }; // Firefoxin focus ei vieritä, jos viesti näkyy osittain
     nappi.disabled = true; nappi.textContent = 'Lähetetään…'; tila.hidden = true;
     try {
-      const r = await fetch(f.action.replace('.co/', '.co/ajax/'), { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(v), signal: AbortSignal.timeout(20000) });
-      if (!r.ok || String((await r.json()).success) !== 'true') throw 0;
+      const r = await fetch(f.action, { method: 'POST', body: new URLSearchParams(v), signal: AbortSignal.timeout(20000) });
+      if (!r.ok) throw 0;
       for (const x of [...f.children]) if (x !== tila) x.remove(); try { sessionStorage.removeItem('demo'); } catch { /* muisti estetty */ }
       kerro('Kiitos, pyyntösi lähti. Vastaan sinulle sähköpostilla.');
     } catch {

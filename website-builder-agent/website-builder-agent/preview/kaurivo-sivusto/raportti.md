@@ -593,8 +593,20 @@ Omistajan luvalla ("Nimi korjattu, julkaise" ja "Käytä nykyistä nimeä") uusi
 
 **Ei testattu:** oikea iPhone ja kirjautuminen hallintaan.
 
+## Oma vastaanotto lomakkeelle (30.12.2026)
+Omistajan lupa: "Rakenna vastaanotto". Haarassa, **ei julkaistu**.
+- **Havainto:** formsubmit.co on poistunut nimipalvelusta koko maailmassa. Verkkotunnusrekisterin mukaan sen tila on "client hold" 30.12.2026 alkaen, eli välittäjä on sulkenut osoitteen. Paluusta ei ole tietoa.
+- **Uusi reitti:** lomake → Supabase-funktio `kaurivo-demo-request` (`vastaanotto/index.ts`) → taulu `kaurivo_demo_requests` (`vastaanotto/taulu.sql`, Tukholma) → sähköposti Zohon kautta. "Kiitos" näkyy vasta, kun Zoho on ottanut viestin vastaan. Muuten pyyntö jää talteen, kävijä saa sähköpostiohjeen, ja jäänyt pyyntö lähtee seuraavan onnistuneen mukana.
+- **Suojaus:** vain kaurivo.comin lomake kelpaa, taulu on suljettu selaimilta, piilokenttä roboteille, 3 pyyntöä samasta osoitteesta ja 30 yhteensä tunnissa. IP-osoitetta ei tallenneta.
+- **Tekstit:** lomakkeen ohje, yksi UKK-vastaus ja kaksi tietosuojaselosteen kohtaa. Kentillä on nyt enimmäispituudet.
+- **Testattu:** funktion oma testi 8 / 8 (`node tools/vastaanotto.test.mjs`), ja 13 tahallista rikkomista kaatavat sen. Oikea funktio: 7 virhetilannetta, ja yksi testirivi tallentui oikein. Chromium 390 ja 1440 px: hylkäys, kiitos (jäljitelty vastaus), esitäyttö ja ilman JavaScriptiä. Zohon palvelin vastaa funktiolle. Portit: samat tulokset kuin ennen. Koonti ja sen 24 virhetestiä.
+- **Ei testattu:** oikea sähköpostin lähetys (salasana puuttuu), WebKit (ei enää koneella), kiitos oikealla vastauksella, latausrajat (vain lomakkeen teksti ja koodi lyhenivät).
+- **Siivottavaa:** taulussa on yksi testirivi ("TESTI Äö") ja käyttämätön sarake `attempted_at`. Supabase pyysi poistoihin vahvistuksen, jota ei tullut. Testirivi lähtisi muuten sähköpostina ensimmäisen oikean pyynnön mukana.
+
 ## Avoinna
-- **Yhteydenottolomake on FormSubmitin varassa, ja se on jumittunut kahdesti (24.12. ja 30.12.2026).** Testiviesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus), mutta julkaisun jälkeinen testi ei saanut vastausta. Sivun kiitosviestiä oikealla vastauksella ei ole nähty. Suositus: pyyntö tallennetaan ensin omaan Supabaseen, mallina Kotifixi-demon `kaurivo-kotifixi-demo-contact`. Odottaa omistajan päätöstä.
+- **Kaurivo.comin lomake ei lähetä mitään, ennen kuin uusi versio julkaistaan** (FormSubmitin osoite on suljettu, ks. edellä). Kävijä saa ohjeen kirjoittaa sähköpostia. Uusi vastaanotto on valmis haarassa; julkaisu odottaa omistajan lupaa.
+- **Sähköposti-ilmoitus odottaa omistajaa:** Zohon sovellussalasana tallennetaan Supabaseen nimellä `SMTP_SALASANA`. Ilman sitä pyynnöt tallentuvat, mutta kävijä saa ohjeen kirjoittaa itse.
+- **Demotoivelomake (`/demo-review/`) käyttää yhä FormSubmitia eikä toimi.** Sama koskee GitHub Pages -kopiota. Korjaus vaatii oman luvan.
 - Seloste 26.12.2026: säilytysajat ja käsittelyperusteet lisätty demotoiveille, asiakaspalautteelle ja palautekutsuille omistajan päätöksen mukaan. Poisto tehdään käsin; automaattista poistoa ei ole eikä luvata.
 - Oikealla puhelimella sivustoa on kokeillut vain omistaja, viimeksi harjoitussivustoa 29.12.2026. Omat testit on ajettu Playwrightin Chromiumilla, WebKitillä ja Firefoxilla.
 - Tietosuojaseloste: osoite näkyy kaurivo.comissa 30.12.2026 alkaen. Se tulee Renderin asetuksista, ei reposta. Lause selaimen muistista korjattiin vastaamaan uutta sivustoa (omistaja hyväksyi 23.12.2026).

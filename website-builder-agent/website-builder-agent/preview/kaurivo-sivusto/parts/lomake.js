@@ -1,4 +1,4 @@
-(function () { // Demopyyntö: lähetys FormSubmitilla ilman sivunvaihtoa. "Lähti" sanotaan vain, kun palvelu vahvistaa sen. Ilman JavaScriptiä lomake lähtee tavallisena lähetyksenä.
+(function () { // Demopyyntö: lähetys omaan vastaanottoon (vastaanotto/index.ts) ilman sivunvaihtoa. "Lähti" sanotaan vain, kun vastaanotto vahvistaa sen. Ilman JavaScriptiä lomake lähtee tavallisena lähetyksenä.
   const f = document.querySelector('form.ask'), nappi = f.querySelector('.btn'), tila = document.getElementById('tila'), nimi = nappi.textContent;
   try { // etusivun lopussa kirjoitettu nimi ja valittu ala (loppu.js): kävijä näkee ne ja voi muuttaa
     const { nimi, ala } = JSON.parse(sessionStorage.demo), a = f.elements.ala; f.elements.yritys.value ||= nimi || '';
@@ -9,8 +9,8 @@
     const v = Object.fromEntries(new FormData(f)), kerro = h => { tila.innerHTML = h; tila.hidden = false; tila.focus(); tila.scrollIntoView({ block: 'nearest' }); }; // Firefoxin focus ei vieritä, jos viesti näkyy osittain
     nappi.disabled = true; nappi.textContent = 'Lähetetään…'; tila.hidden = true;
     try {
-      const r = await fetch(f.action.replace('.co/', '.co/ajax/'), { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(v), signal: AbortSignal.timeout(20000) });
-      if (!r.ok || String((await r.json()).success) !== 'true') throw 0;
+      const r = await fetch(f.action, { method: 'POST', body: new URLSearchParams(v), signal: AbortSignal.timeout(20000) });
+      if (!r.ok) throw 0;
       for (const x of [...f.children]) if (x !== tila) x.remove(); try { sessionStorage.removeItem('demo'); } catch { /* muisti estetty */ }
       kerro('Kiitos, pyyntösi lähti. Vastaan sinulle sähköpostilla.');
     } catch {

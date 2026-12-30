@@ -147,7 +147,7 @@ Vanhan sivuston viimeinen julkaisu on `dep-dc2tpnmi0phs73bs8nm0`.
 
 Haaraa ei tarvitse yhdistää `main`iin. Jos se yhdistetään, GitHub Pages julkaisee samalla `docs/kaurivo/`-kansion alv-korjaukset (13 tiedostoa), ja siihen tarvitaan oma lupasi.
 
-**Lomakkeen vahvistus on tehty.** Omistaja aktivoi FormSubmitin, ja testiviesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). FormSubmit voi pyytää vahvistuksen uudelleen kaurivo.comissa, joten yksi testi piti tehdä omistajan luvalla. **Testi 30.12.2026 klo 16.28: FormSubmit ei vastannut** (`raportti.md`). Demotoivelomaketta uudella vastaanottajalla ei ole testattu.
+**Lomakkeen vahvistus on tehty.** Omistaja aktivoi FormSubmitin, ja testiviesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). FormSubmit voi pyytää vahvistuksen uudelleen kaurivo.comissa, joten yksi testi piti tehdä omistajan luvalla. **Testi 30.12.2026 klo 16.28: FormSubmit ei vastannut, ja samana päivänä sen osoite suljettiin** (`raportti.md`). Haarassa lomake käyttää omaa vastaanottoa: ennen julkaisua omistaja hyväksyy uudet tekstit ja tallentaa salasanan `SMTP_SALASANA` Supabaseen, ja sen jälkeen lähetetään omistajan luvalla yksi testiviesti. Käsin tehtävä poisto 12 kuukauden jälkeen koskee myös taulua `kaurivo_demo_requests`. Demotoivelomaketta uudella vastaanottajalla ei ole testattu.
 
 ## 7. Tarkistuslista vaihdon jälkeen
 Rakenna sama versio paikallisesti ja aja `python3 tools/julkaisutesti.py https://kaurivo.com` heti vaihdon jälkeen ja uudelleen, kun jäänteet on poistettu (6C). Se tarkistaa sivut, ohjaukset, säilyvät osoitteet, 404:t ja pakkauksen sekä sen, ettei `noindex` ole päällä. Käsin jäävät osoite selosteessa, kirjautuminen, jakokuva ja lomake.
@@ -168,7 +168,7 @@ Rakenna sama versio paikallisesti ja aja `python3 tools/julkaisutesti.py https:/
 Render säilyttää Hobby-tasolla vain viisi edellistä rakennusta, joten Rollback-kohde voi kadota. Asetustiedosto rakentaa vanhan sivuston aina uudelleen kansiosta `docs/kaurivo/`, joka pysyy koskemattomana.
 
 ## 9. Päätökset ja avoimet asiat
-1. Päätetty 23.12.2026: lomake lähettää FormSubmitilla, englanninkielinen versio jää pois.
+1. Päätetty 23.12.2026: englanninkielinen versio jää pois. Lomakkeen lähetys vaihtui 30.12.2026 FormSubmitista omaan vastaanottoon (haarassa, ei julkaistu).
 2. Jakokuva: hyväksytty 24.12.2026.
 3. 404-sivun teksti: hyväksytty 24.12.2026.
 4. Tehty 30.12.2026: omistaja lisäsi postiosoitteen Renderiin, ja se näkyy julkaistussa selosteessa.
