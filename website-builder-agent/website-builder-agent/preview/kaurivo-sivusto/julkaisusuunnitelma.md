@@ -1,6 +1,6 @@
 # Julkaisusuunnitelma: uusi sivusto osoitteeseen kaurivo.com
 
-Laadittu 23.12.2026, päivitetty 25.12.2026 uuteen ilmeeseen ja 29.12.2026 julkaisuharjoituksen jälkeen. Rakennuskomento `julkaise.sh` ja ohjaustaulukko `ohjaukset.csv` ovat valmiit ja testattu paikallisesti. **kaurivo.com on ennallaan:** sen Render-palveluun, `docs/kaurivo/`-kansioon tai verkkotunnukseen ei ole koskettu. Julkaisu, vaihto ja paluu harjoiteltiin 29.12.2026 kahdella erillisellä Render-sivustolla (kohta 6).
+Laadittu 23.12.2026, päivitetty 25.12.2026 uuteen ilmeeseen sekä 29.12.2026 julkaisuharjoituksen ja 30.12.2026 hallintaan oton jälkeen. Rakennuskomento `julkaise.sh` ja ohjaustaulukko `ohjaukset.csv` ovat valmiit ja testattu paikallisesti. **kaurivo.com näyttää yhä vanhan sivuston.** Sen palvelu on 30.12.2026 alkaen asetustiedoston hallinnassa (kohta 6C). `docs/kaurivo/`-kansioon tai verkkotunnukseen ei ole koskettu. Julkaisu, vaihto ja paluu harjoiteltiin 29.12.2026 kahdella erillisellä Render-sivustolla (kohta 6).
 
 ## 1. Lähtötilanne (tarkistettu 23.12.2026)
 
@@ -8,7 +8,7 @@ Laadittu 23.12.2026, päivitetty 25.12.2026 uuteen ilmeeseen ja 29.12.2026 julka
 |---|---|
 | Palvelu | Render, staattinen sivusto `kaurivo-site` (`srv-dc28vtks728c73bs7050`) |
 | Lähde | haara `main`, julkaistava kansio `website-builder-agent/website-builder-agent/docs/kaurivo`, rakennuskomento `echo Kaurivo` |
-| Automaattijulkaisu | asetuksissa päällä. Viimeisin julkaisu on kuitenkin 24.11.2026 (rajapinnan kautta), vaikka `main` on sen jälkeen muuttunut. Älä luota kumpaankaan suuntaan: kytke pois ennen yhdistämistä. |
+| Automaattijulkaisu | **30.12.2026 alkaen pois päältä.** Sitä ennen asetuksissa päällä. Viimeisin julkaisu on kuitenkin 24.11.2026 (rajapinnan kautta), vaikka `main` on sen jälkeen muuttunut. Älä luota kumpaankaan suuntaan: kytke pois ennen yhdistämistä. |
 | Ympäristömuuttujat | ei yhtään |
 | Toinen kopio | GitHub Pages julkaisee saman `docs/`-kansion osoitteessa `k4k33.github.io/website-builder-agent/kaurivo/` **jokaisesta `main`-haaran muutoksesta** (`.github/workflows/static.yml`) |
 
@@ -129,21 +129,23 @@ Toinen erillinen sivusto `kaurivo-vaihto-harjoitus` (`srv-dcppt9ks728c73cvju7g`)
 - **Render jättää edellisen version tiedostot näkyviin**, Renderin mukaan siksi, ettei vanhaa sivua katsova kävijä saa 404:ää. Vaihdon jälkeen suorat tiedosto-osoitteet, kuten `/hinnat/index.html` (vanhat hinnat) ja `/backend/schema.sql`, aukesivat yhä. "Clear build cache & deploy" poisti ne kaikki.
 - **Render ei poista ohjauksia Blueprintillä**, vain lisää ja muuttaa. Ohjaus voittaa kansion, kun osoite on ilman loppuviivaa: ensimmäisen paluun jälkeen `/services` vei yhä uuteen sivuun. Siksi `render-paluu.yaml` kääntää seitsemän ohjausta takaisin vanhoihin sivuihin, ja `tarkista.py` valvoo, että se pysyy ohjaustaulukon tasalla.
 - `KAURIVO_OSOITE` säilyi joka vaiheessa. Vaihdon ja jäänteiden poiston jälkeen tarkistuslista meni kokonaan läpi. Paluun jälkeen kaikki 531 vanhaa osoitetta olivat ennallaan, ja 29 osoitetta vastasi samoin kuin kaurivo.com.
-- Ei testattu: verkkotunnus (se voi olla vain yhdessä palvelussa), hallintaan otto ilman vaihtoa ja Rollback-painike (Clauden työkaluissa ei ole sitä).
+- Ei testattu: vaihto oikealla verkkotunnuksella (se voi olla vain yhdessä palvelussa) ja Rollback-painike (Clauden työkaluissa ei ole sitä). Hallintaan otto ilman vaihtoa tehtiin 30.12.2026 suoraan oikeassa palvelussa (6C).
 
 Sivustolla on nyt uusi versio. Sulje se vasta omistajan luvalla.
 
 **C. Vaihto nykyisessä palvelussa**
 
 1. Omistaja lisää `KAURIVO_OSOITE`-muuttujan itse palveluun `kaurivo-site` (Environment → **Save only**, muut vaihtoehdot julkaisevat heti). Osoitetta ei kirjoiteta chattiin eikä repoon.
-2. **Hallintaan otto omistajan luvalla.** Vaihda `render-paluu.yaml`:n nimeksi `kaurivo-site` ja lisää `domains: [kaurivo.com]`. Luo siitä Blueprint valinnalla `adopt`, synkronointi pois. Suunnitelmassa saa muuttua vain automaattijulkaisu (pois) ja seitsemän ohjausta. **Jos se poistaisi verkkotunnuksen, älä hyväksy sitä.** Kävijälle mikään ei muutu: `main`-haaran vanha sivusto on sama kuin nyt kaurivo.comissa (531 osoitetta verrattu 29.12.2026).
-3. **Vaihto omistajan julkaisuluvalla, hiljaiseen aikaan.** Muuta `render-vaihto.yaml`:n HARJOITUS-rivit ja vaihda Blueprintin tiedostoksi se. Suunnitelmassa saa muuttua vain haara, rakennuskomento, kansio, `PYTHON_VERSION` ja ohjaukset.
+2. **Hallintaan otto: tehty 30.12.2026 omistajan luvalla ("Valmistele julkaisu").** Blueprint `kaurivo-site` (`exs-dcqgbid9el5s738vh3g0`), tiedosto `render-paluu.yaml`, valinta `adopt`, synkronointi pois. Suunnitelmassa muuttuivat vain automaattijulkaisu (pois) ja seitsemän ohjausta, ei verkkotunnus. Uutta julkaisua ei syntynyt: käytössä on yhä `dep-dc2tpnmi0phs73bs8nm0`. 531 vanhaa osoitetta vastasi samoin ennen ja jälkeen, 2 520 haussa muutoksen aikana ei ollut katkoa, ja `www`- ja `http`-osoitteet ohjaavat kuten ennen. Uusi suunnitelma: ei muutoksia.
+3. **Vaihto omistajan julkaisuluvalla, hiljaiseen aikaan.** Muuta `render-vaihto.yaml`:n HARJOITUS-rivit ja vaihda Blueprintin `exs-dcqgbid9el5s738vh3g0` tiedostoksi se. Harjoituksen Blueprint `exs-dcppvv7b9u1s738br27g` lukee samaa tiedostoa, joten sitä ei saa enää synkronoida. Suunnitelmassa saa muuttua vain haara, rakennuskomento, kansio, `PYTHON_VERSION` ja ohjaukset.
 4. Aja kohdan 7 lista. Se saa huomauttaa vain jäänteistä. Pyydä suunnitelma vielä kerran: siinä ei saa olla muutoksia.
 5. Poista jäänteet seuraavana päivänä: Manual Deploy → **Clear build cache & deploy**. Aja lista uudelleen: ei yhtään vikaa.
 
 Käsin ilman Blueprintiä: kytke automaattijulkaisu pois, vaihda haara, rakennuskomento ja kansio tiedoston `render-vaihto.yaml` mukaisiksi, lisää `PYTHON_VERSION`, julkaise ja lisää ohjaukset vasta sitten. Asetuksen tallennus voi käynnistää julkaisun heti.
 
 Kirjaa ennen vaihtoa muistiin nykyiset asetukset (kohta 1) ja nykyinen julkaisu `dep-dc2tpnmi0phs73bs8nm0`.
+
+**Vaihdon jälkeen kaurivo.com rakennetaan tästä haarasta, joten haaraa ei saa poistaa.** `main`iin myöhemmin lisätyt asiakasdemot näkyvät kaurivo.comissa vasta, kun ne on tuotu haaraan ja julkaistu. Demojen rakentaja käyttää omaa palvelua (`kaurivo-auto-demos-2026`, haara `auto/kaurivo-demos`), joten vaihto ei koske sitä.
 
 Haaraa ei tarvitse yhdistää `main`iin. Jos se yhdistetään, GitHub Pages julkaisee samalla `docs/kaurivo/`-kansion alv-korjaukset (13 tiedostoa), ja siihen tarvitaan oma lupasi.
 
@@ -171,7 +173,7 @@ Render säilyttää Hobby-tasolla vain viisi edellistä rakennusta, joten Rollba
 1. Päätetty 23.12.2026: lomake lähettää FormSubmitilla, englanninkielinen versio jää pois.
 2. Jakokuva: hyväksytty 24.12.2026.
 3. 404-sivun teksti: hyväksytty 24.12.2026.
-4. **Avoin:** postiosoite Renderiin.
+4. **Avoin:** postiosoite Renderiin (30.12.2026: palvelussa ei ole vielä yhtään muuttujaa).
 5. Päätetty 25.12.2026: seloste kertoo demotoive- ja asiakaspalautelomakkeesta, ja demotoiveet lähetetään osoitteeseen hello@kaurivo.com.
 6. Päätetty 26.12.2026 ja lisätty selosteeseen: demotoiveet 12 kuukautta viimeisestä yhteydenpidosta (GDPR 6(1)(b) ja (f)), asiakaspalaute ja palautekutsut 12 kuukautta lähettämisestä (6(1)(f)). **Poisto tehdään käsin**, joten se tarvitsee toistuvan muistutuksen. Tietokannassa poistojärjestys on palaute, palautejonon rivi ja vasta sitten kutsu, koska edelliset viittaavat kutsuun.
 7. **Avoin:** `/feedback/`-lomake ei toimi kaurivo.comissa, ei myöskään nyt: palvelinfunktio `kaurivo-feedback-submit` hyväksyy pyynnöt vain osoitteesta `https://k4k33.github.io` (todettu 25.12.2026, vastaus 403). Kutsulinkit vievät Pages-osoitteeseen, jossa lomake toimii ja linkittää vanhaan selosteeseen.

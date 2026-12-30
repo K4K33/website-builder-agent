@@ -560,6 +560,15 @@ Omistajan kaksi kohtaa: kylpyhuoneen vaihto alkoi tietokoneella liian myöhään
 - Vierityksen mukana kulkevat kohtaukset (etusivun tabletti, Palvelut-kortit, Työprosessin vaiheet, Sauman työvaiheet) palaavat ylös vierittäessä edelliseen vaiheeseen. Paljastetut tekstit, hinnat, koottu tarjous ja paikalleen lentäneet osat pysyvät.
 - Sauman ennen/jälkeen-kuvassa hyvin nopea veto (alle 0,4 s) ehtii viedä rajan häipyvän nimen kohdalle 1–7 ruudun ajaksi. Hitaammin ja napauttamalla ei.
 
+## Julkaisun valmistelu Renderissä (30.12.2026, ei julkaistu)
+Omistajan luvalla ("Valmistele julkaisu") nykyinen palvelu `kaurivo-site` otettiin asetustiedoston hallintaan. kaurivo.com näyttää yhä vanhan sivuston. Tiedot ja seuraavat vaiheet: `julkaisusuunnitelma.md`, kohta 6C.
+
+**Muuttui:** automaattijulkaisu on pois päältä, ja seitsemän vanhaa osoitetta (kuten `/services`) on kirjattu ohjauksiksi samoihin vanhoihin sivuihin. Uutta julkaisua ei syntynyt.
+
+**Testattu:** 531 vanhaa osoitetta samat ennen ja jälkeen. 12 osoitetta kysyttiin muutoksen aikana yhteensä 2 520 kertaa ilman katkoa. 17 osoitetta tarkistettiin vielä kopioista, jotka oli haettu Renderistä muutoksen jälkeen. `www`- ja `http`-osoitteet ohjaavat kuten ennen. Render ei ehdota enää muutoksia.
+
+**Ei testattu:** kirjautuminen hallintaan, lomakkeen lähetys ja itse vaihto. **Puuttuu:** postiosoite ja julkaisulupa.
+
 ## Avoinna
 - **Yhteydenottolomake toimii.** Testiviesti lähetettiin sivun lomakkeella 25.12.2026, omistaja aktivoi FormSubmitin, ja viesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). Uutta testiä ei tehty. Aktivoinnin jälkeistä lähetystä ja sivun kiitosviestiä oikealla vastauksella ei ole nähty. Testi toistetaan omistajan luvalla julkaisun jälkeen.
 - Seloste 26.12.2026: säilytysajat ja käsittelyperusteet lisätty demotoiveille, asiakaspalautteelle ja palautekutsuille omistajan päätöksen mukaan. Poisto tehdään käsin; automaattista poistoa ei ole eikä luvata.
