@@ -567,7 +567,9 @@ Omistajan luvalla ("Valmistele julkaisu") nykyinen palvelu `kaurivo-site` otetti
 
 **Testattu:** 531 vanhaa osoitetta samat ennen ja jälkeen. 12 osoitetta kysyttiin muutoksen aikana yhteensä 2 520 kertaa ilman katkoa. 17 osoitetta tarkistettiin vielä kopioista, jotka oli haettu Renderistä muutoksen jälkeen. `www`- ja `http`-osoitteet ohjaavat kuten ennen. Render ei ehdota enää muutoksia.
 
-**Ei testattu:** kirjautuminen hallintaan, lomakkeen lähetys ja itse vaihto. **Puuttuu:** postiosoite ja julkaisulupa.
+**Vaihto tarkistettu hyväksymättä sitä:** Render muuttaisi vain haaran, rakennuskomennon, kansion, ohjaukset ja Python-version, ei verkkotunnusta. Julkaisun asetustiedosto on nyt `render-julkaisu.yaml`. Rakennus ja 24 virhetestiä menivät läpi.
+
+**Ei testattu:** kirjautuminen hallintaan, lomakkeen lähetys ja itse vaihto. **Puuttuu:** postiosoitteen muuttuja oikealla nimellä (nyt `KAURIVO_OSOIT`, pitää olla `KAURIVO_OSOITE`) ja julkaisulupa.
 
 ## Avoinna
 - **Yhteydenottolomake toimii.** Testiviesti lähetettiin sivun lomakkeella 25.12.2026, omistaja aktivoi FormSubmitin, ja viesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). Uutta testiä ei tehty. Aktivoinnin jälkeistä lähetystä ja sivun kiitosviestiä oikealla vastauksella ei ole nähty. Testi toistetaan omistajan luvalla julkaisun jälkeen.
