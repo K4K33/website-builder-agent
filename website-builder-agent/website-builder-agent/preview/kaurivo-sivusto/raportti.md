@@ -620,7 +620,7 @@ Omistajan lupa: "Julkaise uusi lomake". Versio `be3fdc6d` on ollut kaurivo.comis
 - **Viides testi klo 0.36 (lupa "Päivitä ja testaa"): syy rajattu.** Funktion versio 4 kertoo salasanan puuttuessa lokissa salaisuuksien nimet, joissa on "smtp", "sala" tai "zoho", ja muiden määrän. Arvoja ja vieraita nimiä se ei kirjaa. Tulos: `samannimisiä: ei yhtään, muita: 1`. Nimeä `SMTP_SALASANA` ei siis ole tässä projektissa funktioiden salaisuutena edes tyhjänä. Se yksi muu nimi on tunnistamatta: se voi kuulua alustalle tai toiselle funktiolle tai olla pahemmin väärin kirjoitettu nimi. Sitä ei ole myöskään Vaultissa eikä kolmessa Render-palvelussa. Taulussa on seitsemän testiriviä. Yksikkötestit 9/9 PASS.
 
 ## Kaikkien alojen pienille yrityksille (1.1.2027): esikatselussa, ei julkaistu
-Omistajan hyväksymä suunnitelma, viisi kohtaa. Kaurivo.comissa on yhä `be3fdc6d`.
+Omistajan hyväksymä suunnitelma, viisi kohtaa. Kaurivo.comissa on yhä `be3fdc6d`. **Omistaja hyväksyi esikatselun version 1.1.2027 ("Uusi versio kelpaa"), sivut ovat versiossa `f8dba11`. Julkaisulupaa ei ole vielä annettu.**
 - **Tekstit:** mikään sivu, otsikkotieto tai jakoteksti ei enää rajaa Kaurivoa kolmeen alaan. Tekstit ja kuvat kuuluvat molempiin paketteihin; asiakkaalta tarvitaan vain palvelut, yhteystiedot ja verkkotunnus. Uusi kysymys "Mistä kuvat tulevat?".
 - **Palvelut-kortit:** Etusivu (Sauma), Palvelut ja hinnat (Siru), Yhteystiedot (Kuura), Ajanvaraus (Siru), Tarjouspyyntö (Sauma). Vieressä "Esimerkkejä, jotka olemme tehneet."
 - **Muu ala:** neljäs valinta avaa kentän "Mikä alasi on?" (enintään 60 merkkiä). Teksti kulkee lomakkeelle, tietokannan sarakkeeseen `industry` ja sähköpostin riville "Ala:". Vastaanottofunktio ei muuttunut.
