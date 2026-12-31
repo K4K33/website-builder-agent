@@ -6,6 +6,10 @@ const KIITOS = 'Kiitos, pyyntösi lähti. Vastaan sinulle sähköpostilla.', EI 
 
 const vastaa = (status, teksti) => new Response(teksti, { status, headers: { 'Access-Control-Allow-Origin': SIVU } });
 const virhe = e => console.error('Demopyyntö:', e.message); // lokiin ei kirjata pyynnön tietoja
+const nimet = () => { // salaisuuksien nimet vianhakuun, ei arvoja; vieras nimi vain lasketaan, koska salasana on voitu liittää nimikenttään
+  const omat = Object.entries(Deno.env.toObject()).filter(([n]) => !/^(SUPABASE_|SB_|DENO_)/.test(n)), tuttu = ([n]) => /smtp|sala|zoho/i.test(n);
+  return `samannimisiä: ${omat.filter(tuttu).map(([n, a]) => `[${encodeURI(n)}]${a ? '' : ' tyhjä'}`).join(', ') || 'ei yhtään'}, muita: ${omat.filter(x => !tuttu(x)).length}${omat.some(([, a]) => a.trim() === 'SMTP_SALASANA') ? ', nimi ja arvo vaihtuneet' : ''}`;
+};
 const sitten = min => new Date(Date.now() - min * 6e4).toISOString();
 
 async function taulu(haku, o = {}) {
@@ -39,7 +43,7 @@ async function jaaneet() { // aiemmin lähettämättä jääneet; alle kahden mi
 
 async function sahkoposti(r) {
   const salasana = Deno.env.get('SMTP_SALASANA'), b64 = s => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
-  if (!salasana) throw Error('SMTP_SALASANA puuttuu');
+  if (!salasana) throw Error(`SMTP_SALASANA puuttuu; ${nimet()}`);
   const teksti = `Nimi: ${r.name}\nSähköposti: ${r.email}\nYritys: ${r.company}\n${r.industry ? `Ala: ${r.industry}\n` : ''}Nykyinen verkkosivu: ${r.website ?? '-'}\nKolme tärkeintä palvelua:\n${r.services}\n\nSaapui ${new Date(r.created_at).toLocaleString('fi-FI', { timeZone: 'Europe/Helsinki' })}`;
   const viesti = [`From: Kaurivon lomake <${POSTI}>`, `To: ${POSTI}`, /^[\x21-\x7e]+$/.test(r.email) ? `Reply-To: ${r.email}` : [], `Subject: =?UTF-8?B?${b64('Demopyyntö Kaurivon sivuilta')}?=`, `Date: ${new Date().toUTCString().replace('GMT', '+0000')}`, `Message-ID: <${r.id}@kaurivo.com>`,
     'MIME-Version: 1.0', 'Content-Type: text/plain; charset=utf-8', 'Content-Transfer-Encoding: base64', '', b64(teksti).replace(/.{76}/g, '$&\r\n'), '.'].flat().join('\r\n');

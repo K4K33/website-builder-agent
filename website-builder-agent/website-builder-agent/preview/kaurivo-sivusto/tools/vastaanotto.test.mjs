@@ -22,7 +22,7 @@ function posti() { // vastaa kuin smtp.zoho.eu 30.12.2026; tervehdys kahdessa pa
       if (rivi.startsWith('EHLO')) s('250-smtp.zoho.eu Hello\r\n250-AUTH LOGIN PLAIN\r\n250 SIZE 53477376\r\n'); else if (rivi.startsWith('AUTH')) s(smtpvika || avattu(rivi.slice(11)) !== '\0hello@kaurivo.com\0sala' ? '535 Authentication Failed\r\n' : '235 Authentication Successful\r\n');
       else if (rivi === 'DATA') { data = true; s('354 Ok Send data ending with <CRLF>.<CRLF>\r\n'); } else if (/^(MAIL FROM|RCPT TO):<hello@kaurivo\.com>$/.test(rivi)) s('250 ok\r\n'); else if (rivi !== 'QUIT') s('500 tuntematon\r\n'); } }) };
 }
-globalThis.Deno = { env: { get: n => env[n] }, serve: f => { palvele = f; }, connectTls: async ({ hostname, port }) => { assert.deepEqual([hostname, port], ['smtp.zoho.eu', 465]); return posti(); } };
+globalThis.Deno = { env: { get: n => env[n], toObject: () => ({ ...env }) }, serve: f => { palvele = f; }, connectTls: async ({ hostname, port }) => { assert.deepEqual([hostname, port], ['smtp.zoho.eu', 465]); return posti(); } };
 await import('../vastaanotto/index.ts');
 
 const KIITOS = [201, 'Kiitos, pyyntösi lähti. Vastaan sinulle sähköpostilla.', 'https://kaurivo.com'];
@@ -51,6 +51,12 @@ await testi('rajat: 3 samasta osoitteesta ja 30 yhteensä tunnissa', async () =>
   rivit.forEach(r => { r.created_at = new Date(Date.now() - 37e5).toISOString(); }); assert.deepEqual(await pyyda(), KIITOS);
 });
 await testi('tietokanta ei vastaa: ei kiitosta eikä sähköpostia', async () => { kantavika = true; await ei(503); assert.equal(postit.length, 0); });
+await testi('salasana puuttuu: loki kertoo samannimiset salaisuudet, ei arvoja eikä vieraita nimiä', async () => {
+  for (const [lisa, odotus] of [[{}, 'ei yhtään, muita: 0'], [{ SMTP_SALASANA: '' }, '[SMTP_SALASANA] tyhjä, muita: 0'], [{ 'SMTP_SALASANA ': 'Xy7' }, '[SMTP_SALASANA%20], muita: 0'], [{ Xy7: 'SMTP_SALASANA' }, 'ei yhtään, muita: 1, nimi ja arvo vaihtuneet']]) {
+    lokit.length = 0; delete env.SMTP_SALASANA; Object.assign(env, lisa); await ei(503, { email: `x${Object.keys(lisa).join('').length}${odotus.length}@b.fi` }); for (const n in lisa) delete env[n];
+    assert.deepEqual(lokit, ['Demopyyntö: SMTP_SALASANA puuttuu; samannimisiä: ' + odotus]); assert.ok(!lokit[0].includes('Xy7'));
+  }
+});
 for (const [nimi, riko] of [['kirjautuminen ei kelpaa', () => { smtpvika = 'kirjautuminen'; }], ['palvelin ei vastaa', () => { smtpvika = 'hiljaa'; }], ['salasana puuttuu', () => { delete env.SMTP_SALASANA; }]]) await testi(`sähköposti ei lähde (${nimi}): ei kiitosta, mutta pyyntö säilyy ja lähtee kerran seuraavan mukana`, async () => {
   riko(); await ei(503); assert.equal(rivit[0].emailed_at, null); assert.equal(postit.length, 0); assert.equal(lokit.length, 1); assert.ok(!/yritys|Örmälä|sala\b/i.test(lokit[0]), lokit[0]);
   smtpvika = false; env.SMTP_SALASANA = 'sala'; await pyyda({ email: 'b@c.fi' }); assert.equal(postit.length, 1, 'tuore jää vielä omalle pyynnölleen');
