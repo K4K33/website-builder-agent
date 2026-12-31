@@ -59,7 +59,7 @@ window.prosessi = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
     Q = { w, x: kapea ? (W - w) / 2 : W * .73 - w / 2, y: kapea ? ylh + (tila - w * 1.393) / 2 : Math.max(YLA, H * .49 - w * .6965) };
   }
   // Lähtöpaikat oikealta (tabletin leveyksinä): lento ei kulje tekstien yli
-  const LENTO = [[1.3, .12, 22], [0, .14, 0, 1], [0, .03, 0, 1], [1.25, 0, 0]]; // tekstit eivät tule vinossa
+  const LENTO = [[0, .14, 0, 1], [0, .03, 0, 1], [1.25, 0, 0], [1.3, .12, 22]]; // tekstit eivät tule vinossa
   // [teksti, lento alkaa, perillä] vierityksessä. Kapealla yksi teksti kerrallaan: päät näkyvät jo tullessa ja lähtiessä, joten keskimmäiset saavat enemmän tilaa
   const JARJESTYS = [[0, .05, .22], [.22, .25, .42], [.42, .45, .62], [.62, .65, .82]], KAPEA = [[0, 0, .13], [.12, .15, .35], [.42, .45, .64], [.72, .74, .88]];
   let pisin = 0; // paikalleen lentänyt pysyy paikallaan myös ylös vieritettäessä

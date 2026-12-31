@@ -43,3 +43,4 @@
 @media(min-width:900px),(min-width:500px) and (max-height:500px){.alat>[role]{gap:10px}.alat .btn{font-size:clamp(28px,3.5vw,56px)}}
 @media(min-width:500px) and (max-height:500px){.f.oma input{padding-block:12px}}
 @media(prefers-reduced-motion:reduce){:is(.naytto *,.kysy){transition:none!important}}
+.kirjoittaa-alaa body{padding-bottom:20vh}/* pystytabletti: vieritysvaraa, jotta kenttä nousee näppäimistön päälle */
