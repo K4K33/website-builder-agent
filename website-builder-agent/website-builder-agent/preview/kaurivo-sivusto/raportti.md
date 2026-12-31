@@ -615,6 +615,7 @@ Omistajan lupa: "Julkaise uusi lomake". Versio `be3fdc6d` on ollut kaurivo.comis
 - Ei testattu: oikea sähköposti (salasana puuttuu), WebKit, latausrajat.
 - **Testiviesti klo 17.48 (omistajan lupa "Salasana on, testaa"): sähköposti ei lähtenyt.** Funktio vastasi 503, ja lokin mukaan `SMTP_SALASANA puuttuu`: Supabasessa ei ole salaisuutta tällä nimellä. Pyyntö tallentui, ja sivu näytti sähköpostiohjeen. Taulussa on neljä testiriviä, jotka tulevat perille ensimmäisen onnistuneen pyynnön jälkeen.
 - **Uusi testi (lupa "Nimi korjattu, testaa"): sama tulos.** Klo 17.49 vastasi vielä edellinen funktion ajo, joten testi toistettiin klo 17.51 uudelleen käynnistyneellä funktiolla: `SMTP_SALASANA puuttuu`. Salasanaa ei ole myöskään Vaultissa eikä Renderissä. Funktio lukee korjatun nimen vasta, kun edellinen ajo on sammunut (alle minuutti), joten testaa aikaisintaan sen jälkeen. Samalla osoitteella voi testata kolmesti tunnissa.
+- **Kolmas testi klo 18.03 (lupa "Nimi näkyy, testaa"): sama tulos.** Uudelleen käynnistynyt funktio kirjasi taas `SMTP_SALASANA puuttuu`, vaikka omistajan mukaan nimi näkyy luettelossa. Sama viesti tulee myös, jos salaisuuden arvo on tyhjä. Testi lähetettiin osoitteella testi2@example.com, koska toisen osoitteen tuntiraja oli täynnä. Taulussa on nyt viisi testiriviä.
 
 ## Avoinna
 - **Sähköposti-ilmoitus odottaa omistajaa:** Zohon sovellussalasana tallennetaan Supabaseen nimellä `SMTP_SALASANA`. Ilman sitä pyynnöt tallentuvat, mutta kävijä saa ohjeen kirjoittaa itse.
