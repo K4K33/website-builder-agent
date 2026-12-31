@@ -1,8 +1,8 @@
 (function () { // Demopyyntö: lähetys omaan vastaanottoon (vastaanotto/index.ts) ilman sivunvaihtoa. "Lähti" sanotaan vain, kun vastaanotto vahvistaa sen. Ilman JavaScriptiä lomake lähtee tavallisena lähetyksenä.
   const f = document.querySelector('form.ask'), nappi = f.querySelector('.btn'), tila = document.getElementById('tila'), nimi = nappi.textContent;
   try { // etusivun lopussa kirjoitettu nimi ja valittu ala (loppu.js): kävijä näkee ne ja voi muuttaa
-    const { nimi, ala } = JSON.parse(sessionStorage.demo), a = f.elements.ala; f.elements.yritys.value ||= nimi || '';
-    if (ala) { a.value ||= ala[0].toUpperCase() + ala.slice(1); a.disabled = a.parentNode.hidden = false; a.parentNode.nextElementSibling.style.gridColumn = '1/-1'; } // Yritys ja Ala rinnakkain, verkkosivu omalle rivilleen
+    const { nimi, ala, muu = '' } = JSON.parse(sessionStorage.demo), a = f.elements.ala, oma = ala === 'muu' ? muu.trim() : ala; f.elements.yritys.value ||= nimi || '';
+    if (ala) { a.value ||= oma.charAt(0).toUpperCase() + oma.slice(1); a.disabled = a.parentNode.hidden = false; a.parentNode.nextElementSibling.style.gridColumn = '1/-1'; } // Yritys ja Ala rinnakkain, verkkosivu omalle rivilleen
   } catch { /* ei mitään muistissa */ }
   f.addEventListener('submit', async e => {
     e.preventDefault(); if (nappi.disabled) return;

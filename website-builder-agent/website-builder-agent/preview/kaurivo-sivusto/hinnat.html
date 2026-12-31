@@ -25,7 +25,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="fonts/hinta-bold.woff" as="font" type="font/woff" crossorigin>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
-<script>(() => { let tila, kello; const paasta = () => { clearTimeout(kello); if (tila?.currentTime) { tila.playbackRate = .25; tila.reverse(); } else tila?.cancel(); tila = null; };  addEventListener('pointerdown', e => { paasta(); const k = e.target.closest?.('a,button,summary,label'); if (!k || e.pointerType === 'mouse' || k.disabled || k.matches('label') && !/radio|checkbox/.test(k.control?.type)) return; const kuva = k.matches(':is(.nakyma,.pari)>button');  tila = (kuva ? k.parentNode : k).animate({ ...(!kuva && { opacity: .5 }), ...(!k.matches('a:not(.btn),summary') && { scale: .97 }) }, { duration: 60, fill: 'forwards' });  }); addEventListener('pointercancel', paasta);  addEventListener('pointerup', () => { kello = setTimeout(paasta, 300); });  document.documentElement.style.webkitTapHighlightColor = 'transparent'; })();</script>
+<script>(() => { let tila, kello; const paasta = () => { clearTimeout(kello); if (tila?.currentTime) { tila.playbackRate = .25; tila.reverse(); } else tila?.cancel(); tila = null; };  addEventListener('pointerdown', e => { paasta(); const k = e.target.closest?.('a,button,summary,label'); if (!k || e.pointerType === 'mouse' || k.disabled || k.matches('label') && !/radio|checkbox/.test(k.control?.type)) return; const kuva = k.matches(':is(.nakyma,.pari)>button');  tila = (kuva ? k.closest('.laite') : k).animate({ ...(!kuva && { opacity: .5 }), ...(!k.matches('a:not(.btn),summary') && { scale: .97 }) }, { duration: 60, fill: 'forwards' });  }); addEventListener('pointercancel', paasta);  addEventListener('pointerup', () => { kello = setTimeout(paasta, 300); });  document.documentElement.style.webkitTapHighlightColor = 'transparent'; })();</script>
 </head>
 <body>
 <a class="skip" href="#sisalto">Siirry sisältöön</a>
@@ -43,7 +43,7 @@
     <div>
       <h2 class="palvelu">Yrityssivu alkaen</h2>
       <p class="hinta">990 €</p>
-      <p class="lead">Etusivu, palvelut, yhteystiedot ja kuvasi.</p>
+      <p class="lead">Etusivu, palvelut, yhteystiedot ja kuvat.</p>
     </div>
     <div id="laajempi">
       <h2 class="palvelu">Laajempi sivusto</h2>
@@ -56,7 +56,10 @@
 <section class="sec split" id="yksilollinen" aria-labelledby="h-yksilollinen">
   <div class="txt"><h2 class="t2h" id="h-yksilollinen">Lisätoiminnot sovitaan etukäteen.</h2>
   <p class="lead">Verkkokauppa, integraatiot ja animaatiot hinnoitellaan kirjallisesti ennen työn alkua.</p></div>
-  <figure class="kuva"><img data-src="img/kuura-ikkunapoyta.webp" width="1493" height="640" alt="Katettu pöytä kahdelle kuvitteellisessa ravintolassa"><noscript><style>.kuva [data-src]{display:none}</style><img src="img/kuura-ikkunapoyta.webp" width="1493" height="640" alt="Katettu pöytä kahdelle kuvitteellisessa ravintolassa"></noscript></figure>
+  <figure class="esim-k">
+    <div class="laite levea-l"><div class="ruutu" data-demo-frame><img data-src="img/mockup/kuura-levea-varaus.webp" width="1350" height="819" alt="Kannettava, jonka näytöllä on Ravintola Kuuran esimerkkisivun pöytävaraus: päivä, seurue ja kellonaika" class="tekstit"><noscript><img src="img/mockup/kuura-levea-varaus.webp" width="1350" height="819" alt="Kannettava, jonka näytöllä on Ravintola Kuuran esimerkkisivun pöytävaraus: päivä, seurue ja kellonaika" class="tekstit"></noscript></div></div>
+    <a class="go" href="demot/kuura.html#varaus">Kokeile esimerkkisivun pöytävarausta</a>
+  </figure>
 </section>
 <section class="sec need" id="ehdot" aria-labelledby="h-ehdot">
   <h2 class="t2h" id="h-ehdot">Hinnan ehdot.</h2>
@@ -73,9 +76,9 @@
 </section>
 <section class="sec faq-sec" id="ukk" data-section="S11" data-need="Hintasivulla kävijä haluaa tietää keston, näkyvyys ja miksi referenssejä ei näytetä ennen yhteydenottoa." aria-labelledby="h-ukk">
   <h2 class="t2h" id="h-ukk">Usein kysyttyä.</h2>
-  <div class="faq"><details><summary>Miksi sivuillanne ei ole asiakasreferenssejä?</summary><p>Esimerkit ovat demoja kuvitteellisille yrityksille. Emme esittele asiakkaita tai tuloksia, joita emme voi todentaa.</p></details><details><summary>Kuinka kauan projekti kestää?</summary><p>Se riippuu laajuudesta ja siitä, kuinka valmiina kuvat ja tekstit ovat. Aikataulu sovitaan ennen aloitusta.</p></details><details><summary>Voinko ottaa yhteyttä, vaikka en tiedä vielä, mitä tarvitsen?</summary><p>Totta kai. Lyhyt kuvaus yrityksestäsi ja nykyisestä sivustasi riittää.</p></details><details><summary>Näkyykö yritykseni Googlessa?</summary><p>Rakennamme sivut niin, että hakukoneet ymmärtävät niiden rakenteen. Sijoituksia tai kävijämääriä ei voi luvata.</p></details></div>
+  <div class="faq"><details><summary>Miksi sivuillanne ei ole asiakasreferenssejä?</summary><p>Esimerkit ovat demoja kuvitteellisille yrityksille. Emme esittele asiakkaita tai tuloksia, joita emme voi todentaa.</p></details><details><summary>Kuinka kauan projekti kestää?</summary><p>Se riippuu sivuston laajuudesta. Aikataulu sovitaan ennen aloitusta.</p></details><details><summary>Voinko ottaa yhteyttä, vaikka en tiedä vielä, mitä tarvitsen?</summary><p>Totta kai. Lyhyt kuvaus yrityksestäsi ja nykyisestä sivustasi riittää.</p></details><details><summary>Näkyykö yritykseni Googlessa?</summary><p>Rakennamme sivut niin, että hakukoneet ymmärtävät niiden rakenteen. Sijoituksia tai kävijämääriä ei voi luvata.</p></details></div>
 </section>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Miksi sivuillanne ei ole asiakasreferenssejä?", "acceptedAnswer": {"@type": "Answer", "text": "Esimerkit ovat demoja kuvitteellisille yrityksille. Emme esittele asiakkaita tai tuloksia, joita emme voi todentaa."}}, {"@type": "Question", "name": "Kuinka kauan projekti kestää?", "acceptedAnswer": {"@type": "Answer", "text": "Se riippuu laajuudesta ja siitä, kuinka valmiina kuvat ja tekstit ovat. Aikataulu sovitaan ennen aloitusta."}}, {"@type": "Question", "name": "Voinko ottaa yhteyttä, vaikka en tiedä vielä, mitä tarvitsen?", "acceptedAnswer": {"@type": "Answer", "text": "Totta kai. Lyhyt kuvaus yrityksestäsi ja nykyisestä sivustasi riittää."}}, {"@type": "Question", "name": "Näkyykö yritykseni Googlessa?", "acceptedAnswer": {"@type": "Answer", "text": "Rakennamme sivut niin, että hakukoneet ymmärtävät niiden rakenteen. Sijoituksia tai kävijämääriä ei voi luvata."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Miksi sivuillanne ei ole asiakasreferenssejä?", "acceptedAnswer": {"@type": "Answer", "text": "Esimerkit ovat demoja kuvitteellisille yrityksille. Emme esittele asiakkaita tai tuloksia, joita emme voi todentaa."}}, {"@type": "Question", "name": "Kuinka kauan projekti kestää?", "acceptedAnswer": {"@type": "Answer", "text": "Se riippuu sivuston laajuudesta. Aikataulu sovitaan ennen aloitusta."}}, {"@type": "Question", "name": "Voinko ottaa yhteyttä, vaikka en tiedä vielä, mitä tarvitsen?", "acceptedAnswer": {"@type": "Answer", "text": "Totta kai. Lyhyt kuvaus yrityksestäsi ja nykyisestä sivustasi riittää."}}, {"@type": "Question", "name": "Näkyykö yritykseni Googlessa?", "acceptedAnswer": {"@type": "Answer", "text": "Rakennamme sivut niin, että hakukoneet ymmärtävät niiden rakenteen. Sijoituksia tai kävijämääriä ei voi luvata."}}]}</script>
 </main>
 <footer class="foot">
   <nav aria-label="Alatunniste" id="alavalikko"><a href="index.html">Etusivu</a><a href="palvelut.html">Palvelut</a><a href="prosessi.html">Työprosessi</a><a href="hinnat.html">Hinnat</a><a href="yhteys.html">Yhteys</a><a href="tietosuoja.html">Tietosuoja</a></nav>

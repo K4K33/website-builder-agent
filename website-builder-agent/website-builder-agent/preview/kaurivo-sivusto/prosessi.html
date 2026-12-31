@@ -29,7 +29,7 @@
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connection&&navigator.connection.saveData)&&!/[?&]kuva/.test(location.search))document.documentElement.classList.add('liike');
 </script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
-<script>(() => { let tila, kello; const paasta = () => { clearTimeout(kello); if (tila?.currentTime) { tila.playbackRate = .25; tila.reverse(); } else tila?.cancel(); tila = null; };  addEventListener('pointerdown', e => { paasta(); const k = e.target.closest?.('a,button,summary,label'); if (!k || e.pointerType === 'mouse' || k.disabled || k.matches('label') && !/radio|checkbox/.test(k.control?.type)) return; const kuva = k.matches(':is(.nakyma,.pari)>button');  tila = (kuva ? k.parentNode : k).animate({ ...(!kuva && { opacity: .5 }), ...(!k.matches('a:not(.btn),summary') && { scale: .97 }) }, { duration: 60, fill: 'forwards' });  }); addEventListener('pointercancel', paasta);  addEventListener('pointerup', () => { kello = setTimeout(paasta, 300); });  document.documentElement.style.webkitTapHighlightColor = 'transparent'; })();</script>
+<script>(() => { let tila, kello; const paasta = () => { clearTimeout(kello); if (tila?.currentTime) { tila.playbackRate = .25; tila.reverse(); } else tila?.cancel(); tila = null; };  addEventListener('pointerdown', e => { paasta(); const k = e.target.closest?.('a,button,summary,label'); if (!k || e.pointerType === 'mouse' || k.disabled || k.matches('label') && !/radio|checkbox/.test(k.control?.type)) return; const kuva = k.matches(':is(.nakyma,.pari)>button');  tila = (kuva ? k.closest('.laite') : k).animate({ ...(!kuva && { opacity: .5 }), ...(!k.matches('a:not(.btn),summary') && { scale: .97 }) }, { duration: 60, fill: 'forwards' });  }); addEventListener('pointercancel', paasta);  addEventListener('pointerup', () => { kello = setTimeout(paasta, 300); });  document.documentElement.style.webkitTapHighlightColor = 'transparent'; })();</script>
 </head>
 <body>
 <a class="skip" href="#sisalto">Siirry sisältöön</a>
@@ -57,13 +57,13 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connectio
   <div class="lava">
     <h2 class="t2h" id="h-tarvitsemme">Mitä tarvitsemme sinulta.</h2>
     <dl class="need-l">
-      <div><dt>Kuvat</dt><dd>Yrityksestä, töistä ja tiloista.</dd></div>
-      <div><dt>Tekstit</dt><dd>Palvelusi omin sanoin. Muistiinpanot riittävät alkuun.</dd></div>
+      <div><dt>Palvelusi</dt><dd>Mitä teet ja missä. Muistiinpanot riittävät.</dd></div>
       <div><dt>Yhteystiedot</dt><dd>Sähköposti, puhelin ja osoite.</dd></div>
       <div><dt>Verkkotunnus</dt><dd>Omissa nimissäsi. Kulut näet <a href="hinnat.html#ehdot">hintasivulta</a>.</dd></div>
+      <div><dt>Kuvat ja tekstit</dt><dd>Me hoidamme ne. Jos haluat, käytämme omiasi.</dd></div>
     </dl>
-    <figure><div class="laite tabu" data-paksu><div class="ruutu" data-demo-frame role="img" aria-label="Tabletti, jonka näytölle kuva, tekstit, yhteystiedot ja verkkotunnus kokoontuvat valmiiksi sivuksi"><div class="av-koo">
-      <span class="pala p1"><img data-src="img/kortti/sauma-laatat.webp" width="640" height="640" alt=""><noscript><img src="img/kortti/sauma-laatat.webp" width="640" height="640" alt=""></noscript></span><span class="pala p2"><img data-src="img/mockup/sauma-otsikko.webp" width="918" height="270" alt=""><noscript><img src="img/mockup/sauma-otsikko.webp" width="918" height="270" alt=""></noscript></span><span class="pala p3"><img data-src="img/mockup/sauma-painike.webp" width="918" height="135" alt=""><noscript><img src="img/mockup/sauma-painike.webp" width="918" height="135" alt=""></noscript></span><span class="pala p4"><img data-src="img/mockup/sauma-osoite.webp" width="918" height="105" alt=""><noscript><img src="img/mockup/sauma-osoite.webp" width="918" height="105" alt=""></noscript></span>
+    <figure><div class="laite tabu" data-paksu><div class="ruutu" data-demo-frame role="img" aria-label="Tabletti, jonka näytölle palvelu, yhteystiedot, verkkotunnus ja kuva kokoontuvat Remontti Sauman esimerkkisivuksi"><div class="av-koo">
+      <span class="pala p2"><img data-src="img/mockup/sauma-otsikko.webp" width="918" height="270" alt=""><noscript><img src="img/mockup/sauma-otsikko.webp" width="918" height="270" alt=""></noscript></span><span class="pala p3"><img data-src="img/mockup/sauma-painike.webp" width="918" height="135" alt=""><noscript><img src="img/mockup/sauma-painike.webp" width="918" height="135" alt=""></noscript></span><span class="pala p4"><img data-src="img/mockup/sauma-osoite.webp" width="918" height="105" alt=""><noscript><img src="img/mockup/sauma-osoite.webp" width="918" height="105" alt=""></noscript></span><span class="pala p1"><img data-src="img/kortti/sauma-laatat.webp" width="640" height="640" alt=""><noscript><img src="img/kortti/sauma-laatat.webp" width="640" height="640" alt=""></noscript></span>
     </div></div></div></figure>
   </div>
 </section>

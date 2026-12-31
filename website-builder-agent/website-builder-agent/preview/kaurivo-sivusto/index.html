@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kaurivo – verkkosivut ravintoloille, kampaamoille ja remonttiyrityksille</title>
-<meta name="description" content="Kaurivo tekee yrityksellesi ilmaisen demon omista palveluistasi, väreistäsi ja kuvistasi. Näet uuden sivun ennen kuin päätät.">
+<title>Kaurivo – verkkosivut pienille yrityksille</title>
+<meta name="description" content="Kaurivo tekee verkkosivut pienille yrityksille. Kirjoitamme tekstit ja hankimme kuvat, ja näet maksuttoman demon ennen kuin päätät.">
 <style>@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <link rel="canonical" href="https://kaurivo.com/">
-<meta property="og:title" content="Kaurivo – verkkosivut ravintoloille, kampaamoille ja remonttiyrityksille">
-<meta property="og:description" content="Kaurivo tekee yrityksellesi ilmaisen demon omista palveluistasi, väreistäsi ja kuvistasi. Näet uuden sivun ennen kuin päätät.">
+<meta property="og:title" content="Kaurivo – verkkosivut pienille yrityksille">
+<meta property="og:description" content="Kaurivo tekee verkkosivut pienille yrityksille. Kirjoitamme tekstit ja hankimme kuvat, ja näet maksuttoman demon ennen kuin päätät.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kaurivo.com/">
 <meta property="og:locale" content="fi_FI">
@@ -29,7 +29,7 @@
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connection&&navigator.connection.saveData)&&!/[?&]kuva/.test(location.search))document.documentElement.classList.add('liike');
 </script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
-<script>(() => { let tila, kello; const paasta = () => { clearTimeout(kello); if (tila?.currentTime) { tila.playbackRate = .25; tila.reverse(); } else tila?.cancel(); tila = null; };  addEventListener('pointerdown', e => { paasta(); const k = e.target.closest?.('a,button,summary,label'); if (!k || e.pointerType === 'mouse' || k.disabled || k.matches('label') && !/radio|checkbox/.test(k.control?.type)) return; const kuva = k.matches(':is(.nakyma,.pari)>button');  tila = (kuva ? k.parentNode : k).animate({ ...(!kuva && { opacity: .5 }), ...(!k.matches('a:not(.btn),summary') && { scale: .97 }) }, { duration: 60, fill: 'forwards' });  }); addEventListener('pointercancel', paasta);  addEventListener('pointerup', () => { kello = setTimeout(paasta, 300); });  document.documentElement.style.webkitTapHighlightColor = 'transparent'; })();</script>
+<script>(() => { let tila, kello; const paasta = () => { clearTimeout(kello); if (tila?.currentTime) { tila.playbackRate = .25; tila.reverse(); } else tila?.cancel(); tila = null; };  addEventListener('pointerdown', e => { paasta(); const k = e.target.closest?.('a,button,summary,label'); if (!k || e.pointerType === 'mouse' || k.disabled || k.matches('label') && !/radio|checkbox/.test(k.control?.type)) return; const kuva = k.matches(':is(.nakyma,.pari)>button');  tila = (kuva ? k.closest('.laite') : k).animate({ ...(!kuva && { opacity: .5 }), ...(!k.matches('a:not(.btn),summary') && { scale: .97 }) }, { duration: 60, fill: 'forwards' });  }); addEventListener('pointercancel', paasta);  addEventListener('pointerup', () => { kello = setTimeout(paasta, 300); });  document.documentElement.style.webkitTapHighlightColor = 'transparent'; })();</script>
 </head>
 <body>
 <a class="skip" href="#sisalto">Siirry sisältöön</a>
@@ -45,13 +45,13 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connectio
   <div class="nayttamo"><div class="pinta"><div class="poyta"><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/poyta-paalla.webp"><img src="img/poyta.webp" data-iso="img/poyta-iso.webp" width="1800" height="1700" alt="Tabletti tummalla pöydällä. Näytöllä on kuvitteellisen kampaamon Salonki Sirun etusivu." fetchpriority="high"></picture><img class="tyhjana" data-src="img/poyta-tyhja.webp" width="1800" height="1700" alt=""><div class="paalla"><img data-src="img/poyta-paalla.webp" data-iso="img/poyta-paalla-iso.webp" width="1800" height="1700" alt=""></div></div></div><canvas aria-hidden="true"></canvas><div class="laite" aria-hidden="true"><img class="makaa" data-src="img/tabletti-makaa.webp" width="640" height="869" alt=""><div class="ruutu"><img data-src="img/siru-sivu.webp" width="1080" height="8807" alt=""></div></div></div>
   <div class="t1">
     <h1 class="iso" id="h-alku">Tarvitseeko yrityksesi uudet verkkosivut?</h1>
-    <p>Teemme verkkosivut ravintoloille, kampaamoille ja remontti&shy;yrityksille.<br>Saat ensin maksuttoman demon.</p>
+    <p>Teemme verkkosivut pienille yrityksille.<br>Saat ensin maksuttoman demon.</p>
     <a class="btn" href="yhteys.html">Pyydä demo</a>
   </div>
 </div></div>
 <div class="t2">
   <h2 class="iso">Suunnittelemme, kirjoitamme ja rakennamme sivusi.</h2>
-  <p>Lähtökohtana ovat omat palvelusi, värisi ja kuvasi.</p>
+  <p>Sinun ei tarvitse toimittaa mitään valmista. Kirjoitamme tekstit ja hankimme kuvat. Jos haluat, käytämme omiasi.</p>
 </div>
 </section>
 
@@ -60,18 +60,18 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connectio
   <p class="lead">Demo on maksuton eikä sido sinua mihinkään.</p>
   <p class="acts"><a class="go" href="prosessi.html">Näin työ etenee</a></p>
 </section>
-<section class="sec esim" id="esimerkit" aria-labelledby="h-esim" data-stagger="teksti on toisen kuvan päällä, ja kuvat päättyvät samalle alalinjalle">
+<section class="sec esim" id="esimerkit" aria-labelledby="h-esim" data-stagger="teksti on kannettavan päällä, ja laitteet päättyvät samalle alalinjalle">
   <div>
     <h2 class="t3h" id="h-esim">Varaus tai tarjouspyyntö suoraan sivulta.</h2>
-    <p>Ravintolan asiakas varaa pöydän, kampaamon asiakas ajan ja remontin tilaaja pyytää tarjouksen.</p>
-    <p>Jos sivusi tarvitsee toiminnon, voit kokeilla sitä jo demossa.</p>
+    <p>Asiakkaasi varaa ajan tai pöydän tai pyytää tarjouksen. Jos sivusi tarvitsee toiminnon, voit kokeilla sitä jo demossa.</p>
+    <p>Nämä kaksi ovat esimerkkejä, jotka olemme tehneet.</p>
   </div>
   <figure>
-    <span class="nakyma"><img data-src="img/ai/kuura-sali.webp" width="1376" height="768" alt="Kuvitteellisen ravintolan sali talvi-iltana: katetut pöydät ja palavat kynttilät."><noscript><img src="img/ai/kuura-sali.webp" width="1376" height="768" alt="Kuvitteellisen ravintolan sali talvi-iltana: katetut pöydät ja palavat kynttilät."></noscript></span>
+    <div class="laite levea-l"><div class="ruutu" data-demo-frame><span class="nakyma"><img data-src="img/kortti/kuura-sali.webp" width="900" height="502" alt="Kannettava, jonka näytöllä on Ravintola Kuuran esimerkkisivu: sali talvi-iltana ja painike Varaa pöytä."><noscript><img src="img/kortti/kuura-sali.webp" width="900" height="502" alt="Kannettava, jonka näytöllä on Ravintola Kuuran esimerkkisivu: sali talvi-iltana ja painike Varaa pöytä."></noscript></span><img data-src="img/mockup/kuura-levea.webp" width="1350" height="819" alt="" class="tekstit"><noscript><img src="img/mockup/kuura-levea.webp" width="1350" height="819" alt="" class="tekstit"></noscript></div></div>
     <a class="go" href="demot/kuura.html#varaus">Kokeile pöytävarausta</a>
   </figure>
   <figure>
-    <span class="pari"><img data-src="img/kortti/sauma-ennen.webp" width="960" height="540" alt="Kylpyhuone ennen remonttia: vanhat laatat ja kaluste."><noscript><img src="img/kortti/sauma-ennen.webp" width="960" height="540" alt="Kylpyhuone ennen remonttia: vanhat laatat ja kaluste."></noscript><span class="pyyhe"><img data-src="img/kortti/sauma-jalkeen.webp" width="960" height="540" alt="Sama kylpyhuone remontin jälkeen." class="uusi"><noscript><img src="img/kortti/sauma-jalkeen.webp" width="960" height="540" alt="Sama kylpyhuone remontin jälkeen." class="uusi"></noscript></span></span>
+    <div class="laite tabu"><div class="ruutu" data-demo-frame><span class="pari"><img data-src="img/kortti/sauma-ennen-pysty.webp" width="528" height="756" alt="Tabletti, jonka näytöllä on Remontti Sauman esimerkkisivu: kylpyhuone ennen remonttia ja painike Pyydä tarjous."><noscript><img src="img/kortti/sauma-ennen-pysty.webp" width="528" height="756" alt="Tabletti, jonka näytöllä on Remontti Sauman esimerkkisivu: kylpyhuone ennen remonttia ja painike Pyydä tarjous."></noscript><span class="pyyhe"><img data-src="img/kortti/sauma-jalkeen-pysty.webp" width="528" height="756" alt="Sama kylpyhuone remontin jälkeen." class="uusi"><noscript><img src="img/kortti/sauma-jalkeen-pysty.webp" width="528" height="756" alt="Sama kylpyhuone remontin jälkeen." class="uusi"></noscript></span></span><img data-src="img/mockup/sauma-tabletti.webp" width="1050" height="1503" alt="" class="tekstit"><noscript><img src="img/mockup/sauma-tabletti.webp" width="1050" height="1503" alt="" class="tekstit"></noscript></div></div>
     <a class="go" href="demot/sauma.html#tarjous">Kokeile tarjouspyyntöä</a>
   </figure>
 </section>

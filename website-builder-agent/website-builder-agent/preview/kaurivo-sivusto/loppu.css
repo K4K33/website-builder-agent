@@ -2,11 +2,14 @@
 @font-face{font-family:Fraunces;src:url(fonts/fraunces-latin-opsz-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Familjen Grotesk";src:url(fonts/familjen-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-.alat>span{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:relative}
-.alat .btn{display:block;width:auto;padding:.42em 0 .5em;border-radius:14px;font:700 clamp(30px,9.2vw,56px)/1 var(--otsikko);background-position:0 0;color:var(--luu)}.alat :checked+.btn{background-position:0 100%;color:var(--yo)}.alat :focus-visible+.btn{outline:3px solid;outline-offset:4px}
+.alat>[role]{display:flex;gap:6px;position:relative}.ala{flex:1 1 auto}
+.alat .btn{display:block;width:auto;padding:.5em .1em .58em;border-radius:14px;font:700 clamp(25px,7.2vw,56px)/1 var(--otsikko);background-position:0 0;color:var(--luu)}.alat :checked+.btn{background-position:0 100%;color:var(--yo)}.alat :focus-visible+.btn{outline:3px solid;outline-offset:4px}
 @media(hover:hover) and (pointer:fine){.alat .btn:hover{background-position:0 100%;color:var(--yo)}}
+/* Muu ala avaa kentän valintojen alle */
+.kysy{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s cubic-bezier(.22,1,.36,1),visibility 0s .35s}.kysy>span{overflow:hidden;min-height:0;margin:0 -6px;padding:0 6px}.kysy .f{display:block;padding:20px 0 6px}.auki .kysy{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
 /* Puhelimen näppäimistö auki: valikko väistyy, ja tabletti pienenee näppäimistön yläpuolelle (loppu.js). Kankaan reunat häipyvät, kun ne tulevat ruudulle. */
 .kirjoittaa{scroll-padding-top:12px!important}.kirjoittaa.kirjoittaa :is(.bar,.peite){opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}.kirjoittaa .kehys canvas{--m:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000),linear-gradient(#0000,#000 9%,#000 91%,#0000);-webkit-mask:var(--m);mask:var(--m);-webkit-mask-composite:source-in;mask-composite:intersect}
+.alat>[role],.oma{transition:opacity .2s}.kirjoittaa-alaa .alat>[role]{opacity:0}
 .kehys{transition:transform .35s cubic-bezier(.32,.72,0,1)}
 
 .naytto{transition:background-color .6s}.naytto>*{position:absolute;inset:0}.naytto img{position:absolute;opacity:0;transition:opacity .45s}.n-nappi img,.naytto .n-parit{transition:opacity .12s}
@@ -15,7 +18,7 @@
 .naytto[data-ala] .n-palkki{opacity:0;transform:translateY(-8cqw)}.naytto[data-ala] .n-rivit{opacity:0;transform:translateY(8cqw)}
 .n-kuva{background:#c3cad1;clip-path:inset(84cqw 7cqw 19.07cqw round 2.4cqw);transition:clip-path .9s cubic-bezier(.22,1,.36,1),background-color .6s}
 .n-nappi{background:#b0b9c2;clip-path:inset(64cqw 57cqw 67.07cqw 7cqw round 2.4cqw);transition:clip-path .65s cubic-bezier(.22,1,.36,1),background-color .5s}
-.n-nimi{display:flex;align-items:flex-end;inset:18cqw 7cqw 85cqw!important;font:700 20cqw/.92 var(--otsikko)}.n-nimi>span{flex:1;min-width:0;overflow:hidden;padding:.14em .05em .24em;margin:-.14em -.05em -.24em}.n-nimi b{display:block;font-weight:inherit;text-wrap:balance}.n-nimi.katkeaa b{overflow-wrap:anywhere;hyphens:auto}.n-nimi.pohja{color:#5b636b}
+.n-nimi{display:flex;align-items:flex-end;inset:18cqw 7cqw 85cqw!important;font:700 20cqw/.92 var(--otsikko)}:is(.n-nimi,.n-ala)>span{flex:1;min-width:0;overflow:hidden;padding:.14em .05em .24em;margin:-.14em -.05em -.24em}:is(.n-nimi,.n-ala) b{display:block;font-weight:inherit;text-wrap:balance}.katkeaa b{overflow-wrap:anywhere;hyphens:auto}.n-nimi.pohja{color:#5b636b}
 
 /* Ravintola: Kuura */
 .naytto[data-ala=ravintola]{background-color:#18231f}[data-ala=ravintola] .n-kuva{background-color:#18231f;clip-path:inset(0 0 45.07cqw round 0)}[data-ala=ravintola] .n-nappi{background-color:#9b2335;clip-path:inset(122cqw 49cqw 7.07cqw 5cqw round 7cqw)}
@@ -31,9 +34,12 @@
 .n-kuva .remontti+.remontti{clip-path:inset(0 0 0 100%)}.n-viiva{position:absolute;left:49.6cqw;top:0;width:.8cqw;height:112cqw;background:linear-gradient(#fff 60%,#fff0);opacity:0;transform:translateX(51cqw)}
 .n-kuva .remontti+.remontti,.n-viiva{transition:opacity .45s,clip-path 1s .3s cubic-bezier(.22,1,.36,1),transform 1s .3s cubic-bezier(.22,1,.36,1)}[data-ala=remontti] .remontti.valmis+.remontti{clip-path:inset(0 0 0 50%)}[data-ala=remontti] .valmis~.n-viiva{opacity:1;transform:none}
 .n-nimi[data-ala=remontti]{inset:70cqw 5cqw 27cqw!important;font:700 20cqw/.95 "Barlow Condensed",sans-serif;letter-spacing:-.01em;color:#eef1f2}
-:is([data-ala=ravintola] .ravintola,[data-ala=kampaamo] .kampaamo,[data-ala=remontti] .remontti).valmis{opacity:1}:is([data-ala=ravintola] .n-nappi .ravintola,[data-ala=kampaamo] .n-nappi .kampaamo,[data-ala=remontti] :is(.n-nappi .remontti,.n-parit)).valmis{transition:opacity .3s .45s}/* vanha teksti ehtii pois ennen uutta */
+/* Muu ala: nimi isona värin päällä, kirjoitettu ala sen alla, ei kuvaa */
+.naytto[data-ala=muu]{background-color:#eef0f3}[data-ala=muu] .n-kuva{background-color:#2340c9;clip-path:inset(0 0 41.07cqw round 0)}[data-ala=muu] .n-nappi{background-color:#2340c9;clip-path:inset(115cqw 43cqw 14.07cqw 7cqw round 2.4cqw)}.n-nappi .muu{left:7cqw;top:115cqw;width:50cqw}
+.n-nimi[data-ala=muu]{inset:10cqw 7cqw 70cqw!important;color:#fff}.n-ala{display:none;inset:80cqw 7cqw 47cqw!important;font:600 11cqw/1.15 var(--leipa);color:#fff}.n-nimi[data-ala=muu]+.n-ala{display:flex}
+:is([data-ala=ravintola] .ravintola,[data-ala=kampaamo] .kampaamo,[data-ala=remontti] .remontti,[data-ala=muu] .muu).valmis{opacity:1}:is([data-ala=ravintola] .n-nappi .ravintola,[data-ala=kampaamo] .n-nappi .kampaamo,[data-ala=remontti] :is(.n-nappi .remontti,.n-parit),[data-ala=muu] .muu).valmis{transition:opacity .3s .45s}/* vanha teksti ehtii pois ennen uutta */
 
-@media(max-width:899px) and (min-height:501px),(max-width:499px){.loppu h2{transition:opacity .2s}.kirjoittaa .loppu h2{opacity:0}}
-@media(min-width:900px),(min-width:500px) and (max-height:500px){.alat>span{gap:10px}.alat .btn{font-size:clamp(30px,4.1vw,60px)}}
+@media(max-width:899px) and (min-height:501px),(max-width:499px){.loppu h2{transition:opacity .2s}.kirjoittaa .loppu h2,.kirjoittaa-alaa .oma{opacity:0}}
+@media(min-width:900px),(min-width:500px) and (max-height:500px){.alat>[role]{gap:10px}.alat .btn{font-size:clamp(28px,3.5vw,56px)}}
 @media(min-width:500px) and (max-height:500px){.f.oma input{padding-block:12px}}
-@media(prefers-reduced-motion:reduce){.naytto *{transition:none!important}}
+@media(prefers-reduced-motion:reduce){:is(.naytto *,.kysy){transition:none!important}}

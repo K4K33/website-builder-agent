@@ -8,7 +8,7 @@ async function testaa(b, sivu) {
   p.on('pageerror', e => vikoja.push('virhe ' + e.message)); await d?.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   await p.addInitScript(() => {
     window.osumia = 0; addEventListener('click', e => { e.preventDefault(); if (e.target.closest?.('a,button,summary,label') === painettu) osumia++; }, true); // painettu kohde itse, ei sen alta tai päältä
-     window.voima = k => k.matches(':is(.nakyma,.pari)>button') ? (1 - (parseFloat(getComputedStyle(k.parentNode).scale) || 1)) / .06 : 1 - getComputedStyle(k).opacity / (k.pohja ??= getComputedStyle(k).opacity); // 0,2 = himmennys tai painuma näkyy, 0,5 = täysi
+     window.voima = k => k.matches(':is(.nakyma,.pari)>button') ? (1 - (parseFloat(getComputedStyle(k.closest('.laite')).scale) || 1)) / .06 : 1 - getComputedStyle(k).opacity / (k.pohja ??= getComputedStyle(k).opacity); // 0,2 = himmennys tai painuma näkyy, 0,5 = täysi
     addEventListener('pointerdown', e => { window.t0 = e.timeStamp; window.muutos = null; window.huippu = 0; const k = window.painettu = e.target.closest('a,button,summary,label'), lue = () => { if (!k || performance.now() - t0 > 400) return; const v = voima(k); huippu = Math.max(huippu, v); requestAnimationFrame(lue); if (muutos === null && v >= .2) { const m = new MessageChannel(); m.port1.onmessage = () => { muutos = performance.now() - t0; }; m.port2.postMessage(0); } }; if (k) voima(k); requestAnimationFrame(lue); }, true);
   });
   if (sivu === 'index.html') await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); }; }); // litteä versio

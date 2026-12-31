@@ -39,6 +39,11 @@ await testi('pyyntö tallentuu, sähköpostissa on kaikki tiedot ja kävijä saa
   assert.match(otsake, /^From: Kaurivon lomake <hello@kaurivo\.com>\r\nTo: hello@kaurivo\.com\r\nReply-To: aiti@yritys\.fi\r\n/); assert.equal(avattu(otsake.match(/Subject: =\?UTF-8\?B\?(.+)\?=/)[1]), 'Demopyyntö Kaurivon sivuilta');
   const t = avattu(runko); for (const x of [hyva.nimi, 'aiti@yritys.fi', hyva.yritys, 'Ala: Kampaamo', 'yritys.fi', hyva.palvelut]) assert.ok(t.includes(x), x); assert.match(t, /Saapui \d+\.\d+\.\d{4} klo \d+\.\d+/);
 });
+const omaAla = async (body, ala) => { // Muu ala: sama teksti tietokantaan ja sähköpostiin
+  const r = await palvele(new Request('https://x.test/kaurivo-demo-request', { method: 'POST', headers: { origin: 'https://kaurivo.com' }, body })); await tausta; assert.equal(r.status, 201); assert.equal(rivit[0].industry, ala); assert.ok(avattu(postit[0].split('\r\n\r\n')[1]).includes(`\nAla: ${ala}\n`));
+};
+await testi('kävijän kirjoittama ala tallentuu ja näkyy sähköpostissa', () => omaAla(new URLSearchParams({ ...hyva, ala: 'Eläinten hieronta & kuntoutus' }), 'Eläinten hieronta & kuntoutus'));
+if (process.argv[2]) await testi('selaimen lomakkeen runko (tools/nimitesti.js): oma ala tallentuu ja näkyy sähköpostissa', () => omaAla(new URLSearchParams(process.argv[2]), new URLSearchParams(process.argv[2]).get('ala')));
 await testi('vapaaehtoiset kentät saavat puuttua, ja pisin sallittu teksti mahtuu', async () => { assert.deepEqual(await pyyda({ ala: '', nykyinen_sivu: ' ', palvelut: 'ä'.repeat(5000) }), KIITOS); assert.deepEqual([rivit[0].industry, rivit[0].website], [null, null]); });
 await testi('väärä sivusto, väärä tapa, robotti ja virheellinen tai ujutettu tieto: ei kiitosta eikä riviä', async () => {
   for (const origin of [null, 'null', 'https://kaurivo.com.paha.fi', 'http://kaurivo.com']) await ei(403, {}, { origin }); await ei(405, {}, { method: 'GET' }); await ei(422, { _honey: 'x' });

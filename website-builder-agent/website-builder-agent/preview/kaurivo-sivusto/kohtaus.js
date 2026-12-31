@@ -21,11 +21,11 @@
   const tasanne = (x, a, max) => { const k = Math.min(max - 1, Math.floor(x)); return k + va(x - k, a, 1 - a); };
 
   // Paketit: kortit liikkuvat sivuttain, keskimmäinen on suurin ja kirkkain
-  const naytos = $('.naytos'), kortit = naytos ? $$('.kortti', naytos) : [], selitteet = naytos ? $$('.selite', naytos) : []; let K;
+  const naytos = $('.naytos'), kortit = naytos ? $$('.kortti', naytos) : [], selitteet = naytos ? $$('.selite', naytos) : [], lause = naytos && $('.esimerkit', naytos); let K;
   function mittaaKortit() {
     const matala = !kapea && S < 500; // puhelin vaakatasossa: teksti vasemmalla, kortit oikealla
-    const alku = matala ? 96 : Math.max(...selitteet.map(e => e.offsetTop + e.offsetHeight)) + (kapea ? 22 : 30), tila = S - alku - 46 - 58, w = Math.min(W * (kapea ? .8 : W < 1100 ? .42 : .3), tila / 1.42);
-    K = { w, x: W * (matala ? .72 : .5), raja: matala ? 1.3 : 2.6, y: alku + Math.max(0, (tila - w * 1.42) * .4) }; kortit.forEach(e => { e.style.width = w + 'px'; });
+    const alku = matala ? 96 : Math.max(...selitteet.map(e => e.offsetTop + e.offsetHeight)) + (kapea ? 22 : 30), tila = S - alku - 46 - 58 - (matala ? 0 : lause.offsetHeight), w = Math.min(W * (kapea ? .8 : W < 1100 ? .42 : .3), tila / 1.42);
+    K = { w, x: W * (matala ? .72 : .5), raja: matala ? 1.3 : 2.6, y: alku + Math.max(0, (tila - w * 1.42) * .4) }; lause.style.top = (matala ? alku : K.y + w * 1.42 + 44) + 'px'; kortit.forEach(e => { e.style.width = w + 'px'; });
   }
   function piirraKortit(p) {
     const x = tasanne(c1((p - .03) / .92) * (kortit.length - 1), .24, kortit.length - 1), nyt = x < 2.5 ? 0 : 1;
