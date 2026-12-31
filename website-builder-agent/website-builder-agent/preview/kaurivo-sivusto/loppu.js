@@ -39,7 +39,7 @@ const aloita = () => {
   kentta.value = muisti.nimi || ''; alaKentta.value = muisti.muu || ''; if (ALAT[muisti.ala]) { $('#ala-' + muisti.ala).checked = true; rakenna(muisti.ala, true); }
   for (const [k, avain] of [[kentta, 'nimi'], [alaKentta, 'muu']]) { k.addEventListener('input', () => { muista({ [avain]: k.value }); sovita(); }); k.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) k.blur(); }); }
   let osoitin; $('.alat').addEventListener('pointerdown', () => { osoitin = true; }); $('.alat').addEventListener('keydown', () => { osoitin = false; });
-  $('.alat').addEventListener('change', e => { if (e.target.name !== 'ala') return; muista({ ala: e.target.value }); rakenna(e.target.value); if (e.target.value === 'muu' && osoitin) alaKentta.focus({ preventScroll: true }); }); // nuolinäppäimillä kohdistus jää valintoihin
+  $('.alat').addEventListener('change', e => { if (e.target.name !== 'ala') return; muista({ ala: e.target.value }); rakenna(e.target.value); if (e.target.value === 'muu' && osoitin) { const kohdista = () => alaKentta.focus({ preventScroll: true }); kohdista(); setTimeout(kohdista); } }); // nuolinäppäimillä kohdistus jää valintoihin; WebKit voi palauttaa sen valintaan heti napautuksen jälkeen, siksi kahdesti (iPhone avaa näppäimistön vain ensimmäisestä)
   sovita(); new ResizeObserver(sovita).observe(naytto); document.fonts.addEventListener('loadingdone', sovita);
 
   // Puhelimen näppäimistö: nimikenttä siirtyy ruudun yläreunaan ja koko tabletti sen ja näppäimistön väliin, vaakatasossa kentän viereen. Alan kenttä on tabletin alla, joten se jää näppäimistön päälle ja tabletti sen yläpuolelle.

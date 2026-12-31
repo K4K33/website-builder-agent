@@ -619,6 +619,41 @@ Omistajan lupa: "Julkaise uusi lomake". Versio `be3fdc6d` on ollut kaurivo.comis
 - **Neljäs testi 1.1.2027 klo 0.28 (lupa "Tallensin itse, testaa"): sama tulos,** `SMTP_SALASANA puuttuu`, funktio juuri käynnistynyt. Taulussa on nyt kuusi testiriviä.
 - **Viides testi klo 0.36 (lupa "Päivitä ja testaa"): syy rajattu.** Funktion versio 4 kertoo salasanan puuttuessa lokissa salaisuuksien nimet, joissa on "smtp", "sala" tai "zoho", ja muiden määrän. Arvoja ja vieraita nimiä se ei kirjaa. Tulos: `samannimisiä: ei yhtään, muita: 1`. Nimeä `SMTP_SALASANA` ei siis ole tässä projektissa funktioiden salaisuutena edes tyhjänä. Se yksi muu nimi on tunnistamatta: se voi kuulua alustalle tai toiselle funktiolle tai olla pahemmin väärin kirjoitettu nimi. Sitä ei ole myöskään Vaultissa eikä kolmessa Render-palvelussa. Taulussa on seitsemän testiriviä. Yksikkötestit 9/9 PASS.
 
+## Kaikkien alojen pienille yrityksille (1.1.2027): esikatselussa, ei julkaistu
+Omistajan hyväksymä suunnitelma, viisi kohtaa. Kaurivo.comissa on yhä `be3fdc6d`.
+- **Tekstit:** mikään sivu, otsikkotieto tai jakoteksti ei enää rajaa Kaurivoa kolmeen alaan. Tekstit ja kuvat kuuluvat molempiin paketteihin; asiakkaalta tarvitaan vain palvelut, yhteystiedot ja verkkotunnus. Uusi kysymys "Mistä kuvat tulevat?".
+- **Palvelut-kortit:** Etusivu (Sauma), Palvelut ja hinnat (Siru), Yhteystiedot (Kuura), Ajanvaraus (Siru), Tarjouspyyntö (Sauma). Vieressä "Esimerkkejä, jotka olemme tehneet."
+- **Muu ala:** neljäs valinta avaa kentän "Mikä alasi on?" (enintään 60 merkkiä). Teksti kulkee lomakkeelle, tietokannan sarakkeeseen `industry` ja sähköpostin riville "Ala:". Vastaanottofunktio ei muuttunut.
+
+**Kuvien läpikäynti: näkeekö heti, että kuva on Kaurivon tekemä esimerkkisivu?**
+
+| Sivu | Kuva | Ennen | Nyt |
+|---|---|---|---|
+| Etusivu | alun tabletti (Siru) | kyllä | ennallaan |
+| Etusivu | ravintolasali (Kuura) | ei, irrallinen valokuva | sivu kannettavan näytöllä |
+| Etusivu | kylpyhuone (Sauma) | ei, irrallinen valokuva | sivu tabletin näytöllä |
+| Etusivu | lopun tabletti | kyllä | ennallaan, lisäksi Muu ala |
+| Palvelut | Kuuran demo tabletissa | osin | kuvateksti kertoo, että teimme sen |
+| Palvelut | sivukortit | osin | lause "Esimerkkejä, jotka olemme tehneet." |
+| Työprosessi | vanha sivu, demo, tarjous ja valmis sivu laitteissa | kyllä | ennallaan |
+| Työprosessi | Mitä tarvitsemme -tabletti | kyllä | ennallaan |
+| Hinnat | ikkunapöytä | ei, irrallinen valokuva | varaussivu kannettavan näytöllä ja linkki siihen |
+| Yhteys, Tietosuoja, 404 | ei kuvia | – | – |
+| Jakokuva | sivu tabletilla | kyllä | ennallaan |
+
+**Löytyi ja korjattiin (kaksi vikaa on myös julkaistussa versiossa):** uusi WebKit laskee kaavan `tan(atan2())` väärin, kun leveys on annettu ruudun yksiköissä. Etusivun lopun tabletissa sivu siirtyi pois näytöltä, ja Palvelut-sivun demo kutistui nurkkaan. Leveys muutetaan nyt ensin pikseleiksi (`@property`). Omistajan puhelimella vikaa ei ole nähty; oikeaa uusinta Safaria ei ole kokeiltu.
+
+**Testattu:**
+- Chromium ja WebKit 1440×900, 1366×768, 390×660 ja 360×560, kaikki kuusi sivua alusta loppuun: ei päällekkäisyyksiä eikä vaakavieritystä. Vähennetty liike: Chromium kaikki neljä kokoa, WebKit 390×660 ja 1366×768.
+- Muu ala hiirellä ja näppäimistöllä kummallakin selaimella. Chromiumissa myös jäljitelty puhelimen näppäimistö, pitkät nimet ja alat sekä kuusi muuta kokoa.
+- Ketju: selaimen lomakkeen lähettämä runko siepattiin ja ajettiin vastaanottofunktion testiin (11 / 11). Mitään ei lähetetty.
+- Sivuston omat testit läpi. Latausraja: 98,5 kt + enintään 472 kt. Koonti ja sen virhetestit läpi.
+- Portit: `layout_rules` ja `nav_menu` kaikki läpi. Muut, jotka kaatuivat jo ennen: details 8 → 8, page_hierarchy 85 → 85, typography_hierarchy 16 → 16, composition 20 → 16, **text_stage 25 → 28**. Kolme uutta riviä tulee omistajan antamasta lauseesta, joka on kahtena kappaleena.
+
+**WebKit-testin rajoitukset:** Playwrightin WebKit puuttui, joten käytössä oli WebKitGTK 2.52.6, joka asennettiin vain testikoneeseen. Ikkuna ei mene alle 447 pikselin, joten puhelinkoot mitattiin tarkan kokoisessa kehyksessä ilman kosketusta.
+
+**Huomattu, ei muutettu:** Palvelut-sivun korttien nimi häivytetään vierityksen mukaan, joten se on himmeä, jos vieritys pysähtyy kahden kortin väliin. Käyttämättä jäivät `img/kuura-ikkunapoyta.webp` ja mockupit kuura-etusivu, -ruokalista, -lounas ja -varaus; niitä ei poistettu.
+
 ## Avoinna
 - **Sähköposti-ilmoitus odottaa Zohon palautusta (omistaja 1.1.2027).** Sovellussalasanaa ei vielä ole, joten Supabaseen ei ole tallennettu mitään, ja viiden testin virhe `SMTP_SALASANA puuttuu` johtui siitä. Lomakkeen testaus on lopetettu: testiviestejä ei lähetetä ennen omistajan uutta lupaa. Siihen asti pyynnöt tallentuvat tauluun `kaurivo_demo_requests`, mutta niistä ei tule ilmoitusta, ja kävijä saa ohjeen kirjoittaa itse. Kun Zoho toimii: sovellussalasana Supabaseen nimellä `SMTP_SALASANA`, sitten yksi testi luvalla. Taulun seitsemän testiriviä lähtevät ensimmäisen onnistuneen pyynnön mukana.
 - **Demotoivelomake (`/demo-review/`) käyttää yhä FormSubmitia eikä toimi.** Sama koskee GitHub Pages -kopiota. Korjaus vaatii oman luvan.
