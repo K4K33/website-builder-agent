@@ -594,7 +594,7 @@ Omistajan luvalla ("Nimi korjattu, julkaise" ja "Käytä nykyistä nimeä") uusi
 **Ei testattu:** oikea iPhone ja kirjautuminen hallintaan.
 
 ## Oma vastaanotto lomakkeelle (30.12.2026)
-Omistajan lupa: "Rakenna vastaanotto". Haarassa, **ei julkaistu**.
+Omistajan lupa: "Rakenna vastaanotto". Julkaistu 31.12.2026, ks. alempaa.
 - **Havainto:** formsubmit.co on poistunut nimipalvelusta koko maailmassa. Verkkotunnusrekisterin mukaan sen tila on "client hold" 30.12.2026 alkaen, eli välittäjä on sulkenut osoitteen. Paluusta ei ole tietoa.
 - **Uusi reitti:** lomake → Supabase-funktio `kaurivo-demo-request` (`vastaanotto/index.ts`) → taulu `kaurivo_demo_requests` (`vastaanotto/taulu.sql`, Tukholma) → sähköposti Zohon kautta. "Kiitos" näkyy vasta, kun Zoho on ottanut viestin vastaan. Muuten pyyntö jää talteen, kävijä saa sähköpostiohjeen, ja jäänyt pyyntö lähtee seuraavan onnistuneen mukana.
 - **Suojaus:** vain kaurivo.comin lomake kelpaa, taulu on suljettu selaimilta, piilokenttä roboteille, 3 pyyntöä samasta osoitteesta ja 30 yhteensä tunnissa. IP-osoitetta ei tallenneta.
@@ -608,8 +608,13 @@ Omistajan lupa: "Rakenna vastaanotto". Haarassa, **ei julkaistu**.
 - Kaurivo.com verrattiin julkaistuun versioon (`bc8f9af2`): 591 tiedostoa samoja, 33 ohjausta oikein, ainoat viat ovat kolme jäännettä (`/README.md`, `/qa_offline.py`, `/backend/schema.sql`). Ne ovat myös julkisessa repossa eivätkä näy kävijälle ilman tarkkaa osoitetta.
 - Jäänteet poistuvat samalla, kun uusi lomake julkaistaan välimuisti tyhjentäen.
 
+## Uusi lomake kaurivo.comiin (31.12.2026)
+Omistajan lupa: "Julkaise uusi lomake". Versio `be3fdc6d` on ollut kaurivo.comissa klo 14.42 alkaen (`dep-dcr4r3rtqb8s738drb00`), välimuisti tyhjennettiin.
+- Katkoja ei ollut: 896 pyyntöä, 0 virhettä. Tarkistuslista: 591 tiedostoa ja 33 ohjausta oikein, **kolme jäännettä poistui**, 0 vikaa.
+- Pääsivut avattu Chromiumilla 390 ja 1440 px: ei virheitä. Lomake julkaistulla sivulla 6 / 6: hylkäys oikealta funktiolta, kiitos (jäljitelty vastaus), esitäyttö ja ilman JavaScriptiä. Testit eivät tallentaneet mitään.
+- Ei testattu: oikea sähköposti (salasana puuttuu), WebKit, latausrajat.
+
 ## Avoinna
-- **Kaurivo.comin lomake ei lähetä mitään, ennen kuin uusi versio julkaistaan** (FormSubmitin osoite on suljettu, ks. edellä). Kävijä saa ohjeen kirjoittaa sähköpostia. Uusi vastaanotto on valmis haarassa; julkaisu odottaa omistajan lupaa.
 - **Sähköposti-ilmoitus odottaa omistajaa:** Zohon sovellussalasana tallennetaan Supabaseen nimellä `SMTP_SALASANA`. Ilman sitä pyynnöt tallentuvat, mutta kävijä saa ohjeen kirjoittaa itse.
 - **Demotoivelomake (`/demo-review/`) käyttää yhä FormSubmitia eikä toimi.** Sama koskee GitHub Pages -kopiota. Korjaus vaatii oman luvan.
 - Seloste 26.12.2026: säilytysajat ja käsittelyperusteet lisätty demotoiveille, asiakaspalautteelle ja palautekutsuille omistajan päätöksen mukaan. Poisto tehdään käsin; automaattista poistoa ei ole eikä luvata.

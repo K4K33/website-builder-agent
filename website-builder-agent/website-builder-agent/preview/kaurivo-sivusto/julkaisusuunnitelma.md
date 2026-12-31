@@ -27,7 +27,7 @@ Tärkeä havainto: **hallinnan oikea koti on GitHub Pages, ei kaurivo.com.** `cr
 | `/lab/editorial/`, `/lab/service/` | Vanhat kokeilut | Kopioidaan sellaisenaan |
 | `/assets/` | Edellisten tyylit ja skriptit | Kopioidaan. Ei törmää uuden sivuston kansioihin (`img`, `fonts`, `vendor`, `engine`, `demot`). |
 | Kolme vanhaa demoa: `kukkakauppa-villiviini-v1`, `verhoomo-kudelma-v1`, `visan-pyorahuolto-v1` | Hakevat tyylinsä GitHub Pages -polusta `/website-builder-agent/kaurivo/…` | Ovat kaurivo.comissa rikki **jo nyt**, Pages-osoitteessa toimivat. Kopioidaan sellaisinaan. Korjaantuvat ohjauksella `/website-builder-agent/kaurivo/*` (kohta 3). |
-| `/contact/`-lomake | Lähettää suoraan sivulta FormSubmitin kautta Gmailiin | Säilyy: uusi `/yhteys.html` lähettää FormSubmitilla osoitteeseen hello@kaurivo.com. Osoite on vahvistettu FormSubmitissa, ja testiviesti tuli perille 26.12.2026. |
+| `/contact/`-lomake | Lähettää suoraan sivulta FormSubmitin kautta Gmailiin | Säilyy: uusi `/yhteys.html` lähettää 31.12.2026 alkaen omaan vastaanottoon (`vastaanotto/index.ts`). |
 | EN/FI-kielivalinta | Englanninkieliset tekstit (`i18n.js`) | Jää pois omistajan päätöksellä 23.12.2026. |
 | `/work/`, `/about/`, `/faq/` | Omat sivut | Sisältö on uusilla sivuilla, ohjaus kohdassa 3 |
 | `/backend/…`, `/README.md`, `/qa_offline.py`, muut `.md` | Tietokantakaavioita ja sisäisiä ohjeita, jotka ovat **nyt julkisesti auki** kaurivo.comissa | Ei kopioida. Samat tiedostot ovat julkisessa repossa, joten tämä ei salaa mitään, mutta ne eivät kuulu yrityksen sivustolle. |
@@ -137,7 +137,7 @@ Sivustolla on nyt uusi versio. Sulje se vasta omistajan luvalla.
 2. **Hallintaan otto: tehty 30.12.2026 omistajan luvalla ("Valmistele julkaisu").** Blueprint `kaurivo-site` (`exs-dcqgbid9el5s738vh3g0`), tiedosto `render-paluu.yaml`, valinta `adopt`, synkronointi pois. Suunnitelmassa muuttuivat vain automaattijulkaisu (pois) ja seitsemän ohjausta, ei verkkotunnus. Uutta julkaisua ei syntynyt: käytössä on yhä `dep-dc2tpnmi0phs73bs8nm0`. 531 vanhaa osoitetta vastasi samoin ennen ja jälkeen, 2 520 haussa muutoksen aikana ei ollut katkoa, ja `www`- ja `http`-osoitteet ohjaavat kuten ennen. Uusi suunnitelma: ei muutoksia.
 3. **Vaihto: tehty 30.12.2026 omistajan luvalla ("Nimi korjattu, julkaise" ja "Käytä nykyistä nimeä").** Blueprintin `exs-dcqgbid9el5s738vh3g0` tiedostoksi vaihdettiin `render-julkaisu.yaml`. Suunnitelmassa muuttuivat vain haara, rakennuskomento, kansio, `PYTHON_VERSION` ja ohjaukset, ei verkkotunnus. Versio `bc8f9af2`, julkaisu `dep-dcqh4prl550s73bq5kr0`, 29 s. Kaksi Blueprintiä ei voi käyttää samaa tiedostoa (Render vastasi virheellä 500), joten harjoituksen `render-vaihto.yaml` nimettiin uudelleen.
 4. **Tarkistus: tehty 30.12.2026.** Kohdan 7 lista huomautti vain kolmesta jäänteestä, ja uudessa suunnitelmassa ei ollut muutoksia.
-5. **Tekemättä, siirtyi 31.12.2026:** poista jäänteet: Manual Deploy → **Clear build cache & deploy**. Se julkaisee haaran uusimman version, joten se tehdään vasta, kun omistaja on hyväksynyt uuden lomakkeen julkaisun (`raportti.md`). Aja lista uudelleen: ei yhtään vikaa.
+5. **Tehty 31.12.2026 uuden lomakkeen julkaisussa:** poista jäänteet: Manual Deploy → **Clear build cache & deploy**. Se julkaisee haaran uusimman version, joten haarassa ei saa silloin olla hyväksymättömiä muutoksia. Aja lista uudelleen: ei yhtään vikaa.
 
 Käsin ilman Blueprintiä: kytke automaattijulkaisu pois, vaihda haara, rakennuskomento ja kansio tiedoston `render-julkaisu.yaml` mukaisiksi, lisää `PYTHON_VERSION`, julkaise ja lisää ohjaukset vasta sitten. Asetuksen tallennus voi käynnistää julkaisun heti.
 
@@ -147,7 +147,7 @@ Vanhan sivuston viimeinen julkaisu on `dep-dc2tpnmi0phs73bs8nm0`.
 
 Haaraa ei tarvitse yhdistää `main`iin. Jos se yhdistetään, GitHub Pages julkaisee samalla `docs/kaurivo/`-kansion alv-korjaukset (13 tiedostoa), ja siihen tarvitaan oma lupasi.
 
-**Lomakkeen vahvistus on tehty.** Omistaja aktivoi FormSubmitin, ja testiviesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). FormSubmit voi pyytää vahvistuksen uudelleen kaurivo.comissa, joten yksi testi piti tehdä omistajan luvalla. **Testi 30.12.2026 klo 16.28: FormSubmit ei vastannut, ja samana päivänä sen osoite suljettiin** (`raportti.md`). Haarassa lomake käyttää omaa vastaanottoa: ennen julkaisua omistaja hyväksyy uudet tekstit ja tallentaa salasanan `SMTP_SALASANA` Supabaseen, ja sen jälkeen lähetetään omistajan luvalla yksi testiviesti. Käsin tehtävä poisto 12 kuukauden jälkeen koskee myös taulua `kaurivo_demo_requests`. Demotoivelomaketta uudella vastaanottajalla ei ole testattu.
+**Lomakkeen vahvistus on tehty.** Omistaja aktivoi FormSubmitin, ja testiviesti tuli perille osoitteeseen hello@kaurivo.com 26.12.2026 (omistajan ilmoitus). FormSubmit voi pyytää vahvistuksen uudelleen kaurivo.comissa, joten yksi testi piti tehdä omistajan luvalla. **Testi 30.12.2026 klo 16.28: FormSubmit ei vastannut, ja samana päivänä sen osoite suljettiin** (`raportti.md`). Lomake käyttää 31.12.2026 alkaen omaa vastaanottoa. Omistaja tallentaa vielä salasanan `SMTP_SALASANA` Supabaseen, ja sen jälkeen lähetetään omistajan luvalla yksi testiviesti. Käsin tehtävä poisto 12 kuukauden jälkeen koskee myös taulua `kaurivo_demo_requests`. Demotoivelomaketta uudella vastaanottajalla ei ole testattu.
 
 ## 7. Tarkistuslista vaihdon jälkeen
 Rakenna sama versio paikallisesti ja aja `python3 tools/julkaisutesti.py https://kaurivo.com` heti vaihdon jälkeen ja uudelleen, kun jäänteet on poistettu (6C). Se tarkistaa sivut, ohjaukset, säilyvät osoitteet, 404:t ja pakkauksen sekä sen, ettei `noindex` ole päällä. Käsin jäävät osoite selosteessa, kirjautuminen, jakokuva ja lomake.
@@ -168,7 +168,7 @@ Rakenna sama versio paikallisesti ja aja `python3 tools/julkaisutesti.py https:/
 Render säilyttää Hobby-tasolla vain viisi edellistä rakennusta, joten Rollback-kohde voi kadota. Asetustiedosto rakentaa vanhan sivuston aina uudelleen kansiosta `docs/kaurivo/`, joka pysyy koskemattomana.
 
 ## 9. Päätökset ja avoimet asiat
-1. Päätetty 23.12.2026: englanninkielinen versio jää pois. Lomakkeen lähetys vaihtui 30.12.2026 FormSubmitista omaan vastaanottoon (haarassa, ei julkaistu).
+1. Päätetty 23.12.2026: englanninkielinen versio jää pois. Lomakkeen lähetys vaihtui 30.12.2026 FormSubmitista omaan vastaanottoon (julkaistu 31.12.2026).
 2. Jakokuva: hyväksytty 24.12.2026.
 3. 404-sivun teksti: hyväksytty 24.12.2026.
 4. Tehty 30.12.2026: omistaja lisäsi postiosoitteen Renderiin, ja se näkyy julkaistussa selosteessa.
