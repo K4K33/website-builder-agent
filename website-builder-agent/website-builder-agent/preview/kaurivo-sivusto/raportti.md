@@ -603,6 +603,11 @@ Omistajan lupa: "Rakenna vastaanotto". Haarassa, **ei julkaistu**.
 - **Ei testattu:** oikea sähköpostin lähetys (salasana puuttuu), WebKit (ei enää koneella), kiitos oikealla vastauksella, latausrajat (vain lomakkeen teksti ja koodi lyhenivät).
 - **Siivottavaa:** taulussa on yksi testirivi ("TESTI Äö") ja käyttämätön sarake `attempted_at`. Supabase pyysi poistoihin vahvistuksen, jota ei tullut. Testirivi lähtisi muuten sähköpostina ensimmäisen oikean pyynnön mukana.
 
+## Jäännöstiedostojen siivous (31.12.2026): ei tehty
+- Käytössä oleva Render-työkalu julkaisee aina haaran uusimman version. Siinä on lomakemuutos, jota omistaja ei ole hyväksynyt, joten julkaisua ei käynnistetty.
+- Kaurivo.com verrattiin julkaistuun versioon (`bc8f9af2`): 591 tiedostoa samoja, 33 ohjausta oikein, ainoat viat ovat kolme jäännettä (`/README.md`, `/qa_offline.py`, `/backend/schema.sql`). Ne ovat myös julkisessa repossa eivätkä näy kävijälle ilman tarkkaa osoitetta.
+- Jäänteet poistuvat samalla, kun uusi lomake julkaistaan välimuisti tyhjentäen.
+
 ## Avoinna
 - **Kaurivo.comin lomake ei lähetä mitään, ennen kuin uusi versio julkaistaan** (FormSubmitin osoite on suljettu, ks. edellä). Kävijä saa ohjeen kirjoittaa sähköpostia. Uusi vastaanotto on valmis haarassa; julkaisu odottaa omistajan lupaa.
 - **Sähköposti-ilmoitus odottaa omistajaa:** Zohon sovellussalasana tallennetaan Supabaseen nimellä `SMTP_SALASANA`. Ilman sitä pyynnöt tallentuvat, mutta kävijä saa ohjeen kirjoittaa itse.
