@@ -1,6 +1,6 @@
 // Hinta on oikein jokaisessa ruudussa (omistaja 1.1.2027): vain sen ilmestyminen animoidaan. Myös ilman liikettä ja ilman JavaScriptiä.
 // python3 -m http.server 8771 -d .. & node tools/hintatesti.js [390x660]
-const { chromium } = require('playwright'), KOOT = (process.argv[2] || '390x660,360x560,1440x900,1366x768').split(','), SIVUT = ['index.html', 'hinnat.html'], OIKEAT = JSON.stringify(['990 €', '1 900–3 500 €']);
+const { chromium } = require('playwright'), KOOT = (process.argv[2] || '390x660,360x560,1440x900,1366x768').split(','), SIVUT = ['hinnat.html'], OIKEAT = JSON.stringify(['990 €', '1 900–3 500 €']);
 (async () => {
   const b = await chromium.launch(); let kaikki = true;
   await Promise.all(KOOT.flatMap(koko => SIVUT.flatMap(sivu => [{}, { reducedMotion: 'reduce' }, { javaScriptEnabled: false }].map(async tapa => {

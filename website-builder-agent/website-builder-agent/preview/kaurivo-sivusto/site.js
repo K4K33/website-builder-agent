@@ -69,7 +69,7 @@
     const seuraa = () => { const matka = Math.abs(scrollY - y0); if (matka) heti = matka > innerHeight * .9 ? performance.now() + 800 : heti === Infinity ? 0 : heti; y0 = scrollY; clearTimeout(lepo); katso(); lepo = setTimeout(katso, 600, true); }; // ensinäkymä ja hyppy (ankkuri, palautettu kohta) näkyvät heti
     // Ensimmäisen piirron jälkeen: ensinäkymä ei piiloudu, ja jana lähtee piirretystä alkutilasta
     requestAnimationFrame(() => setTimeout(() => {
-      tekstit = $$('main :is(h2:not(.portaat),h3,dt,p,dd,details,figcaption,.portaat>span,figure>.go,.maksaa .palvelu,.hinta)').filter(e => !e.matches('form *,.tarjous *,.kortti *,details *') && !e.querySelector('.hinta')); y0 = scrollY;
+      tekstit = $$('main :is(h2:not(.portaat),h3,dt,p,dd,details,figcaption,.portaat>span,figure>.go,.hinta)').filter(e => !e.matches('form *,.tarjous *,.kortti *,details *') && !e.querySelector('.hinta')); y0 = scrollY;
       katso(true); tekstit.forEach(e => e.classList.add('tulossa')); window.tekstit = Object.assign(katso, { poistu }); addEventListener('scroll', seuraa, { passive: true }); document.fonts.addEventListener('loadingdone', seuraa); new ResizeObserver(seuraa).observe(document.body); // rivitys muuttuu, kun fontti vaihtuu tai vastaus avataan
     }));
   }

@@ -711,3 +711,10 @@ Sivun pituus ruutuina, ennen → jälkeen: 1366×768 etusivu 9,4 → 6,8, palvel
 - **Työprosessi:** vaihdot kestivät vain 2–3 hiiren rullan askelta ja väistyvä kuva suureni yli nelinkertaiseksi ja leikkautui janaan. Vaihtoihin on noin 1,5-kertaisesti enemmän vieritystä, kuva väistyy kokonaisena oikealle ja seuranta on pehmeämpi (130 ms).
 - **Hinnat:** hinnoissa ei ollut avautuessa liikettä ja alemmat tekstit tulivat myöhässä yksitellen. Hinnat nousevat kerran esiin (luku on alusta asti oikea) ja tekstit käynnistyvät aiemmin. Sama koskee muidenkin sivujen tekstejä.
 - Testit: `tools/vertaatesti.js` (uusi), hinta-, tarjous-, vuoro-, pyyhkäisy-, teksti-, painallus-, mockup- ja paluutesti. Ei testattu: oikea puhelin, Safari, Firefox.
+
+## Etusivun hinta pois ja liike kaikkiin kortteihin 1.1.2027 (omistajan pyyntö)
+
+- **Etusivu:** hintaosio poistettu. Hinnat ovat Hinnat-sivulla.
+- **Palvelut, "Mikä näistä sopii sinulle?":** kaikki viisi korttia liikkuvat (`parts/kortit.js`, `parts/vertaa.js`). Kylpyhuoneen raja käy puolelta toiselle, hinnat ja aukioloajat tulevat rivi kerrallaan, ajanvaraus valitaan ja tarjouspyyntö täytetään. Seitsemän sekunnin kierros, viisi kertaa aina kun kortti tulee näkyviin. Jos laite pyytää vähentämään liikettä, kortit ovat valmiita kuvia.
+- Uudet tekstikuvat: `siru-varaus-tyhja` ja `sauma-taytto` (lähde `tools/mockupit.html`).
+- Testit: `tools/korttitesti.js` (uusi), vertaa-, hinta-, teksti-, painallus-, paluu- ja mockuptesti. Painallustestin 3D-tila ylitti kerran rajan (101 ms, raja 100 ms) ja meni läpi kahdessa uusinnassa. Ei testattu: oikea puhelin, Safari, Firefox.

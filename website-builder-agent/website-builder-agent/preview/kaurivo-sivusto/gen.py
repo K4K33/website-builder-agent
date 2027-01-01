@@ -50,9 +50,10 @@ def kuva(n, w, h, alt='', c='', iso=''):
 
 
 # Mockupit: tekstit ovat valmiita kuvia (tools/mockupit.html, tools/mockupit.js), joten ne eivät voi rivittyä tai vaihtaa fonttia eri laitteilla. Sisältö on esimerkkisivuista demot/, ei uusia tietoja.
-def kortti(nimi, sivu, kuvaus, tiedosto, foto=''):
-    """Yksi kortti = pienoiskokoinen sivu: valokuva (sama tiedosto kuin demossa) ja sen päällä tekstikuva. Sauman kortit ovat sen pitkän sivukuvan osia."""
-    sis = kuva('kortti/' + foto[0], *foto[1:], c='k') + kuva('mockup/' + tiedosto, 1050, 1491) if foto else SAUMA_KUVA
+def kortti(nimi, sivu, kuvaus, tiedosto, foto='', pohja='', osat=()):
+    """Yksi kortti = pienoiskokoinen sivu: valokuva (sama tiedosto kuin demossa) ja sen päällä tekstikuva. Sauman kortit ovat sen pitkän sivukuvan osia. osat = tekstikuvan liikkuvat kohdat (parts/kortit.js): sama kuva rajattuna (sivut.css), pohjassa niiden paikka on tyhjä."""
+    sis = '<span class="k">' + kuva('kortti/' + foto[0], *foto[1:]) + '</span>' + kuva('mockup/' + (pohja or tiedosto), 1050, 1491, c='pohja') if foto else SAUMA_KUVA
+    sis += ''.join(kuva('mockup/' + (tiedosto if foto else 'sauma-taytto'), 1050 if foto else 900, 1491 if foto else 1281, c=o) for o in osat)
     return f'<li class="kortti"><div class="sk {tiedosto}" data-demo-frame role="img" aria-label="{sivu}, {nimi}: {kuvaus}">{sis}</div><p class="nimi">{nimi}</p></li>'
 
 
@@ -162,14 +163,6 @@ page('index.html', 'Kaurivo – verkkosivut pienille yrityksille',
     <a class="go" href="{DEMO}sauma.html#tarjous">Kokeile tarjouspyyntöä</a>
   </figure>
 </section>
-<section class="sec maksaa" id="hinta" aria-labelledby="h-hinta">
-  <h2 id="h-hinta"><span class="palvelu">Yrityssivu alkaen</span> <span class="hinta">990 €</span></h2>
-  <p><span class="palvelu">Laajempi sivusto</span> <span class="hinta">1 900–3 500 €</span></p>
-  <div>
-    <p class="palvelu">Lopullinen hinta, päälle ei lisätä arvonlisäveroa.</p>
-    <p class="acts"><a class="go" href="hinnat.html">Hinnat ja ehdot</a></p>
-  </div>
-</section>
 <section class="sec end loppu" id="aloita" aria-labelledby="h-aloita">
   <h2 class="t2h" id="h-aloita">Pyydä maksuton demo.</h2>
   <p><a class="btn" href="yhteys.html">Pyydä demo</a></p>
@@ -179,12 +172,12 @@ page('index.html', 'Kaurivo – verkkosivut pienille yrityksille',
 
 YRITYSSIVU = [
     '<li class="kortti"><div class="sk sauma-etusivu vertaa" data-demo-frame><span class="puoli">' + kuva('kortti/sauma-jalkeen-pysty', 528, 756, 'Remontti Sauman esimerkkisivu: kylpyhuone remontin jälkeen ja painike Pyydä tarjous.') + '<b aria-hidden="true">Jälkeen</b></span><span class="puoli ennen">' + kuva('kortti/sauma-ennen-pysty', 528, 756, 'Sama kylpyhuone ennen remonttia.') + '<b aria-hidden="true">Ennen</b></span>' + kuva('mockup/sauma-tabletti', 1050, 1503) + '<input type="range" min="0" max="100" value="50" aria-label="Ennen ja jälkeen: siirrä kuvien rajaa"><i class="kahva" aria-hidden="true"></i></div><p class="nimi">Etusivu</p></li>',
-    kortti('Palvelut ja hinnat', 'Salonki Siru', 'leikkaus 59 €, värjäys 95 € ja hoitokäsittely 45 €, esimerkkihinnat', 'siru-palvelut', ('siru-varit', 840, 560)),
-    kortti('Yhteystiedot', 'Ravintola Kuura', 'kuva sisäänkäynnistä, aukioloajat ja osoite', 'kuura-yhteystiedot', ('kuura-sisaankaynti', 840, 560)),
+    kortti('Palvelut ja hinnat', 'Salonki Siru', 'leikkaus 59 €, värjäys 95 € ja hoitokäsittely 45 €, esimerkkihinnat', 'siru-palvelut', ('siru-varit', 840, 560), osat=('rivi r1', 'rivi r2', 'rivi r3')),
+    kortti('Yhteystiedot', 'Ravintola Kuura', 'kuva sisäänkäynnistä, aukioloajat ja osoite', 'kuura-yhteystiedot', ('kuura-sisaankaynti', 840, 560), osat=('rivi r1', 'rivi r2', 'rivi r3', 'rivi r4')),
 ]
 LAAJEMPI = [
-    kortti('Ajanvaraus', 'Salonki Siru', 'palvelun, päivän ja kellonajan valinta', 'siru-varaus', ('siru-pesu', 840, 560)),
-    kortti('Tarjouspyyntö', 'Remontti Sauma', 'kylpyhuoneen koko, toivottu aloitus ja nykytila', 'sauma-tarjous'),
+    kortti('Ajanvaraus', 'Salonki Siru', 'palvelun, päivän ja kellonajan valinta', 'siru-varaus', ('siru-pesu', 840, 560), 'siru-varaus-tyhja', ('valinta r1', 'valinta r2', 'valinta r3', 'paino')),
+    kortti('Tarjouspyyntö', 'Remontti Sauma', 'kylpyhuoneen koko, toivottu aloitus ja nykytila', 'sauma-tarjous', osat=('teksti r1', 'teksti r2', 'teksti r3', 'valo')),
 ]
 PAKETIT = [('yrityssivu', 'Yrityssivu', 'Etusivu, palvelut, yhteystiedot ja kuvat.', YRITYSSIVU), ('laajempi', 'Laajempi sivusto', '4\u2060–\u20608\u00a0sivua ja esimerkiksi ajanvaraus tai tarjouspyyntö.', LAAJEMPI)]
 
@@ -224,7 +217,7 @@ page('palvelut.html', 'Palvelut – Kaurivo', 'Kaurivo suunnittelee, kirjoittaa 
     ('Säilyvätkö nimi ja värit, jos uudistatte vanhan sivun?', 'Säilyvät. Uudistuksessa nimi ja värit pysyvät, ja kaikki muu tehdään uudelleen.'),
     ('Voinko muokata sivua itse?', 'Voit. Päivität tekstit ja kuvat itse molemmissa paketeissa.'),
     ('Mitä ylläpito tarkoittaa?', 'Muutamme sivua, kun palvelusi, hintasi tai aukioloaikasi muuttuvat.'),
-], need='Palveluvalinta herättää kysymyksiä sivujen määrästä, uudistuksesta, omasta muokkaamisesta ja ylläpidosta ennen demopyyntöä.') + '\n<script>' + open('parts/vertaa.js', encoding='utf-8').read() + '</script>', cur='palvelut.html', extra_head=SIVUT_CSS)
+], need='Palveluvalinta herättää kysymyksiä sivujen määrästä, uudistuksesta, omasta muokkaamisesta ja ylläpidosta ennen demopyyntöä.') + '\n<script>' + open('parts/vertaa.js', encoding='utf-8').read() + open('parts/kortit.js', encoding='utf-8').read() + '</script>', cur='palvelut.html', extra_head=SIVUT_CSS)
 
 # ---------------- työprosessi ----------------
 page('prosessi.html', 'Työprosessi – Kaurivo', 'Demo ensin, päätös sitten. Kartoitus, maksuton demo, kirjallinen kiinteä tarjous ja julkaisu omissa nimissäsi olevaan verkkotunnukseen.',
