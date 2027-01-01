@@ -42,7 +42,7 @@
     // Otsikko nousee rivi kerrallaan maskin takaa, muu teksti perässä. Rivit ovat omina osinaan vain nousun ajan.
     let tekstit = [], nyt, vapaa = 0, heti = Infinity, y0 = 0, lepo, kesto, vali;
     const rivit = ({ firstChild: n }) => { const r = document.createRange(), tulos = []; let y; for (const m of n.data.matchAll(/\S+\s*/g)) { r.setStart(n, m.index); r.setEnd(n, m.index + 1); const { top } = r.getBoundingClientRect(); if (Math.abs(top - y) < 5) tulos[tulos.length - 1] += m[0]; else tulos.push(m[0]); y = top; } return tulos; };
-    const nouse = (e, y, opacity) => { const l = e.animate([{ transform: `translateY(${y})`, opacity }, { transform: 'none', opacity: 1 }], { duration: kesto, delay: vapaa - nyt, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }); vapaa += vali; return l; };
+    const nouse = (e, y, opacity) => { const l = e.animate(e.matches('.hinta') ? [{ transform: 'translateY(100%)', clipPath: 'inset(0 0 100%)' }, { transform: 'none', clipPath: 'inset(0)' }] : [{ transform: `translateY(${y})`, opacity }, { transform: 'none', opacity: 1 }], { duration: kesto, delay: vapaa - nyt, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }); vapaa += vali; return l; };
     const jaa = (e, r) => { e.classList.add('riveina'); e.innerHTML = r.map(x => `<span class="rivi"><span>${x}</span></span>`).join(''); }, kokoa = e => { e.textContent = e.textContent; e.classList.remove('riveina'); };
     // Vaihtuva teksti poistuu ylös, sitten valmis(). Palauttaa keskeytyksen, tai ei mitään, jos vaihto tehdään heti.
     const poistu = (e, valmis) => {
@@ -53,14 +53,14 @@
       Promise.all(liikkeet.map(a => a.finished)).then(() => { valmis(true); lopeta(); }, () => {}); return lopeta;
     };
     const katso = (levossa, vaihto) => { // ensin luetaan, sitten kirjoitetaan. vaihto: edellinen poistui juuri tästä
-      [kesto, vali] = vaihto ? [340, 40] : [700, 80];
+      [kesto, vali] = vaihto ? [340, 40] : [600, 45];
       nyt = performance.now(); const H = innerHeight, hyppy = nyt < heti, uudet = [];
       tekstit = tekstit.filter(e => {
         const k = e.closest('.liike :is(.vaihe,.lava>.t2)'), r = e.getBoundingClientRect(); // k: teksti odottaa vuoroaan (kohtaus.js)
-        if (r.top >= H * (hyppy ? 1 : levossa ? .95 : .8) || k && !k.matches('.nyt,.tullut')) return true;
+        if (r.top >= H * (hyppy ? 1 : levossa ? .97 : .92) || k && !k.matches('.nyt,.tullut')) return true;
         uudet.push([e, !hyppy && r.bottom > 0 && (!k || k.matches('.nyt')) && (e.matches('h2,h3,dt,span:not(.hinta)') ? rivit(e) : 1)]);
       });
-      vapaa = vaihto ? nyt : Math.min(Math.max(vapaa, nyt), nyt + 400);
+      vapaa = vaihto ? nyt : Math.min(Math.max(vapaa, nyt), nyt + 120);
       for (const [e, r] of uudet) {
         e.classList.remove('tulossa'); if (!r) continue; if (r === 1) { nouse(e, '20px', 0); continue; }
         jaa(e, r); [...e.children].map(x => nouse(x.firstChild, 'calc(100% + .4em)', 1)).pop().onfinish = () => kokoa(e);

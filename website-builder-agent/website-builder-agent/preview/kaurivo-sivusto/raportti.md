@@ -704,3 +704,10 @@ Sivun pituus ruutuina, ennen → jälkeen: 1366×768 etusivu 9,4 → 6,8, palvel
 - Seloste 26.12.2026: säilytysajat ja käsittelyperusteet lisätty demotoiveille, asiakaspalautteelle ja palautekutsuille omistajan päätöksen mukaan. Poisto tehdään käsin; automaattista poistoa ei ole eikä luvata.
 - Oikealla puhelimella sivustoa on kokeillut vain omistaja, viimeksi harjoitussivustoa 29.12.2026. Omat testit on ajettu Playwrightin Chromiumilla, WebKitillä ja Firefoxilla.
 - Tietosuojaseloste: osoite näkyy kaurivo.comissa 30.12.2026 alkaen. Se tulee Renderin asetuksista, ei reposta. Lause selaimen muistista korjattiin vastaamaan uutta sivustoa (omistaja hyväksyi 23.12.2026).
+
+## Animaatioiden korjaus 1.1.2027 (omistajan palaute esikatselusta)
+
+- **Palvelut, kortti "Etusivu":** vetokahva oli osa kuvaa, joten mikään ei liikkunut. Nyt kortissa on oikea ennen ja jälkeen -vertailu (`parts/vertaa.js`): raja käy kerran itse molemmilla puolilla ja sitä voi vetää hiirellä, sormella tai nuolinäppäimillä. Muut kortit ovat edelleen kuvia.
+- **Työprosessi:** vaihdot kestivät vain 2–3 hiiren rullan askelta ja väistyvä kuva suureni yli nelinkertaiseksi ja leikkautui janaan. Vaihtoihin on noin 1,5-kertaisesti enemmän vieritystä, kuva väistyy kokonaisena oikealle ja seuranta on pehmeämpi (130 ms).
+- **Hinnat:** hinnoissa ei ollut avautuessa liikettä ja alemmat tekstit tulivat myöhässä yksitellen. Hinnat nousevat kerran esiin (luku on alusta asti oikea) ja tekstit käynnistyvät aiemmin. Sama koskee muidenkin sivujen tekstejä.
+- Testit: `tools/vertaatesti.js` (uusi), hinta-, tarjous-, vuoro-, pyyhkäisy-, teksti-, painallus-, mockup- ja paluutesti. Ei testattu: oikea puhelin, Safari, Firefox.

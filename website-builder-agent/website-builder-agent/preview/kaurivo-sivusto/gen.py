@@ -178,7 +178,7 @@ page('index.html', 'Kaurivo – verkkosivut pienille yrityksille',
      scripts='<script src="site.js" defer onerror="document.documentElement.classList.remove(\'js\',\'liike\')"></script>\n<script src="alku.js" defer onerror="document.documentElement.classList.remove(\'liike\')"></script>\n<script src="kohtaus.js" defer onerror="document.documentElement.classList.remove(\'liike\')"></script>')
 
 YRITYSSIVU = [
-    kortti('Etusivu', 'Remontti Sauma', 'kylpyhuone ennen ja jälkeen remontin ja painike Pyydä tarjous', 'sauma-etusivu'),
+    '<li class="kortti"><div class="sk sauma-etusivu vertaa" data-demo-frame><span class="puoli">' + kuva('kortti/sauma-jalkeen-pysty', 528, 756, 'Remontti Sauman esimerkkisivu: kylpyhuone remontin jälkeen ja painike Pyydä tarjous.') + '<b aria-hidden="true">Jälkeen</b></span><span class="puoli ennen">' + kuva('kortti/sauma-ennen-pysty', 528, 756, 'Sama kylpyhuone ennen remonttia.') + '<b aria-hidden="true">Ennen</b></span>' + kuva('mockup/sauma-tabletti', 1050, 1503) + '<input type="range" min="0" max="100" value="50" aria-label="Ennen ja jälkeen: siirrä kuvien rajaa"><i class="kahva" aria-hidden="true"></i></div><p class="nimi">Etusivu</p></li>',
     kortti('Palvelut ja hinnat', 'Salonki Siru', 'leikkaus 59 €, värjäys 95 € ja hoitokäsittely 45 €, esimerkkihinnat', 'siru-palvelut', ('siru-varit', 840, 560)),
     kortti('Yhteystiedot', 'Ravintola Kuura', 'kuva sisäänkäynnistä, aukioloajat ja osoite', 'kuura-yhteystiedot', ('kuura-sisaankaynti', 840, 560)),
 ]
@@ -224,7 +224,7 @@ page('palvelut.html', 'Palvelut – Kaurivo', 'Kaurivo suunnittelee, kirjoittaa 
     ('Säilyvätkö nimi ja värit, jos uudistatte vanhan sivun?', 'Säilyvät. Uudistuksessa nimi ja värit pysyvät, ja kaikki muu tehdään uudelleen.'),
     ('Voinko muokata sivua itse?', 'Voit. Päivität tekstit ja kuvat itse molemmissa paketeissa.'),
     ('Mitä ylläpito tarkoittaa?', 'Muutamme sivua, kun palvelusi, hintasi tai aukioloaikasi muuttuvat.'),
-], need='Palveluvalinta herättää kysymyksiä sivujen määrästä, uudistuksesta, omasta muokkaamisesta ja ylläpidosta ennen demopyyntöä.'), cur='palvelut.html', extra_head=SIVUT_CSS)
+], need='Palveluvalinta herättää kysymyksiä sivujen määrästä, uudistuksesta, omasta muokkaamisesta ja ylläpidosta ennen demopyyntöä.') + '\n<script>' + open('parts/vertaa.js', encoding='utf-8').read() + '</script>', cur='palvelut.html', extra_head=SIVUT_CSS)
 
 # ---------------- työprosessi ----------------
 page('prosessi.html', 'Työprosessi – Kaurivo', 'Demo ensin, päätös sitten. Kartoitus, maksuton demo, kirjallinen kiinteä tarjous ja julkaisu omissa nimissäsi olevaan verkkotunnukseen.',

@@ -17,14 +17,14 @@
     if (!t.poistuu) vaihda();
   };
 
-  // Pehmeä seuranta. Ruudun ulkopuolella kohtaus siirtyy suoraan kohdalleen.
+  // Pehmeä seuranta (pehmeys: millisekunteja, hiiren rullan askeleet sulautuvat yhteen). Ruudun ulkopuolella kohtaus siirtyy suoraan kohdalleen.
   const oma = (window.etusivu || window.prosessi)({ $, $$, c1, va, mix, koko, YLA, vuoro }); // alku.js tai prosessi.js
   const { kohtaukset } = oma;
   let kaynnissa = false, edellinen = 0;
   // Ensin luetaan, sitten kirjoitetaan: asettelu lasketaan kerran ruudussa
   const lue = s => { const { top, bottom, height } = s.osa.getBoundingClientRect(); s.lahi = bottom > 0 && top < H; s.kohde = c1(-top / (height - H)); };
   const askel = nyt => {
-    const vali = nyt - edellinen, osuus = 1 - Math.exp(-Math.min(64, vali) / 85); edellinen = nyt; let kesken = false; kohtaukset.forEach(lue);
+    const vali = nyt - edellinen, osuus = 1 - Math.exp(-Math.min(64, vali) / (oma.pehmeys || 85)); edellinen = nyt; let kesken = false; kohtaukset.forEach(lue);
     oma.ennen?.(kaynnissa === 2 && vali);
     for (const s of kohtaukset) { const ero = s.kohde - s.p; if (!ero && !s.elaa) continue; s.p = Math.abs(ero) < .0004 || !s.lahi ? s.kohde : s.p + ero * osuus; s.elaa = s.piirra(s.p, s.lahi ? Math.min(200, vali) : Infinity); if (s.p !== s.kohde || s.elaa) kesken = true; } // elaa: aloitettu liike menee loppuun, vaikka vieritys pysähtyy
     if (oma.vaihda?.()) kesken = true; kaynnissa = kesken && 2; juuri.classList.toggle('kulkee', kesken); if (kesken) requestAnimationFrame(askel);

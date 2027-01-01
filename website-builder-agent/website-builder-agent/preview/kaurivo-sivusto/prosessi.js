@@ -6,7 +6,7 @@ window.prosessi = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
   const otos = $('.otos'), o = { esineet: $$('.vaihe figure', otos).map(f => f.firstElementChild), vaiheet: $$('.vaihe', otos), rata: $('.rata i', otos), nimet: $$('.rata span', otos) }; let E;
   $('.esineet', otos).append(...o.esineet);
   // Tasanteet vierityksessä: [alku, loppu, pyyhkäisyn kohta]. Tarjous kootaan pyyhkäisyn kohdassa ajalla
-  const TASOT = [[0, .10, .05], [.24, .41, .26], [.55, .77, .60], [.89, 1, .90]], kohta = p => { for (let i = 0; i < 3; i++) if (p < TASOT[i + 1][0]) return i + va(p, TASOT[i][1], TASOT[i + 1][0]); return 3; }, sisalla = (p, i) => c1((p - TASOT[i][0]) / (TASOT[i][1] - TASOT[i][0]));
+  const TASOT = [[0, .05, .03], [.24, .38, .26], [.545, .727, .565], [.89, 1, .90]], kohta = p => { for (let i = 0; i < 3; i++) if (p < TASOT[i + 1][0]) return i + va(p, TASOT[i][1], TASOT[i + 1][0]); return 3; }, sisalla = (p, i) => c1((p - TASOT[i][0]) / (TASOT[i][1] - TASOT[i][0]));
   function mittaaOtos(...m) {
     [W, H, S, kapea] = m;
     const [vanha, demo, tarjous, ryhma] = o.esineet, tila = kapea ? H - 400 : Math.min(H * .66, H * .89 - YLA - 20), w = kapea ? W * .84 : Math.min(W * .46, tila * .94 / .62), tw = Math.min(kapea ? W * .7 : W * .34, tila / 1.393), ala = o.rata.parentNode.offsetTop - Math.min(44, S / 15), th = kapea ? ala - o.vaiheet[2].offsetTop - o.vaiheet[2].offsetHeight - Math.min(40, S / 16) : Math.min(tila * 1.03, ala - YLA), tb = kapea ? W - 48 : Math.min(W * .4, th * .95), Y = kapea ? H - 110 - tila / 2 : Math.max(H * .47, YLA + tila / 2); // paperi mahtuu vaihetekstin ja janan väliin
@@ -38,7 +38,7 @@ window.prosessi = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
   function piirraOtos(p, vali = Infinity) {
     const x = kohta(p), nyt = Math.min(3, Math.round(x));
     o.esineet.forEach((e, i) => {
-      const r = i - x, [w, h, Y = E.Y] = E.koot[i], ohi = Math.max(0, -r), s = 1 / (1 + 1.25 * Math.max(r, -.62)), dx = r > 0 ? (1 - s) * E.w * (kapea ? .3 : .84) : (s - 1) * w * 1.5, dy = r > 0 ? -(1 - s) * h * (kapea ? .3 : .5) : (s - 1) * h * .56;
+      const r = i - x, [w, h, Y = E.Y] = E.koot[i], ohi = Math.max(0, -r), s = r > 0 ? 1 / (1 + 1.25 * r) : 1 + .12 * ohi, dx = r > 0 ? (1 - s) * E.w * (kapea ? .3 : .84) : ohi * (W - E.X + w * .62), dy = r > 0 ? -(1 - s) * h * (kapea ? .3 : .5) : 0; // ohitettu väistyy kokonaisena oikealle, ei leikkaudu janaan
       if (r > .8 || E.X + dx - s * w / 2 > W * 1.1) { e.style.visibility = 'hidden'; return; } e.style.visibility = 'visible';
       e.style.transform = `translate3d(${E.X - w / 2 + dx}px,${Y - h / 2 + dy}px,0) scale(${s}) rotateY(${(i === 2 ? -5 : -13) - 10 * Math.max(r, 0) - 20 * ohi}deg) rotateX(${i === 2 ? 0 : 3}deg)`;
       e.style.opacity = 1 - va(r, .6, .8); e.style.zIndex = 9 - i;
@@ -51,5 +51,5 @@ window.prosessi = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
 
   addEventListener('load', () => setTimeout(() => import('./pyyhkaisy.js').then(m => m.default(otos, TASOT, kohta)))); // sivupyyhkäisy: ei ensilataukseen
 
-  return { kohtaukset: [{ osa: otos.closest('.aika'), piirra: piirraOtos, mittaa: mittaaOtos }] };
+  return { pehmeys: 130, kohtaukset: [{ osa: otos.closest('.aika'), piirra: piirraOtos, mittaa: mittaaOtos }] };
 };

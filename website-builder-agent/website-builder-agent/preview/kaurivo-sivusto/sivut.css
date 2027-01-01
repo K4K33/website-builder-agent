@@ -5,6 +5,10 @@
 .sk{container-type:inline-size;position:relative;aspect-ratio:1/1.42;overflow:hidden;border-radius:16px;background:#18231f}
 .sk img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;object-fit:cover}
 .siru-palvelut,.siru-varaus{background:#fbfbf9}.siru-palvelut .k{left:6cqw;top:17cqw;width:88cqw;height:48cqw;border-radius:44cqw 44cqw 3cqw 3cqw/24cqw 24cqw 3cqw 3cqw}.siru-varaus .k{height:42cqw;object-position:50% 70%}.kuura-yhteystiedot .k{height:50cqw;object-position:50% 40%}
+/* Ennen ja jälkeen: raja --p (parts/vertaa.js). Kahva on 48 px leveä ja pysyy kortin sisällä, samoin selaimen oma liukusäädin sen päällä. */
+.vertaa{--x:calc(24px + (100% - 48px)*var(--p,.5))}.vertaa .puoli{position:absolute;inset:0;isolation:isolate}.vertaa .ennen{clip-path:inset(0 calc(100% - var(--x)) 0 0)}.vertaa .puoli::after{content:"";position:absolute;inset:0;background:linear-gradient(#10283b8c,#10283b00 24%,#10283b00 48%,#10283be0 72%,#10283b)}.vertaa b{position:absolute;z-index:1;top:5cqw;right:6cqw;font:500 max(15px,5.4cqw)/1.2 var(--leipa);color:#fff}.vertaa .ennen b{right:auto;left:6cqw}
+.kahva{position:absolute;top:0;height:66%;left:var(--x);width:3px;margin-left:-1.5px;background:linear-gradient(#fff0 16%,#fff 30%,#fff 84%,#fff0);pointer-events:none}.kahva::before{content:"";position:absolute;left:50%;top:61%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#e8641b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='%2313202b'%3E%3Cpath d='M18 16v12l-7-6zM26 16v12l7-6z'/%3E%3C/svg%3E")}
+.vertaa input{position:absolute;z-index:2;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;-webkit-appearance:none;appearance:none}.vertaa input::-webkit-slider-thumb{-webkit-appearance:none;width:48px;height:100%}.vertaa input::-webkit-slider-runnable-track{height:100%}.vertaa input::-moz-range-thumb{width:48px;height:100%;border:0}.vertaa input:focus-visible+.kahva::before{outline:3px solid #fff;outline-offset:3px}html:not(.js) .vertaa :is(input,.kahva){display:none}
 .sivu{aspect-ratio:900/3834}.sivu,.tarjous .sk,.sauma-etusivu,.sauma-tarjous,.levea-l .ruutu{background:#10283b}.vanha .ruutu{background:#fff}.tarjous img,.sauma-etusivu img{object-position:0 0}.tarjous li:nth-child(2) img{object-position:0 50%}.tarjous li:nth-child(3) img,.sauma-tarjous img{object-position:0 100%}
 
 /* Tarjous on yksi asiakirja: otsake, demon sivut riveinä ja hinta alareunassa */
@@ -28,7 +32,7 @@ html:not(.liike) .ryhma{position:relative;padding-bottom:60px;max-width:600px}ht
 .vaihe p+p{font-size:clamp(18px,1.5vw,22px)}
 .vaihe figure{margin-top:28px}
 html:not(.liike) .esineet,html:not(.liike) .rata{display:none!important}
-.liike .aika{height:420vh;height:420lvh}
+.liike .aika{height:460vh;height:460lvh}
 .liike .otos{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;perspective:1800px}
 /* Esineet nousevat viivan takaa eivätkä peitä nimiä */
 .liike .otos{--viiva:calc(100lvh - 100svh + 9vh)}.liike .esineet{position:absolute;inset:0;perspective:1800px;clip-path:inset(0 0 calc(var(--viiva) + 3px))}
