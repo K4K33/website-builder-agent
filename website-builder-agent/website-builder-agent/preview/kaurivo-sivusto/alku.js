@@ -1,5 +1,5 @@
 // Etusivun tabletit ja esimerkkikuvat. kohtaus.js kutsuu tätä ja ajaa kohtaukset vierityksestä.
-const litteaLoppu = () => { const t = document.querySelector('.tyhja'), n = document.querySelector('.naytto'); if (!t.firstChild.matches('img')) t.prepend(Object.assign(new Image(1100, 1240), { src: 'img/loppu-tabletti.webp', alt: '' })); if (n.parentNode !== t) t.append(n); }; // tabletin kuva haetaan vain, kun 3D ei ole käytössä tai vielä valmis
+const litteaLoppu = () => { const t = document.querySelector('.tyhja'), n = document.querySelector('.naytto'); if (!t.firstChild.matches('img')) t.prepend(Object.assign(new Image(1100, 1240), { onerror() { this.onerror = null; this.src = 'img/loppu-tabletti.webp'; }, src: 'img/loppu-tabletti.avif', alt: '' })); if (n.parentNode !== t) t.append(n); }; // tabletin kuva haetaan vain, kun 3D ei ole käytössä tai vielä valmis
 addEventListener('load', () => setTimeout(() => { import('./loppu.js'); if (!document.documentElement.classList.contains('liike')) litteaLoppu(); })); // load-tapahtuman jälkeen: ei ensilataukseen
 window.etusivu = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
   const juuri = document.documentElement, hero = $('.hero'), nayttamo = $('.nayttamo', hero), pinta = $('.pinta', hero), poyta = $('.poyta', hero), tab = $('.laite', nayttamo), ruutu = tab.lastElementChild, sivu = ruutu.firstElementChild, t1 = $('.t1', hero), t2 = $('.t2', hero), paikka3d = $('.paikka'), kehys = $('.kehys'), alue = $('.alue'), tyhja = $('.tyhja'), naytto = $('.naytto');
@@ -50,7 +50,7 @@ window.etusivu = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
   }
   // 3D ja kuva vaihtuvat vain, kun tabletti ei näy tai se makaa vielä pöydällä.
   const vaihda = () => { if (vaihto && !lopetus.lahi && !(alku.p * matka > A && alku.lahi)) { const f = vaihto; vaihto = null; f(); } if (kolme && vanha && paikka(lopussa).lahi) { piirraTabletti(); return vanha; } };
-  function litteaksi() { kolme = vaihto = null; juuri.classList.remove('kolme'); juuri.dataset.hero = 'kuva'; piirretty = null; litteaLoppu(); naytto.style.transform = ''; $$('.poyta [data-iso]').forEach(e => { const i = new Image(); i.src = e.dataset.iso; i.decode().then(() => { e.src = i.src; }, () => {}); }); alku.piirra(alku.p); lopetus.piirra(lopetus.p); }
+  function litteaksi() { kolme = vaihto = null; juuri.classList.remove('kolme'); juuri.dataset.hero = 'kuva'; piirretty = null; litteaLoppu(); naytto.style.transform = ''; alku.piirra(alku.p); lopetus.piirra(lopetus.p); }
   function tahti(ms) { // 3D-ruutujen väli. Hidas laite: ensin tarkkuus alas, sitten litteä kuva heti, kun vaihto ei näy
     hitaat.push(ms); if (hitaat.length < 14) return; const ka = hitaat.reduce((a, b) => a + b) / hitaat.length; hitaat = [];
     if (ka > 36 && tarkkuus > 1) tarkenna(Math.max(1, tarkkuus * .7)); else if (ka > 90 && !pakota) { vaihto = litteaksi; if (tarkkuus > .5) tarkenna(tarkkuus * .7); }

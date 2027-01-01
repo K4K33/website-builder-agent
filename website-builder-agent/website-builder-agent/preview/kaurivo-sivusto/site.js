@@ -9,7 +9,8 @@
     const nakyva = e => e.getClientRects().length; // toisen esitystavan kuvia ei haeta
     const hae = e => {
       if (e.tagName !== 'IMG') { e.src = e.dataset.src; return; }
-      const i = new Image(); i.src = innerWidth > 899 && devicePixelRatio > 1.4 && !e.matches('.liike .poyta *') && e.dataset.iso || e.dataset.src; /* liikkeessä 3D korvaa pöydän kuvat */ i.decode().then(() => { e.src = i.src; e.removeAttribute('data-src'); }, () => {});
+      const i = new Image(), nayta = () => { e.src = i.src; e.removeAttribute('data-src'); }; i.src = innerWidth > 899 && e.dataset.iso || e.dataset.src;
+      i.decode().catch(() => { i.src = i.src.replace('.avif', '.webp'); return i.decode(); }).then(nayta, () => {}); // vanha selain ei tunne AVIFia
     };
     // Korttien kuvat vasta, kun ne lähestyvät
     const es = document.querySelector('.esittely'), kortit = () => { const k = $$('.esittely [data-src]').filter(nakyva); k.forEach(hae); };
