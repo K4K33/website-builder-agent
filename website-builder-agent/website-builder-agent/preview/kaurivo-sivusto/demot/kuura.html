@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}::view-transition-new(root){animation:none}::view-transition-old(root){animation:pyyhi .5s cubic-bezier(.45,0,.15,1) both;mix-blend-mode:normal;z-index:1}@keyframes pyyhi{to{clip-path:inset(100% 0 0)}}</style>
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
-<script>if(self!==top)document.documentElement.classList.add('upotus');document.documentElement.classList.add('js');(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('xp-js')})(document.documentElement)</script>
+<script>if(window.frameElement)document.documentElement.classList.add('upotus');document.documentElement.classList.add('js');(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('xp-js')})(document.documentElement)</script>
 <link rel="stylesheet" href="../engine/experience/xp.css">
 <style>
 @font-face{font-family:Fraunces;src:url(../fonts/fraunces-latin-opsz-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -193,7 +193,7 @@ var H=[null,null,'16–22','16–22','16–22','16–23','16–23'],W=['Su','Ma'
 // shortcut: vain kiinteät pyhäpäivät; pääsiäinen ja muut liikkuvat pyhät lisätään, jos demosta tehdään oikea varaus
 var PYHAT=['1.1','6.1','1.5','6.12','24.12','25.12','26.12'];function auki(d){return PYHAT.indexOf(d.getDate()+'.'+(d.getMonth()+1))<0?H[d.getDay()]:null}
 var now=new Date(),h=auki(now);
-if(self===top)document.getElementById('today').textContent=(h?'Tänään '+(now.getDay()<6?'lounas 11–14, ':'')+'ilta '+h:'Tänään suljettu, auki ti–la').replace(/–/g,'\u2060–\u2060');
+if(!window.frameElement)document.getElementById('today').textContent=(h?'Tänään '+(now.getDay()<6?'lounas 11–14, ':'')+'ilta '+h:'Tänään suljettu, auki ti–la').replace(/–/g,'\u2060–\u2060');
 // paljastus: panoraaman rajaus asettuu hitaasti kerran
 var pano=document.querySelector('.pano');requestAnimationFrame(function(){requestAnimationFrame(function(){pano.classList.add('on')})});
 // ajat E6: 16.30–20.30, 30 min välein (radiot toimivat myös ilman päivävalitsinta)

@@ -667,7 +667,7 @@ Ei julkaisua, ei lähetettyjä viestejä, ei uusia tekoälykuvia. kaurivo.comiss
 **Testattu:**
 - Chromium: kaikki kuusi sivua alusta loppuun 360×560, 390×660, 1440×900 ja 1920×1080 sekä vähennetyllä liikkeellä 390×660 ja 2560×1440. WebKit: 390×660 ja 1440×900, vähennetyllä liikkeellä 390×660 ja 1366×768. Ei päällekkäisyyksiä eikä vaakavieritystä.
 - Nimi ja ala: 100 tarkistusta viidessä koossa ja 34 oikealla 3D:llä, pitkät nimet ja alat, jäljitelty puhelimen näppäimistö, ilman JavaScriptiä. WebKit viisi ajoa läpi.
-- Paluu: Chromium 360×560, 390×660, 1366×768, 1440×900 ja 2560×1440; WebKit 447×660 ja 1440×900, vähennetyllä liikkeellä 447×660. Uusi testi `tools/paluutesti.js`.
+- Paluu: Chromium 360×560, 390×660, 1366×768, 1440×900 ja 2560×1440; WebKit 447×660 ja 1440×900, vähennetyllä liikkeellä 447×660. Uusi testi `tools/paluutesti.js`. Paluu toimii myös toisen sivuston kehyksessä, kuten esikatselussa (Chromium 390×660 ja 1280×800).
 - Ketju: lomakkeen runko siepattiin ja ajettiin vastaanoton testiin (11 / 11). Mitään ei lähetetty.
 - Latausraja pitää: ensilataus enintään 97,8 kt (raja 100), sen jälkeen enintään 479 kt (raja 500). Koonti ja 24 virhetestiä läpi.
 - Taustat katsottu kuvista 1920×1080, 2560×1440 ja puhelin 2x ja 3x, myös kirkastettuina.

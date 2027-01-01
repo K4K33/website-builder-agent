@@ -1,7 +1,7 @@
 // Esimerkkisivujen "Takaisin Kaurivoon": palaa selaimen historiassa sivulle, jolta kävijä tuli, samaan kohtaan (site.js tallentaa kohdan). Jokainen demon sisäinen linkki lisää historiaan askeleen, joten askeleet lasketaan.
 // Suoraan demoon tulleella linkki vie etusivulle, kuten ilman JavaScriptiäkin.
 (() => {
-  const a = document.querySelector('.fic a'); if (!a || self !== top) return; // Palvelut-sivun upotuksessa linkkiä ei ole
+  const a = document.querySelector('.fic a'); if (!a || window.frameElement) return; // Palvelut-sivun upotuksessa linkkiä ei ole; vieraan sivun kehyksessä (esikatselu) paluu toimii
   let nyt = history.state?.paluu ? history.state : null;
   if (!nyt) try { const paluu = sessionStorage.paluu; sessionStorage.removeItem('paluu'); if (paluu) history.replaceState(nyt = { paluu, askel: 1, osoite: location.href }, ''); } catch { /* muisti estetty: linkki vie etusivulle */ }
   if (!nyt) return;
