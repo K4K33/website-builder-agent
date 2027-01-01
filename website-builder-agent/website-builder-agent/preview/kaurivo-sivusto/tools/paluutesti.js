@@ -1,7 +1,7 @@
 // Paluu esimerkkisivuilta (omistaja 1.1.2027): sama sivu ja sama kohta, vaikka demossa on liikuttu, ladattu uudelleen tai käytetty selaimen takaisin-painiketta. Suoraan tulleen linkki vie etusivulle.
 // Linkki näkyy koko ajan eikä ole tekstin tai painikkeen päällä. node tools/paluutesti.js [390x660,…] [vähennetty]
 const { chromium } = require('playwright'), KOOT = (process.argv[2] || '390x660,1440x900').split(','), reducedMotion = process.argv[3] ? 'reduce' : 'no-preference', O = 'http://localhost:8771/kaurivo-sivusto/';
-const MISTA = [['index.html', 'kuura'], ['index.html', 'sauma'], ['palvelut.html', 'siru'], ['palvelut.html', 'sauma'], ['hinnat.html', 'kuura']];
+const MISTA = [['index.html', 'kuura'], ['index.html', 'sauma'], ['palvelut.html', 'siru'], ['palvelut.html', 'sauma']];
 (async () => {
   const b = await chromium.launch(); let kaikki = true;
   await Promise.all(KOOT.flatMap(koko => MISTA.map(async ([sivu, demo]) => {

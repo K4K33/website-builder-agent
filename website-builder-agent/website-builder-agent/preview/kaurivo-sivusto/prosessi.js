@@ -3,10 +3,10 @@ window.prosessi = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
   let W, H, S, kapea;
 
   // Aikajana: esineet peräkkäin syvyydessä, seuraava näkyy jo ohitetun takana
-  const otos = $('.otos'), o = { esineet: $$('.vaihe figure', otos).map(f => f.firstElementChild), vaiheet: $$('.vaihe', otos), rata: $('.rata i', otos), nimet: $$('.rata span', otos) }, seinat = $$('.seina'); let E;
+  const otos = $('.otos'), o = { esineet: $$('.vaihe figure', otos).map(f => f.firstElementChild), vaiheet: $$('.vaihe', otos), rata: $('.rata i', otos), nimet: $$('.rata span', otos) }; let E;
   $('.esineet', otos).append(...o.esineet);
   // Tasanteet vierityksessä: [alku, loppu, pyyhkäisyn kohta]. Tarjous kootaan pyyhkäisyn kohdassa ajalla
-  const TASOT = [[0, .10, .05], [.20, .36, .21], [.45, .75, .5], [.84, 1, .85]], kohta = p => { for (let i = 0; i < 3; i++) if (p < TASOT[i + 1][0]) return i + va(p, TASOT[i][1], TASOT[i + 1][0]); return 3; }, sisalla = (p, i) => c1((p - TASOT[i][0]) / (TASOT[i][1] - TASOT[i][0]));
+  const TASOT = [[0, .10, .05], [.24, .41, .26], [.55, .77, .60], [.89, 1, .90]], kohta = p => { for (let i = 0; i < 3; i++) if (p < TASOT[i + 1][0]) return i + va(p, TASOT[i][1], TASOT[i + 1][0]); return 3; }, sisalla = (p, i) => c1((p - TASOT[i][0]) / (TASOT[i][1] - TASOT[i][0]));
   function mittaaOtos(...m) {
     [W, H, S, kapea] = m;
     const [vanha, demo, tarjous, ryhma] = o.esineet, tila = kapea ? H - 400 : Math.min(H * .66, H * .89 - YLA - 20), w = kapea ? W * .84 : Math.min(W * .46, tila * .94 / .62), tw = Math.min(kapea ? W * .7 : W * .34, tila / 1.393), ala = o.rata.parentNode.offsetTop - Math.min(44, S / 15), th = kapea ? ala - o.vaiheet[2].offsetTop - o.vaiheet[2].offsetHeight - Math.min(40, S / 16) : Math.min(tila * 1.03, ala - YLA), tb = kapea ? W - 48 : Math.min(W * .4, th * .95), Y = kapea ? H - 110 - tila / 2 : Math.max(H * .47, YLA + tila / 2); // paperi mahtuu vaihetekstin ja janan väliin
@@ -26,7 +26,7 @@ window.prosessi = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
   // Kun paperi on paikallaan, aika kokoaa ja vieritys jouduttaa: hinta ehtii näkyä myös ohi vieritettäessä. Koottu ei purkaudu.
   let koottu = 0;
   function piirraTarjous(t, vali) {
-    if (t) koottu = Math.min(3.6, Math.max(koottu + vali / (kapea ? 750 : 900), t * 4.8));
+    if (t) koottu = Math.min(3.6, Math.max(koottu + vali / 400, t * 7.5));
     const { rivi, lista, lev2, iso, otsake, reuna } = E.t, pieni = rivi * .62, nouse = (e, k, x, y) => { k = (1 - c1(k)) ** 4 * 100; e.style.visibility = k < 100 ? 'inherit' : 'hidden'; e.style.clipPath = k ? `inset(-9% -9% ${k}%)` : ''; e.style.transform = `translate(${x}px,${y}px) translateY(${k - 50}%)`; };
     E.osat.forEach((li, i) => {
       const a = koottu - i, tuli = i ? va(a, -.3, 0) : 1, u = va(a, 0, .5), w = mix(Math.min((lista - i * rivi - rivi * .12) / 1.42, iso), pieni, u), k = mix(.88, 1, tuli);
@@ -41,40 +41,15 @@ window.prosessi = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
       const r = i - x, [w, h, Y = E.Y] = E.koot[i], ohi = Math.max(0, -r), s = 1 / (1 + 1.25 * Math.max(r, -.62)), dx = r > 0 ? (1 - s) * E.w * (kapea ? .3 : .84) : (s - 1) * w * 1.5, dy = r > 0 ? -(1 - s) * h * (kapea ? .3 : .5) : (s - 1) * h * .56;
       if (r > .8 || E.X + dx - s * w / 2 > W * 1.1) { e.style.visibility = 'hidden'; return; } e.style.visibility = 'visible';
       e.style.transform = `translate3d(${E.X - w / 2 + dx}px,${Y - h / 2 + dy}px,0) scale(${s}) rotateY(${(i === 2 ? -5 : -13) - 10 * Math.max(r, 0) - 20 * ohi}deg) rotateX(${i === 2 ? 0 : 3}deg)`;
-      e.style.opacity = 1 - va(r, .6, .8); e.style.zIndex = 9 - i; e.style.filter = r > .01 ? `brightness(${mix(1, .16, va(r, .3, 1))})` : 'none';
+      e.style.opacity = 1 - va(r, .6, .8); e.style.zIndex = 9 - i;
     });
     const vieri = (sivu, matka, t) => { sivu.style.transform = `translateY(${-t * matka}px)`; }, tasa = t => mix(t, va(t, 0, 1), .5);
     vieri(E.demo, E.matka[0], tasa(sisalla(p, 1)) * .5); vieri(E.puh, E.matka[1], tasa(c1(sisalla(p, 3) * 1.12 - .06)));
-    seinat.forEach(e => { e.style.scale = 1 + .06 * x; }); // seinä lähenee samalla liikkeellä
     vuoro(o.vaiheet, nyt); // yksi vaihe on aina luettavissa
     o.rata.style.transform = `scaleX(${x / 3})`; o.nimet.forEach((n, i) => n.classList.toggle('jo', i <= nyt)); return piirraTarjous(sisalla(p, 2), x > 2.5 ? Infinity : vali); // ohitettu on valmis, kun siihen palataan
   }
 
   addEventListener('load', () => setTimeout(() => import('./pyyhkaisy.js').then(m => m.default(otos, TASOT, kohta)))); // sivupyyhkäisy: ei ensilataukseen
 
-  // Mitä tarvitsemme: kuva, tekstit, yhteystiedot ja verkkotunnus lentävät yksitellen tyhjään tablettiin
-  const kokoa = $('.kokoa'), palat = $$('.pala', kokoa), tarpeet = $$('.need-l>div', kokoa), alusta = $('.av-koo', kokoa), tabu = $('.laite', kokoa); let Q;
-  function mittaaKokoa() {
-    const yla = $('.need-l', kokoa), ylh = kapea ? yla.offsetTop + Math.max(...tarpeet.map(e => e.offsetHeight)) + 24 : 0, tila = kapea ? S - ylh - 96 : Math.min(H * .74, H - YLA - 50), w = Math.min(tila / 1.393, W * (kapea ? .74 : .36)); koko(tabu, w);
-    const teksti = $('figcaption', kokoa);
-    Q = { w, x: kapea ? (W - w) / 2 : W * .73 - w / 2, y: kapea ? ylh + (tila - w * 1.393) / 2 : Math.max(YLA, H * .49 - w * .6965) };
-    teksti.style.transform = `translate(${Q.x + w / 2}px,${Q.y + w * 1.393 + (kapea ? 12 : 20)}px) translateX(-50%)`;
-  }
-  // Lähtöpaikat oikealta (tabletin leveyksinä): lento ei kulje tekstien yli
-  const LENTO = [[0, .14, 0, 1], [0, .03, 0, 1], [1.25, 0, 0], [1.3, .12, 22]]; // tekstit eivät tule vinossa
-  // [teksti, lento alkaa, perillä] vierityksessä. Kapealla yksi teksti kerrallaan: päät näkyvät jo tullessa ja lähtiessä, joten keskimmäiset saavat enemmän tilaa
-  const JARJESTYS = [[0, .05, .22], [.22, .25, .42], [.42, .45, .62], [.62, .65, .82]], KAPEA = [[0, 0, .13], [.12, .15, .35], [.42, .45, .64], [.72, .74, .88]];
-  let pisin = 0; // paikalleen lentänyt pysyy paikallaan myös ylös vieritettäessä
-  function piirraKokoa(p) {
-    pisin = Math.max(pisin, p); const vaiheet = kapea ? KAPEA : JARJESTYS;
-    const suora = va(p, .02, .82); tabu.style.transform = `translate3d(${Q.x}px,${Q.y}px,0) rotateX(${mix(16, 2, suora)}deg) rotateY(${mix(-24, -7, suora)}deg)`;
-    palat.forEach((e, i) => {
-      const u = va(pisin, vaiheet[i][1], vaiheet[i][2]), [a, b, c, paikalla] = LENTO[i];
-      e.style.opacity = c1(u * 5); e.style.visibility = u < .005 ? 'hidden' : 'visible'; e.style.transform = `translate3d(${(1 - u) * a * Q.w}px,${(1 - u) * b * Q.w - (paikalla ? 0 : Math.sin(Math.PI * u) * Q.w * .05)}px,${paikalla ? 0 : Math.sin(Math.PI * u) * 120}px) rotate(${(1 - u) * c}deg) scale(${paikalla ? 1 : mix(1.3, 1, u)})`;
-    });
-    alusta.style.setProperty('--pohja', va(pisin, .1, .5)); const nyt = vaiheet.filter(v => p >= v[0]).length - 1;
-    vuoro(tarpeet, nyt); tarpeet.forEach((e, i) => e.classList.toggle('muu', i !== nyt && pisin < .9)); // kapealla nimet vaihtuvat, leveällä muut himmenevät, kunnes sivu on valmis
-  }
-
-  return { kohtaukset: [{ osa: otos.closest('.aika'), piirra: piirraOtos, mittaa: mittaaOtos }, { osa: kokoa, piirra: piirraKokoa, mittaa: mittaaKokoa }] };
+  return { kohtaukset: [{ osa: otos.closest('.aika'), piirra: piirraOtos, mittaa: mittaaOtos }] };
 };

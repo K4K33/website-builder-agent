@@ -32,8 +32,8 @@ h1{font-size:clamp(60px,10vw,150px);letter-spacing:-.02em}
 h2{font-size:clamp(40px,5vw,80px);letter-spacing:-.01em}
 h3{font-size:clamp(23px,2vw,30px);line-height:1.15;font-variation-settings:"opsz" 36}
 /* paluulinkki pysyy näkyvissä: pohja on sama kuin sivulla, ja sisältö häipyy sen alle */
-html{scroll-padding-top:64px}.fic{position:fixed;z-index:40;top:0;left:0;right:0;font:600 18px/1.3 "Public Sans",sans-serif;padding:0 max(clamp(20px,4vw,56px),calc(50% - 624px));text-align:right;pointer-events:none}.fic a{display:inline-block;padding:11px 0;pointer-events:auto}
-.fic::before{content:"";position:absolute;z-index:-1;inset:0 0 -22px;background:linear-gradient(#18231f calc(100% - 24px),#18231f00)}
+html{scroll-padding-top:64px}.fic{position:fixed;z-index:40;top:0;left:0;right:0;font:600 18px/1.3 "Public Sans",sans-serif;padding:0 max(clamp(20px,4vw,56px),calc(50% - 624px));text-align:right;pointer-events:none}.fic a{display:inline-block;padding:11px 14px;margin-right:-14px;background:#18231f;border-radius:0 0 18px 18px;pointer-events:auto}@media(max-width:760px){.fic{background:#18231f}}
+
 .w{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
 .btn{display:inline-block;background:var(--role-accent);color:#fff;font:600 20px/1 "Public Sans",sans-serif;text-decoration:none;padding:20px 32px;border:0;border-radius:99px;cursor:pointer}
 section{padding:clamp(56px,7vw,120px) 0}

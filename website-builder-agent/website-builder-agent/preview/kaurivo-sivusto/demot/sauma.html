@@ -37,8 +37,8 @@ h1,h2,h3,.nm{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-heig
 /* tummat liu'ut kulkevat tekstien mukana, joten tekstit erottuvat kaikilla korkeuksilla */
 .yla::before,.alla::before{content:"";position:absolute;z-index:-1;left:0;right:0}.yla::before{top:0;bottom:calc(var(--liuku)*-1);background:linear-gradient(#10283be6,#10283bc4 calc(100% - var(--liuku)),#10283b4d calc(100% - var(--liuku)*.45),#10283b00)}.alla::before{bottom:0;top:calc(var(--liuku)*-1);background:linear-gradient(#10283b00,#10283b47 calc(var(--liuku)*.5),#10283bb3 var(--liuku),#10283be6 60%,#10283b)}
 /* paluulinkki pysyy näkyvissä: pohja on sama kuin sivulla, ja sisältö häipyy sen alle */
-html{scroll-padding-top:64px}.fic{position:fixed;z-index:40;top:0;left:0;right:0;font:600 18px/1.3 Barlow,sans-serif;padding:0 var(--reuna);text-align:right;pointer-events:none}.fic a{display:inline-block;padding:11px 0;pointer-events:auto}
-.fic::before{content:"";position:absolute;z-index:-1;inset:0 0 -22px;background:linear-gradient(#10283b calc(100% - 24px),#10283b00)}.fic a:focus-visible{outline-offset:-3px}
+html{scroll-padding-top:64px}.fic{position:fixed;z-index:40;top:0;left:0;right:0;font:600 18px/1.3 Barlow,sans-serif;padding:0 var(--reuna);text-align:right;pointer-events:none}.fic a{display:inline-block;padding:11px 14px;margin-right:-14px;background:#10283b;border-radius:0;pointer-events:auto}/* Puhelimessa teksti ei kulje linkin takaa: pohja tulee vasta aloituskuvan jälkeen, jotta kuvan päällä ei ole kaistaletta */.fic-pohja{display:none}@media(max-width:760px){.fic-pohja{display:block;position:sticky;z-index:39;top:0;height:45px;margin-bottom:-45px;background:#10283b}.yla::before{background:linear-gradient(#10283b 44px,#10283bc4 calc(100% - var(--liuku)),#10283b4d calc(100% - var(--liuku)*.45),#10283b00)}}
+.fic a:focus-visible{outline-offset:-3px}
 .nimet{display:flex;justify-content:space-between;padding-top:51px;font-weight:600;font-size:22px;line-height:1.2}.nimet b{font-weight:600;transition:opacity .15s}.nimet .pois{opacity:0}
 .ba{position:absolute;inset:0;touch-action:pan-y;user-select:none;-webkit-user-select:none}.js .ba{cursor:ew-resize}
 @property --p{syntax:"<percentage>";inherits:true;initial-value:50%}
@@ -124,6 +124,7 @@ footer{padding:0 var(--reuna) clamp(36px,4vw,56px);display:flex;flex-wrap:wrap;g
 </div>
 </section>
 
+<div class="fic-pohja"></div>
 <section id="tyo" data-section="S07" data-composition="aikajana" data-source="research:E10">
 <div class="lava" data-depicts="eteneminen: kylpyhuone vaihe kerrallaan, purusta valmiiksi">
 <h2>Työvaiheet</h2>

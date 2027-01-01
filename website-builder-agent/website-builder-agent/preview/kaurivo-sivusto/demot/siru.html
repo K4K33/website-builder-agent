@@ -32,8 +32,8 @@ h1{font-size:clamp(56px,8vw,120px)}
 h2{font-size:clamp(40px,4.6vw,72px)}
 h3{font-size:clamp(24px,2vw,30px);line-height:1.1}
 /* paluulinkki pysyy näkyvissä: pohja on sama kuin sivulla, ja sisältö häipyy sen alle */
-html{scroll-padding-top:64px}.fic{position:fixed;z-index:40;top:0;left:0;right:0;font:700 18px/1.3 Karla,sans-serif;padding:0 max(clamp(20px,4vw,56px),calc(50% - 804px));text-align:right;pointer-events:none}.fic a{display:inline-block;padding:11px 0;pointer-events:auto}
-.fic::before{content:"";position:absolute;z-index:-1;inset:0 0 -22px;background:linear-gradient(#fbfbf9 calc(100% - 24px),#fbfbf900)}body{padding-top:38px}
+html{scroll-padding-top:64px}.fic{position:fixed;z-index:40;top:0;left:0;right:0;font:700 18px/1.3 Karla,sans-serif;padding:0 max(clamp(20px,4vw,56px),calc(50% - 804px));text-align:right;pointer-events:none}.fic a{display:inline-block;padding:11px 14px;margin-right:-14px;background:#fbfbf9;border-radius:0 0 10px 10px;pointer-events:auto}@media(max-width:760px){.fic{background:#fbfbf9}}
+body{padding-top:38px}
 .w{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
 .btn{display:inline-block;background:var(--role-accent);color:var(--role-ink);font:700 20px/1 Karla,sans-serif;text-decoration:none;padding:18px 30px;border:0;border-radius:10px;cursor:pointer}
 section{padding:clamp(56px,7vw,120px) 0}
@@ -51,7 +51,7 @@ section{padding:clamp(56px,7vw,120px) 0}
 @media(min-width:700px) and (max-height:600px){#koti{text-align:left;padding:16px 0}#koti .w{grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:32px;justify-items:start}#koti h1{grid-column:1;grid-row:1;align-self:end;font-size:min(10vw,120px)}#koti .mirror{grid-column:2;grid-row:1/5;margin:0;text-align:center}#koti .mirror img{height:max(200px,calc(100svh - 130px))}#koti p#today{grid-column:1;grid-row:2;margin:14px 0 16px;max-width:none}#koti .btn{grid-column:1;grid-row:3;justify-self:start;margin:0}}
 
 /* palvelut: nimi, kesto ja hinta samalla rivillä; varauslinkki valitsee palvelun */
-.sv{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center;margin-top:clamp(28px,3vw,48px)}.sv img{border-radius:16px}@media(max-width:760px){.sv{grid-template-columns:1fr}.sv figure{max-width:360px;order:-1}}
+.sv{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:start;margin-top:clamp(28px,3vw,48px)}.sv img{border-radius:16px}@media(max-width:760px){.sv{grid-template-columns:1fr}.sv figure{max-width:360px;order:-1}}
 .svc{list-style:none;display:grid;gap:clamp(24px,2.6vw,40px)}
 .svc li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 32px;align-items:baseline}
 .svc .m{font-weight:700;color:var(--luumu);justify-self:end;text-align:right}.svc p{grid-column:1}.svc a{grid-column:2;grid-row:2;font-weight:700;justify-self:end}
@@ -177,7 +177,7 @@ p,figcaption,.sum{text-wrap:balance}.ohita{position:absolute;left:-999px;top:8px
 var dn=document.getElementById('dn'),tm;document.querySelectorAll('[data-demo-cta]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();dn.hidden=false;clearTimeout(tm);tm=setTimeout(function(){dn.hidden=true},3500)})});
 // aukiolo E9 minuutteina, indeksi = getDay() (0 = su); palvelut E1 + E8
 var O=[null,null,[600,1080],[600,1080],[600,1080],[600,1080],[540,900]],W=['Su','Ma','Ti','Ke','To','Pe','La'];
-var S={leikkaus:['Leikkaus',45,'noin 45 min',59],varjays:['Värjäys',120,'noin 2 h',95],hoito:['Hoitokäsittely',30,'noin 30 min',45]};
+var S={leikkaus:['Leikkaus',45,'noin 45\u00a0min',59],varjays:['Värjäys',120,'noin 2\u00a0h',95],hoito:['Hoitokäsittely',30,'noin 30\u00a0min',45]};
 // shortcut: vain kiinteät pyhäpäivät; pääsiäinen ja muut liikkuvat pyhät lisätään, jos demosta tehdään oikea varaus
 var PYHAT=['1.1','6.1','1.5','6.12','24.12','25.12','26.12'];function auki(d){return PYHAT.indexOf(d.getDate()+'.'+(d.getMonth()+1))<0?O[d.getDay()]:null}
 var now=new Date(),o=auki(now);
@@ -195,7 +195,7 @@ function times(){var x=O[days[st.d].getDay()],dur=S[st.s][1],h='',list=[];for(va
  if(list.indexOf(st.t)<0)st.t=list[0];
  T.innerHTML=list.map(function(t){return '<label><input type="radio" name="aika" value="'+t+'"'+(t===st.t?' checked':'')+'><span class="ch">'+t+'</span></label>'}).join('')}
 function sum(){var s=S[st.s],d=days[st.d];D.querySelectorAll('.ch').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.i===st.d))});
- document.getElementById('sum').textContent=s[0]+', '+s[2]+', esimerkkihinta '+s[3]+' €\u00a0· '+W[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'. klo\u00a0'+st.t}
+ document.getElementById('sum').textContent=s[0]+', '+s[2]+', esimerkkihinta '+s[3]+'\u00a0€\u00a0· '+W[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'. klo\u00a0'+st.t}
 function all(){times();sum()}
 D.addEventListener('click',function(e){var b=e.target.closest('.ch');if(b&&!b.disabled){st.d=+b.dataset.i;all()}});
 f.addEventListener('change',function(e){if(e.target.name==='palvelu'){st.s=e.target.value;all()}else if(e.target.name==='aika'){st.t=e.target.value;sum()}});

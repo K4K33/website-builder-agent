@@ -680,6 +680,24 @@ Ei julkaisua, ei lähetettyjä viestejä, ei uusia tekoälykuvia. kaurivo.comiss
 
 **Käyttämättä jäivät, ei poistettu:** `img/poyta-iso.webp`, `img/mockup/loppu-*.webp` ja edellisellä kierroksella mainitut kuvat.
 
+## Viimeistelykierros: vähemmän toistoa ja tyhjää liikettä (omistaja 1.1.2027, ei julkaistu)
+
+**Kaikki sivut.** Laikukas taustakuva korvattu yhdellä pehmeällä liukuvärillä (hieno rae estää raidat). Yläpalkki on peittävä, liukuu pois alas vieritettäessä ja palaa ylös vieritettäessä, joten sisältö ei kulje sen takaa haaleana. "Esimerkkejä. Teemme sivut kaikille aloille." on enintään kerran sivulla.
+
+**Etusivu.** Nimi- ja alakentät, sininen tabletti ja niiden koodi, kuvat ja testi pois (`loppu.js`, `loppu.css`, `img/yo-*`, `img/loppu-*`, `img/mockup/loppu-*`, `img/poyta-paalla*`, `img/poyta-iso.webp`, `tools/nimitesti.js`). Tilalla "Pyydä maksuton demo." ja painike. Tabletin näytössä on sisältöä ensimmäisestä ruudusta. Paikallaan pysyvä osio 550 → 330 lvh. Hinta ei enää laske ylöspäin, vaan oikea luku häivytetään näkyviin.
+
+**Palvelut.** Viisi korttia ruudukkona ilman karusellia, uudistus, ylläpito ja kokeilulinkit yhdessä osiossa. **Työprosessi.** Vaiheiden matka 760 → 420 lvh, "Mitä tarvitsemme" tavallisena osiona valmis tabletti vieressä. Pyyhkäisy säilyi. **Hinnat.** Viivat ja ravintolakuva pois, ehdot kahdessa ryhmässä: Sivuston hinta ja Juoksevat kulut. **Yhteys.** Tietokantalause pois lomakkeen alta; sama tieto on yhä tietosuojaselosteessa ja UKK:ssa.
+
+**Tietosuoja.** Selaimen muistia koskeva kohta vastaa nyt sitä, ettei etusivu tallenna nimeä tai alaa.
+
+**Esimerkkisivut.** Paluulinkin haalistava kaista pois: leveällä linkki on omalla pohjallaan, puhelimessa pohja peittää koko rivin. Siru: palvelulista alkaa otsikon alta (ennen noin 100 px tyhjää), "45 min" ja "59 €" eivät katkea riviltä toiselle. Saumalta poistui samalla puhelimen kova taustanvaihto (`layout_rules` A2).
+
+Sivun pituus ruutuina, ennen → jälkeen: 1366×768 etusivu 9,4 → 6,8, palvelut 10,2 → 4,2, työprosessi 14,1 → 6,9, hinnat 3,8 → 3,4. 390×844 etusivu 10,2 → 7,4, palvelut 10,4 → 5,4, työprosessi 14,1 → 7,5, hinnat 4,2 → 3,7.
+
+**Testattu (Chromium):** kuvasarjat 1366×768, 1920×1080 ja 390×844 sekä vähennetty liike 1366×768 ja 390×844; 3D-alku ohjelmallisella piirrolla. Testit alku, hinnat (uusi: oikea hinta joka ruudussa), tarjous, vuorot, pyyhkäisy, tekstit, painallus (etusivu), paluu, demot, mockupit, lataus, vastaanotto ja koonti 24/24. `layout_rules` A1–A5 pääsivuille, A2 demoille, ja `nav_menu` läpi.
+
+**Ei testattu:** oikea puhelin, Safari ja Firefox, lomakkeen lähetys. New Title ja Satoshi eivät ole repossa, eikä Fontsharea saanut haettua tässä ympäristössä: New Title mitattiin yhtä leveällä sijaisfontilla, ja Satoshin tilalla oli varafontti. Varafontilla `esimtesti` ja `tekstitesti` kaatuivat puhelinkoossa samoin kuin ennen muutoksia, koska leveä varafontti levittää sivua. `tools/vaihdot.js` ja `tools/kuvasarja.js` nojaavat vanhaan rakenteeseen; `vaihdot.js` jää jumiin jo ennestään.
+
 ## Avoinna
 - **Sähköposti-ilmoitus odottaa Zohon palautusta (omistaja 1.1.2027).** Sovellussalasanaa ei vielä ole, joten Supabaseen ei ole tallennettu mitään, ja viiden testin virhe `SMTP_SALASANA puuttuu` johtui siitä. Lomakkeen testaus on lopetettu: testiviestejä ei lähetetä ennen omistajan uutta lupaa. Siihen asti pyynnöt tallentuvat tauluun `kaurivo_demo_requests`, mutta niistä ei tule ilmoitusta, ja kävijä saa ohjeen kirjoittaa itse. Kun Zoho toimii: sovellussalasana Supabaseen nimellä `SMTP_SALASANA`, sitten yksi testi luvalla. Taulun seitsemän testiriviä lähtevät ensimmäisen onnistuneen pyynnön mukana.
 - **Demotoivelomake (`/demo-review/`) käyttää yhä FormSubmitia eikä toimi.** Sama koskee GitHub Pages -kopiota. Korjaus vaatii oman luvan.

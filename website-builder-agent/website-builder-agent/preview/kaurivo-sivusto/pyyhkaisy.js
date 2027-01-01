@@ -6,7 +6,7 @@ export default (otos, tasot, kohta) => {
     const [y, matka] = paikka(), alku = scrollY - y; let p = y / matka, viime = performance.now(); maali = i;
     const kulje = t => {
       for (let ms = Math.min(50, t - viime); ms > 0 && maali !== null; ms--) { // vaiheesta toiseen noin 0,55 s, tasanteella nopeasti
-        const ero = tasot[i][2] - p, x = kohta(p) % 1, v = x ? (1.6 - 1.2 * (ero > 0 ? x : 1 - x)) / 4800 : 1 / 400; if (Math.abs(ero) > v) p += Math.sign(ero) * v; else { p += ero; maali = null; }
+        const ero = tasot[i][2] - p, x = kohta(p) % 1, v = x ? (1.6 - 1.2 * (ero > 0 ? x : 1 - x)) / 3200 : 1 / 400; if (Math.abs(ero) > v) p += Math.sign(ero) * v; else { p += ero; maali = null; }
       }
       viime = t; scrollTo(0, alku + p * matka); if (maali !== null) ajo = requestAnimationFrame(kulje);
     };

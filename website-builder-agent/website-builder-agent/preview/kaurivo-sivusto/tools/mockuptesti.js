@@ -6,13 +6,13 @@ const { chromium } = require('playwright');
   const b = await chromium.launch(); let ok = true;
   await Promise.all((process.argv[2] || '390x660,360x560,820x1180,660x390,560x360').split(',').map(async koko => {
     const [width, height] = koko.split('x').map(Number), c = await b.newContext({ viewport: { width, height } }); await c.route(/\.woff2?$/, r => r.abort());
-    for (const sivu of ['prosessi', 'palvelut']) {
+    for (const sivu of ['prosessi']) {
       const p = await c.newPage(); await p.goto(`http://localhost:8771/kaurivo-sivusto/${sivu}.html`); await p.waitForFunction(() => document.documentElement.classList.contains('ladattu'));
-      const viat = [], [osa, esine, teksti, kohdat] = sivu === 'prosessi' ? ['.aika', '.esineet>*', '.vaihe.nyt', [.05, .28, .72, .95]] : ['.esittely', '.kortti .sk', '.selite.nyt', [.03, .265, .97]];
+      const viat = [], [osa, esine, teksti, kohdat] = ['.aika', '.esineet>*', '.vaihe.nyt', [.05, .33, .72, .95]];
       for (const [i, k] of kohdat.entries()) {
         await p.evaluate(([o, k]) => { const r = document.querySelector(o).getBoundingClientRect(); scrollTo(0, r.top + scrollY + k * (r.height - innerHeight)); }, [osa, k]); await p.waitForTimeout(k === .72 ? 4500 : 1500);
         viat.push(...await p.evaluate(([esine, teksti, i, sivu]) => {
-          const n = document.querySelectorAll(esine), e = n[sivu === 'prosessi' ? i : [0, 1, n.length - 1][i]], r = e.getBoundingClientRect(), v = [], nimi = `${sivu} ${i + 1}`;
+          const n = document.querySelectorAll(esine), e = n[i], r = e.getBoundingClientRect(), v = [], nimi = `${sivu} ${i + 1}`;
           if (r.width < 110 || r.width * r.height < innerWidth * innerHeight * .055) v.push(`${nimi}: laite pieni ${Math.round(r.width)}x${Math.round(r.height)}`);
           if (r.left < -2 || r.right > innerWidth + 2 || r.top < 60 || r.bottom > innerHeight + 2) v.push(`${nimi}: laite ei ole kokonaan ruudulla ${[r.left, r.top, r.right, r.bottom].map(Math.round)}`);
           for (const t of document.querySelectorAll(teksti + '>:is(h2,h3,p)')) { const a = document.createRange(); a.selectNodeContents(t); for (const x of a.getClientRects()) if (x.width && Math.min(x.right, r.right) - Math.max(x.left, r.left) > 2 && Math.min(x.bottom, r.bottom) - Math.max(x.top, r.top) > 2) { v.push(`${nimi}: laite tekstin päällä (${t.textContent.slice(0, 20)})`); break; } }
