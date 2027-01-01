@@ -658,6 +658,8 @@ Omistajan hyväksymä suunnitelma, viisi kohtaa. Kaurivo.comissa on yhä `be3fdc
 
 Ei julkaisua, ei lähetettyjä viestejä, ei uusia tekoälykuvia. kaurivo.comissa on yhä aiempi versio.
 
+**Omistaja hyväksyi version** ("Uusi versio kelpaa", 1.1.2027, versio `9933e57`). Hyväksyntä koskee ilmettä, ei julkaisua.
+
 **1. Vapaa ala.** Napit Ravintola, Kampaamo, Remontti ja Muu ala poistettiin. Nimen alla on aina näkyvä kenttä "Mikä alasi on?" (enintään 60 merkkiä, ei ehdotuksia eikä esimerkkialoja). Tabletilla näkyvät vain nimi, ala ja lause "Teemme demon juuri sinun alasi mukaan."; tyhjänä lause täyttää näytön. Yhteyslomakkeella sama kenttä on aina näkyvissä ja vapaaehtoinen. Tietokanta ja sähköposti eivät vaatineet muutosta: vastaanotto hyväksyi vapaan tekstin jo ennestään. "Esimerkkejä. Teemme sivut kaikille aloille." on etusivulla (esittely ja esimerkit), Palvelut-sivulla (tabletti ja kortit), Työprosessissa (Demo-vaihe ja lopun tabletti) ja Hinnat-sivulla.
 
 **2. Taustakuvien pikselit, syy.** Kuvat olivat liian pieniä ja liian tiukasti pakattuja: seinä 1600 px venyi 2560×1440-ruudulla noin 3000 pikseliin ja pöytä 1800 px noin 4000 pikseliin. 8-bittinen WebP teki tummista sävyistä 16 pikselin ruutuja. Alkuperäiset lähteet olivat tallessa (seinä lasketaan, pöytä on 3D-malli), joten kaikki tehtiin niistä uudelleen eikä mitään suurennettu: seinä 3200×2000, pöytä 3600 px leveä (pieni ruutu 2400 px), 10-bittinen AVIF ja hieno rae. Vanhoille selaimille jää WebP.
