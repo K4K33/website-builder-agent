@@ -11,7 +11,7 @@ window.prosessi = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
     [W, H, S, kapea] = m;
     const [vanha, demo, tarjous, ryhma] = o.esineet, tila = kapea ? H - 400 : Math.min(H * .66, H * .89 - YLA - 20), w = kapea ? W * .84 : Math.min(W * .46, tila * .94 / .62), tw = Math.min(kapea ? W * .7 : W * .34, tila / 1.393), ala = o.rata.parentNode.offsetTop - Math.min(44, S / 15), th = kapea ? ala - o.vaiheet[2].offsetTop - o.vaiheet[2].offsetHeight - Math.min(40, S / 16) : Math.min(tila * 1.03, ala - YLA), tb = kapea ? W - 48 : Math.min(W * .4, th * .95), Y = kapea ? H - 110 - tila / 2 : Math.max(H * .47, YLA + tila / 2); // paperi mahtuu vaihetekstin ja janan väliin
     const kokoR = kapea ? tila : Math.min(tila * .94, w * .86), lw = kokoR / 2.05, rw = kapea ? W * .9 : w * 1.06;
-    E = { w, X: W * (kapea ? .5 : .7), Y, koot: [[w, w * .62], [tw, tw * 1.393], [tb, th, kapea ? ala - th / 2 : Math.min(Y, ala - th / 2)], [rw, kokoR]], demo: $('.sivu', demo), puh: $('.puhelin .sivu', ryhma), osat: $$('li', tarjous), hinta: $('strong', tarjous) };
+    E = { w, X: W * (kapea ? .5 : .7), Y, koot: [[w, w * .62], [tw, tw * 1.393, kapea ? Y + Math.min(24, S / 28) : Y], [tb, th, kapea ? ala - th / 2 : Math.min(Y, ala - th / 2)], [rw, kokoR]], demo: $('.sivu', demo), puh: $('.puhelin .sivu', ryhma), osat: $$('li', tarjous), hinta: $('strong', tarjous) };
     koko(vanha, w, .62); koko(demo, tw); ryhma.style.width = rw + 'px'; ryhma.style.height = kokoR + 'px';
     const lev = $('.levea-l', ryhma), puh = $('.puhelin', ryhma), llw = kapea ? rw : rw * .92; koko(lev, llw, .62); lev.style.transform = `translate3d(0,${kapea ? 0 : (kokoR - llw * .62) / 2}px,0)`;
     koko(puh, lw * (kapea ? .8 : 1), 2.05); puh.style.setProperty('--w', lw * 1.1 + 'px'); puh.style.transform = `translate3d(${rw - lw * (kapea ? .8 : 1) - (kapea ? rw * .03 : 0)}px,${kapea ? kokoR * .2 : 0}px,60px)`;
@@ -55,8 +55,10 @@ window.prosessi = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
   // Mitä tarvitsemme: kuva, tekstit, yhteystiedot ja verkkotunnus lentävät yksitellen tyhjään tablettiin
   const kokoa = $('.kokoa'), palat = $$('.pala', kokoa), tarpeet = $$('.need-l>div', kokoa), alusta = $('.av-koo', kokoa), tabu = $('.laite', kokoa); let Q;
   function mittaaKokoa() {
-    const yla = $('.need-l', kokoa), ylh = kapea ? yla.offsetTop + Math.max(...tarpeet.map(e => e.offsetHeight)) + 24 : 0, tila = kapea ? S - ylh - 60 : Math.min(H * .74, H - YLA - 50), w = Math.min(tila / 1.393, W * (kapea ? .74 : .36)); koko(tabu, w);
+    const yla = $('.need-l', kokoa), ylh = kapea ? yla.offsetTop + Math.max(...tarpeet.map(e => e.offsetHeight)) + 24 : 0, tila = kapea ? S - ylh - 96 : Math.min(H * .74, H - YLA - 50), w = Math.min(tila / 1.393, W * (kapea ? .74 : .36)); koko(tabu, w);
+    const teksti = $('figcaption', kokoa);
     Q = { w, x: kapea ? (W - w) / 2 : W * .73 - w / 2, y: kapea ? ylh + (tila - w * 1.393) / 2 : Math.max(YLA, H * .49 - w * .6965) };
+    teksti.style.transform = `translate(${Q.x + w / 2}px,${Q.y + w * 1.393 + (kapea ? 12 : 20)}px) translateX(-50%)`;
   }
   // Lähtöpaikat oikealta (tabletin leveyksinä): lento ei kulje tekstien yli
   const LENTO = [[0, .14, 0, 1], [0, .03, 0, 1], [1.25, 0, 0], [1.3, .12, 22]]; // tekstit eivät tule vinossa

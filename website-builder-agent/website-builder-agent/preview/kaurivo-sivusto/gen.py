@@ -20,7 +20,7 @@ SIVUT_CSS = '\n<link rel="stylesheet" href="sivut.css">'  # pienoissivujen tyyli
 MAININTA = 'Esimerkkiyritykset ovat kuvitteellisia ja kuvat havainnekuvia.'  # kerran, sivun viimeisenä tekstinä (omistaja 27.12.2026); ei merkintöjä kuvien viereen
 DEMO = 'demot/'
 SEINA = '<div class="seina" aria-hidden="true"><i class="y1"></i><i class="y2"></i></div>'
-VAIHEET = [('Kartoitus', 'Luemme nykyisen sivusi ja selvitämme, mitä asiakkaasi etsivät.'), ('Demo', 'Teemme etusivustasi maksuttoman demon omista palveluistasi.'), ('Tarjous', 'Jos demo miellyttää, saat kiinteän kirjallisen tarjouksen.'), ('Julkaisu', 'Sivusto julkaistaan verkkotunnukseen, joka on omissa nimissäsi.')]
+VAIHEET = [('Kartoitus', 'Luemme nykyisen sivusi ja selvitämme, mitä asiakkaasi etsivät.'), ('Demo', 'Teemme etusivustasi maksuttoman demon omista palveluistasi.</p><p>Esimerkkejä. Teemme sivut kaikille aloille.'), ('Tarjous', 'Jos demo miellyttää, saat kiinteän kirjallisen tarjouksen.'), ('Julkaisu', 'Sivusto julkaistaan verkkotunnukseen, joka on omissa nimissäsi.')]
 
 # Sivunvaihto: oltava sivun omassa <head>-osassa ennen tyylitiedostoa, muuten siirtymä ajetaan vain satunnaisesti. Vain hiirellä: puhelin joutuisi piirtämään kaksi koko ruudun kuvaa juuri, kun uusi sivu latautuu. Kosketus, vähennetty liike ja vanhat selaimet: tavallinen sivunlataus.
 SIIRTYMA = '<style>@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>'
@@ -152,7 +152,7 @@ page('index.html', 'Kaurivo – verkkosivut pienille yrityksille',
   <div>
     <h2 class="t3h" id="h-esim">Varaus tai tarjouspyyntö suoraan sivulta.</h2>
     <p>Asiakkaasi varaa ajan tai pöydän tai pyytää tarjouksen. Jos sivusi tarvitsee toiminnon, voit kokeilla sitä jo demossa.</p>
-    <p>Nämä kaksi ovat esimerkkejä, jotka olemme tehneet.</p>
+    <p>Esimerkkejä. Teemme sivut kaikille aloille.</p>
   </div>
   <figure>
     {esimerkki("levea-l", f'<span class="nakyma">{kuva("kortti/kuura-sali", 900, 502, "Kannettava, jonka näytöllä on Ravintola Kuuran esimerkkisivu: sali talvi-iltana ja painike Varaa pöytä.")}</span>', "kuura-levea", 1350, 819)}
@@ -174,8 +174,8 @@ page('index.html', 'Kaurivo – verkkosivut pienille yrityksille',
 <section class="loppu" id="aloita" aria-labelledby="h-aloita">
   <h2 class="t2h" id="h-aloita">Kirjoita yrityksesi nimi.</h2>
   <p class="oma f"></p>
+  <p class="alat f"></p>
   <div class="paikka" aria-hidden="true"><div class="kehys"><div class="alue"><div class="tyhja"><div class="naytto"></div></div></div></div></div>
-  <p class="alat"></p>
   <p class="cta"><a class="btn" href="yhteys.html">Pyydä demo</a></p>
 </section>''',
      extra_head='\n<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>' + open('parts/hero-head.html', encoding='utf-8').read(),
@@ -200,7 +200,7 @@ page('palvelut.html', 'Palvelut – Kaurivo', 'Kaurivo suunnittelee, kirjoittaa 
   </div>
   <figure class="kokeile">
     <div class="laite"><div class="ruutu"><iframe title="Ravintola Kuuran esimerkkisivu: ruokalista, sali ja pöytävaraus" data-src="''' + DEMO + '''kuura.html"></iframe><noscript><iframe title="Ravintola Kuuran esimerkkisivu" src="''' + DEMO + '''kuura.html"></iframe></noscript></div></div>
-    <figcaption>Tämän esimerkkisivun teimme me. Vieritä sitä ja kokeile pöytävarausta.</figcaption>
+    <figcaption>Esimerkkejä. Teemme sivut kaikille aloille. Vieritä tätä ja kokeile pöytävarausta.</figcaption>
   </figure>''') + f'''
 <section class="sec" id="valmista" aria-labelledby="h-valmista">
   <h2 class="t2h" id="h-valmista">Sinun ei tarvitse toimittaa mitään valmista.</h2>
@@ -211,7 +211,7 @@ page('palvelut.html', 'Palvelut – Kaurivo', 'Kaurivo suunnittelee, kirjoittaa 
   <h2 class="t2h" id="h-vertailu">Mikä näistä sopii sinulle?</h2>
   <div class="esittely">
   <div class="naytos lava">
-    <p class="lead esimerkit">Esimerkkejä, jotka olemme tehneet.</p>
+    <p class="lead esimerkit">Esimerkkejä. Teemme sivut kaikille aloille.</p>
     {''.join(f'<div class="paketti" id="{i}"><div class="selite"><h3>{n}</h3><p>{t}</p></div><ul class="kortit">{"".join(k)}</ul></div>' for i, n, t, k in PAKETIT)}
   </div>
   </div>
@@ -252,7 +252,7 @@ page('prosessi.html', 'Työprosessi – Kaurivo', 'Demo ensin, päätös sitten.
     </dl>
     <figure><div class="laite tabu" data-paksu><div class="ruutu" data-demo-frame role="img" aria-label="Tabletti, jonka näytölle palvelu, yhteystiedot, verkkotunnus ja kuva kokoontuvat Remontti Sauman esimerkkisivuksi"><div class="av-koo">
       <span class="pala p2">{kuva("mockup/sauma-otsikko", 918, 270)}</span><span class="pala p3">{kuva("mockup/sauma-painike", 918, 135)}</span><span class="pala p4">{kuva("mockup/sauma-osoite", 918, 105)}</span><span class="pala p1">{kuva("kortti/sauma-laatat", 640, 640)}</span>
-    </div></div></div></figure>
+    </div></div></div><figcaption>Esimerkkejä. Teemme sivut kaikille aloille.</figcaption></figure>
   </div>
 </section>
 ''' + faq([
@@ -289,6 +289,7 @@ page('hinnat.html', 'Hinnat – Kaurivo', 'Yrityssivu alkaen 990 € ja laajempi
   <p class="lead">Verkkokauppa, integraatiot ja animaatiot hinnoitellaan kirjallisesti ennen työn alkua.</p></div>
   <figure class="esim-k">
     {esimerkki("levea-l", "", "kuura-levea-varaus", 1350, 819, "Kannettava, jonka näytöllä on Ravintola Kuuran esimerkkisivun pöytävaraus: päivä, seurue ja kellonaika")}
+    <figcaption>Esimerkkejä. Teemme sivut kaikille aloille.</figcaption>
     <a class="go" href="{DEMO}kuura.html#varaus">Kokeile esimerkkisivun pöytävarausta</a>
   </figure>
 </section>
@@ -328,9 +329,9 @@ page('yhteys.html', 'Pyydä oma demo – Kaurivo', 'Pyydä Kaurivolta ilmainen d
     </div>
     <div class="f2">
       <div class="f"><label for="yritys">Yritys</label><input id="yritys" name="yritys" maxlength="150" autocomplete="organization" required></div>
-      <div class="f" hidden><label for="ala">Ala</label><input id="ala" name="ala" maxlength="100" disabled></div>
-      <div class="f"><label for="sivu">Nykyinen verkkosivu, jos on</label><input id="sivu" name="nykyinen_sivu" type="text" maxlength="300" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="yritys.fi"></div>
+      <div class="f"><label for="ala">Mikä alasi on?</label><input id="ala" name="ala" maxlength="60" autocomplete="off"></div>
     </div>
+    <div class="f"><label for="sivu">Nykyinen verkkosivu, jos on</label><input id="sivu" name="nykyinen_sivu" type="text" maxlength="300" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="yritys.fi"></div>
     <div class="f"><label for="palvelut">Kolme tärkeintä palveluasi</label><textarea id="palvelut" name="palvelut" maxlength="5000" required></textarea></div>
     <label class="chk"><input type="checkbox" id="lupa" required> <span>Ymmärrän, että tietoja käytetään vain pyyntööni vastaamiseen. <a href="tietosuoja.html">Tietosuojaseloste</a></span></label>
     <button class="btn" type="submit" aria-describedby="lahetys-ohje">Lähetä pyyntö</button>
@@ -365,7 +366,7 @@ page('tietosuoja.html', 'Tietosuojaseloste – Kaurivo', 'Kaurivon tietosuojasel
     ('Kauanko tietoja säilytetään?', 'Poistamme demopyynnön ja demotoiveiden tiedot, kun viimeisestä yhteydenpidosta on kulunut 12 kuukautta. Asiakaspalautteen ja siihen liittyvän kutsun poistamme, kun palautteen lähettämisestä on kulunut 12 kuukautta. Jos et anna palautetta, poistamme kutsun, kun sen lähettämisestä on kulunut 12 kuukautta. Poistamme tiedot käsin.'),
     ('Mitä demotoivelomake kerää?', 'Kun olet saanut demon, voit kertoa toiveesi valmiista sivustosta lomakkeella. Saamme yrityksesi nimen, sähköpostiosoitteesi ja sen, mitä sivustolla pitää olla. Voit halutessasi kertoa myös sivuston tärkeimmän tavoitteen, mitä haluat muokata itse, säilytetäänkö nykyinen brändi, ja muut toiveesi. Käytämme tietoja lopullisen sivuston suunnitteluun ja siitä sopimiseen kanssasi. Lomake lähettää tiedot FormSubmit-palvelun (Devro LABS) kautta sähköpostiimme. FormSubmit saa lomakkeen tiedot ja teknisiä tietoja, kuten IP-osoitteesi, ja se säilyttää lähetykset 30 päivää. Palvelu ei kerro, missä maassa se säilyttää tietoja, joten ne voivat siirtyä EU:n ulkopuolelle. Lähetyksen jälkeen selaimesi siirtyy kiitossivullemme, joka on GitHub Pages -palvelussa, ja GitHub saa silloin teknisiä tietoja, kuten IP-osoitteesi. Emme julkaise toiveitasi suositteluna, eikä lähetys ole tilaus tai lupa markkinointiin. Voit myös vastata suoraan sähköpostiin, jossa lähetimme demon.'),
     ('Mitä asiakaspalautelomake kerää?', 'Voimme pyytää palautetta vahvistetun tilauksen jälkeen. Vastaaminen on vapaaehtoista, ja lomake toimii vain henkilökohtaisella kutsulinkillä, joka vanhenee ja jota voi käyttää kerran. Saamme arvosanasi (1–5 tähteä), kommenttisi, yrityksesi nimen ja sähköpostiosoitteesi. Järjestelmä tallentaa lisäksi lähetysajan ja päättelee kommentin sanoista sen aiheen ja kiireellisyyden. Palaute liitetään kutsuun, jossa on yrityksesi nimi, sähköpostiosoitteesi ja tilauksen vahvistusaika. Tiedot tallentuvat omaan tietokantaamme Supabase-palvelussa, EU:ssa Tukholmassa. Käytämme palautetta palvelumme parantamiseen emmekä julkaise sitä ilman erillistä lupaasi.'),
-    ('Käytämmekö evästeitä?', 'Emme, eikä sivustolla ole kävijäseurantaa. Jos kirjoitat etusivulla yrityksesi nimen tai valitset tai kirjoitat alan, selaimesi muistaa ne enintään välilehden sulkemiseen asti. Saamme ne vasta, kun lähetät lomakkeen. Esimerkkisivuilla selaimesi muistaa enintään välilehden sulkemiseen asti, että klikkasit sivuston omaa linkkiä. Fontit ja kuvat ladataan samalta palvelimelta kuin sivusto. Poikkeuksia ovat demotoive- ja asiakaspalautelomakkeen sivut ja kiitossivu: ne hakevat fontit Googlelta, joka saa silloin IP-osoitteesi, ja selaimesi muistaa niillä valitun kielen.'),
+    ('Käytämmekö evästeitä?', 'Emme, eikä sivustolla ole kävijäseurantaa. Jos kirjoitat etusivulla yrityksesi nimen tai alan, selaimesi muistaa ne enintään välilehden sulkemiseen asti. Saamme ne vasta, kun lähetät lomakkeen. Esimerkkisivuilla selaimesi muistaa enintään välilehden sulkemiseen asti, että klikkasit sivuston omaa linkkiä ja mihin kohtaan palaat. Fontit ja kuvat ladataan samalta palvelimelta kuin sivusto. Poikkeuksia ovat demotoive- ja asiakaspalautelomakkeen sivut ja kiitossivu: ne hakevat fontit Googlelta, joka saa silloin IP-osoitteesi, ja selaimesi muistaa niillä valitun kielen.'),
     ('Mitä oikeuksia sinulla on?', 'Sinulla on oikeus nähdä, korjata, poistaa ja siirtää tietosi sekä rajoittaa tai vastustaa niiden käsittelyä. Kirjoita meille sähköpostia. Voit myös tehdä valituksen tietosuojavaltuutetulle.'),
 ], need='Lomake kerää nimen ja sähköpostin, joten käsittelyn kuvaus kuuluu sivustolle lain ja luottamuksen vuoksi.').replace('Usein kysyttyä.', 'Tietosi ja niiden käyttö.'), cur=None)
 # ---------------- 404 (omistaja hyväksyi 24.12.2026) ----------------

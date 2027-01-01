@@ -19,6 +19,13 @@
   };
   if (document.readyState === 'complete') lataa(); else addEventListener('load', () => setTimeout(lataa)); // ei kilpaile ensilatauksen kanssa
 
+  // Esimerkkisivulta (paluu.js) ja selaimen takaisin-painikkeella palataan samaan kohtaan, vaikka sivu latautuisi uudelleen
+  addEventListener('click', e => {
+    const a = e.target.closest?.('a[href*="demot/"]'); if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    history.replaceState({ y: scrollY }, ''); try { sessionStorage.paluu = location.href.split('#')[0]; } catch { /* muisti estetty: demosta pääsee etusivulle */ }
+  });
+  addEventListener('pageshow', e => { const y = history.state?.y; if (y == null) return; history.replaceState(null, ''); if (!e.persisted) scrollTo({ top: y, behavior: 'instant' }); });
+
   // Seinän valo kulkee vierityksen mukana
   const valo = () => {
     if (hero && !d.classList.contains('liike')) { const k = scrollY / innerHeight; d.classList.toggle('ohi', k > .7); d.classList.toggle('vetaytyy', k > .2 && k <= .7); } // logo väistyy otsikon tieltä

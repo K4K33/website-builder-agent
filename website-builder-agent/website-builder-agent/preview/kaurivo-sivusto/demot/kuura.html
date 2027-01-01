@@ -31,8 +31,9 @@ h1,h2,h3,.ft b{font-family:Fraunces,serif;font-weight:600;font-style:normal;font
 h1{font-size:clamp(60px,10vw,150px);letter-spacing:-.02em}
 h2{font-size:clamp(40px,5vw,80px);letter-spacing:-.01em}
 h3{font-size:clamp(23px,2vw,30px);line-height:1.15;font-variation-settings:"opsz" 36}
-.fic{position:absolute;z-index:1;top:0;left:0;right:0;font:500 18px/1.3 "Public Sans",sans-serif;padding:14px max(clamp(20px,4vw,56px),calc(50% - 624px)) 0;text-align:right}.fic a{font-weight:600}
-.fic::before{content:"";position:absolute;z-index:-1;inset:0 0 -110px;background:linear-gradient(#18231fe6,#18231fc4 calc(100% - 110px),#18231f4d calc(100% - 50px),#18231f00)}
+/* paluulinkki pysyy näkyvissä: pohja on sama kuin sivulla, ja sisältö häipyy sen alle */
+html{scroll-padding-top:64px}.fic{position:fixed;z-index:40;top:0;left:0;right:0;font:600 18px/1.3 "Public Sans",sans-serif;padding:0 max(clamp(20px,4vw,56px),calc(50% - 624px));text-align:right;pointer-events:none}.fic a{display:inline-block;padding:11px 0;pointer-events:auto}
+.fic::before{content:"";position:absolute;z-index:-1;inset:0 0 -22px;background:linear-gradient(#18231f calc(100% - 24px),#18231f00)}
 .w{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
 .btn{display:inline-block;background:var(--role-accent);color:#fff;font:600 20px/1 "Public Sans",sans-serif;text-decoration:none;padding:20px 32px;border:0;border-radius:99px;cursor:pointer}
 section{padding:clamp(56px,7vw,120px) 0}
@@ -96,13 +97,14 @@ address{font-style:normal;margin-top:20px;font-size:clamp(20px,1.6vw,24px)}
 .ft{text-align:center;padding:clamp(40px,5vw,80px) 0 clamp(28px,3vw,44px)}
 .ft b{display:block;font-size:clamp(56px,9vw,130px)}.ft nav{display:flex;justify-content:center;gap:8px 32px;flex-wrap:wrap;margin:16px 0}
 .dn{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:#18231F;font:600 18px/1.3 "Public Sans";padding:14px 20px;border-radius:12px;z-index:50;max-width:calc(100% - 32px)}.dn[hidden]{display:none}
-p,figcaption,.sum{text-wrap:balance}.ohita{position:absolute;left:-999px;top:8px;z-index:50;background:#fff;color:#111;padding:10px 14px}.ohita:focus{left:8px}.fic a:focus-visible{outline-color:currentColor}.fic a{display:inline-block;padding:3px 0;margin:-3px 0}
+p,figcaption,.sum{text-wrap:balance}.ohita{position:absolute;left:-999px;top:8px;z-index:50;background:#fff;color:#111;padding:10px 14px}.ohita:focus{left:8px}.fic a:focus-visible{outline-color:currentColor;outline-offset:-3px}
 /* osoitin: jokainen painettava vastaa; valittu ja suljettu pysyvät ennallaan */
 .btn,.bk .ch,.ps button{transition:background-color .16s,color .16s,border-color .16s,transform .16s cubic-bezier(.2,0,0,1)}@media(hover:hover){.btn:active,.bk .ch:not(:disabled):active{transform:scale(.97)}}
 @media(hover:hover) and (pointer:fine){.btn:hover{background:var(--role-ink);color:var(--role-base)}a:not(.btn):hover{text-decoration-thickness:3px}.bk .ch:not(:disabled):hover,.bk label:hover .ch,.ps button:hover{border-color:var(--role-ink)}.times label:hover :not(:checked)+.ch,.bk .ch[aria-pressed=false]:not(:disabled):hover,.ps button:hover{background:#34463E}}
 .upotus :is(.fic,.ohita,.maininta){display:none}.upotus #koti{padding-top:0}
 </style>
 <script src="../painallus.js" async></script>
+<script src="../paluu.js" defer></script>
 </head>
 <body>
 <a class="ohita" href="#sisalto">Siirry sisältöön</a>

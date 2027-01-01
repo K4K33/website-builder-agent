@@ -11,7 +11,7 @@ const avif = (png, leveys, laatu, ulos) => execFileSync('ffmpeg', ['-v', 'error'
     for (const [nimi, lev, kork, laatu] of [['siru-0', 1024, 2048, 82], ['siru-sivu', 1080, 8807, 45]]) { // 1080: terävä 3x-näytöllä 446 px:n levyisiin puhelimiin asti
     const u = 'http://localhost:8771/kaurivo-sivusto/demot/siru.html', c = await b.newContext({ viewport: { width: 480, height: 687 }, deviceScaleFactor: lev / 480, reducedMotion: 'reduce' }), s = await c.newPage(); await s.clock.setFixedTime(new Date('2026-06-09T08:00:00')); await s.goto(u, { waitUntil: 'networkidle' });
     await s.evaluate(async auki => { document.querySelectorAll('img').forEach(i => i.loading = 'eager'); await Promise.all([...document.images].map(i => i.decode())); await document.fonts.ready; document.querySelector('#today').textContent = auki; document.querySelectorAll('#days .ch,#sum').forEach(e => { e.innerHTML = e.innerHTML.replace(/ \d+\.\d+\./, ''); }); }, (await (await fetch(u)).text()).match(/id="today"[^>]*>([^<]*)</)[1]);
-    await s.screenshot({ path: `${tmp}/siru.png`, fullPage: true, style: 'html{scrollbar-width:none}.fic{display:none!important}' }); await c.close();
+    await s.screenshot({ path: `${tmp}/siru.png`, fullPage: true, style: 'html{scrollbar-width:none}.fic{display:none!important}body{padding-top:0!important}' }); await c.close();
     execFileSync('python3', ['-c', `from PIL import Image; Image.open('${tmp}/siru.png').convert('RGB').crop((0,0,${lev},${kork})).save('${juuri}/img/${nimi}.webp',quality=${laatu},method=6)`]); console.log(nimi, fs.statSync(`${juuri}/img/${nimi}.webp`).size); }
   }
   await Promise.all(KUVAT.filter(k => !process.argv[3] || k.nimi === process.argv[3]).map(async k => {
