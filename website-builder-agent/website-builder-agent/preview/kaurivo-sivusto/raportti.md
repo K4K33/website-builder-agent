@@ -654,6 +654,30 @@ Omistajan hyväksymä suunnitelma, viisi kohtaa. Kaurivo.comissa on yhä `be3fdc
 
 **Huomattu, ei muutettu:** Palvelut-sivun korttien nimi häivytetään vierityksen mukaan, joten se on himmeä, jos vieritys pysähtyy kahden kortin väliin. Käyttämättä jäivät `img/kuura-ikkunapoyta.webp` ja mockupit kuura-etusivu, -ruokalista, -lounas ja -varaus; niitä ei poistettu.
 
+## Kolme korjausta: vapaa ala, taustakuvat ja paluu esimerkkisivuilta (omistaja 1.1.2027)
+
+Ei julkaisua, ei lähetettyjä viestejä, ei uusia tekoälykuvia. kaurivo.comissa on yhä aiempi versio.
+
+**1. Vapaa ala.** Napit Ravintola, Kampaamo, Remontti ja Muu ala poistettiin. Nimen alla on aina näkyvä kenttä "Mikä alasi on?" (enintään 60 merkkiä, ei ehdotuksia eikä esimerkkialoja). Tabletilla näkyvät vain nimi, ala ja lause "Teemme demon juuri sinun alasi mukaan."; tyhjänä lause täyttää näytön. Yhteyslomakkeella sama kenttä on aina näkyvissä ja vapaaehtoinen. Tietokanta ja sähköposti eivät vaatineet muutosta: vastaanotto hyväksyi vapaan tekstin jo ennestään. "Esimerkkejä. Teemme sivut kaikille aloille." on etusivulla (esittely ja esimerkit), Palvelut-sivulla (tabletti ja kortit), Työprosessissa (Demo-vaihe ja lopun tabletti) ja Hinnat-sivulla.
+
+**2. Taustakuvien pikselit, syy.** Kuvat olivat liian pieniä ja liian tiukasti pakattuja: seinä 1600 px venyi 2560×1440-ruudulla noin 3000 pikseliin ja pöytä 1800 px noin 4000 pikseliin. 8-bittinen WebP teki tummista sävyistä 16 pikselin ruutuja. Alkuperäiset lähteet olivat tallessa (seinä lasketaan, pöytä on 3D-malli), joten kaikki tehtiin niistä uudelleen eikä mitään suurennettu: seinä 3200×2000, pöytä 3600 px leveä (pieni ruutu 2400 px), 10-bittinen AVIF ja hieno rae. Vanhoille selaimille jää WebP.
+
+**3. Paluu.** "Takaisin Kaurivoon" on kaikissa kolmessa demossa koko ajan näkyvissä sivun omalla pohjavärillä, ja palauttaa samalle sivulle ja samaan kohtaan, vaikka demossa olisi liikuttu tai sivu ladattu uudelleen. Suoraan tulleella linkki vie etusivulle. Selaimen takaisin-painike palauttaa samaan kohtaan.
+
+**Testattu:**
+- Chromium: kaikki kuusi sivua alusta loppuun 360×560, 390×660, 1440×900 ja 1920×1080 sekä vähennetyllä liikkeellä 390×660 ja 2560×1440. WebKit: 390×660 ja 1440×900, vähennetyllä liikkeellä 390×660 ja 1366×768. Ei päällekkäisyyksiä eikä vaakavieritystä.
+- Nimi ja ala: 100 tarkistusta viidessä koossa ja 34 oikealla 3D:llä, pitkät nimet ja alat, jäljitelty puhelimen näppäimistö, ilman JavaScriptiä. WebKit viisi ajoa läpi.
+- Paluu: Chromium 360×560, 390×660, 1366×768, 1440×900 ja 2560×1440; WebKit 447×660 ja 1440×900, vähennetyllä liikkeellä 447×660. Uusi testi `tools/paluutesti.js`.
+- Ketju: lomakkeen runko siepattiin ja ajettiin vastaanoton testiin (11 / 11). Mitään ei lähetetty.
+- Latausraja pitää: ensilataus enintään 97,8 kt (raja 100), sen jälkeen enintään 479 kt (raja 500). Koonti ja 24 virhetestiä läpi.
+- Taustat katsottu kuvista 1920×1080, 2560×1440 ja puhelin 2x ja 3x, myös kirkastettuina.
+- Portit: `layout_rules` ja `nav_menu` läpi. Ennestään kaatuvat: details 8 → 8, page_hierarchy 85 → 85, composition 16 → 16, **text_stage 28 → 31 ja typography_hierarchy 16 → 20**. Uudet rivit tulevat pyydetystä kaksiosaisesta lauseesta ja sen lisäkohdista.
+- `tools/alkutesti.js` ilman 3D:tä: rivi "suoristuu pehmeästi" kaatuu. Se kaatuu samoin hyväksytyssä versiossa (f8dba11); 3D-versiossa se menee läpi.
+
+**Ei testattu:** oikea iPhone ja Safari, oikea puhelimen näppäimistö. WebKitin ikkuna ei mene alle 447 pikselin.
+
+**Käyttämättä jäivät, ei poistettu:** `img/poyta-iso.webp`, `img/mockup/loppu-*.webp` ja edellisellä kierroksella mainitut kuvat.
+
 ## Avoinna
 - **Sähköposti-ilmoitus odottaa Zohon palautusta (omistaja 1.1.2027).** Sovellussalasanaa ei vielä ole, joten Supabaseen ei ole tallennettu mitään, ja viiden testin virhe `SMTP_SALASANA puuttuu` johtui siitä. Lomakkeen testaus on lopetettu: testiviestejä ei lähetetä ennen omistajan uutta lupaa. Siihen asti pyynnöt tallentuvat tauluun `kaurivo_demo_requests`, mutta niistä ei tule ilmoitusta, ja kävijä saa ohjeen kirjoittaa itse. Kun Zoho toimii: sovellussalasana Supabaseen nimellä `SMTP_SALASANA`, sitten yksi testi luvalla. Taulun seitsemän testiriviä lähtevät ensimmäisen onnistuneen pyynnön mukana.
 - **Demotoivelomake (`/demo-review/`) käyttää yhä FormSubmitia eikä toimi.** Sama koskee GitHub Pages -kopiota. Korjaus vaatii oman luvan.
