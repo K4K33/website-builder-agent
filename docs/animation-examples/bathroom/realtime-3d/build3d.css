@@ -1,0 +1,7 @@
+/* Kaurivo scroll engine – procedural 3D build (module C). Load after pinned-scene.css. */
+.k-build3d__canvas { display: block; width: 100%; aspect-ratio: 16 / 10; }
+.k-build3d__poster { display: block; width: 100%; height: auto; }
+.k-build3d--gl .k-build3d__poster { display: none; }
+.k-build3d--nogl .k-build3d__canvas { display: none; }
+.k-build3d.k-pin--live .k-build3d__canvas { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+.k-build3d--nogl.k-pin--live .k-build3d__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }

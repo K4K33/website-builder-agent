@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palvelut – Kaurivo</title>
+<meta name="description" content="Kaurivo suunnittelee, kirjoittaa ja rakentaa pienen yrityksen sivut sen omista palveluista: yrityssivu, laajempi sivusto, uudistus ja ylläpito.">
+<style>@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="canonical" href="https://kaurivo.com/palvelut.html">
+<meta property="og:title" content="Palvelut – Kaurivo">
+<meta property="og:description" content="Kaurivo suunnittelee, kirjoittaa ja rakentaa pienen yrityksen sivut sen omista palveluista: yrityssivu, laajempi sivusto, uudistus ja ylläpito.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaurivo.com/palvelut.html">
+<meta property="og:locale" content="fi_FI">
+<meta property="og:site_name" content="Kaurivo">
+<meta property="og:image" content="https://kaurivo.com/img/jakokuva.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tabletti, jonka näytöllä on kuvitteellisen kampaamon verkkosivu">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/new-title-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="sivut.css">
+<script>
+// Liike vai pysäytetty sivu? Päätetään ennen ensimmäistä ruutua. ?kuva pakottaa pysäytetyn version tarkistuksia varten.
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connection&&navigator.connection.saveData)&&!/[?&]kuva/.test(location.search))document.documentElement.classList.add('liike');
+</script>
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+<script>(() => { let tila, kello; const paasta = () => { clearTimeout(kello); if (tila?.currentTime) { tila.playbackRate = .25; tila.reverse(); } else tila?.cancel(); tila = null; };  addEventListener('pointerdown', e => { paasta(); const k = e.target.closest?.('a,button,summary,label'); if (!k || e.pointerType === 'mouse' || k.disabled || k.matches('label') && !/radio|checkbox/.test(k.control?.type)) return; const kuva = k.matches(':is(.nakyma,.pari)>button');  tila = (kuva ? k.closest('.laite') : k).animate({ ...(!kuva && { opacity: .5 }), ...(!k.matches('a:not(.btn),summary') && { scale: .97 }) }, { duration: 60, fill: 'forwards' });  }); addEventListener('pointercancel', paasta);  addEventListener('pointerup', () => { kello = setTimeout(paasta, 300); });  document.documentElement.style.webkitTapHighlightColor = 'transparent'; })();</script>
+</head>
+<body>
+<a class="skip" href="#sisalto">Siirry sisältöön</a>
+<div class="seina" aria-hidden="true"></div>
+<header role="banner" class="bar" id="bar">
+  <a class="logo" data-logo href="index.html" aria-label="Kaurivo, etusivu"><svg viewBox="28 22 428 300" aria-hidden="true" focusable="false"><path d="M106 27H211V107L106 216Z"/><path class="br" d="M30 314L324 24L454 25Z"/><path d="M208 222L293 170L452 319H296Z"/></svg><svg class="w" viewBox="0 0 10626 1300" aria-hidden="true" focusable="false"><path d="M290 1110L82 1110L82 223L290 223L290 698L482 555L1002 223L1292 223L745 594L1314 1110L1039 1110L580 695L290 882ZM2833 1110L2709 921L1985 921L1862 1110L1612 1110L2210 223L2487 223L3085 1110ZM2083 775L2612 775L2348 372ZM4368 645L4368 223L4576 223L4576 686C4576 834 4521 945 4412 1016C4302 1088 4147 1124 3948 1124C3750 1124 3596 1088 3486 1016C3376 945 3321 834 3321 686L3321 223L3529 223L3529 645C3529 750 3563 827 3630 875C3696 922 3802 946 3948 946C4094 946 4200 922 4267 875C4334 827 4368 750 4368 645ZM5195 1110L4987 1110L4987 223L5855 223C5970 223 6057 247 6118 294C6180 340 6210 417 6210 522C6210 707 6107 805 5899 817L5820 819L5896 868L6197 1110L5933 1110L5591 829L5195 829ZM5195 401L5195 672L5837 672C5893 672 5934 662 5959 641C5983 620 5996 586 5996 538C5996 489 5983 453 5959 433C5935 412 5894 401 5837 401ZM6822 1110L6614 1110L6614 223L6822 223ZM7771 1110L7179 223L7432 223L7912 940L8390 223L8640 223L8048 1110ZM10139 1016C10024 1090 9844 1127 9598 1127C9352 1127 9171 1090 9057 1016C8943 943 8886 826 8886 667C8886 507 8943 391 9057 317C9171 243 9352 206 9598 206C9844 206 10024 243 10139 317C10253 391 10310 507 10310 667C10310 826 10253 943 10139 1016ZM9205 883C9280 926 9411 947 9598 947C9785 947 9915 926 9989 883C10063 840 10100 768 10100 667C10100 565 10063 493 9989 450C9915 407 9785 386 9598 386C9411 386 9280 407 9205 450C9131 493 9093 565 9093 667C9093 768 9131 840 9205 883Z"/></svg></a>
+  <nav class="nav" aria-label="Päävalikko"><a href="palvelut.html" aria-current="page">Palvelut</a><a href="prosessi.html">Työprosessi</a><a href="hinnat.html">Hinnat</a><a href="yhteys.html">Yhteys</a></nav><a class="btn" href="yhteys.html">Pyydä demo</a>
+</header>
+<main id="sisalto">
+<section class="phero hakemisto" id="alku" aria-labelledby="h-alku">
+  <div class="ph-t">
+    <h1 class="t1h" id="h-alku">Sivu, joka kertoo, mitä teet.</h1>
+    <p class="lead">Suunnittelemme, kirjoitamme ja rakennamme pienen yrityksen sivut sen omista palveluista.</p>
+  </div>
+  <figure class="kokeile">
+    <div class="laite"><div class="ruutu"><iframe title="Ravintola Kuuran esimerkkisivu: ruokalista, sali ja pöytävaraus" data-src="demot/kuura.html"></iframe><noscript><iframe title="Ravintola Kuuran esimerkkisivu" src="demot/kuura.html"></iframe></noscript></div></div>
+    <figcaption>Vieritä tätä ja kokeile pöytävarausta.</figcaption>
+  </figure>
+</section>
+<section class="sec" id="valmista" aria-labelledby="h-valmista">
+  <h2 class="t2h" id="h-valmista">Sinun ei tarvitse toimittaa mitään valmista.</h2>
+  <p class="lead">Kirjoitamme tekstit ja hankimme kuvat.</p>
+  <p class="lead">Jos haluat, käytämme omiasi.</p>
+</section>
+<section class="sec" id="vertailu" aria-labelledby="h-vertailu">
+  <h2 class="t2h" id="h-vertailu">Mikä näistä sopii sinulle?</h2>
+  <div class="esittely"><div class="naytos lava">
+    <div class="paketti" id="yrityssivu"><div class="selite"><h3>Yrityssivu</h3><p>Etusivu, palvelut, yhteystiedot ja kuvat.</p></div><ul class="kortit"><li class="kortti"><div class="sk sauma-etusivu vertaa" data-demo-frame><span class="puoli"><img data-src="img/kortti/sauma-jalkeen-pysty.webp" width="528" height="756" alt="Remontti Sauman esimerkkisivu: kylpyhuone remontin jälkeen ja painike Pyydä tarjous."><noscript><img src="img/kortti/sauma-jalkeen-pysty.webp" width="528" height="756" alt="Remontti Sauman esimerkkisivu: kylpyhuone remontin jälkeen ja painike Pyydä tarjous."></noscript><b aria-hidden="true">Jälkeen</b></span><span class="puoli ennen"><img data-src="img/kortti/sauma-ennen-pysty.webp" width="528" height="756" alt="Sama kylpyhuone ennen remonttia."><noscript><img src="img/kortti/sauma-ennen-pysty.webp" width="528" height="756" alt="Sama kylpyhuone ennen remonttia."></noscript><b aria-hidden="true">Ennen</b></span><img data-src="img/mockup/sauma-tabletti.webp" width="1050" height="1503" alt=""><noscript><img src="img/mockup/sauma-tabletti.webp" width="1050" height="1503" alt=""></noscript><input type="range" min="0" max="100" value="50" aria-label="Ennen ja jälkeen: siirrä kuvien rajaa"><i class="kahva" aria-hidden="true"></i></div><i class="varjo"></i><p class="nimi">Etusivu</p></li><li class="kortti"><div class="sk siru-palvelut" data-demo-frame role="img" aria-label="Salonki Siru, Palvelut ja hinnat: leikkaus 59 €, värjäys 95 € ja hoitokäsittely 45 €, esimerkkihinnat"><span class="k"><img data-src="img/kortti/siru-varit.webp" width="840" height="560" alt=""><noscript><img src="img/kortti/siru-varit.webp" width="840" height="560" alt=""></noscript></span><img data-src="img/mockup/siru-palvelut.webp" width="1050" height="1491" alt="" class="pohja"><noscript><img src="img/mockup/siru-palvelut.webp" width="1050" height="1491" alt="" class="pohja"></noscript><img data-src="img/mockup/siru-palvelut.webp" width="1050" height="1491" alt="" class="rivi r1"><noscript><img src="img/mockup/siru-palvelut.webp" width="1050" height="1491" alt="" class="rivi r1"></noscript><img data-src="img/mockup/siru-palvelut.webp" width="1050" height="1491" alt="" class="rivi r2"><noscript><img src="img/mockup/siru-palvelut.webp" width="1050" height="1491" alt="" class="rivi r2"></noscript><img data-src="img/mockup/siru-palvelut.webp" width="1050" height="1491" alt="" class="rivi r3"><noscript><img src="img/mockup/siru-palvelut.webp" width="1050" height="1491" alt="" class="rivi r3"></noscript></div><i class="varjo"></i><p class="nimi">Palvelut ja hinnat</p></li><li class="kortti"><div class="sk kuura-yhteystiedot" data-demo-frame role="img" aria-label="Ravintola Kuura, Yhteystiedot: kuva sisäänkäynnistä, aukioloajat ja osoite"><span class="k"><img data-src="img/kortti/kuura-sisaankaynti.webp" width="840" height="560" alt=""><noscript><img src="img/kortti/kuura-sisaankaynti.webp" width="840" height="560" alt=""></noscript></span><img data-src="img/mockup/kuura-yhteystiedot.webp" width="1050" height="1491" alt="" class="pohja"><noscript><img src="img/mockup/kuura-yhteystiedot.webp" width="1050" height="1491" alt="" class="pohja"></noscript><img data-src="img/mockup/kuura-yhteystiedot.webp" width="1050" height="1491" alt="" class="rivi r1"><noscript><img src="img/mockup/kuura-yhteystiedot.webp" width="1050" height="1491" alt="" class="rivi r1"></noscript><img data-src="img/mockup/kuura-yhteystiedot.webp" width="1050" height="1491" alt="" class="rivi r2"><noscript><img src="img/mockup/kuura-yhteystiedot.webp" width="1050" height="1491" alt="" class="rivi r2"></noscript><img data-src="img/mockup/kuura-yhteystiedot.webp" width="1050" height="1491" alt="" class="rivi r3"><noscript><img src="img/mockup/kuura-yhteystiedot.webp" width="1050" height="1491" alt="" class="rivi r3"></noscript><img data-src="img/mockup/kuura-yhteystiedot.webp" width="1050" height="1491" alt="" class="rivi r4"><noscript><img src="img/mockup/kuura-yhteystiedot.webp" width="1050" height="1491" alt="" class="rivi r4"></noscript></div><i class="varjo"></i><p class="nimi">Yhteystiedot</p></li></ul></div><div class="paketti" id="laajempi"><div class="selite"><h3>Laajempi sivusto</h3><p>4⁠–⁠8 sivua ja esimerkiksi ajanvaraus tai tarjouspyyntö.</p></div><ul class="kortit"><li class="kortti"><div class="sk siru-varaus" data-demo-frame role="img" aria-label="Salonki Siru, Ajanvaraus: palvelun, päivän ja kellonajan valinta"><span class="k"><img data-src="img/kortti/siru-pesu.webp" width="840" height="560" alt=""><noscript><img src="img/kortti/siru-pesu.webp" width="840" height="560" alt=""></noscript></span><img data-src="img/mockup/siru-varaus-tyhja.webp" width="1050" height="1491" alt="" class="pohja"><noscript><img src="img/mockup/siru-varaus-tyhja.webp" width="1050" height="1491" alt="" class="pohja"></noscript><img data-src="img/mockup/siru-varaus.webp" width="1050" height="1491" alt="" class="valinta r1"><noscript><img src="img/mockup/siru-varaus.webp" width="1050" height="1491" alt="" class="valinta r1"></noscript><img data-src="img/mockup/siru-varaus.webp" width="1050" height="1491" alt="" class="valinta r2"><noscript><img src="img/mockup/siru-varaus.webp" width="1050" height="1491" alt="" class="valinta r2"></noscript><img data-src="img/mockup/siru-varaus.webp" width="1050" height="1491" alt="" class="valinta r3"><noscript><img src="img/mockup/siru-varaus.webp" width="1050" height="1491" alt="" class="valinta r3"></noscript><img data-src="img/mockup/siru-varaus.webp" width="1050" height="1491" alt="" class="paino"><noscript><img src="img/mockup/siru-varaus.webp" width="1050" height="1491" alt="" class="paino"></noscript></div><i class="varjo"></i><p class="nimi">Ajanvaraus</p></li><li class="kortti"><div class="sk sauma-tarjous" data-demo-frame role="img" aria-label="Remontti Sauma, Tarjouspyyntö: kylpyhuoneen koko, toivottu aloitus ja nykytila"><img data-src="img/mockup/sauma-sivu.webp" width="900" height="3834" alt=""><noscript><img src="img/mockup/sauma-sivu.webp" width="900" height="3834" alt=""></noscript><img data-src="img/mockup/sauma-taytto.webp" width="900" height="1281" alt="" class="teksti r1"><noscript><img src="img/mockup/sauma-taytto.webp" width="900" height="1281" alt="" class="teksti r1"></noscript><img data-src="img/mockup/sauma-taytto.webp" width="900" height="1281" alt="" class="teksti r2"><noscript><img src="img/mockup/sauma-taytto.webp" width="900" height="1281" alt="" class="teksti r2"></noscript><img data-src="img/mockup/sauma-taytto.webp" width="900" height="1281" alt="" class="teksti r3"><noscript><img src="img/mockup/sauma-taytto.webp" width="900" height="1281" alt="" class="teksti r3"></noscript><img data-src="img/mockup/sauma-taytto.webp" width="900" height="1281" alt="" class="valo"><noscript><img src="img/mockup/sauma-taytto.webp" width="900" height="1281" alt="" class="valo"></noscript></div><i class="varjo"></i><p class="nimi">Tarjouspyyntö</p></li></ul></div>
+    <p class="esimerkit">Esimerkkejä. Teemme sivut kaikille aloille.</p>
+  </div></div>
+</section>
+<section class="sec" id="lisaksi" aria-label="Uudistus, ylläpito ja toiminnot">
+  <div class="palvelut">
+    <div id="uudistus"><h2>Vanhan sivun uudistus</h2><p>Nimi ja värit säilyvät, muu uudistuu.</p></div>
+    <div id="yllapito"><h2>Ylläpito</h2><p>Muutokset, kun palvelut, hinnat tai aukioloajat muuttuvat.</p></div>
+    <div id="toiminnot"><h2>Kokeile toimintoa jo demossa</h2><p class="linkit"><a class="go" href="demot/siru.html#ajanvaraus">Ajanvaraus</a> <a class="go" href="demot/kuura.html#varaus">Pöytävaraus</a> <a class="go" href="demot/sauma.html#tarjous">Tarjouspyyntö</a></p></div>
+  </div>
+  <p class="acts"><a class="btn" href="yhteys.html">Pyydä demo</a></p>
+</section>
+<section class="sec faq-sec" id="ukk" data-section="S11" data-need="Palveluvalinta herättää kysymyksiä sivujen määrästä, uudistuksesta, omasta muokkaamisesta ja ylläpidosta ennen demopyyntöä." aria-labelledby="h-ukk">
+  <h2 class="t2h" id="h-ukk">Usein kysyttyä.</h2>
+  <div class="faq"><details><summary>Mikä ero on yrityssivulla ja laajemmalla sivustolla?</summary><p>Yrityssivussa on etusivu, palvelut ja yhteystiedot. Laajemmassa sivustossa on 4⁠–⁠8 sivua ja esimerkiksi ajanvaraus tai tarjouspyyntö. Tekstit ja kuvat kuuluvat molempiin.</p></details><details><summary>Mistä kuvat tulevat?</summary><p>Käytämme omia kuviasi, lisenssiltään vapaita maksuttomia kuvia tai havainnekuvia. Vapaita kuvia ja havainnekuvia emme esitä sinun töinäsi.</p></details><details><summary>Säilyvätkö nimi ja värit, jos uudistatte vanhan sivun?</summary><p>Säilyvät. Uudistuksessa nimi ja värit pysyvät, ja kaikki muu tehdään uudelleen.</p></details><details><summary>Voinko muokata sivua itse?</summary><p>Voit. Päivität tekstit ja kuvat itse molemmissa paketeissa.</p></details><details><summary>Mitä ylläpito tarkoittaa?</summary><p>Muutamme sivua, kun palvelusi, hintasi tai aukioloaikasi muuttuvat.</p></details></div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Mikä ero on yrityssivulla ja laajemmalla sivustolla?", "acceptedAnswer": {"@type": "Answer", "text": "Yrityssivussa on etusivu, palvelut ja yhteystiedot. Laajemmassa sivustossa on 4⁠–⁠8 sivua ja esimerkiksi ajanvaraus tai tarjouspyyntö. Tekstit ja kuvat kuuluvat molempiin."}}, {"@type": "Question", "name": "Mistä kuvat tulevat?", "acceptedAnswer": {"@type": "Answer", "text": "Käytämme omia kuviasi, lisenssiltään vapaita maksuttomia kuvia tai havainnekuvia. Vapaita kuvia ja havainnekuvia emme esitä sinun töinäsi."}}, {"@type": "Question", "name": "Säilyvätkö nimi ja värit, jos uudistatte vanhan sivun?", "acceptedAnswer": {"@type": "Answer", "text": "Säilyvät. Uudistuksessa nimi ja värit pysyvät, ja kaikki muu tehdään uudelleen."}}, {"@type": "Question", "name": "Voinko muokata sivua itse?", "acceptedAnswer": {"@type": "Answer", "text": "Voit. Päivität tekstit ja kuvat itse molemmissa paketeissa."}}, {"@type": "Question", "name": "Mitä ylläpito tarkoittaa?", "acceptedAnswer": {"@type": "Answer", "text": "Muutamme sivua, kun palvelusi, hintasi tai aukioloaikasi muuttuvat."}}]}</script>
+<script>(() => { // Ennen ja jälkeen -kortti: rajaa siirretään vetämällä tai nuolinäppäimillä. Aina kun kortti tulee näkyviin, raja käy kerran molemmilla puolilla, kunnes kävijä siirtää sitä itse.
+  const k = document.querySelector('.vertaa'), s = k.querySelector('input'); let ajo, io;
+  const nayta = p => { k.style.setProperty('--p', p / 100); }, seis = () => cancelAnimationFrame(ajo);
+  const arvo = () => { seis(); io?.disconnect(); nayta(+s.value); s.setAttribute('aria-valuetext', `Ennen ${s.value} %, jälkeen ${100 - s.value} %`); };
+  s.addEventListener('input', arvo); s.addEventListener('pointerdown', arvo); arvo();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  io = new IntersectionObserver(x => {
+    seis(); nayta(50); if (!x.at(-1).isIntersecting) return; let alku;
+    const kuvat = [...k.querySelectorAll('.puoli>img')], kulje = t => {
+      if (!kuvat.every(i => i.naturalWidth)) { ajo = requestAnimationFrame(kulje); return; } // kuvat haetaan vasta lähestyttäessä (site.js)
+      alku ??= t; const u = Math.min(1, Math.max(0, t - alku - 400) / 3600); nayta(50 + 38 * Math.sin(2 * Math.PI * u * u * (3 - 2 * u))); if (u < 1) ajo = requestAnimationFrame(kulje);
+    };
+    ajo = requestAnimationFrame(kulje);
+  }, { threshold: .5 });
+  io.observe(k);
+})();
+(() => { // Kun kortti tulee vieritettäessä keskelle (palvelut.js lähettää tapahtuman esiin), se esittää kerran, mitä sivulla tehdään: hinnat ja aukioloajat tulevat rivi kerrallaan, varaus valitaan ja tarjouspyyntö täytetään. Loppu on valmis kuva, samoin ilman liikettä.
+  const T = 5000;
+  // [aika ms, tyyli] → kierroksen avainruudut
+  const aja = (e, ...r) => e.animate([[0, r[0][1]], ...r, [T, r.at(-1)[1]]].map(([t, tyyli]) => ({ offset: t / T, easing: 'cubic-bezier(.25,.6,.3,1)', ...tyyli })), T);
+  const nakyy = { opacity: 1, transform: 'none' }, poissa = { opacity: 0, transform: 'none' };
+  const osat = {
+    rivi: (e, i) => aja(e, [1, poissa], [250 + i * 400, { opacity: 0, transform: 'translateY(3%)' }], [850 + i * 400, nakyy]),
+    valinta: (e, i) => aja(e, [1, poissa], [650 + i * 850, poissa], [900 + i * 850, nakyy]),
+    paino: (e, i) => aja(e, [3400, nakyy], [3580, { opacity: 1, transform: 'scale(.9)' }], [4000, nakyy]),
+    teksti: (e, i) => { const s = getComputedStyle(e), y = s.getPropertyValue('--y'), a = s.getPropertyValue('--a'), n = o => ({ clipPath: `inset(${y} ${o} ${a} 0)` });
+      aja(e, [1, { ...n('94%'), opacity: 0 }], [600 + i * 850, { ...n('94%'), opacity: 1, easing: 'linear' }], [1250 + i * 850, { ...n('40%'), opacity: 1 }], [1260 + i * 850, { ...n('0%'), opacity: 1 }]); },
+    valo: (e, i) => aja(e, [3400, { opacity: 0 }], [3550, { opacity: 1 }], [4000, { opacity: 0 }]),
+  };
+  document.querySelectorAll('.kortti .sk').forEach(k => k.addEventListener('esiin', () => {
+    for (const [nimi, liike] of Object.entries(osat)) k.querySelectorAll('.' + nimi).forEach((e, i) => liike(e, i));
+  }));
+})();
+</script>
+</main>
+<footer class="foot">
+  <nav aria-label="Alatunniste" id="alavalikko"><a href="index.html">Etusivu</a><a href="palvelut.html">Palvelut</a><a href="prosessi.html">Työprosessi</a><a href="hinnat.html">Hinnat</a><a href="yhteys.html">Yhteys</a><a href="tietosuoja.html">Tietosuoja</a></nav>
+  <p>Kaurivo on suomalainen itsenäinen verkkosivustudio.</p>
+  <p>Esimerkkiyritykset ovat kuvitteellisia ja kuvat havainnekuvia.</p>
+</footer>
+<script src="site.js" defer onerror="document.documentElement.classList.remove('js','liike')"></script>
+<script src="palvelut.js" defer onerror="document.documentElement.classList.remove('liike')"></script>
+<script src="kohtaus.js" defer onerror="document.documentElement.classList.remove('liike')"></script>
+</body>
+</html>

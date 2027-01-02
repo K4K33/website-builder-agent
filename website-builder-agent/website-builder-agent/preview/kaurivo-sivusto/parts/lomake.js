@@ -1,0 +1,19 @@
+(function () { // Demopyyntö: lähetys omaan vastaanottoon (vastaanotto/index.ts) ilman sivunvaihtoa. "Lähti" sanotaan vain, kun vastaanotto vahvistaa sen. Ilman JavaScriptiä lomake lähtee tavallisena lähetyksenä.
+  const f = document.querySelector('form.ask'), nappi = f.querySelector('.btn'), tila = document.getElementById('tila'), nimi = nappi.textContent;
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); if (nappi.disabled) return;
+    const v = Object.fromEntries(new FormData(f)), kerro = h => { tila.innerHTML = h; tila.hidden = false; tila.focus(); tila.scrollIntoView({ block: 'nearest' }); }; // Firefoxin focus ei vieritä, jos viesti näkyy osittain
+    nappi.disabled = true; nappi.textContent = 'Lähetetään…'; tila.hidden = true;
+    try {
+      const r = await fetch(f.action, { method: 'POST', body: new URLSearchParams(v), signal: AbortSignal.timeout(20000) });
+      if (!r.ok) throw 0;
+      for (const x of [...f.children]) if (x !== tila) x.remove();
+      kerro('Kiitos, pyyntösi lähti. Vastaan sinulle sähköpostilla.');
+    } catch {
+      nappi.disabled = false; nappi.textContent = nimi;
+      const viesti = `Nimi: ${v.nimi}\nSähköposti: ${v.email}\nYritys: ${v.yritys}\n${v.ala ? `Ala: ${v.ala}\n` : ''}Nykyinen verkkosivu: ${v.nykyinen_sivu || '-'}\nKolme tärkeintä palvelua:\n${v.palvelut}`;
+      kerro('Emme saaneet vahvistusta, että viesti lähti. Tekstisi on tallella: <a>lähetä se omasta sähköpostistasi</a>.');
+      tila.querySelector('a').href = 'mailto:hello@kaurivo.com?subject=' + encodeURIComponent('Demopyyntö: ' + v.yritys) + '&body=' + encodeURIComponent(viesti);
+    }
+  });
+})();

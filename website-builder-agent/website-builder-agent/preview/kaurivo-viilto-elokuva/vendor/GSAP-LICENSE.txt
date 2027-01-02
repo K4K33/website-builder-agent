@@ -1,0 +1,2 @@
+GSAP 3.13.0 ja ScrollTrigger 3.13.0, haettu npm-paketista gsap@3.13.0 (dist/gsap.min.js, dist/ScrollTrigger.min.js), ei muutoksia.
+Lisenssi: GSAP Standard "no charge" -lisenssi, https://gsap.com/standard-license (maksuton, myös kaupallinen käyttö).

@@ -1,0 +1,30 @@
+{
+ "at": "2026-12-16",
+ "conditions": "390x844, 150 ms RTT, 1.6 Mbit/s, CPU 4x, cache off, intro on",
+ "pages": {
+  "index": {
+   "kb": 284,
+   "load_s": 2.2
+  },
+  "hinnat": {
+   "kb": 163,
+   "load_s": 1.5
+  },
+  "palvelut": {
+   "kb": 412,
+   "load_s": 2.5
+  },
+  "prosessi": {
+   "kb": 358,
+   "load_s": 2.3
+  },
+  "tietosuoja": {
+   "kb": 164,
+   "load_s": 1.5
+  },
+  "yhteys": {
+   "kb": 162,
+   "load_s": 1.5
+  }
+ }
+}

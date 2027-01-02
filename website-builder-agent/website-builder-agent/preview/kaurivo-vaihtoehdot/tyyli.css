@@ -1,0 +1,44 @@
+@font-face{font-family:NewTitle;src:url(../kaurivo-sivusto/fonts/new-title-bold.woff2)}@font-face{font-family:Satoshi;src:url(../kaurivo-sivusto/fonts/satoshi-variable.woff2);font-weight:300 900}
+:root{--ink:#e9ebed;--pohja:#0b0c0e;--reuna:clamp(20px,6vw,88px);--o:NewTitle,'Arial Narrow',sans-serif}
+.on-aamu{--ink:#0b0c0e;--pohja:#e9ebed}
+*{box-sizing:border-box;margin:0}html{background:#0b0c0e}body{color:var(--ink);font:400 clamp(20px,1.7vw,25px)/1.42 Satoshi,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,.sana{font:700 1px/.94 var(--o);letter-spacing:-.004em;text-wrap:balance}a{color:inherit}img{display:block}
+.tila{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#0b0c0e}.tila i{position:absolute;inset:-9%;background:center/cover;will-change:transform,opacity}
+.y1{background-image:url(yo-1.webp)!important}.y2{background-image:url(yo-2.webp)!important;opacity:0}.am{background-image:url(aamu.webp)!important;opacity:0}
+.bar{position:fixed;inset:0 0 auto;height:72px;z-index:9;display:flex;align-items:center;justify-content:space-between;padding:0 var(--reuna)}
+/* Palkki piirtää saman taustan kuin sivu: ei omaa kaistaletta, eikä sisältö näy läpi. Sisältö häipyy pehmeästi ennen linkkejä. */
+.peite{position:absolute;inset:0 0 -34px;z-index:-1;overflow:hidden;opacity:0;-webkit-mask:linear-gradient(#000 66%,#0000);mask:linear-gradient(#000 66%,#0000)}.peite .tila{position:absolute;inset:0 0 auto;height:100vh;z-index:0}
+.logo{display:flex;align-items:center;gap:12px;color:inherit}.logo svg{width:34px;height:24px;fill:currentColor}.logo .w{width:106px;height:13px}
+nav{display:flex;gap:clamp(16px,2.4vw,36px);font-size:18px;font-weight:500;opacity:0}nav a{text-decoration:none}
+.btn{display:inline-block;margin-top:28px;border-radius:16px;padding:20px 36px 21px;background:var(--ink);color:var(--pohja);font:700 21px/1 Satoshi;text-decoration:none}
+.alku{height:250vh}.tila.lavan{position:absolute;inset:0 0 auto;height:100vh;z-index:0}.lava{position:sticky;top:0;height:100vh;overflow:hidden}
+.alku canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:lighten;-webkit-mask:linear-gradient(#000 86%,#0000);mask:linear-gradient(#000 86%,#0000)}
+.t1,.t2{position:absolute;left:var(--reuna);width:min(47vw,800px);color:#e9ebed;--ink:#e9ebed;--pohja:#0b0c0e}.t1{bottom:9vh}.t2{top:50%;transform:translateY(-50%);width:min(36vw,640px)}
+.t1 h1{font-size:clamp(46px,min(7.4vw,13vh),132px)}.t1 p{margin-top:18px;max-width:24em}.t2 h2{font-size:clamp(46px,min(6.6vw,12vh),118px)}
+.merk{position:absolute;right:var(--reuna);bottom:18px;font-size:16px;font-weight:500;color:#e9ebed}
+.laite{position:absolute;left:0;top:0;transform-style:preserve-3d;border-radius:calc(var(--w)*.09);background:#050506}
+.laite b{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,#d5d9de,#7d838b 30%,#3a3d42 55%,#a8adb4 80%,#5a5e65)}
+.laite::after{content:'';position:absolute;inset:0;border-radius:inherit;background:#050506;border:1px solid #6b7077}
+.ruutu{position:absolute;z-index:1;inset:calc(var(--w)*.0433);border-radius:calc(var(--w)*.05);overflow:hidden;background:#fafaf8;transform:translateZ(.5px)}.ruutu img{width:100%}
+.valokuva{position:absolute;z-index:2;overflow:hidden;transform:translateZ(1px)}.valokuva img{width:100%;height:100%;object-fit:cover;object-position:74% 100%}.valokuva i{position:absolute;inset:0;background:linear-gradient(90deg,#08090bdd,#08090b88 60%,#08090b55)}
+.mita{padding:22vh var(--reuna) 26vh}.mita h2,.loppu h2{font-size:clamp(50px,min(8vw,15vh),150px);max-width:9em}.mita p{margin:28px 0 0 auto;max-width:26em}
+.t-b .mita{padding-bottom:135vh}
+.aika{height:560vh}.loppu{min-height:100vh;padding:26vh var(--reuna)}.loppu p{margin-top:20px}
+.sana{font-size:clamp(76px,min(13vw,24vh),240px)}.vaihe p{margin-top:16px;max-width:17em;font-size:1.12em}
+/* A: kamera kulkee aikajanaa */
+.kuilu{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 42%;overflow:hidden}.maailma,.asema{position:absolute;inset:0;transform-style:preserve-3d}
+.kuilu .vaihe{position:absolute;left:var(--reuna);top:24%;width:44%}.esine{position:absolute;right:var(--reuna);top:50%;transform:translateY(-50%) rotateY(-16deg)}@media(min-width:768px){.toisin .vaihe{left:auto;right:var(--reuna);width:38%}.toisin .esine{right:auto;left:calc(var(--reuna) + 3vw);transform:translateY(-50%) rotateY(16deg)}}
+.viiva{position:absolute;left:50%;bottom:9%;width:14px;height:8200px;margin-left:-7px;transform-origin:50% 100%;transform:rotateX(90deg)}
+.paperi{background:#f4f4f1;color:#0b0c0e;width:min(26vw,360px);aspect-ratio:.71;padding:1.5em 1.4em;font-size:20px;line-height:1.35}.paperi h3{font:700 3em/1 var(--o)}.paperi p{margin-top:1em!important}
+/* B: yksi otos */
+.otos{position:absolute;inset:0;perspective:1800px}.otos .vaihe{position:absolute;left:var(--reuna);top:22%;width:44%}
+.rata{position:absolute;left:var(--reuna);right:var(--reuna);bottom:9vh;height:3px;border-radius:2px;background:color-mix(in srgb,var(--ink) 24%,transparent)}.rata i{position:absolute;inset:0;background:var(--ink);transform-origin:0 0;border-radius:2px}
+.rata span{position:absolute;top:18px;font-size:19px;font-weight:600;white-space:nowrap}
+.uusi{position:absolute;inset:0;background:#fafaf8}.otos .paperi{position:absolute}.puhelin{position:absolute}
+@media(max-width:767px){
+ .bar{height:64px}.on-ohi .logo{display:none}nav{position:absolute;inset:0 20px;align-items:center;justify-content:space-between;gap:0;font-size:min(17px,5vw)}
+ .t1,.t2{width:auto;right:var(--reuna)}.t1{bottom:62px}.valokuva i{background:linear-gradient(0deg,#08090bf0 30%,#08090b77 65%,#08090b55)}.t2{top:76px;transform:none}.t1 h1{font-size:clamp(46px,14.6vw,64px)}.t2 h2{font-size:clamp(44px,13.4vw,60px)}.t2 .btn{display:none}.btn{width:100%;text-align:center}
+ .merk{left:0;right:0;text-align:center}.mita p{margin-left:0}
+ .kuilu .vaihe,.otos .vaihe{top:88px;width:auto;right:20px}.sana{font-size:clamp(76px,23vw,110px)}.vaihe p{margin-top:8px}.esine{right:auto;left:50%;top:60%;transform:translate(-50%,-50%) rotateY(-12deg)}
+ .paperi{width:56vw;font-size:17px}.viiva{bottom:3%}.rata span{display:none}
+}

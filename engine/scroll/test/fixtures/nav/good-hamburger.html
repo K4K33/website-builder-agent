@@ -1,0 +1,16 @@
+<!doctype html><html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>nav</title>
+<style>body{margin:0;font:18px sans-serif;background:#111;color:#eee}.bar{position:sticky;top:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#111}
+.bar nav{display:none;position:fixed;inset:64px 0 0 0;background:inherit;flex-direction:column;justify-content:center;padding:0 16px;font:600 36px/1.2 sans-serif}.bar nav.open{display:flex}.bar nav a{color:#eee}
+.menu-btn{width:48px;height:48px;background:none;border:0;color:inherit;display:grid;place-items:center}.menu-btn svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2}
+.menu-btn path{transform-box:view-box}.menu-btn path:nth-child(1){transform-origin:12px 6px}.menu-btn path:nth-child(3){transform-origin:12px 18px}
+.menu-btn[aria-expanded=true] path:nth-child(1){transform:translateY(6px) rotate(45deg)}.menu-btn[aria-expanded=true] path:nth-child(2){opacity:0}.menu-btn[aria-expanded=true] path:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+main{padding:16px;height:2000px}</style></head><body>
+<div class="bar" role="banner"><a href="#">Logo</a><button class="menu-btn" type="button" aria-label="Valikko" aria-expanded="false" aria-controls="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg></button>
+<nav id="m" aria-label="Päävalikko"><a href="#a">Palvelut</a><a href="#b">Hinnat</a><a href="#c">Yhteys</a></nav></div>
+<main><h1>Sivu</h1><p>Teksti</p><a href="#x">Linkki</a></main>
+<script>
+const btn=document.querySelector('.menu-btn'),nav=document.getElementById('m');
+const set=(o,back)=>{nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);if(o)nav.querySelector('a').focus();else if(back)btn.focus();};
+btn.addEventListener('click',()=>set(!nav.classList.contains('open'),true));
+addEventListener('keydown',e=>{if(!nav.classList.contains('open'))return;if(e.key==='Escape')return set(false,true);if(e.key!=='Tab')return;/*TRAP*/const f=[btn,...nav.querySelectorAll('a')],i=f.indexOf(document.activeElement);const n=e.shiftKey?(i<=0?f.length-1:i-1):(i===-1||i===f.length-1?0:i+1);e.preventDefault();f[n].focus();});
+</script></body></html>

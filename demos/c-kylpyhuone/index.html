@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kylpyhuoneremontti vaihe vaiheelta (kehitysdemo)</title>
+<meta name="description" content="Kaurivon sisäinen kehitysdemo proseduraalisesta 3D-moduulista. Havainnekuva, ei minkään yrityksen kohde.">
+<link rel="stylesheet" href="../../engine/scroll/pinned-scene/pinned-scene.css">
+<link rel="stylesheet" href="../../docs/animation-examples/bathroom/realtime-3d/build3d.css">
+<link rel="stylesheet" href="site.css">
+<script defer src="../../engine/scroll/pinned-scene/pinned-scene.js"></script>
+<script type="module" src="../../docs/animation-examples/bathroom/realtime-3d/build3d.js"></script>
+</head>
+<body>
+<p class="notice">Sisäinen kehitysdemo moduulille C. Kylpyhuone on koodilla mallinnettu havainnekuva ja tekstit esimerkkejä; tämä ei ole minkään yrityksen kohde.</p>
+<header class="top"><b>Kylpyhuoneremontti</b><nav aria-label="Päävalikko"><a href="#vaiheet">Vaiheet</a><a href="#yhteys">Yhteys</a></nav></header>
+<main>
+<section class="intro">
+  <h1>Kylpyhuone purusta valmiiseen</h1>
+  <p>Vieritä alas ja seuraa, missä järjestyksessä märkätilan remontti tehdään.</p>
+</section>
+<header class="chapter" id="vaiheet">
+  <h2>Työvaiheet oikeassa järjestyksessä</h2>
+  <p>Jokainen vaihe tehdään edellisen päälle, eikä yhtään voi ohittaa.</p>
+</header>
+<section class="k-pin k-build3d" data-k-build3d aria-label="Kylpyhuoneremontin vaiheet">
+  <a class="k-pin__skip" href="#yhteys">Ohita animaatio</a>
+  <div class="k-pin__stage">
+    <canvas class="k-build3d__canvas" aria-hidden="true"></canvas>
+    <img class="k-build3d__poster" src="img/kylpyhuone-valmis.webp" width="1600" height="1000" alt="Havainnekuva valmiista kylpyhuoneesta: harmaat laatat, suihku lasiseinällä, seinä-wc ja allaskaappi.">
+    <p class="k-pin__note">Havainnekuva, ei yrityksen kohde</p>
+    <div class="k-pin__captions">
+      <div data-k-at="0,0.19"><h3>Purku</h3><p>Vanhat laatat ja pinnat puretaan ylhäältä alas betoniin asti.</p></div>
+      <div data-k-at="0.19,0.33"><h3>Putket</h3><p>Vesi- ja viemäriputket vedetään uusiin paikkoihin ennen pintoja.</p></div>
+      <div data-k-at="0.33,0.47"><h3>Vedeneristys</h3><p>Nurkat vahvistetaan nauhalla, sitten koko lattia ja seinät eristetään.</p></div>
+      <div data-k-at="0.47,0.77"><h3>Laatoitus</h3><p>Laasti levitetään rivi kerrallaan ja laatat painetaan sen päälle.</p></div>
+      <div data-k-at="0.77,0.81"><h3>Saumaus</h3><p>Saumat täytetään, kun laasti on kuivunut.</p></div>
+      <div data-k-at="0.81,0.95"><h3>Kalusteet</h3><p>Jokainen kaluste nostetaan laserlinjan korkeudelle ja kiinnitetään seinään.</p></div>
+      <div data-k-at="0.95,1"><h3>Valmis</h3><p>Valot päälle.</p></div>
+    </div>
+    <div class="k-pin__rail"></div>
+  </div>
+  <script type="application/json" data-k-params>
+  {"length":"700vh",
+   "room":{"width":2.4,"depth":1.9,"height":2.5},
+   "tiles":{"wall":[0.6,0.3],"floor":[0.3,0.3],"joint":0.003},
+   "colors":{"wallTile":"#d9d4cb","floorTile":"#58595c","oldTile":"#cfc6a6","oldFloor":"#8b6f57"},
+   "stages":{"demolition":[0.02,0.18],"pipes":[0.2,0.32],"waterproofing":[0.34,0.46],"tiling":[0.48,0.76],"grout":[0.76,0.8],"fixtures":[0.81,0.95],"light":[0.94,1]},
+   "fixtures":[{"type":"shower","wall":"back","at":0.25},{"type":"glass","wall":"back","at":0.85},{"type":"toilet","wall":"back","at":1.75},
+               {"type":"vanity","wall":"left","at":1.25},{"type":"mirror","wall":"left","at":1.25}]}
+  </script>
+</section>
+</main>
+<footer class="contact" id="yhteys">
+  <h2>Yhteystiedot</h2>
+  <p>Tämä demo ei kuulu millekään yritykselle, eikä siinä siksi ole yhteystietoja.</p>
+</footer>
+</body>
+</html>

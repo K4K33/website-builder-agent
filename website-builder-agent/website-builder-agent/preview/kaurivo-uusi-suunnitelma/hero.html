@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fi" data-palette="a">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaurivo – paletti-ehdotus (H8-hero)</title>
+<style>
+@font-face{font-family:Bricolage;src:url(../kaurivo-uusi/fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");font-weight:200 800}
+@font-face{font-family:Inter;src:url(../kaurivo-uusi/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+/* A "Yöhalli": yksityisilmailun halli illalla – grafiitti, luunvalkoinen, samppanjamessinki */
+:root[data-palette="a"]{--role-base:#111315;--role-surface:#1b1e21;--role-ink:#ece7dc;--role-accent:#c9a66b;--line:rgba(236,231,220,.16);--frame:#24282c;--bar:#2c3135;--dot:#4a5157;--soft:rgba(236,231,220,.66)}
+/* B "Kalkki ja konjakki": luksusnahkatuotteet – kalkkikivi, espresso, konjakkinahka */
+:root[data-palette="b"]{--role-base:#eeeae2;--role-surface:#e2dcd0;--role-ink:#1d1a16;--role-accent:#94562b;--line:rgba(29,26,22,.16);--frame:#1d1a16;--bar:#d8d1c3;--dot:#b4ab9b;--soft:rgba(29,26,22,.7)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--role-base);color:var(--role-ink);font:400 19px/1.55 Inter,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:26px 48px;border-bottom:1px solid var(--line)}
+.word{font:700 17px/1 Bricolage,sans-serif;letter-spacing:.14em}
+nav{display:flex;gap:34px;font-size:15px}nav a{color:inherit;text-decoration:none;opacity:.85}
+.hero{position:relative;height:calc(100vh - 70px);min-height:760px;overflow:hidden}
+.copy{position:absolute;left:48px;top:96px;width:440px}
+.eyebrow{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--role-accent);margin:0 0 26px;display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:36px;height:1px;background:var(--role-accent)}
+h1{font:700 76px/1.0 Bricolage,sans-serif;letter-spacing:-.025em;margin:0 0 30px}
+.lead{color:var(--soft);margin:0 0 38px;max-width:30ch}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--role-accent);color:var(--role-base);font:600 16px/1 Inter,sans-serif;padding:17px 26px;border-radius:2px;text-decoration:none}
+.btn span{font-size:18px}
+.dev{position:absolute;margin:0}
+.dev img{display:block;width:100%;height:auto}
+.br{background:var(--frame);border-radius:8px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.55)}
+.br .bar{height:28px;background:var(--bar);display:flex;align-items:center;gap:7px;padding:0 12px}
+.br .bar i{width:9px;height:9px;border-radius:50%;background:var(--dot)}
+.br .bar b{margin-left:18px;font:500 11px/1 Inter,sans-serif;opacity:.6;letter-spacing:.02em}
+.ph{background:var(--frame);border-radius:38px;padding:10px;box-shadow:0 30px 70px -24px rgba(0,0,0,.6)}
+.ph img{border-radius:29px}
+.ahven{left:700px;top:96px;width:692px}
+.kuura{left:540px;top:392px;width:720px}
+.siru{left:1052px;top:262px;width:340px}
+.cap{position:absolute;left:48px;bottom:34px;width:440px;font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px}
+.cap b{color:var(--role-ink);font-weight:600}
+</style>
+</head>
+<body>
+<header><span class="word">KAURIVO</span><nav><a href="#">Palvelut</a><a href="#">Työprosessi</a><a href="#">Hinnat</a><a href="#">Yhteys</a></nav></header>
+<section class="hero" data-hero="H8" data-hero-note="Kaurivon tuote on verkkosivu: kolme omaa esimerkkisivua selaimessa ja puhelimessa porrastettuina">
+  <div class="copy">
+    <p class="eyebrow">Verkkosivut pienille yrityksille</p>
+    <h1>Näe uudet sivusi ennen kuin päätät.</h1>
+    <p class="lead">Teemme demon yrityksesi omista palveluista, väreistä ja kuvista. Ilmainen, ei sitoumusta.</p>
+    <a class="btn" href="#">Pyydä oma demo <span aria-hidden="true">↗</span></a>
+  </div>
+  <figure class="dev br ahven" data-demo-frame data-relates="esimerkkisivu: Remonttiyritys Ahven, Kaurivon tekemä"><div class="bar"><i></i><i></i><i></i><b>ahven – esimerkkisivu</b></div><img data-shot src="shots/ahven.webp" width="692" height="430" alt="Kaurivon tekemä esimerkkisivu kuvitteelliselle remonttiyritys Ahvenelle"></figure>
+  <figure class="dev br kuura" data-demo-frame data-relates="esimerkkisivu: Ravintola Kuura, Kaurivon tekemä"><div class="bar"><i></i><i></i><i></i><b>kuura – esimerkkisivu</b></div><img data-shot src="shots/kuura.webp" width="720" height="400" alt="Kaurivon tekemä esimerkkisivu kuvitteelliselle Ravintola Kuuralle"></figure>
+  <figure class="dev ph siru" data-demo-frame data-relates="esimerkkisivu: Salonki Siru, Kaurivon tekemä"><img data-shot src="shots/siru.webp" width="320" height="640" alt="Kaurivon tekemä esimerkkisivu kuvitteelliselle Salonki Sirulle puhelimessa"></figure>
+  <p class="cap"><b>Kuura, Siru ja Ahven</b> ovat Kaurivon tekemiä esimerkkisivuja. Havainnekuva, kuvitteellinen yritys.</p>
+</section>
+</body>
+</html>

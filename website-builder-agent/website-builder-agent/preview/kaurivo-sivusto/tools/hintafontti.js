@@ -1,0 +1,3 @@
+// Tulostaa hintojen merkit PDF:ksi: node tools/hintafontti.js <pdf>. Jatkaa tools/hintafontti.py.
+const { chromium } = require('playwright'), fs = require('fs'); (async () => { const b = await chromium.launch(), p = await b.newPage(), f = fs.readFileSync(__dirname + '/../fonts/familjen-grotesk-latin-wght-normal.woff2').toString('base64');
+  await p.setContent(`<style>@font-face{font-family:F;src:url(data:font/woff2;base64,${f});font-weight:400 700}body{font:700 40px F}</style>0123456789 €–-/vk`); await p.evaluate(() => document.fonts.ready); await p.pdf({ path: process.argv[2] }); await b.close(); })();

@@ -1,0 +1,167 @@
+/* Kaurivo, kierros 14: suora rakennus. Paletti "Yöhalli", yksi fonttiperhe (Archivo, leveys-akseli). */
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-var.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+
+:root{
+  --bg:#111315; --ink:#ece7dc; --brass:#c9a66b; --surface:#1b1e21;
+  --gut:clamp(20px,4.4vw,80px);
+  --bar:72px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --display:clamp(46px,8.4vw,156px);
+  --h2:clamp(40px,6.6vw,124px);
+  --h3:clamp(28px,3.4vw,60px);
+  --lead:clamp(20px,1.95vw,32px);
+  --body:clamp(19px,1.45vw,24px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--bar) + 16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--body)/1.5 Archivo,system-ui,sans-serif;font-stretch:100%;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:4px}
+.skip{position:absolute;left:var(--gut);top:-100px;z-index:100;background:var(--brass);color:var(--bg);padding:12px 18px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+
+/* typografia: leveä ja paksu otsikko, normaali leveys leipätekstissä */
+h1,h2,h3,.d{font-stretch:125%;font-weight:800;line-height:.92;letter-spacing:-.012em;margin:0;text-wrap:balance;overflow-wrap:break-word}
+h1,.d1{font-size:var(--display)}
+h2{font-size:var(--h2)}
+h3{font-size:var(--h3);line-height:1}
+p{margin:0}
+.lead{font-size:var(--lead);line-height:1.42;max-width:34ch}
+.t{max-width:15ch;min-width:min-content}            /* otsikon rivinpituus: 3–6 sanaa riviä kohti */
+.t-w{max-width:18ch}
+.stack>*+*{margin-top:clamp(18px,2vw,32px)}
+.stack>h1+.lead,.stack>h2+.lead,.stack>h2+p{margin-top:clamp(16px,1.6vw,26px)}
+
+/* painike ja tekstilinkki: toimintoja, ei koristeita */
+.btn{display:inline-block;background:var(--brass);color:var(--bg);font-weight:700;font-stretch:112%;font-size:clamp(18px,1.2vw,21px);text-decoration:none;padding:.95em 1.5em;line-height:1.1;transition:background-color .18s ease}
+.btn:hover{background:#d8b87f}
+.go{font-weight:600;font-size:var(--lead);text-decoration:underline;text-decoration-color:var(--brass);text-decoration-thickness:2px;text-underline-offset:.28em}
+.go:hover{text-decoration-thickness:4px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px}
+
+/* yläpalkki: umpinainen, linkit suoraan työpöydällä */
+.bar{position:fixed;inset:0 0 auto;z-index:50;height:var(--bar);background:var(--bg);display:flex;align-items:center;gap:32px;padding:0 var(--gut)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-stretch:125%;font-weight:800;font-size:20px;letter-spacing:.01em;margin-right:auto}
+.logo svg{width:44px;height:auto;color:var(--brass);fill:currentColor}
+.nav{display:flex;align-items:center;gap:clamp(16px,2.4vw,40px)}
+.bar .btn{white-space:nowrap}
+@media(max-width:1000px){.bar .btn{font-size:17px;padding:.8em 1.1em}}
+.nav a{font-size:18px;font-weight:500;text-decoration:none;padding:6px 0}
+.nav a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--brass);text-decoration-thickness:2px;text-underline-offset:.4em}
+.nav .btn{padding:.75em 1.2em;font-size:17px}
+.menu{display:none}
+
+/* hetket: yksi asia noin yhden näytön kokoisena, paikka vaihtelee */
+main{display:block}
+.m{position:relative;min-height:72svh;display:grid;padding:clamp(64px,7vw,120px) var(--gut);align-content:center}
+.m:first-child{min-height:76svh;padding-top:calc(var(--bar) + clamp(40px,6vw,96px))}
+.kfly+main .m:first-child{min-height:100svh}
+.tl{align-content:start;justify-items:start}
+.tr{align-content:start;justify-items:end}
+.bl{align-content:end;justify-items:start}
+.br{align-content:end;justify-items:end}
+.ml{align-content:center;justify-items:start}
+.tr>.stack,.br>.stack{width:min(100%,62rem)}
+.in-r{margin-left:auto}
+
+/* mahdollisuudet: isot sanat allekkain, kuin hakemisto */
+.idx{list-style:none;margin:0;padding:0;display:grid;gap:clamp(4px,.6vw,10px)}
+.idx a{display:inline-block;font-stretch:125%;font-weight:800;font-size:clamp(34px,5.4vw,100px);line-height:1;letter-spacing:-.015em;text-decoration:none;padding:.06em 0;background:linear-gradient(var(--brass),var(--brass)) 0 92%/0 3px no-repeat;transition:background-size .5s var(--ease)}
+.idx a:hover,.idx a:focus-visible{background-size:100% 3px}
+.idx-r{justify-items:end;text-align:right}
+
+/* kuvat: kuvina, ei kehyksiä, varjoja eikä sävytyksiä */
+figure{margin:0}
+.cap{font-size:15px;line-height:1.3;margin-top:10px}
+.pair{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(16px,2.4vw,40px);align-items:end;width:100%}
+.pair figure:first-child{align-self:start}
+.shot{width:100%}
+.split{display:grid;gap:clamp(32px,5vw,96px);width:100%;grid-template-columns:minmax(0,1fr);align-items:end}
+@media(min-width:900px){
+  .split{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+  .split.rev{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .split.rev>figure{order:2}
+  .split.top{align-items:start}
+  .split h1,.split h2{font-size:clamp(36px,3.9vw,76px)}
+}
+
+/* määritelmät (tarvitsemme, ehdot): iso nimi, lause perässä, ei laatikoita */
+.dl{display:grid;gap:clamp(28px,3vw,56px) clamp(32px,6vw,120px);margin:clamp(40px,5vw,88px) 0 0}
+.dl div{display:grid;gap:6px}
+.dl dt{font-stretch:125%;font-weight:800;font-size:var(--h3);line-height:1}
+.dl dd{margin:0;font-size:var(--lead);line-height:1.4;max-width:28ch}
+@media(min-width:900px){.dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* vaiheet sanoin (ei numeroita): jokainen vaihe on oma hetkensä */
+.step h2{max-width:13ch}
+
+/* UKK-haitari ja lomake: ainoat toiminnalliset pinnat */
+.faq{width:min(100%,58rem);display:grid}
+.faq details{border-top:1px solid rgba(236,231,220,.28)}
+.faq details:last-child{border-bottom:1px solid rgba(236,231,220,.28)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:baseline;padding:22px 0;font-size:clamp(20px,1.7vw,28px);font-weight:700;font-stretch:110%;line-height:1.3}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--brass);font-size:1.3em;line-height:.8;font-weight:400;transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 26px;max-width:52ch;font-size:var(--body)}
+
+form.ask{display:grid;gap:22px;width:min(100%,46rem)}
+.f{display:grid;gap:8px}
+.f label{font-weight:600;font-size:19px}
+.f input,.f textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid rgba(236,231,220,.35);padding:14px 16px;width:100%;border-radius:0}
+.f input:focus,.f textarea:focus{border-color:var(--brass);outline:2px solid var(--brass);outline-offset:0}
+.f textarea{min-height:140px;resize:vertical}
+.chk{display:flex;gap:14px;align-items:flex-start;font-size:19px}
+.chk input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--brass);flex:none}
+.ask .btn{border:0;cursor:pointer;justify-self:start}
+.f2{display:grid;gap:22px}
+@media(min-width:900px){.f2{grid-template-columns:1fr 1fr}}
+
+.mail{font-stretch:125%;font-weight:800;font-size:clamp(28px,5.2vw,92px);line-height:1;text-decoration:underline;text-decoration-color:var(--brass);text-decoration-thickness:.06em;text-underline-offset:.16em;overflow-wrap:anywhere}
+
+/* alatunniste: sama tekstikoko kuin leipä */
+.foot{padding:clamp(64px,8vw,120px) var(--gut) 48px;display:grid;gap:32px}
+.foot .nav{flex-wrap:wrap}
+.foot p{max-width:56ch}
+
+/* K-avaus (vain etusivu, vain kun liike sallittu ja JS päällä) */
+.kfly{display:none}
+/* K ja otsikko jakavat ensimmäisen näytön: puhelimessa K yläosassa, työpöydällä oikealla. Otsikko näkyy heti. */
+.k-on .kfly{display:grid;position:fixed;inset:calc(var(--bar) + 24px) var(--gut) auto;height:calc((100svh - var(--bar)) * .4);place-items:center start;z-index:60;pointer-events:none}
+.k-on .kfly svg{width:min(100%,calc((100svh - var(--bar)) * .4 * 1.427));height:auto;fill:var(--brass);transform-origin:0 0;will-change:transform}
+@media(min-width:900px){
+  .k-on .kfly{inset:calc(var(--bar) + 24px) var(--gut) 24px 56%;height:auto;place-items:center end}
+  .k-on .kfly svg{width:min(100%,calc((100svh - var(--bar) - 48px) * 1.427))}
+  .kfly+main #alku .t{max-width:calc(54vw - var(--gut));font-size:clamp(46px,7.2vw,140px)}
+  .kfly+main #alku .stack{max-width:calc(54vw - var(--gut))}
+  .kfly+main .d1{font-size:clamp(46px,7.2vw,140px)}
+}
+.k-on .bar .logo svg{opacity:0}
+.k-docked .kfly{display:none}
+.k-docked .bar .logo svg{opacity:1}
+
+/* paljastus kerran: terävöityy sumeasta ja nousee; JS lisää .in eikä poista sitä */
+.js [data-r]{opacity:0;filter:blur(10px);transform:translateY(18px);transition:opacity .8s var(--ease),filter .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0) * 100ms)}
+.js [data-r].in{opacity:1;filter:none;transform:none}
+@media (prefers-reduced-motion:reduce){.js [data-r]{opacity:1;filter:none;transform:none;transition:none}}
+
+/* puhelin: valikko kolmella viivalla, yksi hetki kerrallaan */
+@media(max-width:767px){
+  :root{--bar:64px}
+  .nav-d{display:none}
+  .menu{display:inline-grid;place-items:center;width:48px;height:48px;background:none;border:0;color:var(--ink);cursor:pointer;margin-right:-10px}
+  .menu svg{width:28px;height:28px;stroke:currentColor;stroke-width:2;fill:none}
+  .sheet{position:fixed;inset:var(--bar) 0 0;background:var(--bg);z-index:49;padding:32px var(--gut);display:grid;align-content:start;gap:8px}
+  .sheet[hidden]{display:none}
+  .sheet a{font-stretch:125%;font-weight:800;font-size:40px;line-height:1.15;text-decoration:none;padding:6px 0}
+  .sheet .btn{font-size:19px;margin-top:24px;justify-self:start}
+  .m{min-height:70svh;padding-block:56px}
+  .lead{max-width:none}
+  .pair{grid-template-columns:1fr}
+  .tr,.br{justify-items:start}
+  .idx-r{justify-items:start;text-align:left}
+  .faq summary{font-size:20px}
+  .logo svg{width:38px}
+}
+@media(min-width:768px){.sheet{display:none!important}}

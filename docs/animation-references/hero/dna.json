@@ -1,0 +1,473 @@
+{
+ "_doc": "Hero-DNA. 'principles' = jokaisen H1–H21:n periaate (mitä se tekee katsojalle), tunnelmat ja esimerkkisovituksia toiselta alalta: inspiraatio, ei toimialan hakutaulukko. Syvien korttien grid/type/rhythm/color/motion ovat YKSI ESIMERKKITOTEUTUS, eivät kopioitava pohja: rakentaja sovittaa sommittelun, kuvasuhteen, rytmin ja liikkeen yritykselle ja kirjaa sovituksen build/<slug>/design-notes.md:hen (portti design_notes.test.mjs). 'families' = osiot, jotka toteutus on käyttänyt (suositus, ei raja); mikä tahansa kirjaston osio käy, kun design-notes perustelee sen. 'sections' = mitä perivä osio ottaa herolta; hero_dna.test.mjs mittaa 1440 px:llä. typeRatio = osion suurimman otsikon fonttikoko / leipä.",
+ "deep": [
+  "H8",
+  "H6",
+  "H11",
+  "H12",
+  "H20",
+  "H16"
+ ],
+ "short": [
+  "H1",
+  "H2",
+  "H3",
+  "H4",
+  "H5",
+  "H7",
+  "H9",
+  "H10",
+  "H13",
+  "H14",
+  "H15",
+  "H17",
+  "H18",
+  "H19",
+  "H21"
+ ],
+ "H8": {
+  "name": "tuote-UI sankarina",
+  "grid": "12 saraketta, sisältö max 1280–1640 px. Otsikkopalsta vähintään ~460 px vasemmalla, laitteet oikealla VIEREKKÄIN (selain + puhelin), alareunat samassa tasossa; korkeudet sovitetaan laskemalla (puhelimen leveys = 24 px + 0,557 × selaimen leveys). Kehys ei koskaan peitä toista kehystä, tekstiä, painiketta eikä havainnekuvamerkintää (omistaja 8.12.; page_rules). Alle 1400 px otsikko ja teksti yläpuolella kahdessa palstassa, laitteet alla; puhelin 390 px:llä selaimen alla kokonaisena.",
+  "type": "Otsikko 64–88 px / leipä 18–20 px (suhde 3,5–5). Osioissa otsikko 2,2–4,5 × leipä. Kehysten sisällä oikea sivu omalla typografiallaan; Kaurivon oma teksti ei mene kehyksen päälle.",
+  "rhythm": "Väljä: osioiden pystyväli 120–180 px työpöydällä. Vuorottelu artefakti (kehys tai kuvakaappauksen lähikuva) → lyhyt selittävä teksti. Joka toinen osio alkaa artefaktilla.",
+  "color": "Pohja rauhallinen (base tai ink), väri tulee esimerkkisivujen kuvakaappauksista. Korostusväri vain painikkeeseen, linkkeihin ja pieniin merkintöihin (≤ 5 % pinta-alasta). Ei kylläistä pohjaväriä.",
+  "motion": "Laitteet nousevat eri nopeuksilla natiivin vierityksen mukana vain kun ne ovat otsikon vieressä (≥ 1400 px), ero ≤ 54 px eikä nousu vie kehystä toisen päälle. Reduced motion: paikallaan.",
+  "families": [
+   "S01",
+   "S02",
+   "S03",
+   "S05",
+   "S08",
+   "S09",
+   "S14",
+   "S15",
+   "S19",
+   "S20",
+   "S21",
+   "S22"
+  ],
+  "sections": {
+   "typeRatio": [
+    2.2,
+    4.5
+   ],
+   "columns": [
+    1,
+    2
+   ],
+   "backgrounds": [
+    "base",
+    "surface",
+    "ink"
+   ]
+  }
+ },
+ "H6": {
+  "name": "jättityyppi + viivapiirros",
+  "grid": "12 saraketta, ohuet hiusviivat (1 px) jakavat alueen. Otsikko levittäytyy 8–12 sarakkeelle; piirros ankkuroituu viivoihin, ei kellu.",
+  "type": "Otsikko 96–160 px / leipä 18 px (suhde 6–9). Osioissa 3–6 × leipä; väliotsikot tiiviillä rivivälillä.",
+  "rhythm": "Viiva jatkuu osiosta toiseen (aikajanan selkäranka). Tiheä–väljä-vuorottelu: tiivis lista viivan vieressä, sitten yksi väljä iso sana.",
+  "color": "Kaksi sävyä: ink-viiva ja -teksti base-pohjalla; yksi korostusväri vain piirroksen etenemiselle (täyttyvä viiva).",
+  "motion": "Viiva piirtyy vierityksen tahdissa (stroke-dashoffset), ei ajastettuna. Reduced motion: viiva valmiina.",
+  "families": [
+   "S03",
+   "S04",
+   "S06",
+   "S07",
+   "S08",
+   "S11",
+   "S13",
+   "S15",
+   "S18",
+   "S19",
+   "S21"
+  ],
+  "sections": {
+   "typeRatio": [
+    3,
+    6.5
+   ],
+   "columns": [
+    1,
+    2
+   ],
+   "backgrounds": [
+    "base",
+    "surface"
+   ]
+  }
+ },
+ "H11": {
+  "name": "jättityyppi + oma kuvanauha/mosaiikki",
+  "grid": "Otsikko 12 sarakkeella; kuvanauha täysleveä (reunasta reunaan), kuvat eri korkuisia mutta yhteinen yläreuna tai alareuna.",
+  "type": "Otsikko 88–140 px / leipä 18 px (suhde 5–8). Osioissa 2,5–5 × leipä; kuvatekstit 14–15 px.",
+  "rhythm": "Nauha ↔ typografia vuorottelee tiiviisti (pystyväli 64–112 px). Kuvat koskettavat toisiaan tai väli ≤ 16 px; ei korttireunoja.",
+  "color": "Neutraali pohja, väri kuvista. Ink-teksti; korostus vain linkeissä.",
+  "motion": "Nauha liukuu vaakasuunnassa hitaasti pystyvierityksen mukana (ei vaakavieritystä käyttäjälle). Reduced motion: nauha paikallaan.",
+  "families": [
+   "S01",
+   "S04",
+   "S05",
+   "S12",
+   "S13",
+   "S14",
+   "S15",
+   "S17",
+   "S19"
+  ],
+  "sections": {
+   "typeRatio": [
+    2.5,
+    5.5
+   ],
+   "columns": [
+    1,
+    2,
+    3
+   ],
+   "backgrounds": [
+    "base",
+    "surface",
+    "ink"
+   ]
+  }
+ },
+ "H12": {
+  "name": "pelkkä jättityyppi",
+  "grid": "Luku 8–12 sarakkeella, selite 4 sarakkeella luvun alla tai vieressä alareunasta tasattuna. Laajat tyhjät alueet ovat tarkoituksellisia mutta ankkuroituja lukuun.",
+  "type": "Luku 160–320 px / leipä 18 px (suhde 9–16). Osioissa luvut ja hinnat 3–8 × leipä; taulukot tabular-nums.",
+  "rhythm": "Iso luku → tiivis ehtolista hiusviivoilla → iso luku. Ei kuvia; typografia on kuva.",
+  "color": "Kaksi sävyä (base + ink tai käänteinen). Korostus yhdessä luvussa tai sanassa per osio.",
+  "motion": "Luku asettuu kerran näkyviin tullessa (koko/paino, ei laskuria). Reduced motion: staattinen.",
+  "families": [
+   "S06",
+   "S07",
+   "S08",
+   "S10",
+   "S11",
+   "S15",
+   "S17",
+   "S18",
+   "S19",
+   "S22"
+  ],
+  "sections": {
+   "typeRatio": [
+    3,
+    9
+   ],
+   "columns": [
+    1,
+    2
+   ],
+   "backgrounds": [
+    "base",
+    "ink"
+   ]
+  }
+ },
+ "H20": {
+  "name": "tekstivetoinen toteamus",
+  "grid": "Teksti 6–7 sarakkeella (rivin pituus 28–45 merkkiä otsikossa), lomake 5 sarakkeella vieressä. Ei kuvaa.",
+  "type": "Otsikkokappale 40–60 px / leipä 18 px (suhde 2–3,5). Osioissa 1,6–3 × leipä; rauhallinen asteikko.",
+  "rhythm": "Tiivis ja hiljainen: pystyväli 64–96 px. Lyhyitä osioita, jokainen yksi asia.",
+  "color": "Base-pohja, ink-teksti, korostus vain lähetä-painikkeessa ja fokuksessa.",
+  "motion": "Rivit tulevat näkyviin kerran, lyhyesti (≤ 400 ms). Lomake ei liiku. Reduced motion: ei liikettä.",
+  "families": [
+   "S03",
+   "S07",
+   "S08",
+   "S09",
+   "S10",
+   "S11",
+   "S15",
+   "S18",
+   "S21"
+  ],
+  "sections": {
+   "typeRatio": [
+    1.6,
+    3.2
+   ],
+   "columns": [
+    1,
+    2
+   ],
+   "backgrounds": [
+    "base",
+    "surface"
+   ]
+  }
+ },
+ "H16": {
+  "name": "täysleveä kuva tai video + teksti",
+  "grid": "Kuva reunasta reunaan; teksti 5–6 sarakkeella kuvan tekstivapaalla alueella ([data-text-free]).",
+  "type": "Otsikko 56–96 px / leipä 18–20 px (suhde 3–5). Osioissa 2–4 × leipä.",
+  "rhythm": "Täysleveä kuva ↔ kapea tekstipalsta vuorottelee; kuvaosio vähintään 80 vh.",
+  "color": "Väri kuvasta; tekstipohja kuvan tumma tai vaalea alue, ei valohaloja. Korostus kuvan omasta sävystä.",
+  "motion": "Hidas skaalaus 1,00 → 1,06 tai parallaksi ≤ 40 px vierityksen mukana. Reduced motion: staattinen.",
+  "families": [
+   "S02",
+   "S05",
+   "S08",
+   "S12",
+   "S14",
+   "S15",
+   "S20"
+  ],
+  "sections": {
+   "typeRatio": [
+    2,
+    4.5
+   ],
+   "columns": [
+    1,
+    2
+   ],
+   "backgrounds": [
+    "base",
+    "ink",
+    "image"
+   ]
+  }
+ },
+ "principles": {
+  "H1": {
+   "principle": "Katsoja kulkee paikan tai työn läpi vaihe vaiheelta; vieritys on matka, ei lista.",
+   "moods": [
+    "tarinallinen",
+    "eläytyvä",
+    "rauhallinen"
+   ],
+   "adapts": [
+    "matkailun kerroskuvat -> remonttiyrityksen työmaa purusta valmiiseen",
+    "ravintolan ilta -> tilitoimiston vuosi kuukausi kerrallaan"
+   ]
+  },
+  "H2": {
+   "principle": "Katsoja voi tutkia kohdetta itse; tunne, että asia on todellinen ja kolmiulotteinen.",
+   "moods": [
+    "tutkiva",
+    "tekninen",
+    "ylellinen"
+   ],
+   "adapts": [
+    "autoteollisuuden konfiguraattori -> keittiöremontin tila kääntyvänä mallina (vain oikealla mallilla)"
+   ]
+  },
+  "H3": {
+   "principle": "Valikoima näkyy yhdellä silmäyksellä ja yksi kohde avautuu; vertailu ilman listaa.",
+   "moods": [
+    "järjestelmällinen",
+    "runsas",
+    "rauhallinen"
+   ],
+   "adapts": [
+    "kalustemyymälän teline -> leipomon päivän tuotteet hyllynä"
+   ]
+  },
+  "H4": {
+   "principle": "Katsoja paljastaa muutoksen itse; luottamus syntyy omasta havainnosta, ei väitteestä.",
+   "moods": [
+    "leikkisä",
+    "henkilökohtainen",
+    "todistava"
+   ],
+   "adapts": [
+    "valokuvaajan ennen/jälkeen -> siivousyrityksen pinta ennen ja jälkeen",
+    "kampaamon tyyli -> verkkosivun vanha ja uusi ilme"
+   ]
+  },
+  "H5": {
+   "principle": "Yksi esine edustaa koko palvelua; paljon tyhjää tilaa antaa arvokkuutta ja rauhaa.",
+   "moods": [
+    "ylellinen",
+    "rauhallinen",
+    "käsityö",
+    "luottamus"
+   ],
+   "adapts": [
+    "yksityisilmailun yksi kone lavalla -> remonttiyrityksen yksi valmis yksityiskohta",
+    "muodin yksi asu -> tilitoimiston yksi selkeä raportti"
+   ]
+  },
+  "H6": {
+   "principle": "Suunnitelmallisuus näkyy: viiva ja mitta kertovat, että työ on harkittu ennen kuin aloitetaan.",
+   "moods": [
+    "tarkka",
+    "tekninen",
+    "luotettava"
+   ],
+   "adapts": [
+    "arkkitehdin piirros -> siivouspalvelun reitti kodin läpi",
+    "logistiikan kartta -> kotihoidon viikko"
+   ]
+  },
+  "H7": {
+   "principle": "Katse keskittyy yhteen pisteeseen pimeässä; mysteeri ja keskittyminen.",
+   "moods": [
+    "mystinen",
+    "tekninen",
+    "illallinen"
+   ],
+   "adapts": [
+    "musiikkilevyn kansi -> cocktailbaarin yksi lasi pimeässä"
+   ]
+  },
+  "H8": {
+   "principle": "Lopputulos näytetään heti; todiste ennen lupausta.",
+   "moods": [
+    "todistava",
+    "selkeä",
+    "moderni"
+   ],
+   "adapts": [
+    "ohjelmiston tuotenäkymä -> verkkosivupalvelun valmis sivu laitteessa",
+    "sovelluksen UI -> ajanvarauspalvelun oikea varausnäkymä"
+   ]
+  },
+  "H9": {
+   "principle": "Kevyt värikenttä; tunnelma ilman sisältöä. Vältä oletuksena.",
+   "moods": [
+    "kevyt"
+   ],
+   "adapts": [
+    "(ei suositeltu sovitus)"
+   ]
+  },
+  "H10": {
+   "principle": "Materiaalin tai valon tuntu kantaa; aistimus ennen tietoa.",
+   "moods": [
+    "aistillinen",
+    "hiljainen",
+    "ylellinen"
+   ],
+   "adapts": [
+    "kosmetiikan valojuova -> saunarakentajan lämpö ja puun syy"
+   ]
+  },
+  "H11": {
+   "principle": "Määrä ja jatkuvuus: paljon tehtyä työtä näkyy kerralla, typografia kehystää sen.",
+   "moods": [
+    "runsas",
+    "ahkera",
+    "luova"
+   ],
+   "adapts": [
+    "kulttuuritalon ohjelmanauha -> rakentajan työkuvat",
+    "studion mosaiikki -> ravintolan annokset"
+   ]
+  },
+  "H12": {
+   "principle": "Yksi asia, jota ei voi ohittaa (luku, sana); varmuus ja suoruus.",
+   "moods": [
+    "suora",
+    "varma",
+    "rohkea"
+   ],
+   "adapts": [
+    "juridiikan rauhallinen sana -> putkiliikkeen päivystysnumero",
+    "muotitalon nimi -> kahvilan yksi sana"
+   ]
+  },
+  "H13": {
+   "principle": "Kohde astuu jättisanan eteen; syvyys ja aikakauslehden rohkeus.",
+   "moods": [
+    "rohkea",
+    "juhlava",
+    "aikakauslehti"
+   ],
+   "adapts": [
+    "muodin kansikuva -> kiinteistövälittäjän talo nimen edessä",
+    "matkailun maisema -> veneveistämön vene sanan lomassa"
+   ]
+  },
+  "H14": {
+   "principle": "Teksti ja kuva rinnakkain; selkeä mutta kulunut. Vain perustellusti.",
+   "moods": [
+    "selkeä",
+    "asiallinen"
+   ],
+   "adapts": [
+    "(vain perustellusti; ei oletus)"
+   ]
+  },
+  "H15": {
+   "principle": "Kasvot ja todisteet yhdessä; vain oikeilla luvuilla ja luvalla.",
+   "moods": [
+    "henkilökohtainen",
+    "lämmin"
+   ],
+   "adapts": [
+    "koulutuksen opettaja -> hierojan oma vastaanotto (vain oikealla kuvalla)"
+   ]
+  },
+  "H16": {
+   "principle": "Paikka ja tunne ensin; katsoja on siellä ennen kuin lukee mitään.",
+   "moods": [
+    "eläytyvä",
+    "avara",
+    "lämmin",
+    "ylellinen"
+   ],
+   "adapts": [
+    "matkailun maisema -> remonttiyrityksen valmis tila iltavalossa",
+    "autoteollisuuden ajokuva -> muuttofirman auto liikkeellä"
+   ]
+  },
+  "H17": {
+   "principle": "Useita yhtä tärkeitä viestejä samassa paikassa vuorotellen.",
+   "moods": [
+    "runsas",
+    "kaupallinen"
+   ],
+   "adapts": [
+    "(vain kun viestit ovat aidosti yhtä tärkeitä)"
+   ]
+  },
+  "H18": {
+   "principle": "Tumma tuotenäkymä hehkulla; ohjelmistojen kieli. Vältä muilla aloilla.",
+   "moods": [
+    "tekninen"
+   ],
+   "adapts": [
+    "(ei sovi muille aloille)"
+   ]
+  },
+  "H19": {
+   "principle": "Monta asiaa leijuu keskiön ympärillä; luovuus ja käsin koottu tuntu.",
+   "moods": [
+    "leikkisä",
+    "luova",
+    "runsas"
+   ],
+   "adapts": [
+    "studion portfolio -> käsityöläisen työt pöydällä",
+    "musiikkifestivaali -> leipomon leivonnaiset hajallaan"
+   ]
+  },
+  "H20": {
+   "principle": "Ääni ja asenne kantavat; yksi lause kertoo, kenen kanssa puhutaan.",
+   "moods": [
+    "rauhallinen",
+    "asiantunteva",
+    "suora"
+   ],
+   "adapts": [
+    "juristin toteamus -> verkkosivupalvelun lupaus",
+    "konsultin kappale -> remonttiyrityksen takuu omin sanoin"
+   ]
+  },
+  "H21": {
+   "principle": "Kuvitettu maailma kutsuu löytämään; leikki ja kartta.",
+   "moods": [
+    "leikkisä",
+    "seikkailu",
+    "lämmin"
+   ],
+   "adapts": [
+    "lastenkirjan kartta -> kunnan tapahtumakalenteri (vain tilatulla kuvituksella)"
+   ]
+  }
+ }
+}

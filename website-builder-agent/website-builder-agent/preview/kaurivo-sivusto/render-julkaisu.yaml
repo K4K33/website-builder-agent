@@ -1,0 +1,74 @@
+# Vaihto uuteen sivustoon: muuttaa olemassa olevan palvelun asetukset kerralla. Ota palvelu ensin Blueprintin hallintaan tiedostolla
+# render-paluu.yaml ("adopt", synkronointi pois) ja vaihda vasta sitten tiedostoksi tämä (julkaisusuunnitelma.md, kohta 6C).
+# Harjoiteltu 29.12.2026 nimellä render-vaihto.yaml. Nimi vaihdettiin, jotta harjoituksen Blueprint ei voi koskea tähän palveluun.
+# Postiosoite lisätään palveluun etukäteen käsin (Save only), ei koskaan tähän: repo on julkinen. Renderissä muuttujan nimi on KAURIVO_OSOIT, joten rakennus lukee kummankin nimen.
+services:
+  - type: web
+    runtime: static
+    name: kaurivo-site
+    domains: [kaurivo.com] # www-osoitteen ohjauksen Render lisää itse
+    branch: claude/upbeat-curie-mlma7h
+    autoDeployTrigger: "off"
+    buildCommand: 'KAURIVO_OSOITE="${KAURIVO_OSOITE:-$KAURIVO_OSOIT}" bash website-builder-agent/website-builder-agent/preview/kaurivo-sivusto/julkaise.sh'
+    staticPublishPath: website-builder-agent/website-builder-agent/preview/kaurivo-sivusto/dist
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.5"
+    routes:
+      - type: redirect
+        source: /services
+        destination: /palvelut.html
+      - type: redirect
+        source: /services/
+        destination: /palvelut.html
+      - type: redirect
+        source: /services.html
+        destination: /palvelut.html
+      - type: redirect
+        source: /process
+        destination: /prosessi.html
+      - type: redirect
+        source: /process/
+        destination: /prosessi.html
+      - type: redirect
+        source: /process.html
+        destination: /prosessi.html
+      - type: redirect
+        source: /contact
+        destination: /yhteys.html
+      - type: redirect
+        source: /contact/
+        destination: /yhteys.html
+      - type: redirect
+        source: /contact.html
+        destination: /yhteys.html
+      - type: redirect
+        source: /faq
+        destination: /hinnat.html
+      - type: redirect
+        source: /faq/
+        destination: /hinnat.html
+      - type: redirect
+        source: /faq.html
+        destination: /hinnat.html
+      - type: redirect
+        source: /about
+        destination: /yhteys.html
+      - type: redirect
+        source: /about/
+        destination: /yhteys.html
+      - type: redirect
+        source: /work
+        destination: /palvelut.html
+      - type: redirect
+        source: /work/
+        destination: /palvelut.html
+      - type: redirect
+        source: /privacy
+        destination: /tietosuoja.html
+      - type: redirect
+        source: /privacy/
+        destination: /tietosuoja.html
+      - type: redirect
+        source: /website-builder-agent/kaurivo/*
+        destination: /*

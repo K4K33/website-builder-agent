@@ -1,0 +1,148 @@
+// Tabletti-näyttämö: oikea 3D-kappale (Three.js r160). Vie yhden asian: luo(canvas) → { piirra(p, kehys), koko(w, h, dpr) }.
+// p = 0…1 on heron etenemä, kehys = { x, y, w, h } on ruudun alue (CSS-px), jonka sisään tabletti mahtuu kokonaan.
+import * as THREE from 'three';
+import { Reflector } from './vendor/Reflector.js';
+
+const W = 3, H = 4.18, T = .125, R = .27, BEZEL = .13;      // tabletti: leveys, korkeus, paksuus, kulmasäde, kehys
+const SW = W - 2 * BEZEL, SH = H - 2 * BEZEL, SR = .15;      // näyttö
+const PAGE = 10240 / 1024 * SW;                              // koko demosivun korkeus samassa mitassa
+export const TAUSTA = 0x0b0c0e;
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+export const vali = (p, a, b) => { const t = clamp((p - a) / (b - a)); return t * t * t * (t * (6 * t - 15) + 10); };
+const mix = (a, b, t) => a + (b - a) * t;
+
+// Pyöristetyn suorakaiteen kehäpisteet ja ulkonormaalit (vastapäivään)
+function keha(w, h, r, n = 20) {
+  const out = [];
+  for (const [cx, cy, a0] of [[w / 2 - r, h / 2 - r, 0], [-w / 2 + r, h / 2 - r, 90], [-w / 2 + r, -h / 2 + r, 180], [w / 2 - r, -h / 2 + r, 270]])
+    for (let i = 0; i <= n; i++) { const a = (a0 + 90 * i / n) * Math.PI / 180; out.push([cx + r * Math.cos(a), cy + r * Math.sin(a), Math.cos(a), Math.sin(a)]); }
+  return out;
+}
+// Runko: pyöristetty reuna analyyttisin normaalein, jotta valo kulkee reunalla ilman särmiä
+function runko(w, h, t, r, b) {
+  const k = keha(w, h, r), pos = [], nor = [], idx = [], rows = 12;
+  for (let j = 0; j <= rows; j++) {
+    const f = (j / rows - .5) * Math.PI, c = Math.cos(f), s = Math.sin(f), z = Math.sign(s) * (t / 2 - b) + b * s;
+    for (const [x, y, nx, ny] of k) { pos.push(x + nx * (b * c - b), y + ny * (b * c - b), j === rows / 2 ? 0 : z); nor.push(nx * c, ny * c, s); }
+  }
+  const m = k.length;
+  for (let j = 0; j < rows; j++) for (let i = 0; i < m; i++) { const a = j * m + i, d = j * m + (i + 1) % m; idx.push(a, d, a + m, d, d + m, a + m); }
+  for (const [row, s] of [[0, -1], [rows, 1]]) {              // tausta ja etupinta
+    const c = pos.length / 3; pos.push(0, 0, s * t / 2); nor.push(0, 0, s);
+    for (let i = 0; i < m; i++) { const [x, y, nx, ny] = k[i]; pos.push(x - nx * b, y - ny * b, s * t / 2); nor.push(0, 0, s); }
+    for (let i = 0; i < m; i++) s > 0 ? idx.push(c, c + 1 + i, c + 1 + (i + 1) % m) : idx.push(c, c + 1 + (i + 1) % m, c + 1 + i);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx);
+  return g;
+}
+const levy = (w, h, r) => { const s = new THREE.Shape(); keha(w, h, r).forEach(([x, y], i) => i ? s.lineTo(x, y) : s.moveTo(x, y)); return new THREE.ShapeGeometry(s); };
+
+// Valaistus: studion valolaatikot, jotka näkyvät heijastuksina lasissa ja rungon reunassa
+function studio(renderer, lasille) {
+  const s = new THREE.Scene(), box = (x, y, z, w, h, v) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(v, v, v * 1.04), side: 2 })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
+  s.background = new THREE.Color(.022, .024, .028);
+  if (lasille) { box(-6.5, 7.6, -8.5, 6.5, 2.6, 3.2); box(1.5, 10.5, -8, 12, .7, 2.2); box(8, 2, -5, .8, 8, .9); }
+  else { box(-3.5, 6.5, -9, 8, 3.4, 3.4); box(9, 3, 1, 1.4, 9, 9); box(-9, 2, 2, 1, 9, 7); box(0, 1.2, 10, 14, 1.1, 7); box(0, 10, 3, 9, 1.6, 3); }
+  const g = new THREE.PMREMGenerator(renderer), t = g.fromScene(s, lasille ? .02 : .015).texture; g.dispose(); return t;
+}
+
+const NAYTTO = {
+  vertexShader: 'varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+  fragmentShader: `
+    uniform sampler2D s0, s1, s2, s3, s4; uniform float vieri, valo; varying vec2 vP;
+    void main(){
+      vec2 h = vec2(${SW / 2}, ${SH / 2}), q = abs(vP) - h + ${SR}; float d = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - ${SR};
+      float a = 1. - smoothstep(-fwidth(d), 0., d); if (a <= 0. || valo <= 0.) discard;
+      float y = (vieri + h.y - vP.y) / ${PAGE.toFixed(5)} * 5., i = clamp(floor(y), 0., 4.);
+      vec2 uv = vec2(vP.x / ${SW.toFixed(5)} + .5, y - i), gx = dFdx(vec2(uv.x, y)), gy = dFdy(vec2(uv.x, y)); vec3 c;
+      if (i < .5) c = textureGrad(s0, uv, gx, gy).rgb; else if (i < 1.5) c = textureGrad(s1, uv, gx, gy).rgb; else if (i < 2.5) c = textureGrad(s2, uv, gx, gy).rgb;
+      else if (i < 3.5) c = textureGrad(s3, uv, gx, gy).rgb; else c = textureGrad(s4, uv, gx, gy).rgb;
+      gl_FragColor = vec4(c * valo * a * .94, 1.);
+      #include <colorspace_fragment>
+    }`
+};
+const POYTA = {
+  uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, jalki: { value: new THREE.Vector4() }, kulma: { value: 0 }, korkeus: { value: 0 }, hehku: { value: 0 }, silma: { value: new THREE.Vector3() } },
+  vertexShader: 'uniform mat4 textureMatrix; varying vec4 vUv; varying vec3 vW; void main(){ vUv = textureMatrix * vec4(position, 1.); vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+  fragmentShader: `
+    uniform vec3 color; uniform sampler2D tDiffuse; uniform vec4 jalki; uniform float kulma, korkeus, hehku; uniform vec3 silma; varying vec4 vUv; varying vec3 vW;
+    float n(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
+    void main(){
+      vec2 p = vW.xz - jalki.xy; float c = cos(kulma), s = sin(kulma); p = vec2(c * p.x - s * p.y, s * p.x + c * p.y);
+      vec2 q = abs(p) - jalki.zw + .2; float d = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - .2;
+      float r2 = dot(vW.xz * vec2(1., .85), vW.xz * vec2(1., .85));
+      vec3 col = color + vec3(.215, .225, .248) * exp(-r2 / 8.);                              // valokeila pöydällä
+      col += vec3(.30, .27, .29) * hehku * exp(-max(d, 0.) * 1.9) * exp(-r2 / 14.);           // näytön valo pöydällä
+      float g = n(gl_FragCoord.xy) * 6.2832, k = .0035 + .012 * clamp(korkeus, 0., 1.); vec3 re = vec3(0.); vec2 u = vUv.xy / vUv.w;
+      for (int i = 0; i < 10; i++) { float f = (float(i) + .5) / 10., a = g + float(i) * 2.39996; re += texture2D(tDiffuse, u + sqrt(f) * k * vec2(cos(a), sin(a) * 1.8)).rgb; }
+      vec3 v = normalize(silma - vW); float fr = .10 + .55 * pow(1. - max(v.y, 0.), 3.);
+      col += max(re / 10. - color, 0.) * fr * exp(-r2 / 22.);
+      float lahi = 1. - smoothstep(-.05, .10 + korkeus * .5, d), laaja = 1. - smoothstep(-.3 - korkeus, .75 + korkeus * 1.3, d);
+      col = mix(col, color * .25, clamp(lahi * .85 / (1. + korkeus * 2.2) + laaja * .5 / (1. + korkeus * .5), 0., .95)); // kontaktivarjo
+      col = mix(color, col, exp(-pow(r2 / 60., 2.)));
+      gl_FragColor = vec4(col + (n(gl_FragCoord.xy + 17.) - .5) / 255., 1.);
+    }`
+};
+
+export async function luo(canvas, { base = '', pakota = false } = {}) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: !pakota });
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1; renderer.setClearColor(TAUSTA);
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 1, .1, 60);
+  scene.environment = studio(renderer);
+
+  const lataa = async i => {
+    const b = await createImageBitmap(await (await fetch(`${base}img/siru-${i}.webp`)).blob());
+    const t = new THREE.Texture(b); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); t.needsUpdate = true; return t;
+  };
+  const kuvat = await Promise.all([0, 1, 2, 3, 4].map(lataa));
+
+  const tab = new THREE.Group(); scene.add(tab);
+  const metalli = new THREE.MeshStandardMaterial({ color: 0x9aa0a8, metalness: 1, roughness: .26, envMapIntensity: 1.3 });
+  tab.add(new THREE.Mesh(runko(W, H, T, R, .045), metalli));
+  const lasi = new THREE.Mesh(levy(W - .055, H - .055, R - .0275), new THREE.MeshPhysicalMaterial({ color: 0x020203, roughness: .07, metalness: 0, clearcoat: 1, clearcoatRoughness: .03, envMap: studio(renderer, true) }));
+  lasi.position.z = T / 2 + .002; tab.add(lasi);
+  const kamera = new THREE.Mesh(new THREE.CircleGeometry(.022, 24), new THREE.MeshStandardMaterial({ color: 0x1b2230, roughness: .2, metalness: .6 }));
+  kamera.position.set(0, H / 2 - BEZEL / 2, T / 2 + .004); tab.add(kamera);
+  for (const [y, l] of [[1.42, .3], [1.06, .3]]) { const n = new THREE.Mesh(runko(l, .05, .03, .024, .01), metalli); n.position.set(W / 2, y, 0); n.rotation.set(0, Math.PI / 2, Math.PI / 2, 'YXZ'); tab.add(n); } // äänenvoimakkuus
+  const nm = new THREE.ShaderMaterial({ ...NAYTTO, uniforms: { vieri: { value: 0 }, valo: { value: 0 }, ...Object.fromEntries(kuvat.map((t, i) => ['s' + i, { value: t }])) }, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+  const naytto = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), nm); naytto.position.z = T / 2 + .006; tab.add(naytto); // valo lisätään lasin heijastuksen päälle
+
+  const poyta = new Reflector(new THREE.PlaneGeometry(60, 60), { textureWidth: 512, textureHeight: 512, shader: POYTA, color: TAUSTA, multisample: 0 });
+  poyta.rotation.x = -Math.PI / 2; scene.add(poyta);
+  const pu = poyta.material.uniforms; pu.color.value.setRGB(...[11, 12, 14].map(v => v / 255), THREE.LinearSRGBColorSpace);
+
+  const v = new THREE.Vector3(), kulmat = []; for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) kulmat.push([x * W / 2, y * H / 2, z * T / 2]);
+  let vw = 1, vh = 1;
+  function piirra(p, kehys) {
+    // Liike: makuulta pystyyn yhtenä kaarena. Kukin suure kulkee omaa pehmeää käyräänsä, osin lomittain, joten liike ei pysähdy vaiheiden rajalla.
+    const nousu = vali(p, .20, .50), kaanto = vali(p, .16, .54), loppu = vali(p, .76, .96), ajo = clamp(p / .16);
+    const asento = mix(mix(-Math.PI / 2, -.08, nousu), -.30, loppu), yaw = mix(mix(.46 - .06 * ajo, -.26, kaanto), .34, loppu);
+    const y = mix(T / 2, H / 2 + .42, nousu);
+    tab.position.set(0, mix(y, H / 2 * Math.cos(-.30) + .06, loppu), 0);
+    tab.rotation.set(asento, yaw, 0, 'YXZ'); tab.updateMatrixWorld();
+    const korotus = mix(mix(.88 - .06 * ajo, .10, nousu), .20, loppu), et = mix(mix(13, 8.6, vali(p, .18, .62)), 11, loppu), my = mix(0, tab.position.y, nousu);
+    cam.position.set(0, my + Math.sin(korotus) * et, Math.cos(korotus) * et); cam.lookAt(0, my, 0); cam.updateMatrixWorld();
+    // Sovitus: kuvataso skaalataan ja siirretään niin, että tabletin rajat osuvat kehykseen. Tabletti ei voi mennä tekstin päälle.
+    cam.aspect = vw / vh; cam.updateProjectionMatrix();
+    let x0 = 9, x1 = -9, y0 = 9, y1 = -9; for (const k of kulmat) { v.set(...k).applyMatrix4(tab.matrixWorld).project(cam); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); }
+    const bw = (x1 - x0) / 2 * vw, bh = (y1 - y0) / 2 * vh, s = Math.min(kehys.w / bw, kehys.h / bh);
+    const tx = (kehys.x + kehys.w / 2) / vw * 2 - 1 - s * (x0 + x1) / 2, ty = 1 - (kehys.y + kehys.h / 2) / vh * 2 - s * (y0 + y1) / 2, e = cam.projectionMatrix.elements;
+    for (let i = 0; i < 16; i += 4) { e[i] = e[i] * s + e[i + 3] * tx; e[i + 1] = e[i + 1] * s + e[i + 3] * ty; }
+    cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+
+    const valo = vali(p, .145, .215); lasi.material.envMapIntensity = mix(1, .22, vali(p, .13, .19)); nm.uniforms.valo.value = valo; nm.uniforms.vieri.value = mix(0, PAGE - SH, vieritys(p));
+    pu.jalki.value.set(0, 0, W / 2, H / 2 * Math.abs(Math.sin(asento)) + T / 2 * Math.cos(asento)); pu.kulma.value = yaw;
+    pu.korkeus.value = Math.max(0, tab.position.y - H / 2 * Math.cos(asento) - T / 2 * Math.abs(Math.sin(asento))); pu.hehku.value = valo; pu.silma.value.copy(cam.position);
+    renderer.render(scene, cam);
+    return { x: kehys.x + (kehys.w - bw * s) / 2, y: kehys.y + (kehys.h - bh * s) / 2, w: bw * s, h: bh * s };
+  }
+  return {
+    piirra, renderer,
+    koko(w, h, dpr) { vw = w; vh = h; renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); const k = Math.min(1, 900 / Math.max(w, h)); poyta.getRenderTarget().setSize(Math.round(w * k), Math.round(h * k)); },
+    async valmistele() { kuvat.forEach(t => renderer.initTexture(t)); await renderer.compileAsync(scene, cam); }
+  };
+}
+// Sivun vieritys näytöllä: pehmeä alku ja loppu, tasainen keskiosa
+export const vieritys = p => { const t = clamp((p - .43) / .43), a = .16; return t < a ? t * t / (2 * a * (1 - a)) : t > 1 - a ? 1 - (1 - t) ** 2 / (2 * a * (1 - a)) : (t - a / 2) / (1 - a); };

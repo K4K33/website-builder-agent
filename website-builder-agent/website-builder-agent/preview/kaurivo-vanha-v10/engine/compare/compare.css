@@ -1,0 +1,39 @@
+/* Kaurivo engine – drag compare (module F). Page colours: --k-accent (handle), --k-ink-on-image. */
+.k-cmp { --k-pos: 50%; margin: 0; }
+.k-cmp__frame { position: relative; }
+.k-cmp img { display: block; width: 100%; height: auto; }
+
+/* No JS: before and after side by side (stacked on phones), each with its label. */
+.k-cmp:not(.k-cmp--live) .k-cmp__frame { display: grid; gap: .75rem; }
+@media (min-width: 720px) { .k-cmp:not(.k-cmp--live) .k-cmp__frame { grid-template-columns: 1fr 1fr; } }
+.k-cmp:not(.k-cmp--live) .k-cmp__handle { display: none; }
+
+/* Live: AFTER over BEFORE, clipped at the handle. */
+.k-cmp--live .k-cmp__frame { overflow: hidden; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+.k-cmp--live .k-cmp__frame img { -webkit-user-drag: none; pointer-events: none; }
+.k-cmp--live .k-cmp__before { position: relative; }
+.k-cmp--live .k-cmp__after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--k-pos)); }
+.k-cmp--live .k-cmp__after img { height: 100%; object-fit: cover; }
+.k-cmp__label {
+  position: absolute; top: .75rem; margin: 0; font-size: .8125rem; line-height: 1.5; padding: .1em .55em;
+  color: #fff; background: rgb(20 19 17 / .78); pointer-events: none;
+}
+.k-cmp:not(.k-cmp--live) .k-cmp__label { position: static; display: inline-block; margin-top: .5rem; }
+.k-cmp--live .k-cmp__before .k-cmp__label { left: .75rem; }
+.k-cmp--live .k-cmp__after .k-cmp__label { right: .75rem; }
+.k-cmp > figcaption { margin-top: .6rem; font-size: .875rem; color: var(--muted, #5c574f); }
+
+.k-cmp__handle {
+  position: absolute; top: 0; bottom: 0; left: var(--k-pos); width: 44px; margin-left: -22px;
+  display: grid; place-items: center; outline: none; z-index: 1;
+}
+.k-cmp__handle::before { content: ""; position: absolute; top: 0; bottom: 0; left: 21px; width: 2px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .25); }
+.k-cmp__grip {
+  position: relative; width: 40px; height: 40px; border-radius: 50%;
+  background: #fff; box-shadow: 0 2px 8px rgb(0 0 0 / .3); display: grid; place-items: center;
+  transition: transform .16s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.k-cmp__grip svg { width: 22px; height: 22px; color: #1d1b18; }
+.k-cmp.is-dragging .k-cmp__grip { transform: scale(.94); }
+.k-cmp__handle:focus-visible .k-cmp__grip { box-shadow: 0 0 0 3px var(--k-accent, #e2a13d), 0 2px 8px rgb(0 0 0 / .3); }
+@media (prefers-reduced-motion: reduce) { .k-cmp__grip { transition: none; } }

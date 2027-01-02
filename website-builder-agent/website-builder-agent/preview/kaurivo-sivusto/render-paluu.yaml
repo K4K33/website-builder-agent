@@ -1,0 +1,34 @@
+# Vanha sivusto asetustiedostona: hallintaan otto ennen vaihtoa ja paluu vaihdon jälkeen (julkaisusuunnitelma.md, kohdat 6C ja 8).
+# Paluu: vaihda saman Blueprintin tiedostoksi tämä. Muuttujat jäävät palveluun. Ohjauksia ei voi poistaa tiedostolla, vain muuttaa:
+# nämä seitsemän avaavat taas vanhan sivun. Muissa vanhoissa osoitteissa on tiedosto, ja se menee ohjauksen edelle.
+services:
+  - type: web
+    runtime: static
+    name: kaurivo-site
+    domains: [kaurivo.com] # www-osoitteen ohjauksen Render lisää itse
+    branch: main
+    autoDeployTrigger: "off"
+    buildCommand: echo Kaurivo
+    staticPublishPath: website-builder-agent/website-builder-agent/docs/kaurivo
+    routes:
+      - type: rewrite
+        source: /services
+        destination: /services/index.html
+      - type: rewrite
+        source: /process
+        destination: /process/index.html
+      - type: rewrite
+        source: /contact
+        destination: /contact/index.html
+      - type: rewrite
+        source: /faq
+        destination: /faq/index.html
+      - type: rewrite
+        source: /about
+        destination: /about/index.html
+      - type: rewrite
+        source: /work
+        destination: /work/index.html
+      - type: rewrite
+        source: /privacy
+        destination: /privacy/index.html

@@ -1,0 +1,41 @@
+{
+  "doc": "Tunnetut kömpelöt tai konekäännösmäiset ilmaukset Kaurivon sivuilla (page_rules hakee näkyvästä tekstistä, kirjainkoko ei ratkaise). Osittainen tarkistus: lisää aina uusi löydös tähän; varsinainen kielentarkistus tehdään lukemalla.",
+  "patterns": [
+    {
+      "re": "sisältää tarpeen mukaan",
+      "why": "jäykkä; kerro mitä sisältyy"
+    },
+    {
+      "re": "täytät lomakkeen, siihen menee",
+      "why": "pilkkuliitos; esim. 'Lomakkeen täyttämiseen menee pari minuuttia.'"
+    },
+    {
+      "re": ", siihen menee",
+      "why": "pilkkuliitos"
+    },
+    {
+      "re": "laajemman sivuston sisällön",
+      "why": "toistava ja epämääräinen"
+    },
+    {
+      "re": "valmiista pohjasta emme aloita",
+      "why": "käänteinen sanajärjestys (konekäännös); sano 'Emme käytä valmista pohjaa'"
+    },
+    {
+      "re": "rakennetaan palveluidesi ympärille",
+      "why": "passiivi, epäsuora; 'Sivun rakenne ja ilme lähtevät yrityksesi palveluista'"
+    },
+    {
+      "re": "mitoitamme liikkeen tarpeen mukaan",
+      "why": "konemainen; kerro mitä liikkeelle tehdään"
+    },
+    {
+      "re": "kuvitteellinen yritys ja esimerkkihinnat",
+      "why": "töksähtävä; 'Yritys ja hinnat ovat esimerkkejä'"
+    },
+    {
+      "re": "valmiista pohjasta emme aloita",
+      "why": "käänteinen sanajärjestys (konekäännös); sano 'Emme käytä valmista pohjaa'"
+    }
+  ]
+}

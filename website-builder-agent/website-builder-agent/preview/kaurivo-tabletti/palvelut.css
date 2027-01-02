@@ -1,0 +1,35 @@
+/* Palvelulista kolmena typografiaversiona. Ei kortteja, viivoja eikä luettelomerkkejä. */
+@font-face{font-family:Panchang;src:url(fonts/panchang-700.woff2) format('woff2');font-weight:700;font-display:swap}
+.lista{background:var(--luu)}
+.lista section{padding:28px var(--reuna) clamp(88px,12vw,160px)}
+.lista small{display:block;font:500 16px/1.3 var(--leipa);margin-bottom:clamp(48px,8vw,96px)}
+.lista ul{list-style:none;margin:0;padding:0}.lista h3{margin:0}
+
+/* 1. Juliste: jokainen nimi täyttää palstan reunasta reunaan */
+.v1{background:var(--luu);color:var(--yo)}
+.v1 h2{font:500 clamp(24px,6.4vw,40px)/1.2 var(--leipa);margin-bottom:clamp(28px,4vw,56px)}
+.v1 ul{display:grid;gap:clamp(44px,6vw,88px)}
+.v1 h3{container-type:inline-size;font:700 1px/1 var(--otsikko)}
+.v1 h3 span{display:block;font-size:calc(100cqw / var(--l));line-height:.86;white-space:nowrap;margin-left:-.02em}
+.v1 .ala h3{padding-bottom:clamp(20px,6vw,40px)}
+.v1 p{margin-top:.75em;font-size:clamp(21px,5.6vw,26px);line-height:1.35;font-weight:500;max-width:22em}
+@media(min-width:900px){.v1 li{display:grid;grid-template-columns:minmax(0,56fr) minmax(0,34fr);column-gap:7%;align-items:end}.v1 .ala h3{padding-bottom:0}.v1 p{font-size:clamp(24px,2.1vw,34px);margin:0 0 .3em}}
+
+/* 2. Yksi kappale: nimet ja selitykset samassa koossa, vain paino erottaa ne */
+.v2{background:var(--yo);color:var(--luu)}
+.v2 h2{font:700 clamp(64px,20vw,190px)/.88 var(--otsikko);margin-bottom:clamp(40px,5vw,80px);max-width:5.4em;text-wrap:balance}
+.v2 ul{font-size:clamp(33px,9.1vw,72px);line-height:1.14;letter-spacing:-.025em;max-width:19em;hyphens:manual}
+.v2 li,.v2 h3,.v2 p{display:inline;font-size:inherit;line-height:inherit}
+.v2 h3{font-family:var(--leipa);font-weight:900}.v2 p{font-weight:300;color:#c9ced5}
+
+/* 3. Porras: logon leveä kirjain, nimi ja selitys astuvat vuorotellen sivuun */
+.v3{background:#b9c5d0;color:var(--yo)}
+.v3 h2{font:500 clamp(24px,6.4vw,40px)/1.2 var(--leipa);margin-bottom:clamp(40px,5vw,72px);max-width:12em}
+.v3 ul{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(56px,6vw,96px)}
+.v3 h3{font:700 clamp(26px,9.4vw,124px)/1.02 Panchang,var(--leipa);letter-spacing:-.045em}
+.v3 h3 span{display:block;white-space:nowrap}.v3 h3 span+span{text-align:right}
+.v3 p{margin:16px 0 0 24%;font-size:clamp(20px,5.3vw,28px);line-height:1.38;font-weight:500;max-width:19em}
+.v3 li:nth-child(even) p{margin-left:0}
+@media(min-width:900px){.v3 p{margin:24px 0 0 50%;font-size:clamp(24px,2.1vw,34px)}.v3 li:nth-child(even) p{margin-left:0}}
+
+.takaisin{background:var(--luu);color:var(--yo);padding:48px var(--reuna)}

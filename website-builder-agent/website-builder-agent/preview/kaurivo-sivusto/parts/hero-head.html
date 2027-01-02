@@ -1,0 +1,5 @@
+
+<script>
+// Liike vai pysäytetty sivu? Päätetään ennen ensimmäistä ruutua. ?kuva pakottaa pysäytetyn version tarkistuksia varten.
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connection&&navigator.connection.saveData)&&!/[?&]kuva/.test(location.search))document.documentElement.classList.add('liike');
+</script>

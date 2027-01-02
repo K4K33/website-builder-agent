@@ -1,0 +1,56 @@
+@font-face{font-family:NewTitle;src:url(fonts/new-title-bold.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Satoshi;src:url(fonts/satoshi-variable.woff2) format('woff2');font-weight:300 900;font-display:swap}
+:root{--yo:#0b0c0e;--luu:#e9ebed;--reuna:clamp(20px,6vw,88px);--otsikko:NewTitle,'Arial Narrow',sans-serif;--leipa:Satoshi,system-ui,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--yo);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--yo);color:var(--luu);font:400 20px/1.5 var(--leipa);-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+h1,h2,p{margin:0}
+
+.palkki{position:absolute;top:0;left:0;right:0;z-index:5;padding:20px var(--reuna)}
+.logo{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:inherit;text-decoration:none}
+.logo svg{width:34px;height:24px;fill:currentColor}.logo .w{width:106px;height:13px}
+
+/* Hero, liikkeen kanssa: kiinnittyvä lava, jonka päällä yksi teksti kerrallaan */
+.lava{position:relative;padding:84px var(--reuna) 48px}
+.iso{font:700 clamp(58px,17.4vw,84px)/.92 var(--otsikko);letter-spacing:-.004em;text-wrap:balance}
+.lyhyt{font-size:clamp(64px,21vw,104px)}
+.t .sel{margin-top:18px;font-size:clamp(20px,5.3vw,23px);line-height:1.4;max-width:25em}
+.merkinta{font:500 16px/1.3 var(--leipa);color:#dfe2e6}
+.nappi{display:inline-block;margin-top:24px;padding:21px 36px 22px;border-radius:16px;background:var(--luu);color:var(--yo);font:700 21px/1 var(--leipa);text-decoration:none;text-align:center;transition:background-color .2s,transform .2s cubic-bezier(.2,0,0,1)}
+.nappi:hover{background:#fff}.nappi:active{transform:scale(.98)}
+canvas{display:none}
+
+.liike .hero{height:540svh}
+.liike .lava{position:sticky;top:0;height:100svh;overflow:hidden;padding-block:0}
+.liike .t{position:absolute;z-index:2;top:80px;left:var(--reuna);right:var(--reuna);will-change:opacity,transform}
+.liike .t+.t,.liike .merkinta{opacity:0}
+.liike .merkinta{position:absolute;z-index:2;left:0;right:0;bottom:16px;text-align:center}
+.liike .alku{position:absolute;height:auto;max-width:none}
+.liike .kuva{display:none}
+.valmis canvas{display:block;position:absolute;inset:0;width:100%;height:100%}.valmis .alku{visibility:hidden}
+
+/* Pysäytyskuva: sama tarina allekkain, tabletti näyttö päällä */
+html:not(.liike) .alku{display:none}
+html:not(.liike) .t+.t,html:not(.liike) .t:last-child{margin-top:56px}
+.kuva{display:block;width:min(100%,560px);height:auto;margin:28px auto 0;-webkit-mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000),linear-gradient(#000 88%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000) intersect,linear-gradient(#000 88%,#0000)}
+html:not(.liike) .merkinta{text-align:center}
+@media(min-aspect-ratio:21/20){
+  html:not(.liike) .lava{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);column-gap:6%;align-content:start}
+  html:not(.liike) .t{grid-column:1}html:not(.liike) .kuva{grid-column:2;grid-row:1/5;margin-top:0}html:not(.liike) .merkinta{grid-column:2;grid-row:1/5;padding-top:130%}html:not(.liike) .t:last-child{grid-row:3}
+}
+
+@media(max-width:767px){.liike .nappi,.nappi{width:100%}.t:first-child .iso{font-size:clamp(50px,17.4vw,84px)}}
+@media(max-width:767px) and (max-height:700px){.liike .iso{font-size:min(14.6vw,9.4svh)}.liike .lyhyt{font-size:min(18vw,11.4svh)}.liike .t .sel{margin-top:10px;font-size:19px;line-height:1.3}.liike .t{top:66px}.liike .nappi{margin-top:16px;padding-block:17px 18px}}
+@media(min-aspect-ratio:21/20){
+  .iso{font-size:clamp(56px,min(8.4vw,15svh),160px)}.lyhyt{font-size:clamp(60px,min(9.2vw,16.5svh),176px)}
+  .liike .t{top:0;bottom:0;right:auto;width:min(46vw,860px);height:max-content;margin-block:auto}
+  .liike .merkinta{left:52%}
+  .liike .iso{font-size:clamp(40px,min(8.4vw,15svh),160px)}.liike .lyhyt{font-size:clamp(44px,min(9.2vw,16.5svh),176px)}
+  .t .sel{font-size:clamp(20px,1.7vw,26px);margin-top:24px}.nappi{margin-top:32px}
+}
+@media(prefers-reduced-motion:reduce){.nappi{transition:none}}
+
+.jatko{position:relative;background:var(--luu);color:var(--yo);padding:72px var(--reuna) 96px}
+.jatko h2{font:700 clamp(40px,11vw,72px)/.95 var(--otsikko)}
+.jatko p{margin-top:16px;max-width:32em}.jatko a{font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px}
