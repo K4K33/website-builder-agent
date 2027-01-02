@@ -718,3 +718,9 @@ Sivun pituus ruutuina, ennen → jälkeen: 1366×768 etusivu 9,4 → 6,8, palvel
 - **Palvelut, "Mikä näistä sopii sinulle?":** kaikki viisi korttia liikkuvat (`parts/kortit.js`, `parts/vertaa.js`). Kylpyhuoneen raja käy puolelta toiselle, hinnat ja aukioloajat tulevat rivi kerrallaan, ajanvaraus valitaan ja tarjouspyyntö täytetään. Seitsemän sekunnin kierros, viisi kertaa aina kun kortti tulee näkyviin. Jos laite pyytää vähentämään liikettä, kortit ovat valmiita kuvia.
 - Uudet tekstikuvat: `siru-varaus-tyhja` ja `sauma-taytto` (lähde `tools/mockupit.html`).
 - Testit: `tools/korttitesti.js` (uusi), vertaa-, hinta-, teksti-, painallus-, paluu- ja mockuptesti. Painallustestin 3D-tila ylitti kerran rajan (101 ms, raja 100 ms) ja meni läpi kahdessa uusinnassa. Ei testattu: oikea puhelin, Safari, Firefox.
+
+## Korttien ja tabletin vieritysanimaatiot takaisin 2.1.2027 (omistajan pyyntö)
+
+- **Palvelut, "Mikä näistä sopii sinulle?":** kortit liikkuvat vieritettäessä taas sivusuunnassa ja esittäytyvät yksi kerrallaan (`palvelut.js`, pohjana versio `35f027e`). Keskelle tullut kortti esittää kerran sisältönsä (`parts/kortit.js`). Vieritysmatka on 480 lvh, alun perin 620. Korvaa 1.1.2027 tehdyn ruudukon; ruudukko näkyy enää, kun liike on pois päältä.
+- **Työprosessi, "Mitä tarvitsemme sinulta":** osat lentävät taas yksitellen tyhjään tablettiin, kun tekstit vaihtuvat (`prosessi.js`). Matka 490 lvh, alun perin 470, jotta tekstit ehtii lukea pienellä puhelimella.
+- Testit läpi: kortti-, vuoro-, mockup-, vertaa-, teksti-, paluu-, tarjous-, hinta- ja painallustesti sekä pyyhkäisytesti koossa 390×844. Ei testattu: oikea puhelin, Safari, Firefox, `tarkista_testi.sh`.

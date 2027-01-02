@@ -56,7 +56,7 @@
       [kesto, vali] = vaihto ? [340, 40] : [600, 45];
       nyt = performance.now(); const H = innerHeight, hyppy = nyt < heti, uudet = [];
       tekstit = tekstit.filter(e => {
-        const k = e.closest('.liike :is(.vaihe,.lava>.t2)'), r = e.getBoundingClientRect(); // k: teksti odottaa vuoroaan (kohtaus.js)
+        const k = e.closest('.liike :is(.vaihe,.selite,.kokoa .need-l>div,.lava>.t2)'), r = e.getBoundingClientRect(); // k: teksti odottaa vuoroaan (kohtaus.js)
         if (r.top >= H * (hyppy ? 1 : levossa ? .97 : .92) || k && !k.matches('.nyt,.tullut')) return true;
         uudet.push([e, !hyppy && r.bottom > 0 && (!k || k.matches('.nyt')) && (e.matches('h2,h3,dt,span:not(.hinta)') ? rivit(e) : 1)]);
       });

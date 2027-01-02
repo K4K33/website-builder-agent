@@ -18,7 +18,7 @@
   };
 
   // Pehmeä seuranta (pehmeys: millisekunteja, hiiren rullan askeleet sulautuvat yhteen). Ruudun ulkopuolella kohtaus siirtyy suoraan kohdalleen.
-  const oma = (window.etusivu || window.prosessi)({ $, $$, c1, va, mix, koko, YLA, vuoro }); // alku.js tai prosessi.js
+  const oma = (window.etusivu || window.prosessi || window.palvelut)({ $, $$, c1, va, mix, koko, YLA, vuoro }); // alku.js, prosessi.js tai palvelut.js
   const { kohtaukset } = oma;
   let kaynnissa = false, edellinen = 0;
   // Ensin luetaan, sitten kirjoitetaan: asettelu lasketaan kerran ruudussa

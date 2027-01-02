@@ -1,4 +1,4 @@
-# Kaurivon sivusto: yksi yhtenäinen tila, kameran sukellus tablettiin, pakettien ruudukko ja yhden otoksen aikajana (omistaja valitsi 24.12.2026). Aja: python3 gen.py (kansiossa preview/kaurivo-sivusto)
+# Kaurivon sivusto: yksi yhtenäinen tila, kameran sukellus tablettiin, pakettien karuselli ja yhden otoksen aikajana (omistaja valitsi 24.12.2026). Aja: python3 gen.py (kansiossa preview/kaurivo-sivusto)
 # Tekstit ja faktat pilotista (preview/kaurivo-viilto-elokuva) muuttamatta. Ei keksittyjä lukuja, referenssejä eikä ihmisiä.
 import json, html, os, re, sys
 
@@ -54,7 +54,7 @@ def kortti(nimi, sivu, kuvaus, tiedosto, foto='', pohja='', osat=()):
     """Yksi kortti = pienoiskokoinen sivu: valokuva (sama tiedosto kuin demossa) ja sen päällä tekstikuva. Sauman kortit ovat sen pitkän sivukuvan osia. osat = tekstikuvan liikkuvat kohdat (parts/kortit.js): sama kuva rajattuna (sivut.css), pohjassa niiden paikka on tyhjä."""
     sis = '<span class="k">' + kuva('kortti/' + foto[0], *foto[1:]) + '</span>' + kuva('mockup/' + (pohja or tiedosto), 1050, 1491, c='pohja') if foto else SAUMA_KUVA
     sis += ''.join(kuva('mockup/' + (tiedosto if foto else 'sauma-taytto'), 1050 if foto else 900, 1491 if foto else 1281, c=o) for o in osat)
-    return f'<li class="kortti"><div class="sk {tiedosto}" data-demo-frame role="img" aria-label="{sivu}, {nimi}: {kuvaus}">{sis}</div><p class="nimi">{nimi}</p></li>'
+    return f'<li class="kortti"><div class="sk {tiedosto}" data-demo-frame role="img" aria-label="{sivu}, {nimi}: {kuvaus}">{sis}<i class="varjo"></i></div><p class="nimi">{nimi}</p></li>'
 
 
 # Remontti Sauman sivu (demot/sauma.html) yhtenä pitkänä kuvana: demosivu, puhelimen sivu ja tarjouksen rivit, joissa näkyy yksi kolmannes kerrallaan
@@ -171,7 +171,7 @@ page('index.html', 'Kaurivo – verkkosivut pienille yrityksille',
      scripts='<script src="site.js" defer onerror="document.documentElement.classList.remove(\'js\',\'liike\')"></script>\n<script src="alku.js" defer onerror="document.documentElement.classList.remove(\'liike\')"></script>\n<script src="kohtaus.js" defer onerror="document.documentElement.classList.remove(\'liike\')"></script>')
 
 YRITYSSIVU = [
-    '<li class="kortti"><div class="sk sauma-etusivu vertaa" data-demo-frame><span class="puoli">' + kuva('kortti/sauma-jalkeen-pysty', 528, 756, 'Remontti Sauman esimerkkisivu: kylpyhuone remontin jälkeen ja painike Pyydä tarjous.') + '<b aria-hidden="true">Jälkeen</b></span><span class="puoli ennen">' + kuva('kortti/sauma-ennen-pysty', 528, 756, 'Sama kylpyhuone ennen remonttia.') + '<b aria-hidden="true">Ennen</b></span>' + kuva('mockup/sauma-tabletti', 1050, 1503) + '<input type="range" min="0" max="100" value="50" aria-label="Ennen ja jälkeen: siirrä kuvien rajaa"><i class="kahva" aria-hidden="true"></i></div><p class="nimi">Etusivu</p></li>',
+    '<li class="kortti"><div class="sk sauma-etusivu vertaa" data-demo-frame><span class="puoli">' + kuva('kortti/sauma-jalkeen-pysty', 528, 756, 'Remontti Sauman esimerkkisivu: kylpyhuone remontin jälkeen ja painike Pyydä tarjous.') + '<b aria-hidden="true">Jälkeen</b></span><span class="puoli ennen">' + kuva('kortti/sauma-ennen-pysty', 528, 756, 'Sama kylpyhuone ennen remonttia.') + '<b aria-hidden="true">Ennen</b></span>' + kuva('mockup/sauma-tabletti', 1050, 1503) + '<input type="range" min="0" max="100" value="50" aria-label="Ennen ja jälkeen: siirrä kuvien rajaa"><i class="kahva" aria-hidden="true"></i><i class="varjo"></i></div><p class="nimi">Etusivu</p></li>',
     kortti('Palvelut ja hinnat', 'Salonki Siru', 'leikkaus 59 €, värjäys 95 € ja hoitokäsittely 45 €, esimerkkihinnat', 'siru-palvelut', ('siru-varit', 840, 560), osat=('rivi r1', 'rivi r2', 'rivi r3')),
     kortti('Yhteystiedot', 'Ravintola Kuura', 'kuva sisäänkäynnistä, aukioloajat ja osoite', 'kuura-yhteystiedot', ('kuura-sisaankaynti', 840, 560), osat=('rivi r1', 'rivi r2', 'rivi r3', 'rivi r4')),
 ]
@@ -198,10 +198,10 @@ page('palvelut.html', 'Palvelut – Kaurivo', 'Kaurivo suunnittelee, kirjoittaa 
 </section>
 <section class="sec" id="vertailu" aria-labelledby="h-vertailu">
   <h2 class="t2h" id="h-vertailu">Mikä näistä sopii sinulle?</h2>
-  <div class="esittely">
+  <div class="esittely"><div class="naytos lava">
     {''.join(f'<div class="paketti" id="{i}"><div class="selite"><h3>{n}</h3><p>{t}</p></div><ul class="kortit">{"".join(k)}</ul></div>' for i, n, t, k in PAKETIT)}
-  </div>
-  <p class="esimerkit">Esimerkkejä. Teemme sivut kaikille aloille.</p>
+    <p class="esimerkit">Esimerkkejä. Teemme sivut kaikille aloille.</p>
+  </div></div>
 </section>
 <section class="sec" id="lisaksi" aria-label="Uudistus, ylläpito ja toiminnot">
   <div class="palvelut">
@@ -217,7 +217,8 @@ page('palvelut.html', 'Palvelut – Kaurivo', 'Kaurivo suunnittelee, kirjoittaa 
     ('Säilyvätkö nimi ja värit, jos uudistatte vanhan sivun?', 'Säilyvät. Uudistuksessa nimi ja värit pysyvät, ja kaikki muu tehdään uudelleen.'),
     ('Voinko muokata sivua itse?', 'Voit. Päivität tekstit ja kuvat itse molemmissa paketeissa.'),
     ('Mitä ylläpito tarkoittaa?', 'Muutamme sivua, kun palvelusi, hintasi tai aukioloaikasi muuttuvat.'),
-], need='Palveluvalinta herättää kysymyksiä sivujen määrästä, uudistuksesta, omasta muokkaamisesta ja ylläpidosta ennen demopyyntöä.') + '\n<script>' + open('parts/vertaa.js', encoding='utf-8').read() + open('parts/kortit.js', encoding='utf-8').read() + '</script>', cur='palvelut.html', extra_head=SIVUT_CSS)
+], need='Palveluvalinta herättää kysymyksiä sivujen määrästä, uudistuksesta, omasta muokkaamisesta ja ylläpidosta ennen demopyyntöä.') + '\n<script>' + open('parts/vertaa.js', encoding='utf-8').read() + open('parts/kortit.js', encoding='utf-8').read() + '</script>', cur='palvelut.html', extra_head=SIVUT_CSS + open('parts/hero-head.html', encoding='utf-8').read(),
+     scripts='<script src="site.js" defer onerror="document.documentElement.classList.remove(\'js\',\'liike\')"></script>\n<script src="palvelut.js" defer onerror="document.documentElement.classList.remove(\'liike\')"></script>\n<script src="kohtaus.js" defer onerror="document.documentElement.classList.remove(\'liike\')"></script>')
 
 # ---------------- työprosessi ----------------
 page('prosessi.html', 'Työprosessi – Kaurivo', 'Demo ensin, päätös sitten. Kartoitus, maksuton demo, kirjallinen kiinteä tarjous ja julkaisu omissa nimissäsi olevaan verkkotunnukseen.',
@@ -227,7 +228,7 @@ page('prosessi.html', 'Työprosessi – Kaurivo', 'Demo ensin, päätös sitten.
   </div>''') + f'''
 {aikajana('Vanhasta sivusta uuteen')}
 <section class="kokoa" id="tarvitsemme" aria-labelledby="h-tarvitsemme">
-  <div class="sisus">
+  <div class="sisus lava">
     <h2 class="t2h" id="h-tarvitsemme">Mitä tarvitsemme sinulta.</h2>
     <dl class="need-l">
       <div><dt>Palvelusi</dt><dd>Mitä teet ja missä. Muistiinpanot riittävät.</dd></div>
@@ -235,9 +236,9 @@ page('prosessi.html', 'Työprosessi – Kaurivo', 'Demo ensin, päätös sitten.
       <div><dt>Verkkotunnus</dt><dd>Omissa nimissäsi. Kulut näet <a href="hinnat.html#ehdot">hintasivulta</a>.</dd></div>
       <div><dt>Kuvat ja tekstit</dt><dd>Me hoidamme ne. Jos haluat, käytämme omiasi.</dd></div>
     </dl>
-    <figure><div class="laite tabu"><div class="ruutu" data-demo-frame role="img" aria-label="Tabletti, jonka näytöllä on Remontti Sauman esimerkkisivu: verkkotunnus, kuva, palvelu ja yhteystiedot">
+    <figure><div class="laite tabu" data-paksu><div class="ruutu" data-demo-frame role="img" aria-label="Tabletti, jonka näytölle palvelu, yhteystiedot, verkkotunnus ja kuva kokoontuvat Remontti Sauman esimerkkisivuksi"><div class="av-koo">
       <span class="pala p2">{kuva("mockup/sauma-otsikko", 918, 270)}</span><span class="pala p3">{kuva("mockup/sauma-painike", 918, 135)}</span><span class="pala p4">{kuva("mockup/sauma-osoite", 918, 105)}</span><span class="pala p1">{kuva("kortti/sauma-laatat", 640, 640)}</span>
-    </div></div></figure>
+    </div></div></div></figure>
   </div>
 </section>
 ''' + faq([

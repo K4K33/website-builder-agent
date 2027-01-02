@@ -51,5 +51,27 @@ window.prosessi = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
 
   addEventListener('load', () => setTimeout(() => import('./pyyhkaisy.js').then(m => m.default(otos, TASOT, kohta)))); // sivupyyhkäisy: ei ensilataukseen
 
-  return { pehmeys: 130, kohtaukset: [{ osa: otos.closest('.aika'), piirra: piirraOtos, mittaa: mittaaOtos }] };
+  // Mitä tarvitsemme: kuva, tekstit, yhteystiedot ja verkkotunnus lentävät yksitellen tyhjään tablettiin
+  const kokoa = $('.kokoa'), palat = $$('.pala', kokoa), tarpeet = $$('.need-l>div', kokoa), alusta = $('.av-koo', kokoa), tabu = $('.laite', kokoa); let Q;
+  function mittaaKokoa() {
+    const yla = $('.need-l', kokoa), ylh = kapea ? yla.offsetTop + Math.max(...tarpeet.map(e => e.offsetHeight)) + 24 : 0, tila = kapea ? S - ylh - 96 : Math.min(H * .74, H - YLA - 50), w = Math.min(tila / 1.393, W * (kapea ? .74 : .36)); koko(tabu, w);
+    Q = { w, x: kapea ? (W - w) / 2 : W * .73 - w / 2, y: kapea ? ylh + (tila - w * 1.393) / 2 : Math.max(YLA, H * .49 - w * .6965) };
+  }
+  // Lähtöpaikat oikealta (tabletin leveyksinä): lento ei kulje tekstien yli
+  const LENTO = [[0, .14, 0, 1], [0, .03, 0, 1], [1.25, 0, 0], [1.3, .12, 22]]; // tekstit eivät tule vinossa
+  // [teksti, lento alkaa, perillä] vierityksessä. Kapealla yksi teksti kerrallaan: päät näkyvät jo tullessa ja lähtiessä, joten keskimmäiset saavat enemmän tilaa
+  const JARJESTYS = [[0, .05, .22], [.22, .25, .42], [.42, .45, .62], [.62, .65, .82]], KAPEA = [[0, 0, .13], [.12, .15, .35], [.42, .45, .64], [.72, .74, .88]];
+  let pisin = 0; // paikalleen lentänyt pysyy paikallaan myös ylös vieritettäessä
+  function piirraKokoa(p) {
+    pisin = Math.max(pisin, p); const vaiheet = kapea ? KAPEA : JARJESTYS;
+    const suora = va(p, .02, .82); tabu.style.transform = `translate3d(${Q.x}px,${Q.y}px,0) rotateX(${mix(16, 2, suora)}deg) rotateY(${mix(-24, -7, suora)}deg)`;
+    palat.forEach((e, i) => {
+      const u = va(pisin, vaiheet[i][1], vaiheet[i][2]), [a, b, c, paikalla] = LENTO[i];
+      e.style.opacity = c1(u * 5); e.style.visibility = u < .005 ? 'hidden' : 'visible'; e.style.transform = `translate3d(${(1 - u) * a * Q.w}px,${(1 - u) * b * Q.w - (paikalla ? 0 : Math.sin(Math.PI * u) * Q.w * .05)}px,${paikalla ? 0 : Math.sin(Math.PI * u) * 120}px) rotate(${(1 - u) * c}deg) scale(${paikalla ? 1 : mix(1.3, 1, u)})`;
+    });
+    alusta.style.setProperty('--pohja', va(pisin, .1, .5)); const nyt = vaiheet.filter(v => p >= v[0]).length - 1;
+    vuoro(tarpeet, nyt); tarpeet.forEach((e, i) => e.classList.toggle('muu', i !== nyt && pisin < .9)); // kapealla nimet vaihtuvat, leveällä muut himmenevät, kunnes sivu on valmis
+  }
+
+  return { pehmeys: 130, kohtaukset: [{ osa: otos.closest('.aika'), piirra: piirraOtos, mittaa: mittaaOtos }, { osa: kokoa, piirra: piirraKokoa, mittaa: mittaaKokoa }] };
 };

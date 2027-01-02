@@ -11,7 +11,7 @@ T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 rm -rf "$S/dist"; mkdir "$T/dist"; cd "$T/dist"
 
 # Uusi sivusto: gen.py kirjoittaa sivut, sitemapin, robotsin ja 404:n
-cp -R "$S"/{img,vendor,engine,demot,parts,gen.py,site.css,sivut.css,site.js,painallus.js,paluu.js,alku.js,prosessi.js,kohtaus.js,nayttamo.js,pyyhkaisy.js} .
+cp -R "$S"/{img,vendor,engine,demot,parts,gen.py,site.css,sivut.css,site.js,painallus.js,paluu.js,alku.js,prosessi.js,palvelut.js,kohtaus.js,nayttamo.js,pyyhkaisy.js} .
 python3 gen.py
 rm -rf parts gen.py
 
