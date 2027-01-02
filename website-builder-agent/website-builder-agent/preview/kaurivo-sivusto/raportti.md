@@ -724,3 +724,12 @@ Sivun pituus ruutuina, ennen → jälkeen: 1366×768 etusivu 9,4 → 6,8, palvel
 - **Palvelut, "Mikä näistä sopii sinulle?":** kortit liikkuvat vieritettäessä taas sivusuunnassa ja esittäytyvät yksi kerrallaan (`palvelut.js`, pohjana versio `35f027e`). Keskelle tullut kortti esittää kerran sisältönsä (`parts/kortit.js`). Vieritysmatka on 480 lvh, alun perin 620. Korvaa 1.1.2027 tehdyn ruudukon; ruudukko näkyy enää, kun liike on pois päältä.
 - **Työprosessi, "Mitä tarvitsemme sinulta":** osat lentävät taas yksitellen tyhjään tablettiin, kun tekstit vaihtuvat (`prosessi.js`). Matka 490 lvh, alun perin 470, jotta tekstit ehtii lukea pienellä puhelimella.
 - Testit läpi: kortti-, vuoro-, mockup-, vertaa-, teksti-, paluu-, tarjous-, hinta- ja painallustesti sekä pyyhkäisytesti koossa 390×844. Ei testattu: oikea puhelin, Safari, Firefox, `tarkista_testi.sh`.
+
+## Sujuvampi liike ja aina näkyvä yläpalkki 2.1.2027 (omistajan pyyntö)
+
+- **Yläpalkki:** pysyy näkyvissä koko vierityksen ajan kaikilla sivuilla. Ainoa poikkeus on etusivun alun tablettianimaatio.
+- **Palvelukortit:** himmennys on omana kerroksenaan eikä kortti enää rajaa liikkuvia osiaan, joten selain ei piirrä kortteja uudelleen joka ruudussa. Keskikuvan erillinen zoomaus poistettu. Vieritysmatka 560 lvh (oli 480), ja siirtymälle jää suurempi osa matkasta.
+- **Työprosessin laitteet:** reunan paksuus tehtiin seitsemällä päällekkäisellä levyllä. Nyt levyjä on yksi.
+- Mittaus (Chromium, 1538×790, ohjelmallinen näytönohjain, yli 25 ms:n ruudut vierityksen aikana): työprosessin aikajana 41–56 → 3–7, tabletti 49–76 → 0, palvelukortit 5–19 → 0–5. Omistajan koneella ei ole mitattu.
+- Uusi testi `tools/palkkitesti.js`: palkin linkit näkyvissä ja klikattavissa kaikilla sivuilla kolmessa koossa, liikkeellä ja ilman.
+- Testit läpi: palkki-, kortti-, vuoro-, vertaa-, mockup-, teksti-, paluu-, tarjous-, hinta- ja alkutesti sekä pyyhkäisytesti koossa 390×844. Painallustesti ylittää välillä rajan (101–108 ms, raja 100 ms) etusivun 3D-tilassa ja Palvelut-sivulla; sama tulos tulee edellisestä versiosta. Ei testattu: oikea puhelin, Safari, Firefox, `tarkista_testi.sh`.

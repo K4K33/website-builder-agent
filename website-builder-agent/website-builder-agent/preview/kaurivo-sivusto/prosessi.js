@@ -52,7 +52,7 @@ window.prosessi = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
   addEventListener('load', () => setTimeout(() => import('./pyyhkaisy.js').then(m => m.default(otos, TASOT, kohta)))); // sivupyyhkäisy: ei ensilataukseen
 
   // Mitä tarvitsemme: kuva, tekstit, yhteystiedot ja verkkotunnus lentävät yksitellen tyhjään tablettiin
-  const kokoa = $('.kokoa'), palat = $$('.pala', kokoa), tarpeet = $$('.need-l>div', kokoa), alusta = $('.av-koo', kokoa), tabu = $('.laite', kokoa); let Q;
+  const kokoa = $('.kokoa'), palat = $$('.pala', kokoa), tarpeet = $$('.need-l>div', kokoa), alusta = $('.tausta', kokoa), tabu = $('.laite', kokoa); let Q;
   function mittaaKokoa() {
     const yla = $('.need-l', kokoa), ylh = kapea ? yla.offsetTop + Math.max(...tarpeet.map(e => e.offsetHeight)) + 24 : 0, tila = kapea ? S - ylh - 96 : Math.min(H * .74, H - YLA - 50), w = Math.min(tila / 1.393, W * (kapea ? .74 : .36)); koko(tabu, w);
     Q = { w, x: kapea ? (W - w) / 2 : W * .73 - w / 2, y: kapea ? ylh + (tila - w * 1.393) / 2 : Math.max(YLA, H * .49 - w * .6965) };
@@ -69,7 +69,7 @@ window.prosessi = ({ $, $$, c1, va, mix, koko, YLA, vuoro }) => {
       const u = va(pisin, vaiheet[i][1], vaiheet[i][2]), [a, b, c, paikalla] = LENTO[i];
       e.style.opacity = c1(u * 5); e.style.visibility = u < .005 ? 'hidden' : 'visible'; e.style.transform = `translate3d(${(1 - u) * a * Q.w}px,${(1 - u) * b * Q.w - (paikalla ? 0 : Math.sin(Math.PI * u) * Q.w * .05)}px,${paikalla ? 0 : Math.sin(Math.PI * u) * 120}px) rotate(${(1 - u) * c}deg) scale(${paikalla ? 1 : mix(1.3, 1, u)})`;
     });
-    alusta.style.setProperty('--pohja', va(pisin, .1, .5)); const nyt = vaiheet.filter(v => p >= v[0]).length - 1;
+    alusta.style.opacity = va(pisin, .1, .5); const nyt = vaiheet.filter(v => p >= v[0]).length - 1;
     vuoro(tarpeet, nyt); tarpeet.forEach((e, i) => e.classList.toggle('muu', i !== nyt && pisin < .9)); // kapealla nimet vaihtuvat, leveällä muut himmenevät, kunnes sivu on valmis
   }
 

@@ -6,7 +6,7 @@
   const YLA = 92, leveana = matchMedia('(min-width:768px),(min-width:500px) and (max-height:500px)'); let W, H, S, kapea; // YLA: valikon alareuna. W ja H: kiinnitetty näkymä, S: korkeus iPhonen osoitepalkin ollessa esillä. leveana: raja kuin site.css:ssä
   const koko = (e, w, suhde = 1.393) => { e.style.setProperty('--w', w + 'px'); e.style.width = w + 'px'; e.style.height = w * suhde + 'px'; };
   // Laitteen paksuus: päällekkäiset levyt
-  $$('.laite[data-paksu]').forEach(l => l.insertAdjacentHTML('afterbegin', [0, 1, 2, 3, 4, 5, 6].map(i => `<b style="transform:translateZ(${-i * 1.7 - .6}px)"></b>`).join('')));
+  $$('.laite[data-paksu]').forEach(l => l.insertAdjacentHTML('afterbegin', '<b style="transform:translateZ(-6px)"></b>'));
 
   // Samassa paikassa vuorottelevat tekstit: .nyt näkyy, .tullut on jo näytetty tai ohitettu. Ensin vanha poistuu (site.js), sitten uusi nousee. Takaisin vaihto on heti valmis.
   const vuoro = (t, nyt, heti) => {

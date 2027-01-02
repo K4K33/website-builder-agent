@@ -54,7 +54,7 @@ def kortti(nimi, sivu, kuvaus, tiedosto, foto='', pohja='', osat=()):
     """Yksi kortti = pienoiskokoinen sivu: valokuva (sama tiedosto kuin demossa) ja sen päällä tekstikuva. Sauman kortit ovat sen pitkän sivukuvan osia. osat = tekstikuvan liikkuvat kohdat (parts/kortit.js): sama kuva rajattuna (sivut.css), pohjassa niiden paikka on tyhjä."""
     sis = '<span class="k">' + kuva('kortti/' + foto[0], *foto[1:]) + '</span>' + kuva('mockup/' + (pohja or tiedosto), 1050, 1491, c='pohja') if foto else SAUMA_KUVA
     sis += ''.join(kuva('mockup/' + (tiedosto if foto else 'sauma-taytto'), 1050 if foto else 900, 1491 if foto else 1281, c=o) for o in osat)
-    return f'<li class="kortti"><div class="sk {tiedosto}" data-demo-frame role="img" aria-label="{sivu}, {nimi}: {kuvaus}">{sis}<i class="varjo"></i></div><p class="nimi">{nimi}</p></li>'
+    return f'<li class="kortti"><div class="sk {tiedosto}" data-demo-frame role="img" aria-label="{sivu}, {nimi}: {kuvaus}">{sis}</div><i class="varjo"></i><p class="nimi">{nimi}</p></li>'
 
 
 # Remontti Sauman sivu (demot/sauma.html) yhtenä pitkänä kuvana: demosivu, puhelimen sivu ja tarjouksen rivit, joissa näkyy yksi kolmannes kerrallaan
@@ -171,7 +171,7 @@ page('index.html', 'Kaurivo – verkkosivut pienille yrityksille',
      scripts='<script src="site.js" defer onerror="document.documentElement.classList.remove(\'js\',\'liike\')"></script>\n<script src="alku.js" defer onerror="document.documentElement.classList.remove(\'liike\')"></script>\n<script src="kohtaus.js" defer onerror="document.documentElement.classList.remove(\'liike\')"></script>')
 
 YRITYSSIVU = [
-    '<li class="kortti"><div class="sk sauma-etusivu vertaa" data-demo-frame><span class="puoli">' + kuva('kortti/sauma-jalkeen-pysty', 528, 756, 'Remontti Sauman esimerkkisivu: kylpyhuone remontin jälkeen ja painike Pyydä tarjous.') + '<b aria-hidden="true">Jälkeen</b></span><span class="puoli ennen">' + kuva('kortti/sauma-ennen-pysty', 528, 756, 'Sama kylpyhuone ennen remonttia.') + '<b aria-hidden="true">Ennen</b></span>' + kuva('mockup/sauma-tabletti', 1050, 1503) + '<input type="range" min="0" max="100" value="50" aria-label="Ennen ja jälkeen: siirrä kuvien rajaa"><i class="kahva" aria-hidden="true"></i><i class="varjo"></i></div><p class="nimi">Etusivu</p></li>',
+    '<li class="kortti"><div class="sk sauma-etusivu vertaa" data-demo-frame><span class="puoli">' + kuva('kortti/sauma-jalkeen-pysty', 528, 756, 'Remontti Sauman esimerkkisivu: kylpyhuone remontin jälkeen ja painike Pyydä tarjous.') + '<b aria-hidden="true">Jälkeen</b></span><span class="puoli ennen">' + kuva('kortti/sauma-ennen-pysty', 528, 756, 'Sama kylpyhuone ennen remonttia.') + '<b aria-hidden="true">Ennen</b></span>' + kuva('mockup/sauma-tabletti', 1050, 1503) + '<input type="range" min="0" max="100" value="50" aria-label="Ennen ja jälkeen: siirrä kuvien rajaa"><i class="kahva" aria-hidden="true"></i></div><i class="varjo"></i><p class="nimi">Etusivu</p></li>',
     kortti('Palvelut ja hinnat', 'Salonki Siru', 'leikkaus 59 €, värjäys 95 € ja hoitokäsittely 45 €, esimerkkihinnat', 'siru-palvelut', ('siru-varit', 840, 560), osat=('rivi r1', 'rivi r2', 'rivi r3')),
     kortti('Yhteystiedot', 'Ravintola Kuura', 'kuva sisäänkäynnistä, aukioloajat ja osoite', 'kuura-yhteystiedot', ('kuura-sisaankaynti', 840, 560), osat=('rivi r1', 'rivi r2', 'rivi r3', 'rivi r4')),
 ]
@@ -236,7 +236,7 @@ page('prosessi.html', 'Työprosessi – Kaurivo', 'Demo ensin, päätös sitten.
       <div><dt>Verkkotunnus</dt><dd>Omissa nimissäsi. Kulut näet <a href="hinnat.html#ehdot">hintasivulta</a>.</dd></div>
       <div><dt>Kuvat ja tekstit</dt><dd>Me hoidamme ne. Jos haluat, käytämme omiasi.</dd></div>
     </dl>
-    <figure><div class="laite tabu" data-paksu><div class="ruutu" data-demo-frame role="img" aria-label="Tabletti, jonka näytölle palvelu, yhteystiedot, verkkotunnus ja kuva kokoontuvat Remontti Sauman esimerkkisivuksi"><div class="av-koo">
+    <figure><div class="laite tabu" data-paksu><div class="ruutu" data-demo-frame role="img" aria-label="Tabletti, jonka näytölle palvelu, yhteystiedot, verkkotunnus ja kuva kokoontuvat Remontti Sauman esimerkkisivuksi"><div class="av-koo"><i class="tausta"></i>
       <span class="pala p2">{kuva("mockup/sauma-otsikko", 918, 270)}</span><span class="pala p3">{kuva("mockup/sauma-painike", 918, 135)}</span><span class="pala p4">{kuva("mockup/sauma-osoite", 918, 105)}</span><span class="pala p1">{kuva("kortti/sauma-laatat", 640, 640)}</span>
     </div></div></div></figure>
   </div>

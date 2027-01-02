@@ -26,16 +26,8 @@
   });
   addEventListener('pageshow', e => { const y = history.state?.y; if (y == null) return; history.replaceState(null, ''); if (!e.persisted) scrollTo({ top: y, behavior: 'instant' }); });
 
-  // Yläpalkki on peittävä. Alas vieritettäessä se väistyy, joten teksti ei leikkaudu sen reunaan, ja palaa ylös vieritettäessä. Etusivun alussa se on paikallaan.
-  const pysaytetty = hero && !d.classList.contains('liike'); let ed = scrollY, odottaa = false;
-  const palkki = () => {
-    const y = Math.max(0, scrollY), alku = hero && !pysaytetty ? hero.firstElementChild.offsetHeight - innerHeight : 0, kuvalla = pysaytetty && y < innerHeight * .7; // pysäytetyn alun päälle palkki ei palaa kesken
-    if (pysaytetty) d.classList.toggle('ohi', !kuvalla);
-    if (y <= alku + 8) d.classList.remove('alas'); else if (kuvalla) d.classList.add('alas'); else if (Math.abs(y - ed) > 6) d.classList.toggle('alas', y > ed); else return;
-    ed = y;
-  };
-  requestAnimationFrame(palkki);
-  addEventListener('scroll', () => { if (odottaa) return; odottaa = true; requestAnimationFrame(() => { odottaa = false; palkki(); }); }, { passive: true });
+  // Etusivun alku ilman liikettä: yläpalkin linkit tulevat esiin, kun kuva on ohitettu. Muuten palkki näkyy koko ajan (liikkeen kanssa alku.js).
+  if (hero && !d.classList.contains('liike')) { const palkki = () => d.classList.toggle('ohi', scrollY >= innerHeight * .7); palkki(); addEventListener('scroll', palkki, { passive: true }); }
 
   // Tekstit ja hinnat ilmestyvät kerran. Aloitettu menee loppuun, ohitettu on valmis.
   if (!d.classList.contains('static')) {

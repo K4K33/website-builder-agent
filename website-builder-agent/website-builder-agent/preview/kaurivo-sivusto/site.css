@@ -15,9 +15,9 @@ a{color:inherit}a,button,summary,label{touch-action:manipulation}@media(hover:ho
 .seina{position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:-1;background:var(--valo)}
 :is(.seina,.pinta)::after{content:"";position:absolute;inset:0}html:not(.js.koti:not(.ladattu)) :is(.seina,.pinta)::after{background:url(img/rae.png)}
 
-/* Yläpalkki: peittävä ja samaa seinää, joten se ei erotu omana kaistaleenaan. Väistyy alas vieritettäessä (site.js). */
-.bar{position:sticky;top:0;height:var(--bar);z-index:30;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 var(--reuna);background:url(img/rae.png),var(--valo) 0 0/100% 100vh;background-size:auto,100% 100lvh;transition:transform .25s cubic-bezier(.2,0,0,1)}
-.alas .bar:not(:has(:focus-visible)){transform:translateY(-100%)}
+/* Yläpalkki: peittävä ja samaa seinää, joten se ei erotu omana kaistaleenaan. Näkyy koko ajan (omistaja 2.1.2027). Sisältö häipyy sen alle pehmeästi (::after). */
+.bar{position:sticky;top:0;height:var(--bar);z-index:30;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 var(--reuna);background:url(img/rae.png),var(--valo) 0 0/100% 100vh;background-size:auto,100% 100lvh}
+.bar::after{content:"";position:absolute;inset:100% 0 auto;height:16px;background:url(img/rae.png),var(--valo) 0 calc(var(--bar)*-1)/100% 100vh;background-size:auto,100% 100lvh;-webkit-mask:linear-gradient(#000,#0000);mask:linear-gradient(#000,#0000);pointer-events:none}
 .logo{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none}.logo svg{width:34px;height:24px;fill:currentColor;overflow:visible}.logo .w{width:106.26px;height:13px}.logo .br{transition:transform .2s var(--ease)}@media(hover:hover) and (pointer:fine){.logo:hover .br{transform:translate(38px,-38px)}}
 .nav{margin-left:auto;display:flex;align-items:center;gap:clamp(16px,2.2vw,34px);font:500 18px/1 var(--leipa)}
 .nav a,.foot nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
@@ -26,7 +26,7 @@ a{color:inherit}a,button,summary,label{touch-action:manipulation}@media(hover:ho
 @media(hover:hover) and (pointer:fine){.nav a:hover::after,.foot nav a:hover::after{transform:none}}
 .bar .btn{font-size:18px;padding:13px 20px 14px;border-radius:12px}
 /* Etusivun alussa vain logo; linkit alun jälkeen, näppäimistöllä heti */
-.koti .bar{position:fixed;inset:0 0 auto}.koti .nav,.koti .logo{transition:opacity .3s}.js.koti:not(.ohi) .bar,html:not(.js).koti .bar{background:none}
+.koti .bar{position:fixed;inset:0 0 auto}.koti .nav,.koti .logo{transition:opacity .3s}.js.koti:not(.ohi) .bar,html:not(.js).koti .bar{background:none}:is(.js.koti:not(.ohi),html:not(.js).koti) .bar::after{display:none}
 .js.koti:not(.ohi) .nav:not(:focus-within){opacity:0;pointer-events:none}
 .koti .bar .btn{transition:background-position .28s cubic-bezier(.2,0,0,1),color .16s,transform .16s cubic-bezier(.2,0,0,1),opacity .3s,visibility .3s}.js.koti:not(.ohi) .bar .btn{opacity:0;visibility:hidden}
 
